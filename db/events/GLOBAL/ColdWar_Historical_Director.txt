@@ -576,5 +576,56 @@ event = {
 		command = { trigger = { exists = ITA } type = make_puppet which = ITA }
 		command = { type = dissent value = -25 }
 		command = { type = setflag which = WW3_Soviet_Victory }
+		command = { type = setflag which = pax_sovietica }
 	}
 }
+
+# ----------------------------------------------------------------------------
+# [450103] SOV | 1945-1995 | Pax Sovietica: Eurasian Socialist Hegemony
+# Activates flag = pax_sovietica for all Soviet Victory branch volumes & blocks
+# ----------------------------------------------------------------------------
+event = {
+	id = 450103
+	random = no
+	country = SOV
+	trigger = {
+		NOT = { flag = cpvictory }
+		NOT = { flag = pax_fascista }
+		NOT = { flag = pax_sovietica }
+		exists = SOV
+		OR = {
+			flag = force_cold_war_soviet_victory
+			flag = WW3_Soviet_Victory
+			AND = {
+				NOT = { exists = GER }
+				OR = {
+					exists = U11
+					exists = U12
+					exists = U14
+					puppet = { country = FRA country = SOV }
+					puppet = { country = ITA country = SOV }
+					puppet = { country = ENG country = SOV }
+					control = { province = 55 data = SOV }
+					AND = {
+						exists = DDR
+						NOT = { exists = DFR }
+						year = 1950
+					}
+				}
+			}
+		}
+	}
+	name = "EVT_450103_NAME"
+	desc = "EVT_450103_DESC"
+	style = 2
+	picture = "nwo/soviet_liberation_of_europe"
+	date = { day = 2 month = september year = 1945 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1995 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = setflag which = pax_sovietica }
+		command = { type = dissent value = -5 }
+	}
+}
+

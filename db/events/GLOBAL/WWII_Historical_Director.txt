@@ -864,3 +864,55 @@ event = {
 		command = { type = setflag which = Axis_Cold_War_Active }
 	}
 }
+
+# ----------------------------------------------------------------------------
+# [450102] GER | 1940-1965 | Pax Fascista: Proclamation of the Axis New Order
+# Activates flag = pax_fascista for all Axis Victory branch volumes & blocks
+# ----------------------------------------------------------------------------
+event = {
+	id = 450102
+	random = no
+	country = GER
+	trigger = {
+		NOT = { flag = cpvictory }
+		NOT = { flag = der_untergang }
+		NOT = { flag = cold_war }
+		NOT = { flag = pax_fascista }
+		NOT = { flag = pax_sovietica }
+		exists = GER
+		NOT = { government = democratic }
+		OR = {
+			flag = force_axis_victory_highcastle
+			flag = Lebensraum_Secured
+			flag = British_Empire_Fallen
+			AND = {
+				OR = {
+					NOT = { exists = FRA }
+					exists = VIC
+					puppet = { country = FRA country = GER }
+					control = { province = 55 data = GER }
+				}
+				OR = {
+					flag = the_bitter_peace
+					NOT = { exists = SOV }
+					NOT = { exists = ENG }
+					puppet = { country = ENG country = GER }
+					NOT = { control = { province = 29 data = ENG } }
+				}
+			}
+		}
+	}
+	name = "EVT_450102_NAME"
+	desc = "EVT_450102_DESC"
+	style = 2
+	picture = "GER/german_victory_parade_in_paris"
+	date = { day = 1 month = june year = 1940 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1965 }
+	action = {
+		name = ACTION_NAME_GREAT
+		command = { type = setflag which = pax_fascista }
+		command = { type = dissent value = -5 }
+	}
+}
+
