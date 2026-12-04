@@ -165,6 +165,8 @@ def check_revolt():
     return depth, overlaps, bad_tokens
 
 if __name__ == "__main__":
+    if os.path.isdir("mod"):
+        os.chdir("mod")
     br, syn, d31 = check_events()
     miss_es, bad_c = check_localization()
     bad_enc = check_csv_encoding()

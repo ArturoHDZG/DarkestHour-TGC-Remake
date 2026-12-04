@@ -21,9 +21,10 @@ EXCLUDE_FILES = {".DS_Store", "Thumbs.db", "desktop.ini", "savedebug.txt", "sett
 EXCLUDE_EXTS = {".bak", ".orig", ".tmp", ".pyc"}
 
 def collect_files(skip_music=False, only_music=False):
+    base_dir = "mod" if os.path.isdir("mod") else "."
     items = []
-    for root, dirs, files in os.walk("."):
-        rel_root = os.path.relpath(root, ".").replace("\\", "/")
+    for root, dirs, files in os.walk(base_dir):
+        rel_root = os.path.relpath(root, base_dir).replace("\\", "/")
         top = rel_root.split("/")[0] if rel_root != "." else ""
         if rel_root == ".":
             dirs[:] = [d for d in sorted(dirs) if d not in EXCLUDE_TOP and not d.startswith(".")]
@@ -40,7 +41,7 @@ def collect_files(skip_music=False, only_music=False):
             if fn in EXCLUDE_FILES or os.path.splitext(fn)[1].lower() in EXCLUDE_EXTS:
                 continue
             src = os.path.join(root, fn)
-            rel = os.path.relpath(src, ".").replace("\\", "/")
+            rel = os.path.relpath(src, base_dir).replace("\\", "/")
             arc = f"{MOD_FOLDER_NAME}/{rel}"
             items.append((src, arc))
     return items

@@ -36,6 +36,8 @@ def run_master_audit():
     # ----------------------------------------------------
     # Domain 2: Event System
     # ----------------------------------------------------
+    if os.path.isdir('mod'):
+        os.chdir('mod')
     print("\n[2/9] Checking Event System (db/events/ & db/TGC-events.txt)...")
     with open('db/TGC-events.txt', 'r', encoding='latin-1') as f:
         tgc_text = f.read()
