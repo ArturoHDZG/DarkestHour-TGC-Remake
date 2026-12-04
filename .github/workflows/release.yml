@@ -1,0 +1,72 @@
+name: Build & Publish Mod Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Strict Security & Anti-Injection Check
+        run: python tools/security_check.py
+
+      - name: Run Master Mod Audit
+        run: python tools/master_mod_audit.py
+
+      - name: Run Europa Engine Syntax & Bilingual CSV Audit
+        run: python tools/syntax_check.py
+
+      - name: Build Playable Release Archive
+        run: python tools/build_release.py --version "${{ github.ref_name }}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.ref_name }}"
+          PRERELEASE_FLAG="--latest"
+          if [[ "$TAG" == *"-"* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          {
+            echo "## The Grand Campaign — TGC Remake ${TAG}"
+            echo ""
+            echo "Automated release built from verified repository tag \`${TAG}\`."
+            echo ""
+            echo "### Installation / Instalación"
+            echo "1. Download the release archive(s) below."
+            echo "2. Extract into \`<Darkest Hour Folder>\\Mods\\\` so files sit directly inside \`Mods\\TCG Remake\\\`."
+            echo "3. Launch Darkest Hour, select **\`TCG Remake\`**, choose **English** or **Spanish**, and play!"
+            echo ""
+            echo "### Integrity (SHA-256)"
+            echo '```text'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+          } > release_notes.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt \
+              --title "The Grand Campaign — TGC Remake ${TAG}" \
+              --notes-file release_notes.md \
+              $PRERELEASE_FLAG
+          fi
