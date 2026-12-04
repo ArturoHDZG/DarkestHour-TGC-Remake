@@ -8,6 +8,7 @@
 
 country = {
   tag                = U03
+  ai                 = "Minors/U03_1914.ai"
   puppet             = FRA
   ai_settings        = { }
   capital            = 1395 # Hanoi

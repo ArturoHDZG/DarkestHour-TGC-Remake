@@ -8,6 +8,7 @@
 
 country = {
   tag                = U51
+  ai                 = "Minors/U51_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1038 # Doha
   manpower           = 5

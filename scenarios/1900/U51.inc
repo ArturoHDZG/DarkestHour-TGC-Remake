@@ -8,6 +8,7 @@
 
 country = {
   tag                = U51
+  ai                 = "Minors/U51_1914.ai"
   ai_settings        = { }
   capital            = 1038 # Doha
   manpower           = 5

@@ -8,6 +8,7 @@
 
 country = {
   tag                = U50
+  ai                 = "Minors/U50_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 1048 # Medina
   manpower           = 5

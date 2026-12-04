@@ -8,6 +8,7 @@
 
 country = {
   tag                = U03
+  ai                 = "Minors/U03_1914.ai"
   puppet             = FRA
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1395 # Hanoi

@@ -8,6 +8,7 @@
 
 country = {
   tag                = LBY
+  ai                 = "Minors/LBY_1914.ai"
   name               = LBY14
   flag_ext           = _senussi
   ai_settings        = { }

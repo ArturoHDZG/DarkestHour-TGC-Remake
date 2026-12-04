@@ -8,6 +8,7 @@
 
 country = {
   tag                = U52
+  ai                 = "Minors/U52_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes } }
   capital            = 1044 # Hayel
   manpower           = 5

@@ -31,7 +31,7 @@
 > **If you enjoyed this work and spent hours rewriting history, you can buy me a coffee!** ☕  
 > *Si te gustó mi trabajo y disfrutaste reescribiendo un siglo de historia, puedes invitarme un café.*
 >
-> Developing, researching, writing, and balancing **14,594+ historical and alternate-history events**, **40,429 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,242 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!
+> Developing, researching, writing, and balancing **14,774 historical and alternate-history events**, **40,429 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,337 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!
 >
 > <!-- Official donation link -->
 > [![Buy Me a Coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Coffee%20☕-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/arturohdzg)
@@ -111,13 +111,13 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
 
 | Domain / Dominio | Verified Inventory | Audit Status |
 | :--- | :--- | :---: |
-| **Events & Registry** (`db/events/`, `db/TGC-events.txt`) | **567 files** / **14,594 events** (`0` duplicate IDs, `0` broken event refs, `0` self-loops) | **PASSED [OK]** |
+| **Events & Registry** (`db/events/`, `db/TGC-events.txt`) | **568 files** / **14,774 events** (`0` duplicate IDs, `0` broken event refs, `0` self-loops) | **PASSED [OK]** |
 | **Ministers** (`db/ministers/`, `db/ministers.txt`) | **266 files** / **40,429 ministers** (`0` malformed rows, `0` missing BMPs, `0` NA loyalties) | **PASSED [OK]** |
 | **Leaders** (`db/leaders/`, `db/leaders.txt`) | **277 files** / **170,874 leaders** (`>=200` per branch across `276` tags, `0` mojibake) | **PASSED [OK]** |
 | **Tech Teams** (`db/tech/teams/`, `db/teams.txt`) | **276 files** / **22,514 teams** (`0` missing pics, native historical rosters) | **PASSED [OK]** |
 | **Techs & Units** (`db/tech/`, `db/units/`) | **1,214 technologies** / **110 unit files** (`0` broken reqs, `0` invalid event unit models) | **PASSED [OK]** |
-| **AI Profiles** (`ai/`, `db/events/AI/`) | **1,242 `.ai` files** (`0` brace mismatches, `0` HoI2 sea area errors, `0` broken `ai =` cmds) | **PASSED [OK]** |
-| **Localization & UI** (`config/*.csv`) | **326,696 lines** (`0` duplicate keys, `0` shifted rows, `0` missing Spanish, strict `Windows-1252`) | **PASSED [OK]** |
+| **AI Profiles** (`ai/`, `db/events/AI/`) | **1,337 `.ai` files** (100% scenario + releasable coverage, `0` brace/area/cmd defects) | **PASSED [OK]** |
+| **Localization & UI** (`config/*.csv`) | **326,716 lines** (`0` duplicate keys, `0` shifted rows, `0` missing Spanish, strict `Windows-1252`) | **PASSED [OK]** |
 | **Map, Graphics & Revolters** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces**, **183 urban**, **95** prov illus, **85** city sprites, `0` scenario/revolt errors | **PASSED [OK]** |
 | **Security & Integrity** (`tools/security_check.py`) | Strict anti-injection & SHA-256 binary allowlist verified (`0` violations) | **PASSED [OK]** |
 

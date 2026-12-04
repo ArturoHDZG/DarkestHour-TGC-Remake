@@ -8,6 +8,7 @@
 
 country = {
   tag                = U52
+  ai                 = "Minors/U52_1914.ai"
   ai_settings        = { }
   capital            = 1044 # Hayel
   manpower           = 5

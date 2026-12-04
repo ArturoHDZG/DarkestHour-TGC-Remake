@@ -16,8 +16,8 @@ import zipfile
 GITHUB_SAFE_LIMIT = int(1.95 * 1024 * 1024 * 1024)  # ~1.95 GiB (< 2 GiB GitHub limit)
 MOD_FOLDER_NAME = "TCG Remake"
 
-EXCLUDE_TOP = {".git", ".github", "dist", "tools", "docs", "backup", "__pycache__"}
-EXCLUDE_FILES = {".DS_Store", "Thumbs.db", "desktop.ini", "savedebug.txt", "settings.cfg", ".gitignore", ".gitattributes", "AGENTS.md", "SECURITY.md"}
+EXCLUDE_TOP = {".git", ".github", "dist", "tools", "docs", "backup", "legacy_notes", "__pycache__"}
+EXCLUDE_FILES = {".DS_Store", "Thumbs.db", "desktop.ini", "savedebug.txt", "settings.cfg", ".gitignore", ".gitattributes", "AGENTS.md", "SECURITY.md", "TECH_FIXES_CONTEXT.md"}
 EXCLUDE_EXTS = {".bak", ".orig", ".tmp", ".pyc"}
 
 def collect_files(skip_music=False, only_music=False):

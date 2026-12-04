@@ -8,6 +8,7 @@
 
 country = {
   tag                = U91
+  ai                 = "Minors/U91_1914.ai"
   puppet             = ENG
   ai_settings        = { }
   capital            = 1041 # Kuwait

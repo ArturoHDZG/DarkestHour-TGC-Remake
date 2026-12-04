@@ -8,6 +8,7 @@
 
 country = {
   tag                = U53
+  ai                 = "Minors/U53_1914.ai"
   puppet             = ENG
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1039 # Abu Dhabi

@@ -8,6 +8,7 @@
 
 country = {
   tag                = TIB
+  ai                 = "Minors/TIB_1914.ai"
   ai_settings        = { }
   capital            = 1289 # Lhasa
   manpower           = 1

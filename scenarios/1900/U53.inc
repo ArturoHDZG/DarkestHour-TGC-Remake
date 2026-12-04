@@ -8,6 +8,7 @@
 
 country = {
   tag                = U53
+  ai                 = "Minors/U53_1914.ai"
   puppet             = ENG
   ai_settings        = { }
   capital            = 1039 # Abu Dhabi

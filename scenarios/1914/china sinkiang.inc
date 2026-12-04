@@ -8,6 +8,7 @@
 
 country = {
   tag                = SIK
+  ai                 = "Minors/SIK_1936.ai"
   regular_id         = UCH
   puppet             = UCH
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
