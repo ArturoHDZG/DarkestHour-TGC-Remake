@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Release%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Release"></a>
+  <a href="https://www.moddb.com/mods/tcg-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TCG Remake on ModDB"></a>
+  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Official%20Thread-1d4ed8?style=for-the-badge" alt="TCG Remake on Paradox Plaza"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/actions/workflows/audit.yml"><img src="https://img.shields.io/github/actions/workflow/status/ArturoHDZG/DarkestHour-TGC-Remake/audit.yml?style=for-the-badge&label=Mod%20Audit" alt="Mod Audit Status"></a>
   <a href="docs/TECHNICAL.md"><img src="https://img.shields.io/badge/Docs-Technical%20%26%20Modding-2b3a4a?style=for-the-badge" alt="Technical Docs"></a>
 </p>
@@ -19,6 +21,8 @@
   <a href="#-english--welcome-to-the-century">English</a> •
   <a href="#-español--un-siglo-para-reescribir-la-historia">Español</a> •
   <a href="#-verified-database--audit-baseline">Audit & Changelog</a> •
+  <a href="https://www.moddb.com/mods/tcg-remake">ModDB</a> •
+  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox Plaza</a> •
   <a href="docs/PERFORMANCE.md">Windows 10/11 Performance Guide ⚡</a> •
   <a href="#-support-the-project--apoya-el-proyecto">Buy Me a Coffee ☕</a> •
   <a href="docs/TECHNICAL.md">Technical Docs</a>
@@ -147,8 +151,14 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
   * Fixed `event = 2000000` (`OTT_TUR_Vol4`, `ITA_1900_1914`, `ITA_Alt_Revanchist_War`), `2003001 -> 150033` Anschluss link (`U09_AUS_Expanded` / `GER_Decisions`), and self-trigger loop `166258` (`ITA_20-34`).
   * Resolved all **105** missing minister references across 15 files, all **14** wrong-TAG cabinet assignments across 9 files, `incabinet` triggers in `U31.txt`, and both missing leader triggers (`FRA_39-48` `24094`, `SAF` `450053`).
   * Fixed all **22** Europa Engine calendar errors (`february day=29 -> 28`, `month=09 -> september`), `SAU.txt` inverted `control`, `MULTI_Decisions.txt` `country = 1 -> -1`, US Panama naval bases (`2575 -> 889` Balboa), `U08_14-14.txt` `garrison when = 18 -> 11`, Bitter Peace / Wake Island sea-province `control` triggers (`2191 -> 1151/1191`, `2414 -> 1673`), `"North New Hebrides" -> "Espirtu Santo"`, and `48` dead `technology = 3000017 -> 7120` checks.
-  * Reconciled all **24 global and 19 local unset flags** to **0**, reconnected broken orphan chain-heads (`124117`, `182010`, `167148`, `223417`, `207015`, `108050`, `277000`), and archived 6 residual documentation notes to [`legacy_notes/`](legacy_notes/).
+  * Reconciled all **24 global and 19 local unset flags** to **0**, reconnected broken orphan chain-heads (`124117`, `182010`, `167148`, `223417`, `207015`, `108050`, `277000`), and archived 6 residual documentation notes to [`docs/legacy_notes/`](docs/legacy_notes/).
 * **AI Behavior Cleanup (`ai/`)**: Removed `649` legacy HoI2 sea area names across `252` `.ai` files, fixed `fort_borders` syntax & sea province `1547` (`JAP`), balanced all 4 interwar AAR military build queues to 100%, and calibrated `ETH_1936.ai`/`ETH_1942.ai` reinforcement ratios.
+
+---
+
+## 🌐 Official Community Threads / Hilos Oficiales
+* **ModDB:** [TCG Remake mod for Darkest Hour - ModDB](https://www.moddb.com/mods/tcg-remake)
+* **Paradox Plaza:** [\[RELEASE\] The Grand Campaign — TGC Remake v1.0.0 | Paradox Interactive Forums](https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/)
 
 ---
 
@@ -161,6 +171,6 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
 ---
 
 ## 📜 Credits / Créditos
-* **Original Mod Base**: *The Grand Campaign (v2.4.90)* created by **ejwith9953**, *World in Flames 2 (WiF2)* contributors, and all original creators credited in [`Readme.txt`](Readme.txt).
+* **Original Mod Base**: *The Grand Campaign (v2.4.90)* created by **ejwith9953**, *World in Flames 2 (WiF2)* contributors, and all original creators credited in [`mod/Readme.txt`](mod/Readme.txt).
 * **Base Game**: *Darkest Hour: A Hearts of Iron Game* by the **Darkest Hour Team**.
 * **TGC Remake Overhaul & Expansion**: **Arturo Hernández Garza** ([ArturoHDZG](https://github.com/ArturoHDZG)).
