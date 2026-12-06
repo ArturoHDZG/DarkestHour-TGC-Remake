@@ -18,8 +18,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout full repository
+      - name: Checkout full repository & tags
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -48,15 +50,39 @@ jobs:
             PRERELEASE_FLAG="--prerelease"
           fi
 
+          MODE=$(grep '^MODE=' dist/RELEASE_META.txt | cut -d= -f2)
+          BASE_TAG=$(grep '^BASE_TAG=' dist/RELEASE_META.txt | cut -d= -f2)
+
           {
             echo "## The Grand Campaign — TGC Remake ${TAG}"
             echo ""
-            echo "Automated release built from verified repository tag \`${TAG}\`."
-            echo ""
-            echo "### Installation / Instalación"
-            echo "1. Download the release archive(s) below."
-            echo "2. Extract into \`<Darkest Hour Folder>\\Mods\\\` so files sit directly inside \`Mods\\TCG Remake\\\`."
+            if [[ "$MODE" == "hotfix" ]]; then
+              echo "**Type:** Cumulative Hotfix (requires **\`${BASE_TAG}\`**, absorbs all prior hotfixes since \`${BASE_TAG}\`)."
+              echo ""
+              echo "### Installation / Instalación"
+              echo "1. Ensure you already have **\`${BASE_TAG}\`** installed."
+              echo "2. Download the \`_Hotfix.zip\` below and extract it over \`<Darkest Hour Folder>\\Mods\\\` (overwrite existing files inside \`Mods\\TCG Remake\\\`)."
+            elif [[ "$MODE" == "patch" ]]; then
+              echo "**Type:** Cumulative Update Patch (requires **\`${BASE_TAG}\`**, absorbs all prior hotfixes & minor updates since \`${BASE_TAG}\`)."
+              echo ""
+              echo "### Installation / Instalación"
+              echo "1. Ensure you already have **\`${BASE_TAG}\`** installed."
+              echo "2. Download the \`_Patch.zip\` below and extract it over \`<Darkest Hour Folder>\\Mods\\\` (overwrite existing files inside \`Mods\\TCG Remake\\\`)."
+            else
+              echo "**Type:** Full Standalone Release (complete mod package)."
+              echo ""
+              echo "### Installation / Instalación"
+              echo "1. Download the release archive(s) below."
+              echo "2. Extract into \`<Darkest Hour Folder>\\Mods\\\` so files sit directly inside \`Mods\\TCG Remake\\\`."
+            fi
             echo "3. Launch Darkest Hour, select **\`TCG Remake\`**, choose **English** or **Spanish**, and play!"
+
+            if grep -q '^DELETE=' dist/RELEASE_META.txt; then
+              echo ""
+              echo "### Obsolete Files Removed (also listed in \`OBSOLETE_FILES_TO_REMOVE.txt\`)"
+              grep '^DELETE=' dist/RELEASE_META.txt | sed 's/^DELETE=/- `/' | sed 's/$/`/'
+            fi
+
             echo ""
             echo "### Integrity (SHA-256)"
             echo '```text'
