@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Release%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Release"></a>
+  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Full%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Full Release"></a>
+  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Hotfix-v1.0.1%20Cumulative-d97706?style=for-the-badge&logo=github" alt="Download v1.0.1 Hotfix"></a>
   <a href="https://www.moddb.com/mods/tcg-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TCG Remake on ModDB"></a>
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Official%20Thread-1d4ed8?style=for-the-badge" alt="TCG Remake on Paradox Plaza"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/actions/workflows/audit.yml"><img src="https://img.shields.io/github/actions/workflow/status/ArturoHDZG/DarkestHour-TGC-Remake/audit.yml?style=for-the-badge&label=Mod%20Audit" alt="Mod Audit Status"></a>
@@ -61,13 +62,13 @@ Forget abrupt endgame walls after 1945 or empty minor nations waiting on the sid
   * **No Empty Tags Left Behind**: Previously empty formables and microstates (Trieste, Bangladesh, Quebec, United Baltic Duchy, Crimea, California, Texas, Euskadi, Central Asia, and more) now have full cabinets, leaders, tech teams, native rosters, and **industrial & economic uplift events** (`450001`–`450100`).
 * **🏙️ Modernized Urban Map**: **183 urban provinces** brought to life with city sprites, custom illustrations, and clean 1900 & 1914 campaign starts.
 
-### 🚀 Quick Installation (v1.0.0 Official Release — 3 Steps)
-1. Download **`TCG_Remake_v1.0.0_Full.zip`** from the [**v1.0.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) (or clone/download this repository).
-2. Extract it into your Darkest Hour `Mods` folder so the game files sit at:
+### 🚀 Quick Installation (v1.0.0 Full + v1.0.1 Cumulative Hotfix)
+1. Download **`TCG_Remake_v1.0.0_Full.zip`** from the [**v1.0.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) and extract it into your Darkest Hour `Mods` folder so files sit at:
    ```text
    <Your Darkest Hour Folder>\Mods\TCG Remake\
    ```
    *(Double-check that `db\`, `config\`, `gfx\`, `map\`, and `scenarios\` sit directly inside `Mods\TCG Remake\` without an extra nested folder).*
+2. Download the latest cumulative hotfix (**`TCG_Remake_v1.0.1_Hotfix.zip`**) from [**v1.0.1 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.1) and extract it directly into `<Your Darkest Hour Folder>\Mods\`, accepting to **overwrite** existing files inside `TCG Remake\`. *(Hotfixes are cumulative—you never need earlier hotfixes).*
 3. Open **Darkest Hour Launcher**, choose **`TCG Remake`**, select **English** or **Spanish**, and play!
 
 ### ⚠️ Language Support Notice (English & Spanish Only)
@@ -95,12 +96,12 @@ Olvídate de campañas que se quedan sin contenido tras 1945 o países menores v
   * **Rescate de naciones vacías y bonificaciones industriales**: Microestados y países formables que antes tenían 0 eventos ahora cuentan con eventos propios, gabinetes, líderes, equipos tecnológicos y bonificaciones jugables de CI y recursos.
 * **🏙️ Mapa Urbano Renovado**: **183 provincias urbanas** con ilustraciones y sprites propios para jugar desde **1900** o **1914**.
 
-### 🚀 Instalación Rápida (Versión Oficial v1.0.0 — 3 Pasos)
-1. Descarga el paquete completo **`TCG_Remake_v1.0.0_Full.zip`** desde el [**Release v1.0.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) (o descarga/clona este repositorio).
-2. Descomprímelo dentro de la carpeta `Mods` de tu Darkest Hour para que quede exactamente así:
+### 🚀 Instalación Rápida (v1.0.0 Completa + Hotfix Acumulativo v1.0.1)
+1. Descarga el paquete completo **`TCG_Remake_v1.0.0_Full.zip`** desde el [**Release v1.0.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) y descomprímelo dentro de la carpeta `Mods` de tu Darkest Hour para que quede así:
    ```text
    <Carpeta de Darkest Hour>\Mods\TCG Remake\
    ```
+2. Descarga el hotfix acumulativo **`TCG_Remake_v1.0.1_Hotfix.zip`** desde el [**Release v1.0.1**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.1) y descomprímelo directamente dentro de `<Carpeta de Darkest Hour>\Mods\`, aceptando **sobrescribir** los archivos existentes dentro de `TCG Remake\`. *(Los hotfixes son acumulativos: no necesitas descargar hotfixes anteriores).*
 3. Abre el **Launcher de Darkest Hour**, selecciona **`TCG Remake`**, elige idioma **Español** o **English**, ¡y a jugar!
 
 ### ⚠️ Aviso Importante de Idiomas (Solo Español e Inglés)

@@ -11,15 +11,15 @@ Registro centralizado de reportes de comunidad, hotfixes rápidos (`v1.0.x`) y a
 
 ---
 
-## Rama WIP Activa: Hotfix `v1.0.1` (`fix/v1.0.1-counters-and-1900-queues`)
+## Liberado: Hotfix `v1.0.1` (`TCG_Remake_v1.0.1_Hotfix.zip` — Acumulativo sobre `v1.0.0`)
 
 | ID | Fuente | Descripción | Estado | Archivos afectados |
 | :--- | :--- | :--- | :---: | :--- |
-| **HOTFIX-001** | GitHub Issue #2 (`all-pink.png`) | Contadores militares en color rosa por `hoi_counter_strip.bmp` y 3 paletas en 24-bit en lugar de 8-bit indexado. | Listo en rama WIP | `mod/gfx/map/hoi_counter_strip.bmp`, `mod/gfx/palette/counter_{CAN_1965,CRO_1991,ETH_1987}.bmp`, eliminación de `counter_vie.jpg` |
-| **HOTFIX-002** | GitHub Issue #2 | Colas de producción (`division_development`) de 1900 heredadas de 1914 (ej. Alemania `U08` con `BC2` / `CL3` sin investigar y fechas `1914–1922`) en 12 países. | Listo en rama WIP | `mod/scenarios/1900/{ARG,AST,ENG,FRA,ITA,JAP,RUS,SPA,SWE,U08,U09,USA}.inc` |
-| **HOTFIX-003** | GitHub Issue #2 (`crit-error_1900-start.png`) | Error `missing eventdatabase: db\events\Minors\CON.txt`. Esperando `savedebug.txt` del usuario para confirmar si fue extractor de Windows (`CON` reservado) o fallo local. | En espera de `savedebug.txt` | `mod/db/events/Minors/CON.txt`, `mod/db/TGC-events.txt` |
-| **HOTFIX-004** | Auditoría interna / Usuario | **OOBs desplegados de 1900 (tierra, mar y cero unidades aéreas):** Normalizadas las divisiones/buques y brigadas activas en 42 países de `1900` a modelos investigados de 1900 (`889` degradaciones de modelo, `17` conversiones de tipo: `14` `battlecruiser`→`heavy_cruiser`, `1` `escort_carrier`→`light_cruiser`, `1` `marine`→`infantry`, `1` `super_heavy_artillery`→`artillery`, y `4` brigadas aéreas `floatplane` eliminadas; `0` unidades aéreas en 1900). | Listo en rama WIP | `mod/scenarios/1900/*.inc` (42 archivos) |
-| **HOTFIX-005** | Usuario | **Carpeta vacía `scenarios/save games/` en artefacto:** Garantizar que el empaquetador incluya siempre el directorio vacío `TCG Remake/scenarios/save games/` dentro de `_Hotfix.zip`, `_Patch.zip` y `_Full.zip`. | Listo en rama WIP | `tools/build_release.py` |
+| **HOTFIX-001** | GitHub Issue #2 (`all-pink.png`) | Contadores militares en color rosa por `hoi_counter_strip.bmp` y 3 paletas en 24-bit en lugar de 8-bit indexado. | Resuelto (`v1.0.1`) | `mod/gfx/map/hoi_counter_strip.bmp`, `mod/gfx/palette/counter_{CAN_1965,CRO_1991,ETH_1987}.bmp`, eliminación de `counter_vie.jpg` |
+| **HOTFIX-002** | GitHub Issue #2 | Colas de producción (`division_development`) de 1900 heredadas de 1914 (ej. Alemania `U08` con `BC2` / `CL3` sin investigar y fechas `1914–1922`) en 12 países. | Resuelto (`v1.0.1`) | `mod/scenarios/1900/{ARG,AST,ENG,FRA,ITA,JAP,RUS,SPA,SWE,U08,U09,USA}.inc` |
+| **HOTFIX-003** | GitHub Issue #2 (`crit-error_1900-start.png`) | Error `missing eventdatabase: db\events\Minors\CON.txt`. Sin `savedebug.txt` recibido; se mantiene en observación (no modificado en `v1.0.1`). | En observación | `mod/db/events/Minors/CON.txt`, `mod/db/TGC-events.txt` |
+| **HOTFIX-004** | Auditoría interna / Usuario | **OOBs desplegados de 1900 (tierra, mar y cero unidades aéreas):** Normalizadas las divisiones/buques y brigadas activas en 42 países de `1900` a modelos investigados de 1900 (`889` degradaciones de modelo, `17` conversiones de tipo: `14` `battlecruiser`→`heavy_cruiser`, `1` `escort_carrier`→`light_cruiser`, `1` `marine`→`infantry`, `1` `super_heavy_artillery`→`artillery`, y `4` brigadas aéreas `floatplane` eliminadas; `0` unidades aéreas en 1900). | Resuelto (`v1.0.1`) | `mod/scenarios/1900/*.inc` (42 archivos) |
+| **HOTFIX-005** | Usuario | **Carpeta vacía `scenarios/save games/` en artefacto:** Garantizar que el empaquetador incluya siempre el directorio vacío `TCG Remake/scenarios/save games/` dentro de `_Hotfix.zip`, `_Patch.zip` y `_Full.zip`. | Resuelto (`v1.0.1`) | `tools/build_release.py` |
 
 ---
 
