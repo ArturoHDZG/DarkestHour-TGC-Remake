@@ -59,7 +59,7 @@ country = {
       id             = { type = 25000 id = 2 }
       name           = "Liberian Frontier Force"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 5
     }
   }

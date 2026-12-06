@@ -72,7 +72,7 @@ country = {
       id             = { type = 10200 id = 2 }
       name           = "Moravska divizija I poziva"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 25
       experience     = 20
     }
@@ -86,7 +86,7 @@ country = {
       id             = { type = 10200 id = 5 }
       name           = "Drinska divizija I poziva"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 25
       experience     = 20
     }
@@ -108,7 +108,7 @@ country = {
       id             = { type = 10200 id = 9 }
       name           = "Dunavska divizija I poziva"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 25
       experience     = 20
     }
@@ -130,7 +130,7 @@ country = {
       id             = { type = 10200 id = 13 }
       name           = "Sumadijska divizija I poziva"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 25
       experience     = 20
     }
@@ -144,7 +144,7 @@ country = {
       id             = { type = 10200 id = 16 }
       name           = "Timocka divizija I poziva"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 25
       experience     = 20
     }
@@ -158,7 +158,7 @@ country = {
       id             = { type = 10200 id = 19 }
       name           = "Kombinovana divizija I poziva"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 25
     }
   }

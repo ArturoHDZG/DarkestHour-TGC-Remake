@@ -60,7 +60,7 @@ country = {
       id             = { type = 23600 id = 2 }
       name           = "1st Division"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 40
     }
   }
@@ -168,7 +168,7 @@ country = {
       id             = { type = 23600 id = 20 }
       name           = "10th Division"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 40
     }
   }

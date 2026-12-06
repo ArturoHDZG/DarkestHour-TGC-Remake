@@ -85,7 +85,7 @@ country = {
       id             = { type = 10848 id = 2 }
       name           = "1-ya Gvardeyskaya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -93,7 +93,7 @@ country = {
       id             = { type = 10848 id = 3 }
       name           = "2-ya Gvardeyskaya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -101,7 +101,7 @@ country = {
       id             = { type = 10848 id = 4 }
       name           = "Gvardeyskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -109,7 +109,7 @@ country = {
       id             = { type = 10848 id = 5 }
       name           = "1-ya Gvardeyskaya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -117,7 +117,7 @@ country = {
       id             = { type = 10848 id = 6 }
       name           = "2-ya Gvardeyskaya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -131,7 +131,7 @@ country = {
       id             = { type = 10848 id = 10 }
       name           = "22-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -139,7 +139,7 @@ country = {
       id             = { type = 10848 id = 11 }
       name           = "24-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -153,7 +153,7 @@ country = {
       id             = { type = 10848 id = 13 }
       name           = "23-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -161,7 +161,7 @@ country = {
       id             = { type = 10848 id = 14 }
       name           = "37-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -169,7 +169,7 @@ country = {
       id             = { type = 10848 id = 15 }
       name           = "50-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -183,7 +183,7 @@ country = {
       id             = { type = 10848 id = 17 }
       name           = "1-ya Finlandskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 50
@@ -193,7 +193,7 @@ country = {
       id             = { type = 10848 id = 18 }
       name           = "2-ya Finlandskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -201,7 +201,7 @@ country = {
       id             = { type = 10848 id = 19 }
       name           = "3-ya Finlandskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -215,7 +215,7 @@ country = {
       id             = { type = 10848 id = 23 }
       name           = "26-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -223,7 +223,7 @@ country = {
       id             = { type = 10848 id = 24 }
       name           = "43-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -231,7 +231,7 @@ country = {
       id             = { type = 10848 id = 25 }
       name           = "2-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -245,7 +245,7 @@ country = {
       id             = { type = 10848 id = 27 }
       name           = "25-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -253,7 +253,7 @@ country = {
       id             = { type = 10848 id = 28 }
       name           = "27-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -261,7 +261,7 @@ country = {
       id             = { type = 10848 id = 29 }
       name           = "3-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -269,7 +269,7 @@ country = {
       id             = { type = 10848 id = 30 }
       name           = "5-ya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -283,7 +283,7 @@ country = {
       id             = { type = 10848 id = 32 }
       name           = "30-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -291,7 +291,7 @@ country = {
       id             = { type = 10848 id = 33 }
       name           = "40-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -305,7 +305,7 @@ country = {
       id             = { type = 10848 id = 35 }
       name           = "28-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra1         = artillery
       extra2         = engineer
       brigade_model1 = 1
@@ -317,9 +317,9 @@ country = {
       id             = { type = 10848 id = 36 }
       name           = "29-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       max_strength   = 100
     }
@@ -333,7 +333,7 @@ country = {
       id             = { type = 10848 id = 39 }
       name           = "4-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -341,7 +341,7 @@ country = {
       id             = { type = 10848 id = 40 }
       name           = "16-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -349,7 +349,7 @@ country = {
       id             = { type = 10848 id = 41 }
       name           = "4-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -363,7 +363,7 @@ country = {
       id             = { type = 10848 id = 43 }
       name           = "18-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -371,7 +371,7 @@ country = {
       id             = { type = 10848 id = 44 }
       name           = "1-ya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -379,7 +379,7 @@ country = {
       id             = { type = 10848 id = 45 }
       name           = "2-ya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -387,7 +387,7 @@ country = {
       id             = { type = 10848 id = 46 }
       name           = "13-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -395,7 +395,7 @@ country = {
       id             = { type = 10848 id = 47 }
       name           = "14-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -409,7 +409,7 @@ country = {
       id             = { type = 10848 id = 49 }
       name           = "6-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -417,7 +417,7 @@ country = {
       id             = { type = 10848 id = 50 }
       name           = "8-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -425,7 +425,7 @@ country = {
       id             = { type = 10848 id = 51 }
       name           = "6-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -433,7 +433,7 @@ country = {
       id             = { type = 10848 id = 52 }
       name           = "15-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -447,9 +447,9 @@ country = {
       id             = { type = 10848 id = 54 }
       name           = "17-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 100
       max_strength   = 100
     }
@@ -457,7 +457,7 @@ country = {
       id             = { type = 10848 id = 55 }
       name           = "38-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -465,7 +465,7 @@ country = {
       id             = { type = 10848 id = 56 }
       name           = "7-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -473,7 +473,7 @@ country = {
       id             = { type = 10848 id = 206 }
       name           = "1-ya Donskaya Kazach'ya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -487,9 +487,9 @@ country = {
       id             = { type = 10848 id = 58 }
       name           = "3-ya Gvardeyskaya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       max_strength   = 100
     }
@@ -497,7 +497,7 @@ country = {
       id             = { type = 10848 id = 59 }
       name           = "2-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -511,7 +511,7 @@ country = {
       id             = { type = 10848 id = 62 }
       name           = "5-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -519,7 +519,7 @@ country = {
       id             = { type = 10848 id = 63 }
       name           = "42-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -527,7 +527,7 @@ country = {
       id             = { type = 10848 id = 64 }
       name           = "9-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -541,7 +541,7 @@ country = {
       id             = { type = 10848 id = 66 }
       name           = "9-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -549,7 +549,7 @@ country = {
       id             = { type = 10848 id = 67 }
       name           = "31-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -557,7 +557,7 @@ country = {
       id             = { type = 10848 id = 68 }
       name           = "10-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -571,7 +571,7 @@ country = {
       id             = { type = 10848 id = 70 }
       name           = "11-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -579,7 +579,7 @@ country = {
       id             = { type = 10848 id = 71 }
       name           = "32-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -587,7 +587,7 @@ country = {
       id             = { type = 10848 id = 72 }
       name           = "11-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -601,7 +601,7 @@ country = {
       id             = { type = 10848 id = 74 }
       name           = "12-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -609,7 +609,7 @@ country = {
       id             = { type = 10848 id = 75 }
       name           = "19-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -617,7 +617,7 @@ country = {
       id             = { type = 10848 id = 76 }
       name           = "12-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -625,7 +625,7 @@ country = {
       id             = { type = 10848 id = 77 }
       name           = "2-ya Kazach'ya Svodnaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -633,7 +633,7 @@ country = {
       id             = { type = 10848 id = 78 }
       name           = "3-ya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -647,7 +647,7 @@ country = {
       id             = { type = 10848 id = 80 }
       name           = "33-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 100
@@ -657,9 +657,9 @@ country = {
       id             = { type = 10848 id = 81 }
       name           = "44-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 100
       max_strength   = 100
     }
@@ -673,7 +673,7 @@ country = {
       id             = { type = 10848 id = 84 }
       name           = "13-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 100
@@ -683,7 +683,7 @@ country = {
       id             = { type = 10848 id = 85 }
       name           = "34-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -697,7 +697,7 @@ country = {
       id             = { type = 10848 id = 88 }
       name           = "14-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -705,7 +705,7 @@ country = {
       id             = { type = 10848 id = 89 }
       name           = "15-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -713,7 +713,7 @@ country = {
       id             = { type = 10848 id = 90 }
       name           = "8-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -721,7 +721,7 @@ country = {
       id             = { type = 10848 id = 91 }
       name           = "4-ya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -735,7 +735,7 @@ country = {
       id             = { type = 10848 id = 93 }
       name           = "1-ya Grenaderskaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -743,7 +743,7 @@ country = {
       id             = { type = 10848 id = 94 }
       name           = "2-ya Grenaderskaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -751,7 +751,7 @@ country = {
       id             = { type = 10848 id = 95 }
       name           = "1-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -765,9 +765,9 @@ country = {
       id             = { type = 10848 id = 97 }
       name           = "7-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       max_strength   = 100
     }
@@ -775,7 +775,7 @@ country = {
       id             = { type = 10848 id = 98 }
       name           = "10-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -789,9 +789,9 @@ country = {
       id             = { type = 10848 id = 101 }
       name           = "1-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 100
       max_strength   = 100
     }
@@ -799,9 +799,9 @@ country = {
       id             = { type = 10848 id = 102 }
       name           = "36-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       max_strength   = 100
     }
@@ -815,9 +815,9 @@ country = {
       id             = { type = 10848 id = 105 }
       name           = "3-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 100
       max_strength   = 100
     }
@@ -825,7 +825,7 @@ country = {
       id             = { type = 10848 id = 106 }
       name           = "35-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -839,7 +839,7 @@ country = {
       id             = { type = 10848 id = 108 }
       name           = "3-ya Grenaderskaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -847,7 +847,7 @@ country = {
       id             = { type = 10848 id = 109 }
       name           = "46-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -861,7 +861,7 @@ country = {
       id             = { type = 10848 id = 111 }
       name           = "41-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -869,7 +869,7 @@ country = {
       id             = { type = 10848 id = 112 }
       name           = "45-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -877,7 +877,7 @@ country = {
       id             = { type = 10848 id = 113 }
       name           = "47-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -885,7 +885,7 @@ country = {
       id             = { type = 10848 id = 114 }
       name           = "5-ya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -899,7 +899,7 @@ country = {
       id             = { type = 10848 id = 116 }
       name           = "48-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -907,7 +907,7 @@ country = {
       id             = { type = 10848 id = 117 }
       name           = "49-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -915,7 +915,7 @@ country = {
       id             = { type = 10848 id = 122 }
       name           = "1-ya Kavkazskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -929,7 +929,7 @@ country = {
       id             = { type = 10848 id = 119 }
       name           = "20-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -937,7 +937,7 @@ country = {
       id             = { type = 10848 id = 120 }
       name           = "39-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -945,7 +945,7 @@ country = {
       id             = { type = 10848 id = 121 }
       name           = "1-ya Kavkazskaya Kazach'ya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -959,7 +959,7 @@ country = {
       id             = { type = 10848 id = 124 }
       name           = "Kavkazskaya Grenaderskaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -967,7 +967,7 @@ country = {
       id             = { type = 10848 id = 125 }
       name           = "51-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -975,7 +975,7 @@ country = {
       id             = { type = 10848 id = 126 }
       name           = "2-ya Kavkazskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -989,7 +989,7 @@ country = {
       id             = { type = 10848 id = 130 }
       name           = "21-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -997,7 +997,7 @@ country = {
       id             = { type = 10848 id = 131 }
       name           = "52-ya Pekhotnaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1005,7 +1005,7 @@ country = {
       id             = { type = 10848 id = 132 }
       name           = "3-ya Kavkazskaya Kazach'ya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -1019,7 +1019,7 @@ country = {
       id             = { type = 10848 id = 134 }
       name           = "1-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -1027,7 +1027,7 @@ country = {
       id             = { type = 10848 id = 135 }
       name           = "2-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -1035,7 +1035,7 @@ country = {
       id             = { type = 10848 id = 136 }
       name           = "3-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -1043,7 +1043,7 @@ country = {
       id             = { type = 10848 id = 137 }
       name           = "1 Turkestanskaya Kazach'ya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -1051,7 +1051,7 @@ country = {
       id             = { type = 10848 id = 127 }
       name           = "Kavkazskaya Kavaleriiskaya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -1059,7 +1059,7 @@ country = {
       id             = { type = 10848 id = 128 }
       name           = "2-ya Kavkazskaya Kazach'ya Diviziya"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 80
       max_strength   = 100
     }
@@ -1073,7 +1073,7 @@ country = {
       id             = { type = 10848 id = 139 }
       name           = "4-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 50
@@ -1083,7 +1083,7 @@ country = {
       id             = { type = 10848 id = 140 }
       name           = "5-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -1097,7 +1097,7 @@ country = {
       id             = { type = 10848 id = 143 }
       name           = "11-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1111,7 +1111,7 @@ country = {
       id             = { type = 10848 id = 145 }
       name           = "4-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1119,7 +1119,7 @@ country = {
       id             = { type = 10848 id = 146 }
       name           = "5-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 100
@@ -1135,7 +1135,7 @@ country = {
       id             = { type = 10848 id = 149 }
       name           = "7-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1143,7 +1143,7 @@ country = {
       id             = { type = 10848 id = 150 }
       name           = "8-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1157,7 +1157,7 @@ country = {
       id             = { type = 10848 id = 152 }
       name           = "1-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 100
@@ -1167,7 +1167,7 @@ country = {
       id             = { type = 10848 id = 153 }
       name           = "2-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 100
@@ -1183,7 +1183,7 @@ country = {
       id             = { type = 10848 id = 156 }
       name           = "3-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1191,7 +1191,7 @@ country = {
       id             = { type = 10848 id = 157 }
       name           = "9-ya Sibirskaya Strelkovaya "
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1205,7 +1205,7 @@ country = {
       id             = { type = 10848 id = 159 }
       name           = "6-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1213,7 +1213,7 @@ country = {
       id             = { type = 10848 id = 160 }
       name           = "10-ya Sibirskaya Strelkovaya Diviziya"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
       max_strength   = 100
     }
@@ -1227,7 +1227,7 @@ country = {
       id             = { type = 10848 id = 99 }
       name           = "6-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 50
@@ -1237,7 +1237,7 @@ country = {
       id             = { type = 10848 id = 103 }
       name           = "7-ya Turkestanskaya Strelkovaya Brigada"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 1
       strength       = 50
@@ -1411,31 +1411,31 @@ country = {
       id             = { type = 10848 id = 515 }
       name           = "1 Flotiliya"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 516 }
       name           = "2 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 517 }
       name           = "3 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 518 }
       name           = "4 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 519 }
       name           = "5 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 520 }
@@ -1453,7 +1453,7 @@ country = {
       id             = { type = 10848 id = 522 }
       name           = "1 Flotiliya"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1507,13 +1507,13 @@ country = {
       id             = { type = 10848 id = 531 }
       name           = "6 Flotiliya"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 532 }
       name           = "7 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 533 }
@@ -1537,7 +1537,7 @@ country = {
       id             = { type = 10848 id = 536 }
       name           = "2 Flotiliya"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1561,13 +1561,13 @@ country = {
       id             = { type = 10848 id = 539 }
       name           = "8 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10848 id = 540 }
       name           = "9 Flotiliya"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
 
@@ -1637,7 +1637,7 @@ country = {
       id             = { type = 10100 id = 12191 }
       name           = "Port-Arturskiy Krepostnoy Polk"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 100
       experience     = 10
     }
@@ -1658,7 +1658,7 @@ country = {
       id             = { type = 10100 id = 12194 }
       name           = "Varyag"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
   }
 

@@ -80,23 +80,23 @@ country = {
       id             = { type = 14000 id = 9001 }
       name           = "7. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 14000 id = 9002 }
       name           = "5. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9003 }
       name           = "12. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
@@ -116,30 +116,30 @@ country = {
       id             = { type = 14000 id = 9007 }
       name           = "4. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9008 }
       name           = "49. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9009 }
       name           = "25. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9010 }
       name           = "3. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
@@ -159,16 +159,16 @@ country = {
       id             = { type = 14000 id = 9014 }
       name           = "6. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9015 }
       name           = "28. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
@@ -189,23 +189,23 @@ country = {
       id             = { type = 14000 id = 9018 }
       name           = "31. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9019 }
       name           = "32. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9020 }
       name           = "10. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
@@ -219,7 +219,7 @@ country = {
       id             = { type = 14000 id = 9022 }
       name           = "5. Honvéd Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
       max_strength   = 100
     }
@@ -227,7 +227,7 @@ country = {
       id             = { type = 14000 id = 9023 }
       name           = "23. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -235,7 +235,7 @@ country = {
       id             = { type = 14000 id = 9083 }
       name           = "40. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -243,7 +243,7 @@ country = {
       id             = { type = 14000 id = 9079 }
       name           = "41. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -257,30 +257,30 @@ country = {
       id             = { type = 14000 id = 9025 }
       name           = "14. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9026 }
       name           = "2. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 14000 id = 9027 }
       name           = "33. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9028 }
       name           = "37. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -294,23 +294,23 @@ country = {
       id             = { type = 14000 id = 9030 }
       name           = "15. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9031 }
       name           = "27. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9032 }
       name           = "39. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -318,7 +318,7 @@ country = {
       id             = { type = 14000 id = 9038 }
       name           = "11. Honvéd Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
       max_strength   = 100
     }
@@ -332,23 +332,23 @@ country = {
       id             = { type = 14000 id = 9034 }
       name           = "17. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9035 }
       name           = "1. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 14000 id = 9036 }
       name           = "34. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
@@ -362,7 +362,7 @@ country = {
       id             = { type = 14000 id = 9039 }
       name           = "20. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -376,16 +376,16 @@ country = {
       id             = { type = 14000 id = 9041 }
       name           = "9. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9042 }
       name           = "19. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -398,23 +398,23 @@ country = {
       id             = { type = 14000 id = 9046 }
       name           = "10. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9047 }
       name           = "29. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9201 }
       name           = "9. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -427,23 +427,23 @@ country = {
       id             = { type = 14000 id = 9051 }
       name           = "2. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9052 }
       name           = "6. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 14000 id = 9053 }
       name           = "24. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
@@ -463,30 +463,30 @@ country = {
       id             = { type = 14000 id = 9057 }
       name           = "11. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9058 }
       name           = "30. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9059 }
       name           = "4. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 14000 id = 9060 }
       name           = "8. Kavallerietruppendivision"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
@@ -506,25 +506,25 @@ country = {
       id             = { type = 14000 id = 9064 }
       name           = "16. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9065 }
       name           = "35. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9066 }
       name           = "38. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -538,23 +538,23 @@ country = {
       id             = { type = 14000 id = 9068 }
       name           = "7. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9069 }
       name           = "36. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9070 }
       name           = "42. Honvéd Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 100
     }
@@ -568,16 +568,16 @@ country = {
       id             = { type = 14000 id = 9072 }
       name           = "3. Infanterietruppendivision"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
     }
     division = {
       id             = { type = 14000 id = 9073 }
       name           = "8. Infanterietruppendivision"
       type           = bergsjaeger
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
@@ -862,13 +862,13 @@ country = {
       id             = { type = 10100 id = 9121 }
       name           = "1. Flotille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 9122 }
       name           = "2. Flotille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -880,13 +880,13 @@ country = {
       id             = { type = 10100 id = 9124 }
       name           = "SMS Admiral Spaun"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 9125 }
       name           = "3. Flotille"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 9126 }
@@ -928,7 +928,7 @@ country = {
       id             = { type = 10100 id = 9132 }
       name           = "1. Flotille"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {

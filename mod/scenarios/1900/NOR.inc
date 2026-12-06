@@ -70,7 +70,7 @@ country = {
       id             = { type = 12600 id = 2 }
       name           = "1. Infanteridivisjon"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
   }
@@ -82,7 +82,7 @@ country = {
       id             = { type = 12600 id = 4 }
       name           = "2. Infanteridivisjon"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
   }
@@ -118,7 +118,7 @@ country = {
       id             = { type = 12600 id = 10 }
       name           = "5. Infanteridivisjon"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
   }
@@ -162,25 +162,25 @@ country = {
       id             = { type = 12600 id = 26 }
       name           = "KNM Norge"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 12600 id = 30 }
       name           = "KNM Eidsvold"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 12600 id = 31 }
       name           = "KNM Harald Haarfagre"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 12600 id = 32 }
       name           = "KNM Tordenskjold"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
   }
 }

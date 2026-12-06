@@ -61,9 +61,9 @@ country = {
       id             = { type = 10400 id = 2 }
       name           = "Royal Afghan Household Division"
       type           = infantry
-      model          = 1
+      model          = 0
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 100
     }
     division = {
@@ -126,7 +126,7 @@ country = {
       id             = { type = 10400 id = 12 }
       name           = "Ghazni Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -140,7 +140,7 @@ country = {
       id             = { type = 10400 id = 14 }
       name           = "Kandahar Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -154,7 +154,7 @@ country = {
       id             = { type = 10400 id = 16 }
       name           = "Herat Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -168,7 +168,7 @@ country = {
       id             = { type = 10400 id = 18 }
       name           = "Turkestan Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -182,7 +182,7 @@ country = {
       id             = { type = 10400 id = 20 }
       name           = "Kadagan & Badakhchan Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -196,7 +196,7 @@ country = {
       id             = { type = 10400 id = 22 }
       name           = "Maymeneh Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -210,7 +210,7 @@ country = {
       id             = { type = 10400 id = 24 }
       name           = "The East Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10
@@ -224,7 +224,7 @@ country = {
       id             = { type = 10400 id = 26 }
       name           = "Farah Militia"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 100
       experience     = 10

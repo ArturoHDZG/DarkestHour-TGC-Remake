@@ -127,14 +127,14 @@ country = {
       id             = { type = 23500 id = 5 }
       name           = "1. Raggruppamento Alpini"
       type           = bergsjaeger
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 6 }
       name           = "2. Raggruppamento Alpini"
       type           = bergsjaeger
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -147,28 +147,28 @@ country = {
       id             = { type = 23500 id = 10 }
       name           = "1a Divisione di Cavalleria"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 11 }
       name           = "2a Divisione di Cavalleria"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 12 }
       name           = "3a Divisione di Cavalleria"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 13 }
       name           = "4a Divisione di Cavalleria"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -181,7 +181,7 @@ country = {
       id             = { type = 23500 id = 15 }
       name           = "1a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -190,7 +190,7 @@ country = {
       id             = { type = 23500 id = 16 }
       name           = "2a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -203,7 +203,7 @@ country = {
       id             = { type = 23500 id = 18 }
       name           = "3a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -212,7 +212,7 @@ country = {
       id             = { type = 23500 id = 19 }
       name           = "4a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -225,7 +225,7 @@ country = {
       id             = { type = 23500 id = 23 }
       name           = "5a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -234,7 +234,7 @@ country = {
       id             = { type = 23500 id = 24 }
       name           = "6a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -247,14 +247,14 @@ country = {
       id             = { type = 23500 id = 28 }
       name           = "7a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 29 }
       name           = "8a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -267,14 +267,14 @@ country = {
       id             = { type = 23500 id = 33 }
       name           = "9a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 34 }
       name           = "10a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -287,14 +287,14 @@ country = {
       id             = { type = 23500 id = 38 }
       name           = "11a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 39 }
       name           = "12a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -307,14 +307,14 @@ country = {
       id             = { type = 23500 id = 41 }
       name           = "13a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 42 }
       name           = "14a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -327,14 +327,14 @@ country = {
       id             = { type = 23500 id = 44 }
       name           = "15a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 45 }
       name           = "16a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -347,14 +347,14 @@ country = {
       id             = { type = 23500 id = 47 }
       name           = "17a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 48 }
       name           = "18a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -367,14 +367,14 @@ country = {
       id             = { type = 23500 id = 50 }
       name           = "19a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 51 }
       name           = "20a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -387,7 +387,7 @@ country = {
       id             = { type = 23500 id = 53 }
       name           = "21a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -396,7 +396,7 @@ country = {
       id             = { type = 23500 id = 54 }
       name           = "22a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -409,14 +409,14 @@ country = {
       id             = { type = 23500 id = 56 }
       name           = "23a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 23500 id = 57 }
       name           = "24a Divisione di Linea"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -512,8 +512,6 @@ country = {
       name           = "RN Dante Alighieri"
       type           = battleship
       model          = 1
-      extra1         = floatplane
-      brigade_model1 = 0
     }
     division = {
       id             = { type = 23500 id = 504 }
@@ -543,29 +541,25 @@ country = {
       id             = { type = 23500 id = 508 }
       name           = "RN San Giorgio"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 23500 id = 509 }
       name           = "RN San Marco"
       type           = heavy_cruiser
-      model          = 2
-      extra1         = floatplane
-      brigade_model1 = 0
+      model          = 1
     }
     division = {
       id             = { type = 23500 id = 510 }
       name           = "RN Pisa"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 23500 id = 511 }
       name           = "RN Amalfi"
       type           = heavy_cruiser
-      model          = 2
-      extra1         = floatplane
-      brigade_model1 = 0
+      model          = 1
     }
     division = {
       id             = { type = 23500 id = 512 }
@@ -577,7 +571,7 @@ country = {
       id             = { type = 23500 id = 513 }
       name           = "2a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 514 }
@@ -631,19 +625,19 @@ country = {
       id             = { type = 23500 id = 522 }
       name           = "RN Nino Bixio"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 523 }
       name           = "RN Quarto"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 525 }
       name           = "RN Libia"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 524 }
@@ -662,8 +656,6 @@ country = {
       name           = "RN Elba"
       type           = light_cruiser
       model          = 0
-      extra1         = floatplane
-      brigade_model1 = 0
     }
     division = {
       id             = { type = 23500 id = 529 }
@@ -675,13 +667,13 @@ country = {
       id             = { type = 23500 id = 530 }
       name           = "1a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 531 }
       name           = "5a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 532 }
@@ -711,7 +703,7 @@ country = {
       id             = { type = 23500 id = 535 }
       name           = "3a Squadriglia Sommergibili"
       type           = submarine
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 536 }
@@ -759,13 +751,13 @@ country = {
       id             = { type = 23500 id = 544 }
       name           = "3a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 545 }
       name           = "4a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 546 }
@@ -807,13 +799,13 @@ country = {
       id             = { type = 23500 id = 551 }
       name           = "1a Squadriglia Sommergibili"
       type           = submarine
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 23500 id = 552 }
       name           = "2a Squadriglia Sommergibili"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -843,7 +835,7 @@ country = {
       id             = { type = 23500 id = 559 }
       name           = "7a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -873,7 +865,7 @@ country = {
       id             = { type = 23500 id = 563 }
       name           = "6a Squadriglia Cacciatorpediniere"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {

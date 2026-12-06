@@ -73,9 +73,9 @@ country = {
       id             = { type = 12700 id = 3 }
       name           = "9th (Secundarabad) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
     }
     division = {
@@ -96,28 +96,28 @@ country = {
       id             = { type = 12700 id = 6 }
       name           = "1st Indian Cavalry Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 100
     }
     division = {
       id             = { type = 12700 id = 7 }
       name           = "2nd Indian Cavalry Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 100
     }
     division = {
       id             = { type = 12700 id = 24 }
       name           = "10th Indian Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 12700 id = 25 }
       name           = "11th Indian Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
   }
@@ -129,7 +129,7 @@ country = {
       id             = { type = 12700 id = 9 }
       name           = "Burma Division"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 100
     }
   }
@@ -141,18 +141,18 @@ country = {
       id             = { type = 12700 id = 11 }
       name           = "7th (Meerut) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
     }
     division = {
       id             = { type = 12700 id = 12 }
       name           = "8th (Lucknow) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
     }
   }
@@ -164,9 +164,9 @@ country = {
       id             = { type = 12700 id = 14 }
       name           = "1st (Peshawar) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       experience     = 5
     }
@@ -174,9 +174,9 @@ country = {
       id             = { type = 12700 id = 15 }
       name           = "2nd (Rawalpindi) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       experience     = 5
     }
@@ -184,9 +184,9 @@ country = {
       id             = { type = 12700 id = 16 }
       name           = "3rd (Lahore) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       experience     = 5
     }
@@ -199,18 +199,18 @@ country = {
       id             = { type = 12700 id = 21 }
       name           = "4th (Quetta) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
     }
     division = {
       id             = { type = 12700 id = 22 }
       name           = "5th (Mhow) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
       experience     = 2
     }
@@ -218,9 +218,9 @@ country = {
       id             = { type = 12700 id = 23 }
       name           = "6th (Poona) Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 100
     }
   }
@@ -232,7 +232,7 @@ country = {
       id             = { type = 12700 id = 18 }
       name           = "Aden Brigade"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 30
       experience     = 5
       locked         = yes

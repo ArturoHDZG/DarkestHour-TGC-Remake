@@ -68,7 +68,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 20
     }
     division = {
@@ -77,7 +77,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 20
     }
   }
@@ -91,7 +91,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 20
     }
   }
@@ -105,7 +105,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 20
     }
     division = {
@@ -114,7 +114,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 20
     }
   }
@@ -126,7 +126,7 @@ country = {
       id             = { type = 12000 id = 10 }
       name           = "1a. División de Caballería"
       type           = cavalry
-      model          = 1
+      model          = 0
       strength       = 40
     }
   }

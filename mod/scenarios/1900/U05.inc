@@ -242,7 +242,7 @@ country = {
       id             = { type = 18500 id = 514 }
       name           = "3e Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18500 id = 515 }

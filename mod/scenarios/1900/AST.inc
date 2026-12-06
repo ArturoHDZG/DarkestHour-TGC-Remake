@@ -89,9 +89,9 @@ country = {
       id             = { type = 27111 id = 254 }
       name           = "1st Australian Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 5
     }
   }
@@ -104,26 +104,26 @@ country = {
     division = {
       id             = { type = 27111 id = 722 }
       name           = "HMAS Australia"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 723 }
       name           = "HMAS Sydney"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 724 }
       name           = "HMAS Melbourne"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 725 }
       name           = "HMAS Encounter"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 726 }

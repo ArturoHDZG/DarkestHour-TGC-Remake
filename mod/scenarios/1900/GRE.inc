@@ -88,7 +88,7 @@ country = {
       id             = { type = 19111 id = 2 }
       name           = "I Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -96,7 +96,7 @@ country = {
       id             = { type = 19111 id = 3 }
       name           = "II Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -106,7 +106,7 @@ country = {
       id             = { type = 19111 id = 4 }
       name           = "XIII Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -119,7 +119,7 @@ country = {
       id             = { type = 19111 id = 6 }
       name           = "III Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -127,7 +127,7 @@ country = {
       id             = { type = 19111 id = 7 }
       name           = "IV Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -137,7 +137,7 @@ country = {
       id             = { type = 19111 id = 8 }
       name           = "XIV Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -150,7 +150,7 @@ country = {
       id             = { type = 19111 id = 10 }
       name           = "X Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -158,7 +158,7 @@ country = {
       id             = { type = 19111 id = 11 }
       name           = "XI Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -168,9 +168,9 @@ country = {
       id             = { type = 19111 id = 12 }
       name           = "XII Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 50
       experience     = 5
     }
@@ -183,7 +183,7 @@ country = {
       id             = { type = 19111 id = 14 }
       name           = "V Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -193,7 +193,7 @@ country = {
       id             = { type = 19111 id = 15 }
       name           = "VI Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -201,7 +201,7 @@ country = {
       id             = { type = 19111 id = 16 }
       name           = "VII Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -214,7 +214,7 @@ country = {
       id             = { type = 19111 id = 18 }
       name           = "VIII Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 50
@@ -224,7 +224,7 @@ country = {
       id             = { type = 19111 id = 19 }
       name           = "IX Merarchia"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -239,25 +239,25 @@ country = {
       id             = { type = 19111 id = 501 }
       name           = "Kilkis"
       type           = battleship
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 19111 id = 502 }
       name           = "Limnos"
       type           = battleship
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 19111 id = 503 }
       name           = "BEN Georgios Averoff"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 19111 id = 504 }
       name           = "BEN Helle"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 19111 id = 505 }
@@ -281,25 +281,25 @@ country = {
       id             = { type = 19111 id = 508 }
       name           = "1. Torpilakatos"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 19111 id = 509 }
       name           = "2. Torpilakatos"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 19111 id = 510 }
       name           = "3. Torpilakatos"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 19111 id = 511 }
       name           = "4. Torpilakatos"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
 

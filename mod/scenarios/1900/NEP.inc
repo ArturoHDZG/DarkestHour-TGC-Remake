@@ -66,7 +66,7 @@ country = {
       id             = { type = 31500 id = 2 }
       name           = "Regular Army"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 75
     }
     division = {

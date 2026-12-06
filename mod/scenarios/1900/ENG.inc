@@ -153,21 +153,21 @@ country = {
       id             = { type = 27111 id = 3 }
       name           = "1st Infantry Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
     }
     division = {
       id             = { type = 27111 id = 4 }
       name           = "2nd Infantry Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
     }
     division = {
       id             = { type = 27111 id = 5 }
       name           = "1st Cavalry Division"
       type           = cavalry
-      model          = 3
+      model          = 1
       strength       = 100
     }
   }
@@ -181,14 +181,14 @@ country = {
       id             = { type = 27111 id = 8 }
       name           = "4th Infantry Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
     }
     division = {
       id             = { type = 27111 id = 9 }
       name           = "2nd Cavalry Division"
       type           = cavalry
-      model          = 3
+      model          = 1
       strength       = 40
     }
   }
@@ -202,14 +202,14 @@ country = {
       id             = { type = 27111 id = 14 }
       name           = "5th Infantry Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
     }
     division = {
       id             = { type = 27111 id = 15 }
       name           = "6th Infantry Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
     }
   }
@@ -226,7 +226,7 @@ country = {
       id             = { type = 27111 id = 28 }
       name           = "3rd Infantry Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 100
     }
   }
@@ -241,7 +241,7 @@ country = {
       id             = { type = 27111 id = 38 }
       name           = "Bermuda Garrison"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 50
       locked         = yes
@@ -272,7 +272,7 @@ country = {
       id             = { type = 27111 id = 42 }
       name           = "Gibraltar Fortress"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 20
       max_strength   = 50
       locked         = yes
@@ -304,7 +304,7 @@ country = {
       id             = { type = 27111 id = 146 }
       name           = "Singapore Fortress"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 50
       locked         = yes
@@ -320,7 +320,7 @@ country = {
       id             = { type = 27111 id = 148 }
       name           = "7th Infantry Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -335,7 +335,7 @@ country = {
       id             = { type = 27111 id = 50 }
       name           = "Mauritius Garrison"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 50
       locked         = yes
@@ -351,7 +351,7 @@ country = {
       id             = { type = 27111 id = 52 }
       name           = "Wei Hai Wei Garrison"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 30
       max_strength   = 50
       locked         = yes
@@ -383,7 +383,7 @@ country = {
       id             = { type = 27111 id = 57 }
       name           = "27th Infantry Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 30
       max_strength   = 100
       experience     = 5
@@ -392,7 +392,7 @@ country = {
       id             = { type = 27111 id = 58 }
       name           = "3rd Cavalry Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 30
       max_strength   = 100
       experience     = 5
@@ -408,7 +408,7 @@ country = {
       id             = { type = 27111 id = 60 }
       name           = "Hong Kong Garrison"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 50
       locked         = yes
@@ -424,7 +424,7 @@ country = {
       id             = { type = 27111 id = 62 }
       name           = "8th Infantry Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       max_strength   = 100
       experience     = 5
@@ -433,7 +433,7 @@ country = {
       id             = { type = 27111 id = 63 }
       name           = "28th Infantry Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 30
       max_strength   = 100
       experience     = 5
@@ -442,7 +442,7 @@ country = {
       id             = { type = 27111 id = 64 }
       name           = "29th Infantry Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 30
       max_strength   = 100
       experience     = 5
@@ -687,37 +687,37 @@ country = {
       id             = { type = 27111 id = 531 }
       name           = "HMS Bellona"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 795 }
       name           = "HMS Boadicea"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 532 }
       name           = "HMS Liverpool"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 533 }
       name           = "HMS Falmouth"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 534 }
       name           = "HMS Blanche"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 535 }
       name           = "HMS Blonde"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 536 }
@@ -729,13 +729,13 @@ country = {
       id             = { type = 27111 id = 537 }
       name           = "HMS Active"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 538 }
       name           = "HMS Fearless"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 539 }
@@ -765,31 +765,31 @@ country = {
       id             = { type = 27111 id = 543 }
       name           = "HMS Sappho"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 544 }
       name           = "2nd Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 545 }
       name           = "2nd Flotilla (B)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 546 }
       name           = "4th Flotilla (A)"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 547 }
       name           = "4th Flotilla (B)"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -800,31 +800,31 @@ country = {
     division = {
       id             = { type = 27111 id = 549 }
       name           = "HMS Lion"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 550 }
       name           = "HMS Invincible"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 551 }
       name           = "HMS New Zealand"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 552 }
       name           = "HMS Princess Royal"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 553 }
       name           = "HMS Queen Mary"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
   }
@@ -849,7 +849,7 @@ country = {
       id             = { type = 27111 id = 558 }
       name           = "HMS Natal"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 27111 id = 559 }
@@ -861,7 +861,7 @@ country = {
       id             = { type = 27111 id = 774 }
       name           = "HMS Birmingham"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1029,7 +1029,7 @@ country = {
       id             = { type = 27111 id = 586 }
       name           = "Channel Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1071,7 +1071,7 @@ country = {
       id             = { type = 27111 id = 593 }
       name           = "HMS Amphion"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 594 }
@@ -1095,19 +1095,19 @@ country = {
       id             = { type = 27111 id = 598 }
       name           = "1st Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 599 }
       name           = "1st Flotilla (B)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 600 }
       name           = "3rd Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1143,19 +1143,19 @@ country = {
       id             = { type = 27111 id = 606 }
       name           = "HMS Skirmisher"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 607 }
       name           = "7th Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 608 }
       name           = "7th Flotilla (B)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1167,19 +1167,19 @@ country = {
       id             = { type = 27111 id = 610 }
       name           = "HMS Adventure"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 611 }
       name           = "HMS Attentive"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 612 }
       name           = "HMS Forward"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 613 }
@@ -1215,13 +1215,13 @@ country = {
       id             = { type = 27111 id = 618 }
       name           = "6th Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 619 }
       name           = "6th Flotilla (B)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1233,25 +1233,25 @@ country = {
       id             = { type = 27111 id = 621 }
       name           = "HMS Pathfinder"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 622 }
       name           = "HMS Patrol"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 623 }
       name           = "HMS Sentinel"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 624 }
       name           = "8th Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 625 }
@@ -1263,13 +1263,13 @@ country = {
       id             = { type = 27111 id = 626 }
       name           = "9th Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 627 }
       name           = "9th Flotilla (B)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1281,7 +1281,7 @@ country = {
       id             = { type = 27111 id = 629 }
       name           = "HMS Foresight"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 630 }
@@ -1341,7 +1341,7 @@ country = {
       id             = { type = 27111 id = 776 }
       name           = "HMS Lowestoft"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 639 }
@@ -1389,7 +1389,7 @@ country = {
       id             = { type = 27111 id = 775 }
       name           = "HMS Nottingham"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 645 }
@@ -1443,7 +1443,7 @@ country = {
       id             = { type = 27111 id = 653 }
       name           = "4th Flotilla"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1455,7 +1455,7 @@ country = {
       id             = { type = 27111 id = 655 }
       name           = "5th Flotilla"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1467,7 +1467,7 @@ country = {
       id             = { type = 27111 id = 657 }
       name           = "6th Flotilla"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1479,7 +1479,7 @@ country = {
       id             = { type = 27111 id = 659 }
       name           = "7th Flotilla"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1491,7 +1491,7 @@ country = {
       id             = { type = 27111 id = 661 }
       name           = "8th Flotilla"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1526,19 +1526,19 @@ country = {
     division = {
       id             = { type = 27111 id = 667 }
       name           = "HMS Inflexible"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 668 }
       name           = "HMS Indomitable"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 27111 id = 669 }
       name           = "HMS Indefatigable"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
@@ -1563,43 +1563,43 @@ country = {
       id             = { type = 27111 id = 673 }
       name           = "HMS Defence"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 27111 id = 674 }
       name           = "HMS Gloucester"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 675 }
       name           = "HMS Weymouth"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 676 }
       name           = "HMS Chatham"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 677 }
       name           = "HMS Dublin"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 678 }
       name           = "5th Flotilla (A)"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 679 }
       name           = "5th Flotilla (B)"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1653,7 +1653,7 @@ country = {
       id             = { type = 27111 id = 688 }
       name           = "Gibraltar Flotilla"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1677,19 +1677,19 @@ country = {
       id             = { type = 27111 id = 692 }
       name           = "HMS Minotaur"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 27111 id = 693 }
       name           = "HMS Newcastle"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 694 }
       name           = "HMS Yarmouth"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 815 }
@@ -1701,7 +1701,7 @@ country = {
       id             = { type = 27111 id = 695 }
       name           = "China Flotilla"
       type           = destroyer
-      model          = 3
+      model          = 0
     }
   }
   navalunit = {
@@ -1719,7 +1719,7 @@ country = {
       id             = { type = 27111 id = 698 }
       name           = "HMS Dartmouth"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 27111 id = 699 }
@@ -1755,7 +1755,7 @@ country = {
       id             = { type = 27111 id = 705 }
       name           = "HMS Bristol"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1815,7 +1815,7 @@ country = {
       id             = { type = 27111 id = 714 }
       name           = "HMS Glasgow"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {

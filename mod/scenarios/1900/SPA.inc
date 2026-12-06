@@ -76,21 +76,21 @@ country = {
       id             = { type = 28111 id = 4 }
       name           = "1a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 5 }
       name           = "2a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 2 }
       name           = "1a. División de Caballería"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 65
     }
   }
@@ -102,16 +102,16 @@ country = {
       id             = { type = 28111 id = 7 }
       name           = "3a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 8 }
       name           = "4a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
   }
@@ -123,16 +123,16 @@ country = {
       id             = { type = 28111 id = 10 }
       name           = "5a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 11 }
       name           = "6a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
   }
@@ -144,16 +144,16 @@ country = {
       id             = { type = 28111 id = 13 }
       name           = "7a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 14 }
       name           = "8a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
   }
@@ -165,23 +165,23 @@ country = {
       id             = { type = 28111 id = 16 }
       name           = "9a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 17 }
       name           = "10a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 33 }
       name           = "Agrupación de Montaña"
       type           = bergsjaeger
-      model          = 2
+      model          = 1
       strength       = 45
     }
   }
@@ -193,16 +193,16 @@ country = {
       id             = { type = 28111 id = 19 }
       name           = "11a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 20 }
       name           = "12a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
   }
@@ -214,16 +214,16 @@ country = {
       id             = { type = 28111 id = 22 }
       name           = "13a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 24 }
       name           = "14a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
   }
@@ -235,16 +235,16 @@ country = {
       id             = { type = 28111 id = 26 }
       name           = "15a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 60
     }
     division = {
       id             = { type = 28111 id = 23 }
       name           = "16a. División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 60
     }
   }
@@ -256,7 +256,7 @@ country = {
       id             = { type = 28111 id = 28 }
       name           = "Comandancia General de Baleares"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 45
       max_strength   = 75
       locked         = yes
@@ -270,7 +270,7 @@ country = {
       id             = { type = 28111 id = 30 }
       name           = "Comandancia General de Canarias"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 30
       max_strength   = 50
       locked         = yes
@@ -335,13 +335,13 @@ country = {
       id             = { type = 28111 id = 508 }
       name           = "Extramadura"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 28111 id = 509 }
       name           = "Reina Regente"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 28111 id = 514 }
@@ -359,13 +359,13 @@ country = {
       id             = { type = 28111 id = 516 }
       name           = "1a Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 28111 id = 517 }
       name           = "2a Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 28111 id = 511 }

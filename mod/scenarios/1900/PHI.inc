@@ -61,7 +61,7 @@ country = {
       id             = { type = 32500 id = 3 }
       name           = "Milicias de Tarlac y Nueva Ecija"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 70
       experience     = 10
     }
@@ -89,7 +89,7 @@ country = {
       id             = { type = 32500 id = 7 }
       name           = "Division de Bisayas"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 60
       experience     = 10
     }

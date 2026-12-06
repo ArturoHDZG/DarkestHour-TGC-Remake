@@ -193,7 +193,7 @@ country = {
       id             = { type = 10054 id = 2 }
       name           = "1st Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 50
     }
@@ -208,7 +208,7 @@ country = {
       id             = { type = 10054 id = 4 }
       name           = "2nd Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 25
     }
@@ -216,7 +216,7 @@ country = {
       id             = { type = 10054 id = 5 }
       name           = "15th Cavalry Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 15
     }
@@ -231,7 +231,7 @@ country = {
       id             = { type = 10054 id = 7 }
       name           = "3rd Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 15
     }
@@ -263,7 +263,7 @@ country = {
       id             = { type = 10054 id = 43 }
       name           = "Hawaiian Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 75
     }
   }
@@ -276,10 +276,10 @@ country = {
     division = {
       id             = { type = 10054 id = 45 }
       name           = "Advanced Base Force"
-      type           = marine
+      type           = infantry
       model          = 0
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 32
       experience     = 50
     }
@@ -294,7 +294,7 @@ country = {
       id             = { type = 10054 id = 47 }
       name           = "Philippine Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 5
     }
@@ -316,43 +316,43 @@ country = {
       id             = { type = 10054 id = 570 }
       name           = "USS Seattle"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 10054 id = 571 }
       name           = "USS Charlotte"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 10054 id = 572 }
       name           = "USS Missoula"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 10054 id = 597 }
       name           = "USS Paulding"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10054 id = 599 }
       name           = "USS Monaghan"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10054 id = 600 }
       name           = "USS Fanning"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10054 id = 602 }
       name           = "USS Aylwin"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -400,7 +400,7 @@ country = {
       id             = { type = 10054 id = 569 }
       name           = "USS Memphis"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 10054 id = 573 }
@@ -430,7 +430,7 @@ country = {
       id             = { type = 10054 id = 596 }
       name           = "USS Smith"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -454,7 +454,7 @@ country = {
       id             = { type = 10054 id = 612 }
       name           = "USS K-1"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -556,7 +556,7 @@ country = {
       id             = { type = 10054 id = 595 }
       name           = "USS Truxton"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -682,13 +682,13 @@ country = {
       id             = { type = 10054 id = 598 }
       name           = "USS Sterett"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10054 id = 601 }
       name           = "USS Cassin"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {

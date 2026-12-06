@@ -57,7 +57,7 @@ country = {
       id             = { type = 30500 id = 5 }
       name           = "1. Nayramdakh Opolcheniya Div."
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 20
     }
     division = {

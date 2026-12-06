@@ -93,7 +93,7 @@ country = {
       id             = { type = 20111 id = 3 }
       name           = "1. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -101,7 +101,7 @@ country = {
       id             = { type = 20111 id = 4 }
       name           = "2. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -109,7 +109,7 @@ country = {
       id             = { type = 20111 id = 5 }
       name           = "3. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -117,21 +117,21 @@ country = {
       id             = { type = 20111 id = 6 }
       name           = "52. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 7 }
       name           = "54. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
     division = {
       id             = { type = 20111 id = 155 }
       name           = "123. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -139,14 +139,14 @@ country = {
       id             = { type = 20111 id = 156 }
       name           = "152. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 157 }
       name           = "154. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -166,7 +166,7 @@ country = {
       id             = { type = 20111 id = 10 }
       name           = "4. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -174,7 +174,7 @@ country = {
       id             = { type = 20111 id = 11 }
       name           = "5. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -182,7 +182,7 @@ country = {
       id             = { type = 20111 id = 12 }
       name           = "6. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -190,21 +190,21 @@ country = {
       id             = { type = 20111 id = 13 }
       name           = "19. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 14 }
       name           = "3. Suvari Tümeni"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 145 }
       name           = "23. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -212,14 +212,14 @@ country = {
       id             = { type = 20111 id = 146 }
       name           = "252. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 147 }
       name           = "254. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -231,7 +231,7 @@ country = {
       id             = { type = 20111 id = 16 }
       name           = "7. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -239,7 +239,7 @@ country = {
       id             = { type = 20111 id = 17 }
       name           = "8. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -247,7 +247,7 @@ country = {
       id             = { type = 20111 id = 18 }
       name           = "9. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -255,7 +255,7 @@ country = {
       id             = { type = 20111 id = 19 }
       name           = "20. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -267,28 +267,28 @@ country = {
       id             = { type = 20111 id = 21 }
       name           = "10. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 22 }
       name           = "11. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 23 }
       name           = "12. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 135 }
       name           = "334. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 20
     }
@@ -296,14 +296,14 @@ country = {
       id             = { type = 20111 id = 136 }
       name           = "358. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 137 }
       name           = "353. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -315,21 +315,21 @@ country = {
       id             = { type = 20111 id = 25 }
       name           = "13. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 26 }
       name           = "14. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 27 }
       name           = "15. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -348,28 +348,28 @@ country = {
       id             = { type = 20111 id = 30 }
       name           = "17. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 31 }
       name           = "18. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 32 }
       name           = "23. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 33 }
       name           = "41. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -381,35 +381,35 @@ country = {
       id             = { type = 20111 id = 35 }
       name           = "25. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 36 }
       name           = "26. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 37 }
       name           = "27. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 38 }
       name           = "24. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
     division = {
       id             = { type = 20111 id = 39 }
       name           = "43. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -421,7 +421,7 @@ country = {
       id             = { type = 20111 id = 41 }
       name           = "28. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 0
       strength       = 40
@@ -430,14 +430,14 @@ country = {
       id             = { type = 20111 id = 42 }
       name           = "29. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 43 }
       name           = "1. Suvari Tümeni"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -456,7 +456,7 @@ country = {
       id             = { type = 20111 id = 46 }
       name           = "30. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 0
       strength       = 40
@@ -465,7 +465,7 @@ country = {
       id             = { type = 20111 id = 47 }
       name           = "31. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
       brigade_model  = 0
       strength       = 40
@@ -474,14 +474,14 @@ country = {
       id             = { type = 20111 id = 48 }
       name           = "32. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 49 }
       name           = "2. Suvari Tümeni"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 35
     }
   }
@@ -493,16 +493,16 @@ country = {
       id             = { type = 20111 id = 51 }
       name           = "33. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 52 }
       name           = "34. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       extra1         = cavalry_brigade
       extra2         = none
       brigade_model1 = 2
@@ -513,30 +513,30 @@ country = {
       id             = { type = 20111 id = 53 }
       name           = "44. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 15
     }
     division = {
       id             = { type = 20111 id = 54 }
       name           = "45. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
     division = {
       id             = { type = 20111 id = 55 }
       name           = "46. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
     division = {
       id             = { type = 20111 id = 56 }
       name           = "50. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -555,14 +555,14 @@ country = {
       id             = { type = 20111 id = 59 }
       name           = "35. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
       id             = { type = 20111 id = 60 }
       name           = "36. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -574,21 +574,21 @@ country = {
       id             = { type = 20111 id = 62 }
       name           = "37. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 30
     }
     division = {
       id             = { type = 20111 id = 63 }
       name           = "38. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 30
     }
     division = {
       id             = { type = 20111 id = 64 }
       name           = "51. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 10
     }
   }
@@ -600,7 +600,7 @@ country = {
       id             = { type = 20111 id = 66 }
       name           = "21. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -608,7 +608,7 @@ country = {
       id             = { type = 20111 id = 67 }
       name           = "22. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -621,7 +621,7 @@ country = {
       id             = { type = 20111 id = 69 }
       name           = "39. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -629,7 +629,7 @@ country = {
       id             = { type = 20111 id = 70 }
       name           = "40. Piyade Tümeni"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 10
     }
@@ -674,13 +674,13 @@ country = {
       id             = { type = 11700 id = 88 }
       name           = "1. Filotilla Torpido Ve Denizalti"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 11700 id = 89 }
       name           = "2. Filotilla Torpido Ve Denizalti"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 11700 id = 90 }

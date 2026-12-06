@@ -95,14 +95,14 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 35
     }
     division = {
       id             = { type = 16600 id = 8 }
       name           = "'Persian Cossack Brigade'"
       type           = cavalry
-      model          = 1
+      model          = 0
       strength       = 35
       max_strength   = 50
     }

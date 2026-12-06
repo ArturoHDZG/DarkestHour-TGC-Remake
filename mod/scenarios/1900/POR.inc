@@ -63,7 +63,7 @@ country = {
       id             = { type = 19600 id = 1001 }
       name           = "1a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -75,7 +75,7 @@ country = {
       id             = { type = 19600 id = 1035 }
       name           = "2a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -87,7 +87,7 @@ country = {
       id             = { type = 19600 id = 1010 }
       name           = "3a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -99,9 +99,9 @@ country = {
       id             = { type = 19600 id = 1012 }
       name           = "4a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 20
     }
   }
@@ -113,7 +113,7 @@ country = {
       id             = { type = 19600 id = 1014 }
       name           = "5a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -125,7 +125,7 @@ country = {
       id             = { type = 19600 id = 1016 }
       name           = "6a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -137,7 +137,7 @@ country = {
       id             = { type = 19600 id = 1018 }
       name           = "7a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -149,7 +149,7 @@ country = {
       id             = { type = 19600 id = 1020 }
       name           = "8a Divisão de Infantaria"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -161,7 +161,7 @@ country = {
       id             = { type = 19600 id = 1022 }
       name           = "Comando Militar dos Açores"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 10
       max_strength   = 40
     }
@@ -174,7 +174,7 @@ country = {
       id             = { type = 19600 id = 1024 }
       name           = "Comando Militar da Madeira"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 5
       max_strength   = 20
     }
@@ -270,7 +270,7 @@ country = {
       id             = { type = 19600 id = 1007 }
       name           = "Douro Flotilha"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -282,7 +282,7 @@ country = {
       id             = { type = 19600 id = 1008 }
       name           = "Vasco da Gama"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 19600 id = 9303 }
@@ -295,7 +295,7 @@ country = {
       id             = { type = 19600 id = 9304 }
       name           = "1o Flotilha de Submarino"
       type           = submarine
-      model          = 1
+      model          = 0
       strength       = 100
     }
   }

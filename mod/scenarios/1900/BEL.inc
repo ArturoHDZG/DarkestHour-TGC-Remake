@@ -77,7 +77,7 @@ country = {
       id             = { type = 18150 id = 2 }
       name           = "1ère Division d'Armée"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -85,7 +85,7 @@ country = {
       id             = { type = 18150 id = 3 }
       name           = "2ème Division d'Armée"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -93,7 +93,7 @@ country = {
       id             = { type = 18150 id = 4 }
       name           = "3ème Division d'Armée"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       max_strength   = 50
     }
@@ -162,7 +162,7 @@ country = {
       id             = { type = 18150 id = 28 }
       name           = "Garnison de Léopoldville"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 20
       locked         = yes
     }

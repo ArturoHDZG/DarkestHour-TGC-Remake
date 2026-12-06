@@ -73,21 +73,21 @@ country = {
       id             = { type = 27000 id = 41 }
       name           = "1. Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 30
     }
     division = {
       id             = { type = 27000 id = 43 }
       name           = "2. Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
     division = {
       id             = { type = 27000 id = 44 }
       name           = "3. Division"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
     }
   }
@@ -101,25 +101,25 @@ country = {
       id             = { type = 27000 id = 501 }
       name           = "Peder Skram"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27000 id = 502 }
       name           = "Herluf Trolle"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27000 id = 503 }
       name           = "Olfert Fischer"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27000 id = 504 }
       name           = "Iver Hvitfeldt"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 27000 id = 505 }
@@ -167,7 +167,7 @@ country = {
       id             = { type = 27000 id = 512 }
       name           = "1:e Ubaatsflottiljen"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
 }

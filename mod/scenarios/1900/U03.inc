@@ -54,7 +54,7 @@ country = {
       id             = { type = 13500 id = 1871 }
       name           = "1ère Division Coloniale"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 45
       experience     = 5
     }
@@ -67,7 +67,7 @@ country = {
       id             = { type = 13500 id = 1891 }
       name           = "1er Rgt. Tirailleurs Annamites"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 20
       max_strength   = 40
       experience     = 5
@@ -81,7 +81,7 @@ country = {
       id             = { type = 13500 id = 1893 }
       name           = "1/2/3/4ème Rgts. Tirailleurs Tonkinois"
       type           = militia
-      model          = 1
+      model          = 0
       strength       = 60
       max_strength   = 100
       experience     = 5

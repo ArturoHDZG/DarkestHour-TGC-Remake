@@ -107,7 +107,7 @@ country = {
       id             = { type = 10000 id = 9 }
       name           = "1ère Division de Cavalerie"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -121,7 +121,7 @@ country = {
       id             = { type = 10000 id = 27 }
       name           = "7ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -130,7 +130,7 @@ country = {
       id             = { type = 10000 id = 28 }
       name           = "8ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 75
     }
   }
@@ -143,7 +143,7 @@ country = {
       id             = { type = 10000 id = 32 }
       name           = "9ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -165,21 +165,21 @@ country = {
       id             = { type = 10000 id = 39 }
       name           = "42ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 75
     }
     division = {
       id             = { type = 10000 id = 40 }
       name           = "4ème Division de Cavalerie"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10000 id = 41 }
       name           = "5ème Division de Cavalerie"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -200,7 +200,7 @@ country = {
       id             = { type = 10000 id = 45 }
       name           = "14ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -215,7 +215,7 @@ country = {
       id             = { type = 10000 id = 49 }
       name           = "15ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -230,7 +230,7 @@ country = {
       id             = { type = 10000 id = 54 }
       name           = "17ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -245,7 +245,7 @@ country = {
       id             = { type = 10000 id = 61 }
       name           = "19ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -255,7 +255,7 @@ country = {
       id             = { type = 10000 id = 62 }
       name           = "20ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 75
     }
   }
@@ -268,7 +268,7 @@ country = {
       id             = { type = 10000 id = 65 }
       name           = "21ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -283,7 +283,7 @@ country = {
       id             = { type = 10000 id = 72 }
       name           = "23ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -298,7 +298,7 @@ country = {
       id             = { type = 10000 id = 78 }
       name           = "25ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -313,7 +313,7 @@ country = {
       id             = { type = 10000 id = 82 }
       name           = "27ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -328,7 +328,7 @@ country = {
       id             = { type = 10000 id = 88 }
       name           = "29ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -343,7 +343,7 @@ country = {
       id             = { type = 10000 id = 93 }
       name           = "31ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -358,7 +358,7 @@ country = {
       id             = { type = 10000 id = 98 }
       name           = "33ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -367,7 +367,7 @@ country = {
       id             = { type = 10000 id = 99 }
       name           = "34ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 75
     }
   }
@@ -380,7 +380,7 @@ country = {
       id             = { type = 10000 id = 103 }
       name           = "35ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -389,7 +389,7 @@ country = {
       id             = { type = 10000 id = 104 }
       name           = "36ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 75
     }
   }
@@ -409,7 +409,7 @@ country = {
       id             = { type = 10000 id = 110 }
       name           = "39ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       strength       = 75
     }
@@ -417,7 +417,7 @@ country = {
       id             = { type = 10000 id = 111 }
       name           = "2ème Division de Cavalerie"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -437,7 +437,7 @@ country = {
       id             = { type = 10000 id = 116 }
       name           = "13ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -446,7 +446,7 @@ country = {
       id             = { type = 10000 id = 117 }
       name           = "43ème Division d'Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 75
@@ -465,7 +465,7 @@ country = {
       id             = { type = 10000 id = 157 }
       name           = "Division d'Alger"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 60
       experience     = 5
     }
@@ -479,7 +479,7 @@ country = {
       id             = { type = 10000 id = 159 }
       name           = "Division d'Oran"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 60
       experience     = 5
     }
@@ -493,7 +493,7 @@ country = {
       id             = { type = 10000 id = 1123 }
       name           = "Division de Constantine"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 60
       experience     = 5
     }
@@ -507,7 +507,7 @@ country = {
       id             = { type = 10000 id = 125 }
       name           = "Division d'occupation de Tunisie"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 90
       experience     = 5
     }
@@ -521,7 +521,7 @@ country = {
       id             = { type = 10000 id = 127 }
       name           = "Division du Maroc occidental"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 100
       experience     = 10
     }
@@ -535,7 +535,7 @@ country = {
       id             = { type = 10000 id = 128 }
       name           = "Division du Maroc oriental"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 100
       experience     = 10
     }
@@ -827,7 +827,7 @@ country = {
     division = {
       id             = { type = 10000 id = 523 }
       name           = "Foudre"
-      type           = escort_carrier
+      type           = light_cruiser
       model          = 0
     }
     division = {
@@ -912,19 +912,19 @@ country = {
       id             = { type = 10000 id = 537 }
       name           = "1ère Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10000 id = 538 }
       name           = "2ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10000 id = 539 }
       name           = "3ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10000 id = 540 }
@@ -1056,19 +1056,19 @@ country = {
       id             = { type = 10000 id = 556 }
       name           = "5ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10000 id = 557 }
       name           = "5ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10000 id = 558 }
       name           = "6ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10000 id = 559 }
@@ -1182,7 +1182,7 @@ country = {
       id             = { type = 10000 id = 617 }
       name           = "14ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1212,7 +1212,7 @@ country = {
       id             = { type = 10000 id = 618 }
       name           = "15ème Escadrille de Torpilleurs"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {

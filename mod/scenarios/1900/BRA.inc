@@ -74,7 +74,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 25
     }
   }
@@ -88,7 +88,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 25
     }
   }
@@ -102,7 +102,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 35
     }
   }
@@ -146,37 +146,37 @@ country = {
       id             = { type = 18000 id = 501 }
       name           = "Minas Gerais"
       type           = battleship
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 502 }
       name           = "Sao Paulo"
       type           = battleship
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 503 }
       name           = "Marshal Deodoro"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 504 }
       name           = "Marshal Floriano"
       type           = heavy_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 505 }
       name           = "Bahia"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 506 }
       name           = "Rio Grande do Sul"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 507 }
@@ -206,13 +206,13 @@ country = {
       id             = { type = 18000 id = 511 }
       name           = "1a Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 512 }
       name           = "2a Flotilla"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 18000 id = 513 }

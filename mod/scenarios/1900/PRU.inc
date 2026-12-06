@@ -94,7 +94,7 @@ country = {
       id             = { type = 17600 id = 10 }
       name           = "Tacna é Flotilla"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
 }

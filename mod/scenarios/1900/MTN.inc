@@ -74,7 +74,7 @@ country = {
       id             = { type = 10300 id = 2 }
       name           = "1. Cetinjska divizija"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 15
       experience     = 20
     }
@@ -82,7 +82,7 @@ country = {
       id             = { type = 10300 id = 3 }
       name           = "2. Podgoricka divizija"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 15
       experience     = 20
     }
@@ -95,7 +95,7 @@ country = {
       id             = { type = 10300 id = 5 }
       name           = "3. Niksicka divizija"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 15
       experience     = 20
     }
@@ -129,7 +129,7 @@ country = {
       id             = { type = 10300 id = 10 }
       name           = "6. Pecka divizija"
       type           = infantry
-      model          = 1
+      model          = 0
       strength       = 15
       experience     = 20
     }

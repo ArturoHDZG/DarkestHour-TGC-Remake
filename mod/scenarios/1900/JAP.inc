@@ -85,7 +85,7 @@ country = {
       id             = { type = 30111 id = 2 }
       name           = "Konoeshidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
     }
   }
@@ -97,9 +97,9 @@ country = {
       id             = { type = 30111 id = 4 }
       name           = "1 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 90
     }
   }
@@ -111,7 +111,7 @@ country = {
       id             = { type = 30111 id = 6 }
       name           = "2 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -123,7 +123,7 @@ country = {
       id             = { type = 30111 id = 8 }
       name           = "3 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
     }
   }
@@ -135,7 +135,7 @@ country = {
       id             = { type = 30111 id = 10 }
       name           = "4 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -147,7 +147,7 @@ country = {
       id             = { type = 30111 id = 12 }
       name           = "5 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -159,7 +159,7 @@ country = {
       id             = { type = 30111 id = 14 }
       name           = "6 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -171,9 +171,9 @@ country = {
       id             = { type = 30111 id = 16 }
       name           = "7 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 90
     }
   }
@@ -185,7 +185,7 @@ country = {
       id             = { type = 30111 id = 18 }
       name           = "8 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -197,7 +197,7 @@ country = {
       id             = { type = 30111 id = 20 }
       name           = "9 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -209,7 +209,7 @@ country = {
       id             = { type = 30111 id = 22 }
       name           = "10 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -221,7 +221,7 @@ country = {
       id             = { type = 30111 id = 24 }
       name           = "11 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -233,7 +233,7 @@ country = {
       id             = { type = 30111 id = 26 }
       name           = "12 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -245,7 +245,7 @@ country = {
       id             = { type = 30111 id = 28 }
       name           = "13 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -257,7 +257,7 @@ country = {
       id             = { type = 30111 id = 30 }
       name           = "14 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -269,9 +269,9 @@ country = {
       id             = { type = 30111 id = 32 }
       name           = "15 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 90
       experience     = 5
     }
@@ -284,7 +284,7 @@ country = {
       id             = { type = 30111 id = 34 }
       name           = "16 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
       experience     = 5
     }
@@ -297,7 +297,7 @@ country = {
       id             = { type = 30111 id = 36 }
       name           = "17 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 90
     }
   }
@@ -309,9 +309,9 @@ country = {
       id             = { type = 30111 id = 38 }
       name           = "18 Hoheishidan"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 90
       experience     = 5
     }
@@ -350,7 +350,7 @@ country = {
       id             = { type = 30111 id = 505 }
       name           = "Kurama"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 30111 id = 506 }
@@ -368,31 +368,31 @@ country = {
       id             = { type = 30111 id = 508 }
       name           = "Otowa-Sentai A"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 570 }
       name           = "Otowa-Sentai B"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 568 }
       name           = "Tsushima"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 509 }
       name           = "Tsushima-Sentai A"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 571 }
       name           = "Tsushima-Sentai B"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -403,7 +403,7 @@ country = {
     division = {
       id             = { type = 30111 id = 511 }
       name           = "Kongo"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 1
     }
     division = {
@@ -434,31 +434,31 @@ country = {
       id             = { type = 30111 id = 516 }
       name           = "Tsukuba"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 30111 id = 517 }
       name           = "Aso"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 30111 id = 567 }
       name           = "Niitaka"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 572 }
       name           = "Niitaki-Sentai A"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 574 }
       name           = "Niitaki-Sentai B"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 564 }
@@ -470,13 +470,13 @@ country = {
       id             = { type = 30111 id = 519 }
       name           = "Chitose-Sentai A"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 573 }
       name           = "Chitose-Sentai B"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -566,13 +566,13 @@ country = {
       id             = { type = 30111 id = 533 }
       name           = "Ikoma"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 30111 id = 534 }
       name           = "Ibuki"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 30111 id = 535 }
@@ -584,13 +584,13 @@ country = {
       id             = { type = 30111 id = 536 }
       name           = "Tsugaru"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 537 }
       name           = "Soya"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 575 }
@@ -602,7 +602,7 @@ country = {
       id             = { type = 30111 id = 538 }
       name           = "Suma-Sentai"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -662,7 +662,7 @@ country = {
       id             = { type = 30111 id = 544 }
       name           = "Akitsushima-Sentai"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -674,25 +674,25 @@ country = {
       id             = { type = 30111 id = 546 }
       name           = "Chikuma"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 547 }
       name           = "Yahagi"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 548 }
       name           = "Hirado"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 30111 id = 549 }
       name           = "Tone"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {

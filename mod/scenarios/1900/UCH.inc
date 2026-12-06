@@ -84,39 +84,39 @@ country = {
       id             = { type = 22000 id = 10001 }
       name           = "Frontal Division"
       type           = infantry
-      model          = 3
+      model          = 1
       experience     = 20
     }
     division = {
       id             = { type = 22000 id = 10002 }
       name           = "Left Division"
       type           = infantry
-      model          = 3
+      model          = 1
       experience     = 20
     }
     division = {
       id             = { type = 22000 id = 10003 }
       name           = "Hind Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10004 }
       name           = "Right Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10005 }
       name           = "Middle Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10006 }
       name           = "New Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
   }
   landunit = {
@@ -176,37 +176,37 @@ country = {
       id             = { type = 22000 id = 10051 }
       name           = "1st SC Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10052 }
       name           = "2nd SC Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10053 }
       name           = "3rd SC Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10054 }
       name           = "4th SC Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10055 }
       name           = "5th SC Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
     division = {
       id             = { type = 22000 id = 10056 }
       name           = "6th SC Division"
       type           = infantry
-      model          = 2
+      model          = 1
     }
   }
   landunit = {
@@ -229,7 +229,7 @@ country = {
       id             = { type = 22000 id = 10071 }
       name           = "Sichuan Lujun"
       type           = infantry
-      model          = 2
+      model          = 1
       locked         = yes
     }
   }
@@ -284,7 +284,7 @@ country = {
       id             = { type = 22000 id = 10111 }
       name           = "Hunan Lujun"
       type           = infantry
-      model          = 2
+      model          = 1
       locked         = yes
     }
   }
@@ -325,7 +325,7 @@ country = {
       id             = { type = 22000 id = 10131 }
       name           = "Guizhou Lujun"
       type           = infantry
-      model          = 2
+      model          = 1
       experience     = 5
       locked         = yes
     }
@@ -385,49 +385,49 @@ country = {
       id             = { type = 22000 id = 10163 }
       name           = "Ying Rui"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 10164 }
       name           = "Chao Ho"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 10166 }
       name           = "Hai Yung"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 10167 }
       name           = "Hai Chou"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 10168 }
       name           = "Hai Chen"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 1017771 }
       name           = "Fei Ying"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 10169 }
       name           = "Chien Wei"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 10170 }
       name           = "Chien An"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 22000 id = 1019990 }
@@ -463,7 +463,7 @@ country = {
       id             = { type = 22000 id = 1017773 }
       name           = "1st Destroyer Flotilla"
       type           = destroyer
-      model          = 1
+      model          = 0
       strength       = 60
       max_strength   = 60
     }
@@ -491,7 +491,7 @@ country = {
       id             = { type = 22000 id = 1017777 }
       name           = "1st Torpedo-gunboat Flotilla"
       type           = destroyer
-      model          = 2
+      model          = 0
       strength       = 80
       max_strength   = 80
     }

@@ -104,25 +104,25 @@ country = {
       id             = { type = 10100 id = 3 }
       name           = "3. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 4 }
       name           = "4. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 5 }
       name           = "5. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 90
@@ -131,25 +131,25 @@ country = {
       id             = { type = 10100 id = 6 }
       name           = "6. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 7 }
       name           = "7. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 8 }
       name           = "8. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
   }
@@ -169,26 +169,26 @@ country = {
       id             = { type = 10100 id = 17 }
       name           = "1. Garde-Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 18 }
       name           = "2. Garde-Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 19 }
       name           = "13. Infanterie-Division"
       type           = infantry
-      model          = 3
-      extra          = super_heavy_artillery
+      model          = 1
+      extra          = artillery
       brigade_model  = 0
       strength       = 90
     }
@@ -196,28 +196,28 @@ country = {
       id             = { type = 10100 id = 20 }
       name           = "14. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 21 }
       name           = "19. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 22 }
       name           = "20. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 23 }
       name           = "3. Garde-Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
   }
@@ -237,16 +237,16 @@ country = {
       id             = { type = 10100 id = 31 }
       name           = "22. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 32 }
       name           = "38. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 90
@@ -255,32 +255,32 @@ country = {
       id             = { type = 10100 id = 33 }
       name           = "23. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 34 }
       name           = "32. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 35 }
       name           = "24. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 36 }
       name           = "40. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
   }
@@ -300,16 +300,16 @@ country = {
       id             = { type = 10100 id = 41 }
       name           = "11. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 42 }
       name           = "12. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 90
@@ -318,32 +318,32 @@ country = {
       id             = { type = 10100 id = 43 }
       name           = "15. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 44 }
       name           = "16. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 45 }
       name           = "21. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 46 }
       name           = "25. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
   }
@@ -363,16 +363,16 @@ country = {
       id             = { type = 10100 id = 55 }
       name           = "9. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 56 }
       name           = "10. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 90
@@ -381,32 +381,32 @@ country = {
       id             = { type = 10100 id = 57 }
       name           = "26. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 58 }
       name           = "27. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 59 }
       name           = "33. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 60 }
       name           = "34. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
   }
@@ -426,7 +426,7 @@ country = {
       id             = { type = 10100 id = 68 }
       name           = "31. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 90
@@ -435,55 +435,55 @@ country = {
       id             = { type = 10100 id = 69 }
       name           = "42. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 70 }
       name           = "1. bayerische Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 71 }
       name           = "2. bayerische Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 72 }
       name           = "3. bayerische Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 73 }
       name           = "4. bayerische Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 74 }
       name           = "5. bayerische Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 75 }
       name           = "6. bayerische Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
   }
@@ -503,34 +503,34 @@ country = {
       id             = { type = 10100 id = 83 }
       name           = "28. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 84 }
       name           = "29. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 85 }
       name           = "30. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 86 }
       name           = "39. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
   }
@@ -556,16 +556,16 @@ country = {
       id             = { type = 10100 id = 95 }
       name           = "1. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 96 }
       name           = "2. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
   }
@@ -578,18 +578,18 @@ country = {
       id             = { type = 10100 id = 100 }
       name           = "35. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 101 }
       name           = "36. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 90
     }
   }
@@ -602,14 +602,14 @@ country = {
       id             = { type = 10100 id = 103 }
       name           = "37. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
     division = {
       id             = { type = 10100 id = 104 }
       name           = "41. Infanterie-Division"
       type           = infantry
-      model          = 3
+      model          = 1
       strength       = 90
     }
   }
@@ -626,7 +626,7 @@ country = {
       id             = { type = 10100 id = 117 }
       name           = "1. Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -639,14 +639,14 @@ country = {
       id             = { type = 10100 id = 121 }
       name           = "Garde-Kavallerie Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10100 id = 122 }
       name           = "5. Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -659,21 +659,21 @@ country = {
       id             = { type = 10100 id = 124 }
       name           = "2. Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10100 id = 125 }
       name           = "4. Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10100 id = 126 }
       name           = "9. Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -686,21 +686,21 @@ country = {
       id             = { type = 10100 id = 128 }
       name           = "7. Kavallerie Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10100 id = 129 }
       name           = "8. (sächs.) Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10100 id = 130 }
       name           = "Bayerische Kavallerie-Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -713,14 +713,14 @@ country = {
       id             = { type = 10100 id = 132 }
       name           = "3. Kavallerie Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
     division = {
       id             = { type = 10100 id = 133 }
       name           = "6. Kavallerie Division"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 50
     }
   }
@@ -805,7 +805,7 @@ country = {
       id             = { type = 10100 id = 10 }
       name           = "Coastal Guard Wilhelmshaven"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -822,7 +822,7 @@ country = {
       id             = { type = 10100 id = 118 }
       name           = "Coastal Guard Bremen"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -839,7 +839,7 @@ country = {
       id             = { type = 10100 id = 281 }
       name           = "Coastal Guard Kiel"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -856,7 +856,7 @@ country = {
       id             = { type = 10100 id = 202 }
       name           = "Coastal Guard Rostock"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -873,7 +873,7 @@ country = {
       id             = { type = 10100 id = 204 }
       name           = "Coastal Guard Stettin"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -890,7 +890,7 @@ country = {
       id             = { type = 10100 id = 206 }
       name           = "Coastal Guard Danzig"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -907,7 +907,7 @@ country = {
       id             = { type = 10100 id = 208 }
       name           = "Coastal Guard Koenigsberg"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -924,7 +924,7 @@ country = {
       id             = { type = 10100 id = 210 }
       name           = "Coastal Guard Memel"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -941,7 +941,7 @@ country = {
       id             = { type = 10100 id = 213 }
       name           = "Coastal Guard Gdynia"
       type           = infantry
-      model          = 3
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 100
@@ -974,7 +974,7 @@ country = {
       id             = { type = 10100 id = 506 }
       name           = "SMS Nürnberg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 507 }
@@ -986,7 +986,7 @@ country = {
       id             = { type = 10100 id = 508 }
       name           = "SMS Emden"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 509 }
@@ -1006,7 +1006,7 @@ country = {
       id             = { type = 10100 id = 511 }
       name           = "SMS Dresden"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1018,7 +1018,7 @@ country = {
       id             = { type = 10100 id = 513 }
       name           = "SMS Karlsruhe"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1030,7 +1030,7 @@ country = {
       id             = { type = 10100 id = 515 }
       name           = "SMS Königsberg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1048,13 +1048,13 @@ country = {
       id             = { type = 10100 id = 518 }
       name           = "SMS Augsburg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 519 }
       name           = "SMS Magdeburg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 520 }
@@ -1090,7 +1090,7 @@ country = {
       id             = { type = 10100 id = 525 }
       name           = "G 39"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 526 }
@@ -1107,26 +1107,26 @@ country = {
     division = {
       id             = { type = 10100 id = 528 }
       name           = "SMS Seydlitz"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 10100 id = 529 }
       name           = "SMS von der Tann"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 10100 id = 530 }
       name           = "SMS Moltke"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 10100 id = 531 }
       name           = "SMS Blücher"
       type           = heavy_cruiser
-      model          = 2
+      model          = 1
     }
   }
   navalunit = {
@@ -1138,43 +1138,43 @@ country = {
       id             = { type = 10100 id = 533 }
       name           = "SMS Straßburg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 534 }
       name           = "SMS Straslund"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 536 }
       name           = "SMS Kolberg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 650 }
       name           = "SMS Mainz"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 651 }
       name           = "SMS Köln"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 537 }
       name           = "V 26"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 538 }
       name           = "Vulkan"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1192,13 +1192,13 @@ country = {
       id             = { type = 10100 id = 541 }
       name           = "SMS Danzig"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 542 }
       name           = "SMS Stuttgart"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 543 }
@@ -1216,7 +1216,7 @@ country = {
       id             = { type = 10100 id = 652 }
       name           = "SMS Rostock"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
   }
   navalunit = {
@@ -1288,13 +1288,13 @@ country = {
       id             = { type = 10100 id = 556 }
       name           = "SMS Berlin"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 557 }
       name           = "SMS Ariadne"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 558 }
@@ -1306,7 +1306,7 @@ country = {
       id             = { type = 10100 id = 559 }
       name           = "V 14"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1330,7 +1330,7 @@ country = {
       id             = { type = 10100 id = 563 }
       name           = "7. Flottille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
   }
   navalunit = {
@@ -1660,19 +1660,19 @@ country = {
       id             = { type = 10100 id = 617 }
       name           = "SMS Regensberg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 619 }
       name           = "SMS Stettin"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 620 }
       name           = "SMS Hamburg"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 621 }
@@ -1726,43 +1726,43 @@ country = {
       id             = { type = 10100 id = 629 }
       name           = "10. Flottille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 630 }
       name           = "11. Flottille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 631 }
       name           = "12. Flottille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 632 }
       name           = "13. Flottille"
       type           = destroyer
-      model          = 2
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 633 }
       name           = "14. Flottille"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 634 }
       name           = "15. Flottille"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 635 }
       name           = "16. Flottille"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 10100 id = 636 }
@@ -1803,14 +1803,14 @@ country = {
     division = {
       id             = { type = 10100 id = 642 }
       name           = "SMS Goeben"
-      type           = battlecruiser
+      type           = heavy_cruiser
       model          = 0
     }
     division = {
       id             = { type = 10100 id = 643 }
       name           = "SMS Breslau"
       type           = light_cruiser
-      model          = 2
+      model          = 0
     }
   }
 

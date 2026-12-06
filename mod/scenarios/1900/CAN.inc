@@ -86,7 +86,7 @@ country = {
       id             = { type = 20000 id = 4 }
       name           = "1st Canadian Infantry Div."
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }

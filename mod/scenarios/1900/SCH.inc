@@ -66,7 +66,7 @@ country = {
       id             = { type = 30600 id = 2 }
       name           = "1. Infanterie-Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 5
@@ -75,9 +75,9 @@ country = {
       id             = { type = 30600 id = 3 }
       name           = "1./2. Gebirgs-Brigade"
       type           = bergsjaeger
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 5
     }
   }
@@ -89,16 +89,16 @@ country = {
       id             = { type = 30600 id = 5 }
       name           = "2. Infanterie-Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 5
     }
     division = {
       id             = { type = 30600 id = 6 }
       name           = "13./14. Infanterie-Brigade"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 5
     }
   }
@@ -110,7 +110,7 @@ country = {
       id             = { type = 30600 id = 8 }
       name           = "3. Infanterie-Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 5
@@ -131,9 +131,9 @@ country = {
       id             = { type = 30600 id = 11 }
       name           = "4. Infanterie-Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 5
     }
     division = {
@@ -152,7 +152,7 @@ country = {
       id             = { type = 30600 id = 14 }
       name           = "5. Infanterie-Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 5
@@ -161,9 +161,9 @@ country = {
       id             = { type = 30600 id = 15 }
       name           = "3./4. Gebirgs-Brigade"
       type           = bergsjaeger
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 5
     }
   }
@@ -175,7 +175,7 @@ country = {
       id             = { type = 30600 id = 17 }
       name           = "6. Infanterie-Division"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 5

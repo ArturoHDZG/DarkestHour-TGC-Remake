@@ -61,7 +61,7 @@ country = {
       id             = { type = 27900 id = 2 }
       name           = "Pretoria Kommando"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 25
     }
@@ -69,7 +69,7 @@ country = {
       id             = { type = 27900 id = 3 }
       name           = "Staatsartillerie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 30
     }
@@ -83,7 +83,7 @@ country = {
       id             = { type = 27900 id = 5 }
       name           = "Bloemfontein Kommando"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 25
     }
@@ -91,7 +91,7 @@ country = {
       id             = { type = 27900 id = 6 }
       name           = "Kroonstad Kommando"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 20
     }
@@ -105,7 +105,7 @@ country = {
       id             = { type = 27900 id = 8 }
       name           = "Johannesburg Kommando"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 100
       experience     = 20
     }

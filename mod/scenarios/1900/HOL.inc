@@ -73,7 +73,7 @@ country = {
       id             = { type = 18500 id = 2 }
       name           = "1e Divisie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = engineer
       brigade_model  = 0
       strength       = 40
@@ -94,9 +94,9 @@ country = {
       id             = { type = 18500 id = 5 }
       name           = "2e Divisie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
     }
     division = {
@@ -115,7 +115,7 @@ country = {
       id             = { type = 18500 id = 8 }
       name           = "3e Divisie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
@@ -134,7 +134,7 @@ country = {
       id             = { type = 18500 id = 11 }
       name           = "4e Divisie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {

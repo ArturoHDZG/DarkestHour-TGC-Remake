@@ -71,7 +71,7 @@ country = {
       id             = { type = 24000 id = 2 }
       name           = "I División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       morale         = 20
       experience     = 30
@@ -85,7 +85,7 @@ country = {
       id             = { type = 24000 id = 4 }
       name           = "II División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 50
       morale         = 20
       experience     = 30
@@ -99,7 +99,7 @@ country = {
       id             = { type = 24000 id = 6 }
       name           = "III División de Infantería"
       type           = infantry
-      model          = 2
+      model          = 1
       experience     = 30
     }
   }
@@ -111,7 +111,7 @@ country = {
       id             = { type = 24000 id = 8 }
       name           = "Guardia Rural"
       type           = militia
-      model          = 2
+      model          = 1
       experience     = 30
     }
   }

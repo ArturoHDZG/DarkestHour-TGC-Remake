@@ -64,7 +64,7 @@ country = {
       type           = infantry
       model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 1
+      brigade_model  = 0
       strength       = 65
     }
   }

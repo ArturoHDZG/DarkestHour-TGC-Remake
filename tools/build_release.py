@@ -190,7 +190,7 @@ def build_version_overrides(mod_folder_name, ver_str):
     return overrides
 
 
-def write_zip(items, out_path, binary_overrides=None, extra_text_files=None):
+def write_zip(items, out_path, binary_overrides=None, extra_text_files=None, extra_empty_dirs=None):
     binary_overrides = binary_overrides or {}
     written_arcs = set()
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
@@ -207,6 +207,15 @@ def write_zip(items, out_path, binary_overrides=None, extra_text_files=None):
         if extra_text_files:
             for arc, content in extra_text_files:
                 zf.writestr(arc, content)
+                written_arcs.add(arc)
+        if extra_empty_dirs:
+            for d_arc in extra_empty_dirs:
+                d_norm = d_arc.rstrip("/") + "/"
+                if d_norm not in written_arcs:
+                    zi = zipfile.ZipInfo(d_norm)
+                    zi.external_attr = (0o40755 << 16) | 0x10
+                    zf.writestr(zi, b"")
+                    written_arcs.add(d_norm)
     return os.path.getsize(out_path)
 
 
@@ -252,6 +261,7 @@ def main():
         mode = "full"
 
     overrides = build_version_overrides(mod_folder_name, ver)
+    empty_dirs = [f"{mod_folder_name}/scenarios/save games/"]
 
     if mode == "full":
         full_name = f"TCG_Remake_{ver}_Full.zip"
@@ -260,7 +270,7 @@ def main():
         all_items = collect_full_files(mod_folder_name)
         print(f"      Total playable files: {len(all_items)}")
         print(f"[2/3] Building {full_path} (compresslevel=6)...")
-        full_bytes = write_zip(all_items, full_path, binary_overrides=overrides)
+        full_bytes = write_zip(all_items, full_path, binary_overrides=overrides, extra_empty_dirs=empty_dirs)
         print(f"      Full zip size: {full_bytes:,} bytes ({full_bytes / (1024**3):.2f} GiB)")
 
         if full_bytes <= GITHUB_SAFE_LIMIT:
@@ -271,7 +281,7 @@ def main():
             os.remove(full_path)
             core_path = os.path.join("dist", f"TCG_Remake_{ver}_Core.zip")
             music_path = os.path.join("dist", f"TCG_Remake_{ver}_MusicPack.zip")
-            core_bytes = write_zip(collect_full_files(mod_folder_name, skip_music=True), core_path, binary_overrides=overrides)
+            core_bytes = write_zip(collect_full_files(mod_folder_name, skip_music=True), core_path, binary_overrides=overrides, extra_empty_dirs=empty_dirs)
             music_bytes = write_zip(collect_full_files(mod_folder_name, only_music=True), music_path)
             print(f"      Core zip     : {core_bytes:,} bytes ({core_bytes / (1024**3):.2f} GiB)")
             print(f"      MusicPack zip: {music_bytes:,} bytes ({music_bytes / (1024**3):.2f} GiB)")
@@ -298,7 +308,7 @@ def main():
             extra_texts.append((f"{mod_folder_name}/OBSOLETE_FILES_TO_REMOVE.txt", cleanup_txt))
 
         print(f"[2/3] Building {out_path} (compresslevel=6)...")
-        out_bytes = write_zip(changed_items, out_path, binary_overrides=overrides, extra_text_files=extra_texts)
+        out_bytes = write_zip(changed_items, out_path, binary_overrides=overrides, extra_text_files=extra_texts, extra_empty_dirs=empty_dirs)
         print(f"      {suffix} zip size: {out_bytes:,} bytes ({out_bytes / (1024**2):.2f} MiB)")
         artifacts.append(out_path)
 

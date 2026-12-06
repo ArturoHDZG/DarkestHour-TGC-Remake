@@ -68,7 +68,7 @@ country = {
       id             = { type = 12111 id = 2 }
       name           = "I. Arméfördelning"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -80,7 +80,7 @@ country = {
       id             = { type = 12111 id = 4 }
       name           = "II. Arméfördelning"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -92,7 +92,7 @@ country = {
       id             = { type = 12111 id = 6 }
       name           = "III. Arméfördelning"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -104,7 +104,7 @@ country = {
       id             = { type = 12111 id = 8 }
       name           = "IV. Arméfördelning"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 40
@@ -118,7 +118,7 @@ country = {
       id             = { type = 12111 id = 10 }
       name           = "V. Arméfördelning"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -130,7 +130,7 @@ country = {
       id             = { type = 12111 id = 12 }
       name           = "VI. Arméfördelning"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -142,7 +142,7 @@ country = {
       id             = { type = 12111 id = 14 }
       name           = "Bodens Trupper"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 20
       max_strength   = 100
     }
@@ -155,7 +155,7 @@ country = {
       id             = { type = 12111 id = 16 }
       name           = "Gotlands Trupper"
       type           = garrison
-      model          = 1
+      model          = 0
       strength       = 20
       max_strength   = 100
     }
@@ -242,13 +242,13 @@ country = {
       id             = { type = 12111 id = 513 }
       name           = "Fylgia"
       type           = light_cruiser
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 12111 id = 514 }
       name           = "1:a Jagarflottiljen"
       type           = destroyer
-      model          = 1
+      model          = 0
     }
     division = {
       id             = { type = 12111 id = 515 }
@@ -284,7 +284,7 @@ country = {
       id             = { type = 12111 id = 520 }
       name           = "1:a Ubåtsflottiljen"
       type           = submarine
-      model          = 1
+      model          = 0
     }
   }
 

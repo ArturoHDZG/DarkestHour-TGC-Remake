@@ -83,9 +83,9 @@ country = {
       id             = { type = 16111 id = 6 }
       name           = "Divisie 1 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
       experience     = 5
     }
@@ -93,7 +93,7 @@ country = {
       id             = { type = 16111 id = 7 }
       name           = "Divisie 2 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -122,9 +122,9 @@ country = {
       id             = { type = 16111 id = 11 }
       name           = "Divisie 3 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
       experience     = 5
     }
@@ -132,7 +132,7 @@ country = {
       id             = { type = 16111 id = 12 }
       name           = "Divisie 4 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -147,7 +147,7 @@ country = {
       id             = { type = 16111 id = 14 }
       name           = "Divisie 1 Cavalerie"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
     division = {
@@ -168,9 +168,9 @@ country = {
       id             = { type = 16111 id = 17 }
       name           = "Divisie 5 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
       experience     = 5
     }
@@ -178,7 +178,7 @@ country = {
       id             = { type = 16111 id = 18 }
       name           = "Divisie 6 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -207,9 +207,9 @@ country = {
       id             = { type = 16111 id = 22 }
       name           = "Divisie 7 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
       experience     = 5
     }
@@ -217,7 +217,7 @@ country = {
       id             = { type = 16111 id = 23 }
       name           = "Divisie 8 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }
@@ -232,7 +232,7 @@ country = {
       id             = { type = 16111 id = 25 }
       name           = "Divisie 2 Cavalerie"
       type           = cavalry
-      model          = 2
+      model          = 1
       strength       = 40
     }
   }
@@ -245,9 +245,9 @@ country = {
       id             = { type = 16111 id = 27 }
       name           = "Divisie 9 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = cavalry_brigade
-      brigade_model  = 2
+      brigade_model  = 1
       strength       = 40
       experience     = 5
     }
@@ -255,7 +255,7 @@ country = {
       id             = { type = 16111 id = 28 }
       name           = "Divisie 10 Infanterie"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 40
       experience     = 5
     }

@@ -88,7 +88,7 @@ country = {
       id             = { type = 19000 id = 11 }
       name           = "I/2-a 'Trakijska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -96,7 +96,7 @@ country = {
       id             = { type = 19000 id = 12 }
       name           = "II/2-a 'Trakijska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -110,7 +110,7 @@ country = {
       id             = { type = 19000 id = 15 }
       name           = "I/3-a 'Balkanska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -118,7 +118,7 @@ country = {
       id             = { type = 19000 id = 16 }
       name           = "II/3-a 'Balkanska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -132,7 +132,7 @@ country = {
       id             = { type = 19000 id = 20 }
       name           = "II/4-a 'Preslavska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -146,7 +146,7 @@ country = {
       id             = { type = 19000 id = 24 }
       name           = "I/5-a 'Dunavska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       extra          = artillery
       brigade_model  = 0
       strength       = 20
@@ -156,7 +156,7 @@ country = {
       id             = { type = 19000 id = 25 }
       name           = "II/5-a 'Dunavska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -170,7 +170,7 @@ country = {
       id             = { type = 19000 id = 29 }
       name           = "II/6-a 'Bdinska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -184,7 +184,7 @@ country = {
       id             = { type = 19000 id = 32 }
       name           = "I/7-a 'Rilska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -192,7 +192,7 @@ country = {
       id             = { type = 19000 id = 33 }
       name           = "II/7-a 'Rilska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -206,7 +206,7 @@ country = {
       id             = { type = 19000 id = 36 }
       name           = "I/8-a 'Tundzhanska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -214,7 +214,7 @@ country = {
       id             = { type = 19000 id = 37 }
       name           = "II/8-a 'Tundzhanska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -228,7 +228,7 @@ country = {
       id             = { type = 19000 id = 40 }
       name           = "I/9-a 'Plevenska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -236,7 +236,7 @@ country = {
       id             = { type = 19000 id = 41 }
       name           = "II/9-a 'Plevenska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 20
     }
@@ -250,7 +250,7 @@ country = {
       id             = { type = 19000 id = 44 }
       name           = "I/10-a 'Belomorska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 10
     }
@@ -258,7 +258,7 @@ country = {
       id             = { type = 19000 id = 45 }
       name           = "II/10-a 'Belomorska' Pekhotna Divizija"
       type           = infantry
-      model          = 2
+      model          = 1
       strength       = 20
       experience     = 10
     }
