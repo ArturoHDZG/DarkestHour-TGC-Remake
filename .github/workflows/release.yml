@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install Pillow for in-game version badge stamping
+        run: python -m pip install --quiet pillow
+
       - name: Run Strict Security & Anti-Injection Check
         run: python tools/security_check.py
 
@@ -52,30 +55,44 @@ jobs:
 
           MODE=$(grep '^MODE=' dist/RELEASE_META.txt | cut -d= -f2)
           BASE_TAG=$(grep '^BASE_TAG=' dist/RELEASE_META.txt | cut -d= -f2)
+          MOD_FOLDER=$(grep '^MOD_FOLDER=' dist/RELEASE_META.txt | cut -d= -f2)
 
           {
             echo "## The Grand Campaign — TGC Remake ${TAG}"
             echo ""
             if [[ "$MODE" == "hotfix" ]]; then
-              echo "**Type:** Cumulative Hotfix (requires **\`${BASE_TAG}\`**, absorbs all prior hotfixes since \`${BASE_TAG}\`)."
+              echo "> **CUMULATIVE HOTFIX:** Includes ALL previous hotfixes since **\`${BASE_TAG}\`**. You do **NOT** need to download earlier hotfixes!"
+              echo "> **HOTFIX ACUMULATIVO:** Incluye TODOS los hotfixes anteriores desde **\`${BASE_TAG}\`**. **NO** necesitas descargar hotfixes previos."
               echo ""
-              echo "### Installation / Instalación"
-              echo "1. Ensure you already have **\`${BASE_TAG}\`** installed."
-              echo "2. Download the \`_Hotfix.zip\` below and extract it over \`<Darkest Hour Folder>\\Mods\\\` (overwrite existing files inside \`Mods\\TCG Remake\\\`)."
+              echo "### How to Install / Cómo Instalar"
+              echo "1. Make sure you already have **\`${BASE_TAG}\`** installed. / Asegúrate de tener instalada la versión **\`${BASE_TAG}\`**."
+              echo "2. Download the \`_Hotfix.zip\` below and extract it **directly into** \`<Darkest Hour Folder>\\Mods\\\` (so \`${MOD_FOLDER}\\\` merges and **overwrites** existing files)."
+              echo "   - *Descarga el \`_Hotfix.zip\` y descomprímelo **directamente dentro de** \`<Carpeta de Darkest Hour>\\Mods\\\` aceptando **sobrescribir** los archivos existentes dentro de \`${MOD_FOLDER}\\\`.*"
+              echo "3. Launch Darkest Hour, select **\`${MOD_FOLDER}\`** (check \`${TAG}\` on the main menu), and play!"
             elif [[ "$MODE" == "patch" ]]; then
-              echo "**Type:** Cumulative Update Patch (requires **\`${BASE_TAG}\`**, absorbs all prior hotfixes & minor updates since \`${BASE_TAG}\`)."
+              echo "> **CUMULATIVE UPDATE PATCH:** Includes ALL previous hotfixes and updates since **\`${BASE_TAG}\`**. You do **NOT** need to download earlier patches!"
+              echo "> **PARCHE ACUMULATIVO:** Incluye TODOS los hotfixes y parches anteriores desde **\`${BASE_TAG}\`**. **NO** necesitas descargar actualizaciones previas."
               echo ""
-              echo "### Installation / Instalación"
-              echo "1. Ensure you already have **\`${BASE_TAG}\`** installed."
-              echo "2. Download the \`_Patch.zip\` below and extract it over \`<Darkest Hour Folder>\\Mods\\\` (overwrite existing files inside \`Mods\\TCG Remake\\\`)."
+              echo "### How to Install / Cómo Instalar"
+              echo "1. Make sure you already have **\`${BASE_TAG}\`** installed. / Asegúrate de tener instalada la versión **\`${BASE_TAG}\`**."
+              echo "2. Download the \`_Patch.zip\` below and extract it **directly into** \`<Darkest Hour Folder>\\Mods\\\` (so \`${MOD_FOLDER}\\\` merges and **overwrites** existing files)."
+              echo "   - *Descarga el \`_Patch.zip\` y descomprímelo **directamente dentro de** \`<Carpeta de Darkest Hour>\\Mods\\\` aceptando **sobrescribir** los archivos existentes dentro de \`${MOD_FOLDER}\\\`.*"
+              echo "3. Launch Darkest Hour, select **\`${MOD_FOLDER}\`** (check \`${TAG}\` on the main menu), and play!"
             else
-              echo "**Type:** Full Standalone Release (complete mod package)."
+              echo "> **FULL STANDALONE RELEASE:** Complete playable package including all accumulated fixes and hotfixes."
+              echo "> **VERSIÓN COMPLETA:** Paquete autónomo completo con todos los fixes y hotfixes acumulados."
+              if [[ "$MOD_FOLDER" == "TGC Remake" ]]; then
+                echo ""
+                echo "> [!IMPORTANT]"
+                echo "> **Upgrading from v1.x (`Mods\\TCG Remake\\`)?** Before deleting the old \`TCG Remake\\\` folder, **back up your `scenarios\\save games\\` folder** and move your saves into the new \`Mods\\TGC Remake\\scenarios\\save games\\\` folder, then delete the old \`TCG Remake\\\` folder!"
+                echo "> *¿Actualizas desde v1.x (`Mods\\TCG Remake\\`)? Antes de borrar la carpeta antigua \`TCG Remake\\\`, **respalda tu carpeta `scenarios\\save games\\`** y trasládala a \`Mods\\TGC Remake\\scenarios\\save games\\\`; después borra la carpeta antigua.*"
+              fi
               echo ""
-              echo "### Installation / Instalación"
+              echo "### How to Install / Cómo Instalar"
               echo "1. Download the release archive(s) below."
-              echo "2. Extract into \`<Darkest Hour Folder>\\Mods\\\` so files sit directly inside \`Mods\\TCG Remake\\\`."
+              echo "2. Extract into \`<Darkest Hour Folder>\\Mods\\\` so files sit directly inside \`Mods\\${MOD_FOLDER}\\\`."
+              echo "3. Launch Darkest Hour, select **\`${MOD_FOLDER}\`**, choose **English** or **Spanish**, and play!"
             fi
-            echo "3. Launch Darkest Hour, select **\`TCG Remake\`**, choose **English** or **Spanish**, and play!"
 
             if grep -q '^DELETE=' dist/RELEASE_META.txt; then
               echo ""

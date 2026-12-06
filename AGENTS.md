@@ -79,13 +79,18 @@ All scripts MUST report **100% PASSED / 0 defects** before committing or pushing
 Every release tag MUST follow semantic versioning enforced automatically by [tools/build_release.py](tools/build_release.py) and [.github/workflows/release.yml](.github/workflows/release.yml):
 
 1. **Major Releases (`vX.0.0`, e.g. `v1.0.0`, `v2.0.0`) — Full Standalone Archive (`_Full.zip`):**
-   - Packaged **only** on major version bumps (`MINOR == 0` and `PATCH == 0`).
-   - Contains the complete playable `mod/` directory (`TCG Remake/`) absorbing all prior fixes and hotfixes.
+   - Packaged **only** on major version bumps (`MINOR == 0` and `PATCH == 0`, e.g. when a major expansion module ships).
+   - Contains the complete playable `mod/` directory absorbing all prior fixes and hotfixes.
+   - Starting with **`v2.0.0`**, the root folder inside the archive transitions from `TCG Remake/` to `TGC Remake/`; release notes MUST instruct players to **back up `scenarios\save games\`**, move their saves to the new folder, and **delete the old `TCG Remake\` folder**.
 2. **Normal Fixes / Minor Releases (`vX.Y.0`, `Y > 0`, e.g. `v1.1.0`, `v1.2.0`) — Cumulative Patch Archive (`_Patch.zip`):**
    - Published independently over the current Major baseline (`vX.0.0`).
-   - **Absorbs** all preceding `vX.Y.Z` hotfixes and earlier `vX.<Y.0` minor fixes (computed via `git diff vX.0.0..HEAD` inside `mod/`), so any player on `vX.0.0` only needs the latest `_Patch.zip`.
+   - **Absorbs** all preceding `vX.Y.Z` hotfixes and earlier `vX.<Y.0` minor fixes (computed via `git ls-tree` diff against `vX.0.0`), so any player on `vX.0.0` only needs the latest `_Patch.zip`.
+   - Keeps the `TCG Remake/` root path throughout `v1.x` so players extract directly into `<Darkest Hour>\Mods\` and overwrite existing files.
 3. **Hotfixes (`vX.Y.Z`, `Z > 0`, e.g. `v1.0.1`, `v1.0.2`, `v1.1.1`) — Cumulative Hotfix Archive (`_Hotfix.zip`):**
    - Published independently for rapid critical fixes without re-uploading a full 1.6+ GiB archive.
-   - **Cumulative** over the current `vX.Y.0` baseline (`git diff vX.Y.0..HEAD` inside `mod/`): `v1.0.2` includes everything from `v1.0.1` + `v1.0.2`, until `v1.1.0` absorbs them.
-   - Any deleted/renamed files since the baseline tag are recorded in `TCG Remake/OBSOLETE_FILES_TO_REMOVE.txt` inside the archive.
+   - **Cumulative** over the current `vX.Y.0` baseline: `v1.0.2` includes everything from `v1.0.1` + `v1.0.2`, until `v1.1.0` absorbs them.
+   - Any deleted/renamed files since the baseline tag are recorded in `OBSOLETE_FILES_TO_REMOVE.txt` inside the archive.
+4. **In-Game Version Visibility:**
+   - Every release build automatically stamps `TGC Remake vX.Y.Z` onto `gfx/interface/frontend/bg_start.bmp` and updates the scenario titles in `scenarios/1900.eug` and `scenarios/1914.eug` inside the packaged archive so players always see the active version in-game.
+
 
