@@ -378,11 +378,11 @@ country = {
   
   division_development = {
     id             = { type = 28111 id = 512 }
-    name           = "Alfonso XIII"
+    name           = "Numancia"
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = august day = 16 }
+    date           = { year = 1901 month = august day = 16 }
   }
   division_development = {
     id             = { type = 28111 id = 513 }
@@ -390,6 +390,6 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1922 month = may day = 12 }
+    date           = { year = 1903 month = may day = 12 }
   }
 }

@@ -1578,15 +1578,15 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = november day = 29 }
+    date           = { year = 1900 month = november day = 29 }
   }
   division_development = {
     id             = { type = 10848 id = 544 }
-    name           = "Petropavlovsk"
+    name           = "Knyaz Suvorov"
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = january day = 5 }
+    date           = { year = 1901 month = january day = 5 }
   }
   division_development = {
     id             = { type = 10848 id = 545 }
@@ -1594,7 +1594,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = december day = 29 }
+    date           = { year = 1900 month = december day = 29 }
   }
   division_development = {
     id             = { type = 10848 id = 546 }
@@ -1602,7 +1602,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = january day = 11 }
+    date           = { year = 1901 month = january day = 11 }
   }
   division_development = {
     id             = { type = 10848 id = 547 }
@@ -1610,7 +1610,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = june day = 10 }
+    date           = { year = 1901 month = june day = 10 }
   }
   division_development = {
     id             = { type = 10848 id = 548 }
@@ -1618,7 +1618,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = october day = 18 }
+    date           = { year = 1901 month = october day = 18 }
   }
   division_development = {
     id             = { type = 10848 id = 549 }
@@ -1626,7 +1626,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1917 month = july day = 17 }
+    date           = { year = 1903 month = july day = 17 }
   }
 
     landunit = {

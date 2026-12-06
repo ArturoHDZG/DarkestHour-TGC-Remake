@@ -294,6 +294,6 @@ country = {
     type           = battleship
     model          = 0
     cost           = 0.4
-    date           = { year = 1917 month = may day = 10 }
+    date           = { year = 1903 month = may day = 10 }
   }
 }

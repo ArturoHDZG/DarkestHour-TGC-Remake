@@ -216,7 +216,7 @@ country = {
     type           = battleship
     model          = 0
     cost           = 0.4
-    date           = { year = 1914 month = december day = 15 }
+    date           = { year = 1900 month = december day = 15 }
   }
   division_development = {
     id             = { type = 12000 id = 514 }
@@ -224,6 +224,6 @@ country = {
     type           = battleship
     model          = 0
     cost           = 0.4
-    date           = { year = 1915 month = march day = 15 }
+    date           = { year = 1901 month = march day = 15 }
   }
 }

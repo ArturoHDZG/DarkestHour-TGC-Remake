@@ -2090,7 +2090,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = june day = 15 }
+    date           = { year = 1900 month = june day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 763 }
@@ -2098,15 +2098,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = october day = 7 }
-  }
-  division_development = {
-    id             = { type = 27111 id = 764 }
-    name           = "HMS Tiger"
-    type           = battlecruiser
-    model          = 0
-    cost           = 0.3
-    date           = { year = 1914 month = october day = 3 }
+    date           = { year = 1900 month = october day = 7 }
   }
   division_development = {
     id             = { type = 27111 id = 765 }
@@ -2114,7 +2106,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = november day = 10 }
+    date           = { year = 1900 month = november day = 10 }
   }
   division_development = {
     id             = { type = 27111 id = 766 }
@@ -2122,7 +2114,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = january day = 15 }
+    date           = { year = 1901 month = january day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 767 }
@@ -2130,7 +2122,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = march day = 8 }
+    date           = { year = 1901 month = march day = 8 }
   }
   division_development = {
     id             = { type = 27111 id = 768 }
@@ -2138,7 +2130,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = october day = 19 }
+    date           = { year = 1901 month = october day = 19 }
   }
   division_development = {
     id             = { type = 27111 id = 769 }
@@ -2146,7 +2138,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = february day = 15 }
+    date           = { year = 1902 month = february day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 770 }
@@ -2154,7 +2146,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = february day = 19 }
+    date           = { year = 1902 month = february day = 19 }
   }
   division_development = {
     id             = { type = 27111 id = 771 }
@@ -2162,7 +2154,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = march day = 15 }
+    date           = { year = 1902 month = march day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 772 }
@@ -2170,7 +2162,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = december day = 29 }
+    date           = { year = 1902 month = december day = 29 }
   }
   division_development = {
     id             = { type = 27111 id = 773 }
@@ -2178,7 +2170,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1917 month = september day = 15 }
+    date           = { year = 1903 month = september day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 796 }
@@ -2186,7 +2178,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = may day = 1 }
+    date           = { year = 1902 month = may day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 812 }
@@ -2194,199 +2186,199 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = april day = 18 }
+    date           = { year = 1902 month = april day = 18 }
   }
   division_development = {
     id             = { type = 27111 id = 777 }
     name           = "HMS Arethusa"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = august day = 15 }
+    date           = { year = 1900 month = august day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 778 }
     name           = "HMS Aurora"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = september day = 1 }
+    date           = { year = 1900 month = september day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 779 }
     name           = "HMS Undaunted"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = august day = 15 }
+    date           = { year = 1900 month = august day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 798 }
     name           = "HMS Royalist"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 799 }
     name           = "HMS Birkenhead"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = may day = 1 }
+    date           = { year = 1901 month = may day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 800 }
     name           = "HMS Calliope"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = june day = 1 }
+    date           = { year = 1901 month = june day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 801 }
     name           = "HMS Carysfort"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = june day = 1 }
+    date           = { year = 1901 month = june day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 802 }
     name           = "HMS Champion"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = december day = 20 }
+    date           = { year = 1901 month = december day = 20 }
   }
   division_development = {
     id             = { type = 27111 id = 803 }
     name           = "HMS Cleopatra"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = june day = 1 }
+    date           = { year = 1901 month = june day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 804 }
     name           = "HMS Comus"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = may day = 15 }
+    date           = { year = 1901 month = may day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 805 }
     name           = "HMS Conquest"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = may day = 15 }
+    date           = { year = 1901 month = may day = 15 }
   }
   division_development = {
     id             = { type = 27111 id = 806 }
     name           = "HMS Cordelia"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = january day = 1 }
+    date           = { year = 1901 month = january day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 807 }
     name           = "HMS Inconstant"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = january day = 1 }
+    date           = { year = 1901 month = january day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 808 }
     name           = "HMS Phaeton"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = february day = 1 }
+    date           = { year = 1901 month = february day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 809 }
     name           = "HMS Southampton"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1915 month = february day = 1 }
+    date           = { year = 1901 month = february day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 810 }
     name           = "HMS Caroline"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = december day = 4 }
+    date           = { year = 1900 month = december day = 4 }
   }
   division_development = {
     id             = { type = 27111 id = 811 }
     name           = "HMS Galatea"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = december day = 1 }
+    date           = { year = 1900 month = december day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 814 }
     name           = "HMS Penelope"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = december day = 1 }
+    date           = { year = 1900 month = december day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 817 }
     name           = "9th (Scottish) Division"
     type           = infantry
-    model          = 2
+    model          = 1
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 818 }
     name           = "10th (Irish) Division"
     type           = infantry
-    model          = 2
+    model          = 1
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 819 }
     name           = "11th (Northern) Division"
     type           = infantry
-    model          = 2
+    model          = 1
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 820 }
     name           = "12th (Eastern) Division"
     type           = infantry
-    model          = 2
+    model          = 1
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 821 }
     name           = "13th (Western) Division"
     type           = infantry
-    model          = 2
+    model          = 1
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
   division_development = {
     id             = { type = 27111 id = 822 }
     name           = "14th (Light) Division"
     type           = infantry
-    model          = 2
+    model          = 1
     cost           = 0.2
-    date           = { year = 1915 month = march day = 1 }
+    date           = { year = 1901 month = march day = 1 }
   }
 
   division_development = {
@@ -2395,7 +2387,7 @@ country = {
     type = battleship
     model = 1
     cost = 0.5
-    date = { year = 1915 month = january day = 1 }
+    date = { year = 1901 month = january day = 1 }
   }
   division_development = {
     id = { type = 27111 id = 498 }
@@ -2403,7 +2395,7 @@ country = {
     type = battleship
     model = 1
     cost = 0.5
-    date = { year = 1915 month = january day = 1 }
+    date = { year = 1901 month = january day = 1 }
   }
   division_development = {
     id = { type = 27111 id = 499 }
@@ -2411,6 +2403,6 @@ country = {
     type = battleship
     model = 1
     cost = 0.5
-    date = { year = 1915 month = january day = 1 }
+    date = { year = 1901 month = january day = 1 }
   }
 }

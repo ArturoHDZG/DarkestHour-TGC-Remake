@@ -1821,7 +1821,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = july day = 29 }
+    date           = { year = 1900 month = july day = 29 }
   }
   division_development = {
     id             = { type = 10100 id = 645 }
@@ -1829,7 +1829,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = august day = 10 }
+    date           = { year = 1900 month = august day = 10 }
   }
   division_development = {
     id             = { type = 10100 id = 646 }
@@ -1837,7 +1837,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = october day = 1 }
+    date           = { year = 1900 month = october day = 1 }
   }
   division_development = {
     id             = { type = 10100 id = 647 }
@@ -1845,31 +1845,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1914 month = november day = 8 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 648 }
-    name           = "SMS Derfflinger"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1914 month = september day = 1 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 649 }
-    name           = "SMS Lützow"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1916 month = march day = 1 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 1649 }
-    name           = "SMS Hindenburg"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1917 month = may day = 10 }
+    date           = { year = 1900 month = november day = 8 }
   }
   division_development = {
     id             = { type = 10100 id = 6147 }
@@ -1877,7 +1853,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = july day = 15 }
+    date           = { year = 1902 month = july day = 15 }
   }
   division_development = {
     id             = { type = 10100 id = 6148 }
@@ -1885,7 +1861,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1917 month = march day = 14 }
+    date           = { year = 1903 month = march day = 14 }
   }
   division_development = {
     id             = { type = 10100 id = 6149 }
@@ -1893,23 +1869,23 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1917 month = april day = 14 }
+    date           = { year = 1903 month = april day = 14 }
   }
   division_development = {
     id             = { type = 10100 id = 654 }
     name           = "SMS Pillau"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = december day = 1 }
+    date           = { year = 1900 month = december day = 1 }
   }
   division_development = {
     id             = { type = 10100 id = 655 }
     name           = "SMS Graudenz"
     type           = light_cruiser
-    model          = 2
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = august day = 1 }
+    date           = { year = 1900 month = august day = 1 }
   }
 
   landdivision = { dormant = yes id = { type = 14500 id = 1001 } name = "61. Infanterie-Division"  type = infantry model = 7 strength = 10 } 

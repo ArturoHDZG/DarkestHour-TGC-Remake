@@ -938,7 +938,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = april day = 6 }
+    date           = { year = 1901 month = april day = 6 }
   }
   division_development = {
     id             = { type = 23500 id = 581 }
@@ -946,7 +946,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = may day = 10 }
+    date           = { year = 1901 month = may day = 10 }
   }
   division_development = {
     id             = { type = 23500 id = 582 }
@@ -954,14 +954,14 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1915 month = october day = 13 }
+    date           = { year = 1901 month = october day = 13 }
   }
   division_development = {
     id             = { type = 23500 id = 583 }
     name           = "RN Marsala"
     type           = light_cruiser
-    model          = 1
+    model          = 0
     cost           = 0.2
-    date           = { year = 1914 month = august day = 4 }
+    date           = { year = 1900 month = august day = 4 }
   }
 }

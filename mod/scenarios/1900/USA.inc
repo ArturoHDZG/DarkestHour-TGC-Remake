@@ -806,7 +806,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = march day = 11 }
+    date           = { year = 1902 month = march day = 11 }
   }
   division_development = {
     id             = { type = 10054 id = 550 }
@@ -814,7 +814,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = may day = 2 }
+    date           = { year = 1902 month = may day = 2 }
   }
   division_development = {
     id             = { type = 10054 id = 551 }
@@ -822,7 +822,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = june day = 12 }
+    date           = { year = 1902 month = june day = 12 }
   }
   division_development = {
     id             = { type = 10054 id = 552 }
@@ -830,7 +830,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1916 month = october day = 17 }
+    date           = { year = 1902 month = october day = 17 }
   }
   division_development = {
     id             = { type = 10054 id = 553 }
@@ -838,7 +838,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1918 month = may day = 20 }
+    date           = { year = 1903 month = may day = 20 }
   }
   division_development = {
     id             = { type = 10054 id = 554 }
@@ -846,7 +846,7 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1917 month = december day = 18 }
+    date           = { year = 1903 month = december day = 18 }
   }
   division_development = {
     id             = { type = 10054 id = 555 }
@@ -854,30 +854,30 @@ country = {
     type           = battleship
     model          = 1
     cost           = 0.4
-    date           = { year = 1919 month = march day = 21 }
+    date           = { year = 1903 month = march day = 21 }
   }
   division_development = {
     id             = { type = 10054 id = 603 }
     name           = "USS O'Brien"
     type           = destroyer
-    model          = 2
+    model          = 0
     cost           = 0.3
-    date           = { year = 1914 month = july day = 20 }
+    date           = { year = 1900 month = july day = 20 }
   }
   division_development = {
     id             = { type = 10054 id = 604 }
     name           = "USS Tucker"
     type           = destroyer
-    model          = 2
+    model          = 0
     cost           = 0.3
-    date           = { year = 1915 month = may day = 4 }
+    date           = { year = 1901 month = may day = 4 }
   }
   division_development = {
     id             = { type = 10054 id = 613 }
     name           = "USS K-6"
     type           = submarine
-    model          = 1
+    model          = 0
     cost           = 0.4
-    date           = { year = 1914 month = september day = 9 }
+    date           = { year = 1900 month = september day = 9 }
   }
 }
