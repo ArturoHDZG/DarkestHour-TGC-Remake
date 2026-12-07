@@ -8,6 +8,7 @@
 
 country = {
   tag                = TIB
+  puppet             = UCH
   ai                 = "Minors/TIB_1914.ai"
   ai_settings        = { }
   capital            = 1289 # Lhasa
@@ -21,11 +22,12 @@ country = {
   money          = 2
 
   diplomacy = {
-    relation = { tag = ENG value = 200 }
-    relation = { tag = U02 value = 50 }
+    relation = { tag = UCH value = 50 }
+    relation = { tag = RUS value = 20 }
+    relation = { tag = ENG value = 0 }
+    relation = { tag = U02 value = 0 }
     relation = { tag = NEP value = 50 }
     relation = { tag = BHU value = 50 }
-    relation = { tag = UCH value = -150 }
   }
   SpyInfo                = { country = "TIB" NumberOfSpies = 2 }
 

@@ -8,6 +8,7 @@
 
 country = {
   tag                = U08
+  name               = U08_EMP
   ai                 = "Minors/U08_1914.ai"
   ai_settings        = { }
   capital            = 163 # Berlin

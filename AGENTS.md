@@ -91,7 +91,7 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
    - **Cumulative** over the current `vX.Y.0` baseline: `v1.0.2` includes everything from `v1.0.1` + `v1.0.2`, until `v1.1.0` absorbs them.
    - Any deleted/renamed files since the baseline tag are recorded in `OBSOLETE_FILES_TO_REMOVE.txt` inside the archive.
 4. **In-Game Version Visibility:**
-   - Every release build automatically stamps `TGC Remake vX.Y.Z` onto `gfx/interface/frontend/bg_start.bmp` and updates the scenario titles in `scenarios/1900.eug` and `scenarios/1914.eug` inside the packaged archive so players always see the active version in-game.
+   - Every release build automatically stamps `TGC Remake vX.Y.Z` onto `gfx/interface/frontend/bg_start.bmp` inside the packaged archive so players always see the active version on the main menu (keeping scenario headers clean).
 5. **Bilingual Community Changelog (ModDB / Paradox Plaza):**
    - Every new patch or hotfix release MUST be accompanied by a concise bilingual (**English & Spanish**) changelog summary ready to post on **ModDB** and **Paradox Plaza**, detailing the fixes, noting that the release is cumulative (no prior hotfixes/patches required), and specifying the exact extraction path (`<Darkest Hour>\Mods\`).
 

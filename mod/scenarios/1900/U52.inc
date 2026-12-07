@@ -38,9 +38,9 @@ country = {
   }
   SpyInfo                = { country = "U52" NumberOfSpies = 2 }
 
-  nationalprovinces      = { 1044 1046 1048 1049 1045 1040 1031 1030 1022 1024 1025 1038 1032 }
-  ownedprovinces         = { 1044 1046 }
-  controlledprovinces    = { 1044 1046 }
+  nationalprovinces      = { 1044 1046 1048 1049 1045 1040 1031 1030 1022 1024 1025 1038 1032 1047 }
+  ownedprovinces         = { 1044 1046 1040 1045 1047 }
+  controlledprovinces    = { 1044 1046 1040 1045 1047 }
   claimedprovinces       = { 1047 1041 }
 
   techapps               = { 1010 1020 1160 6500 13060 }
@@ -74,6 +74,28 @@ country = {
       type           = cavalry
       model          = 0
       strength       = 100
+    }
+  }
+
+  landunit = {
+    id       = { type = 22600 id = 1 }
+    name     = "Riyadh Rashidi Garrison"
+    location = 1045
+    division = {
+      id             = { type = 22600 id = 2 }
+      name           = "Al-Rashid Cavalry"
+      type           = cavalry
+      model          = 0
+      strength       = 20
+      experience     = 20
+    }
+    division = {
+      id             = { type = 22600 id = 3 }
+      name           = "Najdi Tribal Guard"
+      type           = cavalry
+      model          = 0
+      strength       = 100
+      experience     = 20
     }
   }
 }

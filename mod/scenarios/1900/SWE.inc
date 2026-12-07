@@ -8,6 +8,8 @@
 
 country = {
   tag                = SWE
+  flag_ext           = _1900
+  name               = SWE_UNION
   ai                 = "Minors/SWE_1914.ai"
   ai_settings        = { }
   capital            = 2159 # Stockholm
@@ -35,9 +37,9 @@ country = {
   }
   SpyInfo                = { country = "SWE" NumberOfSpies = 5 }
 
-  nationalprovinces      = { 526 2152 2153 2154 2155 2156 2157 2158 2159 2160 2161 2162 2163 2164 2165 2166 2167 }
-  ownedprovinces         = { 2152 2153 2154 2155 2156 2157 2158 2159 2160 2161 2162 2163 2164 2165 2166 2167 }
-  controlledprovinces    = { 2152 2153 2154 2155 2156 2157 2158 2159 2160 2161 2162 2163 2164 2165 2166 2167 }
+  nationalprovinces      = { 526 2152 2153 2154 2155 2156 2157 2158 2159 2160 2161 2162 2163 2164 2165 2166 2167 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 }
+  ownedprovinces         = { 2152 2153 2154 2155 2156 2157 2158 2159 2160 2161 2162 2163 2164 2165 2166 2167 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 }
+  controlledprovinces    = { 2152 2153 2154 2155 2156 2157 2158 2159 2160 2161 2162 2163 2164 2165 2166 2167 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 }
 
   techapps               = { 1010 1020 1160 1170 3010 3110 3210 3220 3410 3420 3610 3810 6500 6510 8010 8020 8050 8060 8070 8100 }
 
@@ -295,5 +297,127 @@ country = {
     model          = 0
     cost           = 0.4
     date           = { year = 1903 month = may day = 10 }
+  }
+
+  landunit = {
+    id       = { type = 12600 id = 1 }
+    name     = "1. Divisjon"
+    location = 484
+    division = {
+      id             = { type = 12600 id = 2 }
+      name           = "1. Infanteridivisjon"
+      type           = infantry
+      model          = 1
+      strength       = 10
+    }
+  }
+  landunit = {
+    id       = { type = 12600 id = 3 }
+    name     = "2. Divisjon"
+    location = 489
+    division = {
+      id             = { type = 12600 id = 4 }
+      name           = "2. Infanteridivisjon"
+      type           = infantry
+      model          = 1
+      strength       = 10
+    }
+  }
+  landunit = {
+    id       = { type = 12600 id = 5 }
+    name     = "3. Divisjon"
+    location = 485
+    division = {
+      id             = { type = 12600 id = 6 }
+      name           = "3. Infanteridivisjon"
+      type           = infantry
+      model          = 1
+      strength       = 5
+    }
+  }
+  landunit = {
+    id       = { type = 12600 id = 7 }
+    name     = "4. Divisjon"
+    location = 488
+    division = {
+      id             = { type = 12600 id = 8 }
+      name           = "4. Infanteridivisjon"
+      type           = infantry
+      model          = 1
+      strength       = 5
+    }
+  }
+  landunit = {
+    id       = { type = 12600 id = 9 }
+    name     = "5. Divisjon"
+    location = 493
+    division = {
+      id             = { type = 12600 id = 10 }
+      name           = "5. Infanteridivisjon"
+      type           = infantry
+      model          = 1
+      strength       = 10
+    }
+  }
+  landunit = {
+    id       = { type = 12600 id = 11 }
+    name     = "6. Divisjon"
+    location = 497
+    division = {
+      id             = { type = 12600 id = 12 }
+      name           = "6. Infanteridivisjon"
+      type           = infantry
+      model          = 1
+      strength       = 5
+    }
+  }
+
+  navalunit = {
+    id       = { type = 12600 id = 20 }
+    name     = "1. Kystvaktdistrikt"
+    location = 491
+    base     = 491
+    division = {
+      id             = { type = 12600 id = 21 }
+      name           = "1. Undervannsbåteskadre"
+      type           = submarine
+      model          = 0
+    }
+    division = {
+      id             = { type = 12600 id = 22 }
+      name           = "2. Undervannsbåteskadre"
+      type           = submarine
+      model          = 0
+    }
+  }
+  navalunit = {
+    id       = { type = 12600 id = 25 }
+    name     = "3. Kystvaktdistrikt"
+    location = 495
+    base     = 495
+    division = {
+      id             = { type = 12600 id = 26 }
+      name           = "KNM Norge"
+      type           = heavy_cruiser
+      model          = 0
+    }
+    division = {
+      id             = { type = 12600 id = 30 }
+      name           = "KNM Eidsvold"
+      type           = heavy_cruiser
+      model          = 0
+    }
+    division = {
+      id             = { type = 12600 id = 31 }
+      name           = "KNM Harald Haarfagre"
+      type           = heavy_cruiser
+      model          = 0
+    }
+    division = {
+      id             = { type = 12600 id = 32 }
+      name           = "KNM Tordenskjold"
+      type           = heavy_cruiser
+      model          = 0
+    }
   }
 }

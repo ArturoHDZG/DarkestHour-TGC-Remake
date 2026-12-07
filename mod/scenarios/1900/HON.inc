@@ -8,7 +8,6 @@
 
 country = {
   tag                = HON
-  puppet             = USA
   ai                 = "Minors/HON_1914.ai"
   ai_settings        = { }
   capital            = 2085 # Tegucigalpa

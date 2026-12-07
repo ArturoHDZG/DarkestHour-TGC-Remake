@@ -8,6 +8,8 @@
 
 country = {
   tag                = POR
+  flag_ext           = _MON
+  name               = POR_MON
   ai                 = "Minors/POR_1914.ai"
   ai_settings        = { }
   capital            = 476 # Lisbon

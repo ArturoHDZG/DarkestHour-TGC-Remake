@@ -173,20 +173,6 @@ def build_version_overrides(mod_folder_name, ver_str):
         except Exception as e:
             print(f"[WARN] Could not stamp bg_start.bmp ({e}); keeping original.")
 
-    # 2. Update scenario titles in scenarios/1900.eug and scenarios/1914.eug
-    for sc in ("1900", "1914"):
-        sc_rel = f"scenarios/{sc}.eug"
-        sc_src = os.path.join(base_dir, sc_rel)
-        if os.path.isfile(sc_src):
-            raw = open(sc_src, "rb").read().decode("latin-1")
-            updated = re.sub(
-                r'(?m)^(\s*name\s*=\s*"The Grand Campaign)(?:\s+v[^"\s]+)?(\s+\(\d{4}-\d{4}\)")',
-                rf'\1 {ver_str}\2',
-                raw,
-                count=1,
-            )
-            overrides[f"{mod_folder_name}/{sc_rel}"] = updated.encode("latin-1")
-
     return overrides
 
 

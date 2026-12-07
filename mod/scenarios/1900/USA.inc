@@ -8,6 +8,7 @@
 
 country = {
   tag                = USA
+  flag_ext           = _14
   ai                 = "Majors/USA/USA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1809 # Washington

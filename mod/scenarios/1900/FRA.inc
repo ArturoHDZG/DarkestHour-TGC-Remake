@@ -8,6 +8,7 @@
 
 country = {
   tag                = FRA
+  flag_ext           = _14
   ai                 = "Majors/FRA/FRA_1914.ai"
   ai_settings        = { }
   capital            = 55 # Paris

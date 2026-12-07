@@ -8,7 +8,6 @@
 
 country = {
   tag                = NIC
-  puppet             = USA
   ai                 = "Minors/NIC_1914.ai"
   ai_settings        = { }
   capital            = 2080 # Managua

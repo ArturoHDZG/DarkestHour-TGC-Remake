@@ -8,6 +8,7 @@
 
 country = {
   tag                = U51
+  puppet             = OTT
   ai                 = "Minors/U51_1914.ai"
   ai_settings        = { }
   capital            = 1038 # Doha

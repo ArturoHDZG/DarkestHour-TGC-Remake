@@ -5,6 +5,7 @@
 
 country = {
   tag                = KOR
+  name               = KOR_EMP
   ai                 = "Minors/KOR.ai"
   ai_settings        = { }
   capital            = 1228 # Seoul
