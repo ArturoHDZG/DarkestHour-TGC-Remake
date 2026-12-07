@@ -11,7 +11,16 @@ Registro centralizado de reportes de comunidad, hotfixes rápidos (`v1.0.x`) y a
 
 ---
 
-## Liberado: Hotfix `v1.0.1` (`TCG_Remake_v1.0.1_Hotfix.zip` — Acumulativo sobre `v1.0.0`)
+## Liberado: Hotfix `v1.0.2` (`TCG_Remake_v1.0.2_Hotfix.zip` — Acumulativo sobre `v1.0.0`)
+
+| ID | Fuente | Descripción | Estado | Archivos afectados |
+| :--- | :--- | :--- | :---: | :--- |
+| **HOTFIX-006** | Usuario (`ScreenSave0.bmp`, `ScreenSave1.bmp`) | **Encabezado BMP y desfase de counters NATO (`51` tipos vs `61` tiles):** Normalizado el encabezado a `BITMAPINFOHEADER` estándar (`40` bytes, `offBits=1078`, `clrUsed=0`) en `hoi_counter_strip.bmp` y las 3 paletas `counter_{CAN_1965,CRO_1991,ETH_1987}.bmp`; reconstruida la tira a `1632×34` (`51 × 32` px exactos, conservando `0..40` + los `10` iconos reales `d_01..d_10`) para empatar con los `51` tipos de `division_types.txt` sin recortes ni solapamientos. | Resuelto (`v1.0.2`) | `mod/gfx/map/hoi_counter_strip.bmp`, `mod/gfx/palette/counter_{CAN_1965,CRO_1991,ETH_1987}.bmp` |
+| **HOTFIX-007** | Usuario (`image.png`) | **Desbordamiento y capitalización en menú Opciones:** Acortado `FEOPT_DEMWAR` y estandarizadas a MAYÚSCULAS las etiquetas `FEOPT_ENDDATE`, `FEOPT_ICTAKEOVER`, `FEOPT_TECHTEAMTAKEOVER` y `FEOPT_DEMWAR` en inglés y español (`EVERYONE CAN START WAR` / `GUERRA SIN RESTRICCIONES`) para evitar solapamiento sobre la columna de valores (`SÍ`/`NO`). | Resuelto (`v1.0.2`) | `mod/config/text.csv` |
+
+---
+
+## Liberado: Hotfix `v1.0.1` (`TCG_Remake_v1.0.1_Hotfix.zip` — Absoribido en `v1.0.2`)
 
 | ID | Fuente | Descripción | Estado | Archivos afectados |
 | :--- | :--- | :--- | :---: | :--- |
