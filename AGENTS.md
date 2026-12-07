@@ -107,5 +107,8 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
    - Every release build automatically stamps `TGC Remake vX.Y.Z` onto `gfx/interface/frontend/bg_start.bmp` inside the packaged archive so players always see the active version on the main menu (keeping scenario headers clean).
 5. **Bilingual Community Changelog (ModDB / Paradox Plaza):**
    - Every new patch or hotfix release MUST be accompanied by a concise bilingual (**English & Spanish**) changelog summary ready to post on **ModDB** and **Paradox Plaza**, detailing the fixes, noting that the release is cumulative (no prior hotfixes/patches required), and specifying the exact extraction path (`<Darkest Hour>\Mods\`).
+6. **`README.md` & `CHANGELOG.md` Maintenance (Mandatory on Every Release):**
+   - Keep [README.md](README.md) clean: display **only the latest version** badges, installation instructions, audit counts, and highlights, with a direct link to [CHANGELOG.md](CHANGELOG.md).
+   - Move superseded version summaries into [CHANGELOG.md](CHANGELOG.md) under **Deprecated / Absorbed Releases** on every new major, minor patch, or hotfix release.
 
 
