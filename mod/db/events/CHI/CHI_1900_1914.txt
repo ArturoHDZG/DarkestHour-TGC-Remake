@@ -21,7 +21,7 @@ event = {
 		command = { type = headofstate which = 1325450 }
 		command = { type = dissent value = 3 }
 		command = { type = relation which = ENG value = -50 }
-		command = { type = relation which = GER value = -50 }
+		command = { type = relation which = U08 value = -50 }
 		command = { type = relation which = RUS value = -50 }
 	}
 	action_b = {
@@ -40,7 +40,7 @@ event = {
 }
 
 #########################################################################
-# La Declaracion de Guerra Imperial de Cixi
+# La Declaracion de Guerra Imperial de Cixi (Sandbox)
 #########################################################################
 event = {
 	id = 326002
@@ -49,31 +49,37 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 
+	trigger = {
+		exists = UCH
+		NOT = { flag = force_early_conflicts }
+	}
+
 	date = { day = 21 month = june year = 1900 }
 	offset = 5
-	deathdate = { day = 29 month = december year = 1964 }
+	deathdate = { day = 29 month = december year = 1901 }
 
 	name = "EVT_CHI_326002_NAME"
 	desc = "EVT_CHI_326002_DESC"
 
 	action_a = {
 		name = "EVT_CHI_326002_A"
-		ai_chance = 92
-		command = { type = war which = ENG }
-		command = { type = war which = RUS }
-		command = { type = war which = JAP }
-		command = { type = war which = FRA }
+		ai_chance = 67
+		command = { trigger = { exists = ENG NOT = { war = { country = UCH country = ENG } } } type = war which = ENG }
+		command = { trigger = { exists = RUS NOT = { war = { country = UCH country = RUS } } } type = war which = RUS }
+		command = { trigger = { exists = JAP NOT = { war = { country = UCH country = JAP } } } type = war which = JAP }
+		command = { trigger = { exists = FRA NOT = { war = { country = UCH country = FRA } } } type = war which = FRA }
 		command = { type = dissent value = 4 }
+		command = { type = setflag which = Boxer_War_Active }
 	}
 	action_b = {
 		name = "EVT_CHI_326002_B"
-		ai_chance = 5
+		ai_chance = 20
 		command = { type = dissent value = 8 }
 		command = { type = domestic which = democratic value = 1 }
 	}
 	action_c = {
 		name = "EVT_CHI_326002_C"
-		ai_chance = 3
+		ai_chance = 13
 		command = { type = dissent value = 3 }
 		command = { type = relation which = ENG value = 10 }
 	}
@@ -179,12 +185,12 @@ event = {
 		ai_chance = 92
 		command = { type = money value = -200 }
 		command = { type = dissent value = 2 }
-		command = { type = relation which = GER value = 20 }
+		command = { type = relation which = U08 value = 20 }
 	}
 	action_b = {
 		name = "EVT_CHI_326005_B"
 		ai_chance = 5
-		command = { type = relation which = GER value = -30 }
+		command = { type = relation which = U08 value = -30 }
 		command = { type = dissent value = 1 }
 	}
 	action_c = {
@@ -196,7 +202,7 @@ event = {
 }
 
 #########################################################################
-# El Protocolo Boxer de 1901
+# El Protocolo Boxer de 1901 (Sandbox)
 #########################################################################
 event = {
 	id = 326006
@@ -205,31 +211,57 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 
+	trigger = {
+		exists = UCH
+		NOT = { flag = force_early_conflicts }
+		NOT = { flag = Boxer_Protocol_Signed }
+	}
+
 	date = { day = 7 month = september year = 1901 }
 	offset = 5
-	deathdate = { day = 29 month = december year = 1964 }
+	deathdate = { day = 29 month = december year = 1902 }
 
 	name = "EVT_CHI_326006_NAME"
 	desc = "EVT_CHI_326006_DESC"
 
 	action_a = {
 		name = "EVT_CHI_326006_A"
-		ai_chance = 95
+		ai_chance = 67
+		command = { trigger = { war = { country = UCH country = ENG } } type = peace which = ENG value = 1 }
+		command = { trigger = { war = { country = UCH country = RUS } } type = peace which = RUS value = 1 }
+		command = { trigger = { war = { country = UCH country = JAP } } type = peace which = JAP value = 1 }
+		command = { trigger = { war = { country = UCH country = FRA } } type = peace which = FRA value = 1 }
+		command = { trigger = { war = { country = UCH country = USA } } type = peace which = USA value = 1 }
+		command = { trigger = { war = { country = UCH country = ITA } } type = peace which = ITA value = 1 }
+		command = { trigger = { war = { country = UCH country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = UCH country = U09 } } type = peace which = U09 value = 1 }
 		command = { type = money value = -600 }
 		command = { type = supplies value = -300 }
 		command = { type = dissent value = 4 }
+		command = { type = clrflag which = Boxer_War_Active }
+		command = { type = setflag which = Boxer_Protocol_Signed }
 	}
 	action_b = {
 		name = "EVT_CHI_326006_B"
-		ai_chance = 3
+		ai_chance = 20
 		command = { type = dissent value = 6 }
 		command = { type = relation which = ENG value = -40 }
 	}
 	action_c = {
 		name = "EVT_CHI_326006_C"
-		ai_chance = 2
+		ai_chance = 13
+		command = { trigger = { war = { country = UCH country = ENG } } type = peace which = ENG value = 1 }
+		command = { trigger = { war = { country = UCH country = RUS } } type = peace which = RUS value = 1 }
+		command = { trigger = { war = { country = UCH country = JAP } } type = peace which = JAP value = 1 }
+		command = { trigger = { war = { country = UCH country = FRA } } type = peace which = FRA value = 1 }
+		command = { trigger = { war = { country = UCH country = USA } } type = peace which = USA value = 1 }
+		command = { trigger = { war = { country = UCH country = ITA } } type = peace which = ITA value = 1 }
+		command = { trigger = { war = { country = UCH country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = UCH country = U09 } } type = peace which = U09 value = 1 }
 		command = { type = money value = -300 }
 		command = { type = industrial_modifier which = total value = -2 }
+		command = { type = clrflag which = Boxer_War_Active }
+		command = { type = setflag which = Boxer_Protocol_Signed }
 	}
 }
 
@@ -1370,7 +1402,7 @@ event = {
 	action_c = {
 		name = "EVT_CHI_326036_C"
 		ai_chance = 2
-		command = { type = war which = JAP }
+		command = { trigger = { NOT = { flag = force_historical_ww1 } } type = war which = JAP }
 		command = { type = supplies value = -400 }
 		command = { type = dissent value = 6 }
 	}

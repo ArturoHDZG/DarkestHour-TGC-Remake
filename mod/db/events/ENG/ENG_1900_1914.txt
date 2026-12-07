@@ -242,8 +242,8 @@ event = {
 
     action = {
         name = EVT_108666_ACTA
-        ai_chance = 85
-        command = { type = alliance which = JAP }
+        ai_chance = 67
+        command = { type = non_aggression which = JAP where = ENG }
         command = { type = relation which = JAP value = 40 }
         command = { type = relation which = RUS value = -25 }
         command = { type = dissent value = -3 }
@@ -251,7 +251,7 @@ event = {
 
     action = {
         name = EVT_108666_ACTB
-        ai_chance = 10
+        ai_chance = 20
         command = { type = relation which = JAP value = 20 }
         command = { type = relation which = RUS value = 10 }
         command = { type = money value = 1000 }
@@ -259,8 +259,8 @@ event = {
 
     action = {
         name = EVT_108666_ACTC
-        ai_chance = 5
-        command = { type = relation which = GER value = 25 }
+        ai_chance = 13
+        command = { type = relation which = U08 value = 25 }
         command = { type = relation which = RUS value = -35 }
     }
 }
@@ -1639,6 +1639,12 @@ event = {
     desc = EVT_108699_DESC
 
     trigger = {
+        exists = U08
+        OR = {
+            war = { country = U08 country = BEL }
+            war = { country = U08 country = FRA }
+            flag = Sarajevo_Crisis_Ignited
+        }
     }
 
     date = { day = 4 month = august year = 1914 }
@@ -1648,8 +1654,8 @@ event = {
     action = {
         name = EVT_108699_ACTA
         ai_chance = 90
-        command = { type = war which = GER }
-        command = { type = alliance which = FRA }
+        command = { trigger = { NOT = { war = { country = ENG country = U08 } } } type = war which = U08 }
+        command = { trigger = { exists = FRA NOT = { alliance = { country = ENG country = FRA } } } type = alliance which = FRA }
         command = { type = dissent value = -15 }
         command = { type = domestic which = defense_lobby value = 2 }
         command = { type = supplies value = 8000 }
@@ -1659,7 +1665,7 @@ event = {
     action = {
         name = EVT_108699_ACTB
         ai_chance = 7
-        command = { type = war which = GER }
+        command = { trigger = { NOT = { war = { country = ENG country = U08 } } } type = war which = U08 }
         command = { type = supplies value = 4000 }
         command = { type = dissent value = 5 }
     }
@@ -1667,7 +1673,7 @@ event = {
     action = {
         name = EVT_108699_ACTC
         ai_chance = 3
-        command = { type = relation which = GER value = -50 }
+        command = { type = relation which = U08 value = -50 }
         command = { type = relation which = FRA value = -40 }
         command = { type = dissent value = 15 }
     }

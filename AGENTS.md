@@ -12,6 +12,17 @@ Every major power and regional geopolitical block is designed around 4 distinct 
 3. **Rama 2 — Pax Fascista (`GER` / Axis Victory)**: WWII Axis dominance, *Reichskommissariats* (`U40`–`U48`), Allied exile (`CAN`/`USA`), global underground resistance.
 4. **Rama 3 — Pax Soviética (`SOV` / Eurasian Socialist Dominance)**: Post-WWII Soviet hegemony in continental Europe, People's Republics (`U10`–`U35`), multipolar Sino-Soviet/Euro-Atlantic shifts.
 
+### 1.1 Master Director vs. Sandbox Philosophy (MANDATORY DESIGN LAW)
+Every future bugfix, war chain, diplomatic event, or expansion MUST strictly obey these two governing principles:
+1. **Master Director Active** (e.g., `231700` *The Road to Sarajevo* setting `force_early_conflicts` / `force_pre_ww1_crises` / `force_sarajevo_crisis`, or `231034` setting `force_historical_ww1`, and subsequent era Directors):
+   - **Total Director Authority:** Every war, alliance, border settlement, and geopolitical transition inside the active Director window is strictly scripted with its exact historical start and historical conclusion.
+   - **Single-Option Deterministic Events:** When a human player plays a nation involved in a Director-governed conflict or crisis, multi-option events are suppressed by flag and replaced by **single-option events** (the player only clicks to accept) — regardless of whether the player is winning or losing.
+   - **Anti-Annexation / Anti-Collapse Safeguard (Mandatory Cushion):** Every Director-scripted war MUST include an emergency early-settlement trigger (`lost_national` on either belligerent inside an `OR` alongside the historical peace date, `offset = 2–3`) so that if either the human player or the AI loses/captures a critical share of national provinces before the historical treaty date, the scripted peace fires **immediately regardless of year**, preventing total annexations or map-breaking outcomes.
+   - **Zero Uncontrolled Drift:** No flavor or country event may declare an ahistorical war, form a binding military alliance that pulls third powers into a scripted war, or overwrite a country tag while a Director is active.
+2. **Sandbox Mode (No Director Active):**
+   - **Player Agency & Alt-History Branches:** Without the Director, the player has full freedom through binary/multi-choice events (with real penalties such as dissent, relation hits, IC loss, or war escalation) to steer the timeline off-rails and unlock the alt-history branches (**Pax Germanica**, **Pax Fascista**, **Pax Soviética**).
+   - **2/3 Historical AI Rule (`ai_chance = 67 / 33`):** In Sandbox mode, AI-controlled nations MUST follow a **2/3 historical probability (`ai_chance = 67` historical vs. `33` ahistorical)** on major branching decisions so the world stays historically plausible while still capable of organic divergence.
+
 ---
 
 ## 2. Official Event ID Allocation Map (DO NOT COLLIDE)
@@ -30,7 +41,9 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `430001` – `430080`: Block 10 — Central-Balkan Europe & Occupation Regimes (`db/events/Blocks/Block10_CentralBalkan_*.txt`)
 - `440001` – `440080`: Block 11 — Interior Asia, Caucasus, Korea & Eurasian Factions (`db/events/Blocks/Block11_InteriorAsia_*.txt`)
 - `450001` – `450100`: Final Global Rebalance, 0-Event Tag Rescue & Weak Minor Industrial Uplift (`db/events/Blocks/Global_Minor_Rebalance_Uplift.txt`)
-- **`450101` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450291` – `450342`: Belle Époque 1900–1916 Dual Sandbox/Director Chains (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
+- `450343` – `450358`: Pre-WWI 1900–1914 Regional Wars Master Director & Sandbox Hardening (`db/events/GLOBAL/Pre_WWI_Historical_Director.txt`)
+- **`450359` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 

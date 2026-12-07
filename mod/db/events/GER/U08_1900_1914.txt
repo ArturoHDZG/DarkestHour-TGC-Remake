@@ -1350,7 +1350,14 @@ event = {
 	style = 2
 	picture = "GLOBAL/german_mobilization2"
 
-	trigger = { }
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		OR = {
+			flag = Sarajevo_Crisis_Ignited
+			war = { country = U09 country = SER }
+			war = { country = U08 country = RUS }
+		}
+	}
 
 	date = { day = 1 month = august year = 1914 }
 	offset = 15
@@ -1362,7 +1369,7 @@ event = {
 	action_a = {
 		name = "EVT_108493_ACTA"
 		ai_chance = 90
-		command = { type = war which = RUS }
+		command = { trigger = { exists = RUS NOT = { war = { country = U08 country = RUS } } } type = war which = RUS }
 		command = { type = dissent value = -5 }
 		command = { type = manpowerpool value = 80 }
 		command = { type = supplies value = 4000 }
@@ -1392,7 +1399,14 @@ event = {
 	style = 2
 	picture = "GLOBAL/decision_westwall"
 
-	trigger = { }
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		OR = {
+			flag = Sarajevo_Crisis_Ignited
+			war = { country = U08 country = FRA }
+			war = { country = U08 country = RUS }
+		}
+	}
 
 	date = { day = 2 month = august year = 1914 }
 	offset = 15
@@ -1404,7 +1418,7 @@ event = {
 	action_a = {
 		name = "EVT_108494_ACTA"
 		ai_chance = 85
-		command = { type = war which = BEL }
+		command = { trigger = { exists = BEL NOT = { war = { country = U08 country = BEL } } } type = war which = BEL }
 		command = { type = relation which = ENG value = -60 }
 		command = { type = supplies value = 2000 }
 		command = { type = dissent value = -2 }
@@ -1475,7 +1489,13 @@ event = {
 	style = 2
 	picture = "GLOBAL/ccip_versaillesprotest"
 
-	trigger = { }
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		OR = {
+			war = { country = U08 country = BEL }
+			war = { country = U08 country = ENG }
+		}
+	}
 
 	date = { day = 4 month = august year = 1914 }
 	offset = 15
@@ -1487,7 +1507,7 @@ event = {
 	action_a = {
 		name = "EVT_108496_ACTA"
 		ai_chance = 85
-		command = { type = war which = ENG }
+		command = { trigger = { exists = ENG NOT = { war = { country = U08 country = ENG } } } type = war which = ENG }
 		command = { type = domestic which = defense_lobby value = 1 }
 		command = { type = supplies value = 2000 }
 		command = { type = dissent value = -2 }

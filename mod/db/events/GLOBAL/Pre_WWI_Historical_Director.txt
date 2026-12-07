@@ -42,7 +42,7 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231761] ENG | 1902 | Director: Force Peace of Vereeniging in Boer War
+# [231761] ENG | 1900-1902 | Director: Peace of Vereeniging (Boer War + Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231761
@@ -52,14 +52,20 @@ event = {
 		exists = ENG
 		exists = SAF
 		war = { country = ENG country = SAF }
+		OR = {
+			year = 1903
+			AND = { year = 1902 month = 4 }
+			lost_national = { country = SAF value = 60 }
+			lost_national = { country = ENG value = 20 }
+		}
 	}
 	name = "EVT_231761_NAME"
 	desc = "EVT_231761_DESC"
 	style = 2
 	picture = "nwo/peace_in_our_time"
-	date = { day = 29 month = may year = 1902 }
-	offset = 1
-	deathdate = { day = 29 month = december year = 1903 }
+	date = { day = 1 month = february year = 1900 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1905 }
 	action = {
 		name = ACTION_NAME_OK
 		command = { type = peace which = SAF value = 1 }
@@ -97,7 +103,7 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231763] JAP | 1905 | Director: Force Peace of Portsmouth (Russo-Japanese War)
+# [231763] JAP | 1904-1905 | Director: Peace of Portsmouth (Russo-Japanese War + Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231763
@@ -107,19 +113,24 @@ event = {
 		exists = JAP
 		exists = RUS
 		war = { country = JAP country = RUS }
+		OR = {
+			year = 1906
+			AND = { year = 1905 month = 8 }
+			lost_national = { country = RUS value = 20 }
+			lost_national = { country = JAP value = 25 }
+		}
 	}
 	name = "EVT_231763_NAME"
 	desc = "EVT_231763_DESC"
 	style = 2
 	picture = "GLOBAL/aar_versailles"
-	date = { day = 5 month = september year = 1905 }
-	offset = 1
-	deathdate = { day = 29 month = december year = 1906 }
+	date = { day = 15 month = february year = 1904 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1907 }
 	action = {
 		name = ACTION_NAME_OK
 		command = { type = peace which = RUS value = 1 }
-		command = { type = secedeprovince which = JAP value = 1219 }
-		command = { type = secedeprovince which = JAP value = 1542 }
+		command = { type = trigger which = 450358 }
 		command = { type = setflag which = Portsmouth_Peace_Done }
 	}
 }
@@ -154,7 +165,7 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231765] BUL | 1913 | Director: Force Peace of Bucharest (Balkan Wars Outcome)
+# [231765] BUL | 1913 | Director: Peace of Bucharest (Second Balkan War + Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231765
@@ -168,14 +179,21 @@ event = {
 			war = { country = BUL country = GRE }
 			war = { country = BUL country = OTT }
 		}
+		OR = {
+			year = 1914
+			AND = { year = 1913 month = 7 }
+			lost_national = { country = BUL value = 40 }
+			lost_national = { country = SER value = 45 }
+			lost_national = { country = GRE value = 45 }
+		}
 	}
 	name = "EVT_231765_NAME"
 	desc = "EVT_231765_DESC"
 	style = 2
 	picture = "nwo/peace_in_our_time"
-	date = { day = 10 month = august year = 1913 }
-	offset = 1
-	deathdate = { day = 29 month = december year = 1913 }
+	date = { day = 1 month = july year = 1913 }
+	offset = 3
+	deathdate = { day = 29 month = june year = 1914 }
 	action = {
 		name = ACTION_NAME_OK
 		command = { trigger = { war = { country = BUL country = SER } } type = peace which = SER value = 1 }
@@ -208,5 +226,573 @@ event = {
 		command = { type = dissent value = 5 }
 		command = { type = trigger which = 231034 }
 		command = { type = setflag which = Sarajevo_Crisis_Ignited }
+	}
+}
+
+# ============================================================================
+# LOTE 4: 1900-1914 REGIONAL WARS MASTER DIRECTOR & ANTI-ANNEXATION CUSHIONS
+# IDs: 450343 - 450358
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450343] UCH | 1900 | Director: Outbreak of the Boxer War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450343
+	country = UCH
+	trigger = {
+		flag = force_early_conflicts
+		exists = UCH
+	}
+	name = "EVT_450343_NAME"
+	desc = "EVT_450343_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 21 month = june year = 1900 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1900 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { trigger = { exists = ENG NOT = { war = { country = UCH country = ENG } } } type = war which = ENG }
+		command = { trigger = { exists = RUS NOT = { war = { country = UCH country = RUS } } } type = war which = RUS }
+		command = { trigger = { exists = JAP NOT = { war = { country = UCH country = JAP } } } type = war which = JAP }
+		command = { trigger = { exists = FRA NOT = { war = { country = UCH country = FRA } } } type = war which = FRA }
+		command = { type = dissent value = 4 }
+		command = { type = setflag which = Boxer_War_Active }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450344] UCH | 1900-1901 | Director: Boxer Protocol (Controlled Peace + Cushion)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450344
+	country = UCH
+	trigger = {
+		flag = force_early_conflicts
+		flag = Boxer_War_Active
+		exists = UCH
+		NOT = { flag = Boxer_Protocol_Signed }
+		OR = {
+			year = 1902
+			AND = { year = 1901 month = 8 }
+			lost_national = { country = UCH value = 25 }
+		}
+	}
+	name = "EVT_450344_NAME"
+	desc = "EVT_450344_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 1 month = july year = 1900 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1903 }
+	action = {
+		name = "ACTION_NAME_SIGN"
+		command = { trigger = { war = { country = UCH country = ENG } } type = peace which = ENG value = 1 }
+		command = { trigger = { war = { country = UCH country = RUS } } type = peace which = RUS value = 1 }
+		command = { trigger = { war = { country = UCH country = JAP } } type = peace which = JAP value = 1 }
+		command = { trigger = { war = { country = UCH country = FRA } } type = peace which = FRA value = 1 }
+		command = { trigger = { war = { country = UCH country = USA } } type = peace which = USA value = 1 }
+		command = { trigger = { war = { country = UCH country = ITA } } type = peace which = ITA value = 1 }
+		command = { trigger = { war = { country = UCH country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = UCH country = U09 } } type = peace which = U09 value = 1 }
+		command = { type = money value = -600 }
+		command = { type = supplies value = -300 }
+		command = { type = dissent value = 4 }
+		command = { type = relation which = ENG value = 30 }
+		command = { type = relation which = RUS value = 30 }
+		command = { type = relation which = USA value = 30 }
+		command = { type = clrflag which = Boxer_Rebellion_Active }
+		command = { type = clrflag which = Boxer_War_Active }
+		command = { type = setflag which = Boxer_Protocol_Signed }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450345] USA | 1900-1902 | Director: End of the Philippine-American War (+ Cushion)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450345
+	country = USA
+	trigger = {
+		flag = force_early_conflicts
+		exists = USA
+		exists = PHI
+		war = { country = USA country = PHI }
+		OR = {
+			year = 1903
+			AND = { year = 1902 month = 6 }
+			lost_national = { country = PHI value = 55 }
+			lost_national = { country = USA value = 10 }
+		}
+	}
+	name = "EVT_450345_NAME"
+	desc = "EVT_450345_DESC"
+	style = 2
+	picture = "nwo/peace_in_our_time"
+	date = { day = 1 month = february year = 1900 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1905 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = peace which = PHI value = 1 }
+		command = { type = inherit which = PHI }
+		command = { type = dissent value = -3 }
+		command = { type = setflag which = Philippine_War_Ended }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450346] RUS | 1904 | Director: Outbreak of the Russo-Japanese War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450346
+	country = RUS
+	trigger = {
+		flag = force_early_conflicts
+		exists = RUS
+		exists = JAP
+		NOT = { war = { country = RUS country = JAP } }
+	}
+	name = "EVT_450346_NAME"
+	desc = "EVT_450346_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 8 month = february year = 1904 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1904 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = war which = JAP }
+		command = { type = dissent value = 5 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450347] ITA | 1911 | Director: Outbreak of the Italo-Turkish War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450347
+	country = ITA
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = ITA
+		exists = OTT
+		NOT = { war = { country = ITA country = OTT } }
+	}
+	name = "EVT_450347_NAME"
+	desc = "EVT_450347_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 29 month = september year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1911 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = war which = OTT }
+		command = { type = belligerence value = 2 }
+		command = { type = setflag which = italo_turkish_war_started }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450348] OTT | 1911-1912 | Director: Treaty of Ouchy (Libya & Dodecanese + Cushion)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450348
+	country = OTT
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = OTT
+		exists = ITA
+		war = { country = OTT country = ITA }
+		OR = {
+			year = 1913
+			AND = { year = 1912 month = 9 }
+			lost_national = { country = OTT value = 30 }
+			lost_national = { country = ITA value = 25 }
+		}
+	}
+	name = "EVT_450348_NAME"
+	desc = "EVT_450348_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 1 month = october year = 1911 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1913 }
+	action = {
+		name = "ACTION_NAME_SIGN"
+		command = { type = peace which = ITA value = 1 }
+		command = { trigger = { owned = { province = 378 data = OTT } } type = secedeprovince which = ITA value = 378 }
+		command = { trigger = { owned = { province = 379 data = OTT } } type = secedeprovince which = ITA value = 379 }
+		command = { trigger = { owned = { province = 750 data = OTT } } type = secedeprovince which = ITA value = 750 }
+		command = { trigger = { owned = { province = 751 data = OTT } } type = secedeprovince which = ITA value = 751 }
+		command = { trigger = { owned = { province = 752 data = OTT } } type = secedeprovince which = ITA value = 752 }
+		command = { trigger = { owned = { province = 753 data = OTT } } type = secedeprovince which = ITA value = 753 }
+		command = { trigger = { owned = { province = 755 data = OTT } } type = secedeprovince which = ITA value = 755 }
+		command = { trigger = { owned = { province = 756 data = OTT } } type = secedeprovince which = ITA value = 756 }
+		command = { trigger = { owned = { province = 757 data = OTT } } type = secedeprovince which = ITA value = 757 }
+		command = { trigger = { owned = { province = 758 data = OTT } } type = secedeprovince which = ITA value = 758 }
+		command = { trigger = { owned = { province = 759 data = OTT } } type = secedeprovince which = ITA value = 759 }
+		command = { trigger = { owned = { province = 761 data = OTT } } type = secedeprovince which = ITA value = 761 }
+		command = { trigger = { owned = { province = 762 data = OTT } } type = secedeprovince which = ITA value = 762 }
+		command = { trigger = { owned = { province = 763 data = OTT } } type = secedeprovince which = ITA value = 763 }
+		command = { trigger = { owned = { province = 764 data = OTT } } type = secedeprovince which = ITA value = 764 }
+		command = { trigger = { owned = { province = 765 data = OTT } } type = secedeprovince which = ITA value = 765 }
+		command = { trigger = { owned = { province = 767 data = OTT } } type = secedeprovince which = ITA value = 767 }
+		command = { trigger = { owned = { province = 768 data = OTT } } type = secedeprovince which = ITA value = 768 }
+		command = { trigger = { owned = { province = 771 data = OTT } } type = secedeprovince which = ITA value = 771 }
+		command = { trigger = { owned = { province = 776 data = OTT } } type = secedeprovince which = ITA value = 776 }
+		command = { type = dissent value = 3 }
+		command = { type = setflag which = treaty_of_ouchy_1912 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450349] OTT | 1912 | Sandbox: Treaty of Ouchy (67/33 Binary)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450349
+	country = OTT
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = OTT
+		exists = ITA
+		war = { country = OTT country = ITA }
+	}
+	name = "EVT_450349_NAME"
+	desc = "EVT_450349_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 18 month = october year = 1912 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+	action = {
+		name = "EVT_450349_A"
+		ai_chance = 67
+		command = { type = peace which = ITA value = 1 }
+		command = { trigger = { owned = { province = 378 data = OTT } } type = secedeprovince which = ITA value = 378 }
+		command = { trigger = { owned = { province = 379 data = OTT } } type = secedeprovince which = ITA value = 379 }
+		command = { trigger = { owned = { province = 750 data = OTT } } type = secedeprovince which = ITA value = 750 }
+		command = { trigger = { owned = { province = 751 data = OTT } } type = secedeprovince which = ITA value = 751 }
+		command = { trigger = { owned = { province = 752 data = OTT } } type = secedeprovince which = ITA value = 752 }
+		command = { trigger = { owned = { province = 753 data = OTT } } type = secedeprovince which = ITA value = 753 }
+		command = { trigger = { owned = { province = 755 data = OTT } } type = secedeprovince which = ITA value = 755 }
+		command = { trigger = { owned = { province = 756 data = OTT } } type = secedeprovince which = ITA value = 756 }
+		command = { trigger = { owned = { province = 757 data = OTT } } type = secedeprovince which = ITA value = 757 }
+		command = { trigger = { owned = { province = 758 data = OTT } } type = secedeprovince which = ITA value = 758 }
+		command = { trigger = { owned = { province = 759 data = OTT } } type = secedeprovince which = ITA value = 759 }
+		command = { trigger = { owned = { province = 761 data = OTT } } type = secedeprovince which = ITA value = 761 }
+		command = { trigger = { owned = { province = 762 data = OTT } } type = secedeprovince which = ITA value = 762 }
+		command = { trigger = { owned = { province = 763 data = OTT } } type = secedeprovince which = ITA value = 763 }
+		command = { trigger = { owned = { province = 764 data = OTT } } type = secedeprovince which = ITA value = 764 }
+		command = { trigger = { owned = { province = 765 data = OTT } } type = secedeprovince which = ITA value = 765 }
+		command = { trigger = { owned = { province = 767 data = OTT } } type = secedeprovince which = ITA value = 767 }
+		command = { trigger = { owned = { province = 768 data = OTT } } type = secedeprovince which = ITA value = 768 }
+		command = { trigger = { owned = { province = 771 data = OTT } } type = secedeprovince which = ITA value = 771 }
+		command = { trigger = { owned = { province = 776 data = OTT } } type = secedeprovince which = ITA value = 776 }
+		command = { type = setflag which = treaty_of_ouchy_1912 }
+	}
+	action = {
+		name = "EVT_450349_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = supplies value = -800 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450350] SER | 1912 | Director: Outbreak of the First Balkan War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450350
+	country = SER
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = SER
+		exists = OTT
+		NOT = { war = { country = SER country = OTT } }
+	}
+	name = "EVT_450350_NAME"
+	desc = "EVT_450350_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 8 month = october year = 1912 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1912 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = war which = OTT }
+		command = { trigger = { exists = BUL NOT = { war = { country = BUL country = OTT } } } type = trigger which = 450351 }
+		command = { trigger = { exists = GRE NOT = { war = { country = GRE country = OTT } } } type = trigger which = 450352 }
+		command = { type = setflag which = balkan_war_1_started }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450351] BUL | 1912 | Bulgaria Joins the First Balkan War (Triggered)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450351
+	country = BUL
+	name = "EVT_450351_NAME"
+	desc = "EVT_450351_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { trigger = { exists = OTT NOT = { war = { country = BUL country = OTT } } } type = war which = OTT }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450352] GRE | 1912 | Greece Joins the First Balkan War (Triggered)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450352
+	country = GRE
+	name = "EVT_450352_NAME"
+	desc = "EVT_450352_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { trigger = { exists = OTT NOT = { war = { country = GRE country = OTT } } } type = war which = OTT }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450353] OTT | 1912-1913 | Director: Treaty of London (First Balkan War + Cushion)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450353
+	country = OTT
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = OTT
+		OR = {
+			war = { country = OTT country = SER }
+			war = { country = OTT country = BUL }
+			war = { country = OTT country = GRE }
+		}
+		OR = {
+			year = 1914
+			AND = { year = 1913 month = 4 }
+			lost_national = { country = OTT value = 30 }
+			lost_national = { country = SER value = 45 }
+			lost_national = { country = BUL value = 45 }
+			lost_national = { country = GRE value = 45 }
+		}
+	}
+	name = "EVT_450353_NAME"
+	desc = "EVT_450353_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 15 month = october year = 1912 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1913 }
+	action = {
+		name = "ACTION_NAME_SIGN"
+		command = { trigger = { war = { country = OTT country = SER } } type = peace which = SER value = 1 }
+		command = { trigger = { war = { country = OTT country = BUL } } type = peace which = BUL value = 1 }
+		command = { trigger = { war = { country = OTT country = GRE } } type = peace which = GRE value = 1 }
+		command = { trigger = { war = { country = OTT country = MTN } } type = peace which = MTN value = 1 }
+		command = { trigger = { exists = SER owned = { province = 328 data = OTT } } type = secedeprovince which = SER value = 328 }
+		command = { trigger = { exists = SER owned = { province = 329 data = OTT } } type = secedeprovince which = SER value = 329 }
+		command = { trigger = { exists = SER owned = { province = 333 data = OTT } } type = secedeprovince which = SER value = 333 }
+		command = { trigger = { exists = SER owned = { province = 334 data = OTT } } type = secedeprovince which = SER value = 334 }
+		command = { trigger = { exists = GRE owned = { province = 360 data = OTT } } type = secedeprovince which = GRE value = 360 }
+		command = { trigger = { exists = GRE owned = { province = 364 data = OTT } } type = secedeprovince which = GRE value = 364 }
+		command = { trigger = { exists = GRE owned = { province = 365 data = OTT } } type = secedeprovince which = GRE value = 365 }
+		command = { trigger = { exists = GRE owned = { province = 366 data = OTT } } type = secedeprovince which = GRE value = 366 }
+		command = { trigger = { exists = GRE owned = { province = 367 data = OTT } } type = secedeprovince which = GRE value = 367 }
+		command = { trigger = { exists = GRE owned = { province = 369 data = OTT } } type = secedeprovince which = GRE value = 369 }
+		command = { trigger = { exists = GRE owned = { province = 380 data = OTT } } type = secedeprovince which = GRE value = 380 }
+		command = { trigger = { exists = GRE owned = { province = 382 data = OTT } } type = secedeprovince which = GRE value = 382 }
+		command = { trigger = { exists = GRE owned = { province = 383 data = OTT } } type = secedeprovince which = GRE value = 383 }
+		command = { trigger = { exists = BUL owned = { province = 320 data = OTT } } type = secedeprovince which = BUL value = 320 }
+		command = { trigger = { exists = BUL owned = { province = 363 data = OTT } } type = secedeprovince which = BUL value = 363 }
+		command = { trigger = { exists = BUL owned = { province = 370 data = OTT } } type = secedeprovince which = BUL value = 370 }
+		command = { trigger = { NOT = { exists = ALB } owned = { province = 359 data = OTT } } type = independence which = ALB value = 1 when = 0 }
+		command = { type = dissent value = 5 }
+		command = { type = setflag which = treaty_of_london_1913 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450354] OTT | 1913 | Sandbox: Treaty of London (67/33 Binary)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450354
+	country = OTT
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = OTT
+		OR = {
+			war = { country = OTT country = SER }
+			war = { country = OTT country = BUL }
+			war = { country = OTT country = GRE }
+		}
+	}
+	name = "EVT_450354_NAME"
+	desc = "EVT_450354_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 30 month = may year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+	action = {
+		name = "EVT_450354_A"
+		ai_chance = 67
+		command = { trigger = { war = { country = OTT country = SER } } type = peace which = SER value = 1 }
+		command = { trigger = { war = { country = OTT country = BUL } } type = peace which = BUL value = 1 }
+		command = { trigger = { war = { country = OTT country = GRE } } type = peace which = GRE value = 1 }
+		command = { trigger = { war = { country = OTT country = MTN } } type = peace which = MTN value = 1 }
+		command = { trigger = { exists = SER owned = { province = 328 data = OTT } } type = secedeprovince which = SER value = 328 }
+		command = { trigger = { exists = SER owned = { province = 329 data = OTT } } type = secedeprovince which = SER value = 329 }
+		command = { trigger = { exists = SER owned = { province = 333 data = OTT } } type = secedeprovince which = SER value = 333 }
+		command = { trigger = { exists = SER owned = { province = 334 data = OTT } } type = secedeprovince which = SER value = 334 }
+		command = { trigger = { exists = GRE owned = { province = 360 data = OTT } } type = secedeprovince which = GRE value = 360 }
+		command = { trigger = { exists = GRE owned = { province = 364 data = OTT } } type = secedeprovince which = GRE value = 364 }
+		command = { trigger = { exists = GRE owned = { province = 365 data = OTT } } type = secedeprovince which = GRE value = 365 }
+		command = { trigger = { exists = GRE owned = { province = 366 data = OTT } } type = secedeprovince which = GRE value = 366 }
+		command = { trigger = { exists = GRE owned = { province = 367 data = OTT } } type = secedeprovince which = GRE value = 367 }
+		command = { trigger = { exists = GRE owned = { province = 369 data = OTT } } type = secedeprovince which = GRE value = 369 }
+		command = { trigger = { exists = GRE owned = { province = 380 data = OTT } } type = secedeprovince which = GRE value = 380 }
+		command = { trigger = { exists = GRE owned = { province = 382 data = OTT } } type = secedeprovince which = GRE value = 382 }
+		command = { trigger = { exists = GRE owned = { province = 383 data = OTT } } type = secedeprovince which = GRE value = 383 }
+		command = { trigger = { exists = BUL owned = { province = 320 data = OTT } } type = secedeprovince which = BUL value = 320 }
+		command = { trigger = { exists = BUL owned = { province = 363 data = OTT } } type = secedeprovince which = BUL value = 363 }
+		command = { trigger = { exists = BUL owned = { province = 370 data = OTT } } type = secedeprovince which = BUL value = 370 }
+		command = { trigger = { NOT = { exists = ALB } owned = { province = 359 data = OTT } } type = independence which = ALB value = 1 when = 0 }
+		command = { type = setflag which = treaty_of_london_1913 }
+	}
+	action = {
+		name = "EVT_450354_B"
+		ai_chance = 33
+		command = { type = dissent value = 10 }
+		command = { type = supplies value = -1000 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450355] BUL | 1913 | Director: Outbreak of the Second Balkan War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450355
+	country = BUL
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = BUL
+		exists = SER
+		NOT = { war = { country = BUL country = SER } }
+	}
+	name = "EVT_450355_NAME"
+	desc = "EVT_450355_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 29 month = june year = 1913 }
+	offset = 2
+	deathdate = { day = 29 month = july year = 1913 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = war which = SER }
+		command = { trigger = { exists = GRE NOT = { war = { country = BUL country = GRE } } } type = war which = GRE }
+		command = { type = setflag which = balkan_war_2_started }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450356] BUL | 1913 | Sandbox: Treaty of Bucharest (67/33 Binary)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450356
+	country = BUL
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = BUL
+		OR = {
+			war = { country = BUL country = SER }
+			war = { country = BUL country = GRE }
+			war = { country = BUL country = OTT }
+		}
+	}
+	name = "EVT_450356_NAME"
+	desc = "EVT_450356_DESC"
+	style = 2
+	picture = "nwo/peace_in_our_time"
+	date = { day = 10 month = august year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = june year = 1914 }
+	action = {
+		name = "EVT_450356_A"
+		ai_chance = 67
+		command = { trigger = { war = { country = BUL country = SER } } type = peace which = SER value = 1 }
+		command = { trigger = { war = { country = BUL country = GRE } } type = peace which = GRE value = 1 }
+		command = { trigger = { war = { country = BUL country = ROM } } type = peace which = ROM value = 1 }
+		command = { trigger = { war = { country = BUL country = OTT } } type = peace which = OTT value = 1 }
+		command = { type = setflag which = Balkan_Wars_Settled }
+	}
+	action = {
+		name = "EVT_450356_B"
+		ai_chance = 33
+		command = { type = dissent value = 10 }
+		command = { type = supplies value = -800 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450357] USA | 1902 | Sandbox: Philippine-American War Resolution (67/33 Binary)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450357
+	country = USA
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		exists = USA
+		exists = PHI
+		war = { country = USA country = PHI }
+	}
+	name = "EVT_450357_NAME"
+	desc = "EVT_450357_DESC"
+	style = 2
+	picture = "nwo/peace_in_our_time"
+	date = { day = 4 month = july year = 1902 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1904 }
+	action = {
+		name = "EVT_450357_A"
+		ai_chance = 67
+		command = { type = peace which = PHI value = 1 }
+		command = { type = inherit which = PHI }
+		command = { type = dissent value = -3 }
+		command = { type = setflag which = Philippine_War_Ended }
+	}
+	action = {
+		name = "EVT_450357_B"
+		ai_chance = 33
+		command = { type = peace which = PHI value = 1 }
+		command = { type = make_puppet which = PHI }
+		command = { type = dissent value = 4 }
+		command = { type = relation which = PHI value = 50 }
+		command = { type = setflag which = Philippine_War_Ended }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450358] RUS | 1904-1905 | Treaty of Portsmouth Territorial Cession (Triggered by 231763)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450358
+	country = RUS
+	name = "EVT_450358_NAME"
+	desc = "EVT_450358_DESC"
+	style = 2
+	picture = "GLOBAL/aar_versailles"
+	action = {
+		name = "ACTION_NAME_SIGN"
+		command = { trigger = { owned = { province = 1219 data = RUS } } type = secedeprovince which = JAP value = 1219 }
+		command = { trigger = { owned = { province = 1542 data = RUS } } type = secedeprovince which = JAP value = 1542 }
+		command = { type = dissent value = 5 }
 	}
 }

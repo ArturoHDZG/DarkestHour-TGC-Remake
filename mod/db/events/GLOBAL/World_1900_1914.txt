@@ -29,7 +29,6 @@ event = {
 		command = { type = add_division which = "Yihetuan Militia" value = militia when = 0 where = 1247 }
 		command = { type = relation which = ENG value = -40 }
 		command = { type = relation which = RUS value = -40 }
-		command = { type = relation which = GER value = -40 }
 		command = { type = relation which = U08 value = -40 }
 		command = { type = setflag which = Boxer_Rebellion_Active }
 	}
@@ -61,29 +60,49 @@ event = {
 	}
 }
 
-# [231703] UCH | 1901 | The Boxer Protocol
+# [231703] UCH | 1901 | The Boxer Protocol (Sandbox fallback peace)
 event = {
 	id = 231703
 	country = UCH
 	trigger = {
 		flag = Boxer_Rebellion_Active
 		exists = UCH
+		NOT = { flag = force_early_conflicts }
+		NOT = { flag = Boxer_Protocol_Signed }
 	}
 	name = "EVT_231703_NAME"
 	desc = "EVT_231703_DESC"
 	style = 2
 	picture = "GLOBAL/additionaltreaty"
-	date = { day = 7 month = september year = 1901 }
+	date = { day = 14 month = september year = 1901 }
 	offset = 5
-	deathdate = { day = 29 month = december year = 1901 }
+	deathdate = { day = 29 month = december year = 1902 }
 	action = {
 		name = "ACTION_NAME_SIGN"
+		ai_chance = 67
+		command = { trigger = { war = { country = UCH country = ENG } } type = peace which = ENG value = 1 }
+		command = { trigger = { war = { country = UCH country = RUS } } type = peace which = RUS value = 1 }
+		command = { trigger = { war = { country = UCH country = JAP } } type = peace which = JAP value = 1 }
+		command = { trigger = { war = { country = UCH country = FRA } } type = peace which = FRA value = 1 }
+		command = { trigger = { war = { country = UCH country = USA } } type = peace which = USA value = 1 }
+		command = { trigger = { war = { country = UCH country = ITA } } type = peace which = ITA value = 1 }
+		command = { trigger = { war = { country = UCH country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = UCH country = U09 } } type = peace which = U09 value = 1 }
 		command = { type = money value = -1000 }
 		command = { type = dissent value = 5 }
 		command = { type = relation which = ENG value = 30 }
 		command = { type = relation which = RUS value = 30 }
 		command = { type = relation which = USA value = 30 }
 		command = { type = clrflag which = Boxer_Rebellion_Active }
+		command = { type = clrflag which = Boxer_War_Active }
+		command = { type = setflag which = Boxer_Protocol_Signed }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = relation which = ENG value = -30 }
+		command = { type = relation which = RUS value = -30 }
 	}
 }
 
@@ -111,11 +130,12 @@ event = {
 	}
 }
 
-# [231705] ENG | 1902 | The Treaty of Vereeniging
+# [231705] ENG | 1902 | The Treaty of Vereeniging (Sandbox)
 event = {
 	id = 231705
 	country = ENG
 	trigger = {
+		NOT = { flag = force_early_conflicts }
 		exists = ENG
 		exists = SAF
 		war = { country = ENG country = SAF }
@@ -129,9 +149,16 @@ event = {
 	deathdate = { day = 29 month = december year = 1903 }
 	action = {
 		name = "ACTION_NAME_SIGN"
+		ai_chance = 67
 		command = { type = peace which = SAF value = 1 }
 		command = { type = inherit which = SAF }
 		command = { type = dissent value = -5 }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 5 }
+		command = { type = supplies value = -500 }
 	}
 }
 
@@ -230,11 +257,12 @@ event = {
 	}
 }
 
-# [231710] RUS | 1904 | Outbreak of the Russo-Japanese War
+# [231710] RUS | 1904 | Outbreak of the Russo-Japanese War (Sandbox)
 event = {
 	id = 231710
 	country = RUS
 	trigger = {
+		NOT = { flag = force_early_conflicts }
 		exists = RUS
 		exists = JAP
 		NOT = { war = { country = RUS country = JAP } }
@@ -248,8 +276,16 @@ event = {
 	deathdate = { day = 29 month = december year = 1904 }
 	action = {
 		name = "ACTION_NAME_WAR"
+		ai_chance = 67
 		command = { type = war which = JAP }
 		command = { type = dissent value = 5 }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = relation which = JAP value = 30 }
+		command = { type = money value = -300 }
 	}
 }
 
@@ -295,11 +331,12 @@ event = {
 	}
 }
 
-# [231713] RUS | 1905 | Treaty of Portsmouth
+# [231713] RUS | 1905 | Treaty of Portsmouth (Sandbox)
 event = {
 	id = 231713
 	country = RUS
 	trigger = {
+		NOT = { flag = force_early_conflicts }
 		exists = RUS
 		exists = JAP
 		war = { country = RUS country = JAP }
@@ -313,10 +350,18 @@ event = {
 	deathdate = { day = 29 month = december year = 1906 }
 	action = {
 		name = "ACTION_NAME_SIGN"
+		ai_chance = 67
 		command = { type = peace which = JAP value = 1 }
-		command = { type = secedeprovince which = JAP value = 1219 }
-		command = { type = secedeprovince which = JAP value = 1542 }
+		command = { trigger = { owned = { province = 1219 data = RUS } } type = secedeprovince which = JAP value = 1219 }
+		command = { trigger = { owned = { province = 1542 data = RUS } } type = secedeprovince which = JAP value = 1542 }
 		command = { type = dissent value = 5 }
+		command = { type = setflag which = Portsmouth_Peace_Done }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 10 }
+		command = { type = supplies value = -1000 }
 	}
 }
 
@@ -520,17 +565,18 @@ event = {
 	deathdate = { day = 12 month = february year = 1912 }
 	action = {
 		name = ACTION_NAME_OK
-		command = { type = country which = CHI }
 		command = { type = dissent value = 10 }
 		command = { type = domestic which = democratic value = 4 }
+		command = { type = setflag which = xinhai_revolution_1911 }
 	}
 }
 
-# [231723] ITA | 1911 | The Italo-Turkish War
+# [231723] ITA | 1911 | The Italo-Turkish War (Sandbox)
 event = {
 	id = 231723
 	country = ITA
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
 		exists = ITA
 		exists = OTT
 		NOT = { war = { country = ITA country = OTT } }
@@ -544,16 +590,25 @@ event = {
 	deathdate = { day = 29 month = december year = 1911 }
 	action = {
 		name = "ACTION_NAME_WAR"
+		ai_chance = 67
 		command = { type = war which = OTT }
 		command = { type = belligerence value = 2 }
+		command = { type = setflag which = italo_turkish_war_started }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 6 }
+		command = { type = relation which = OTT value = 25 }
 	}
 }
 
-# [231724] SER | 1912 | Outbreak of the First Balkan War
+# [231724] SER | 1912 | Outbreak of the First Balkan War (Sandbox)
 event = {
 	id = 231724
 	country = SER
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
 		exists = SER
 		exists = OTT
 		NOT = { war = { country = SER country = OTT } }
@@ -567,17 +622,27 @@ event = {
 	deathdate = { day = 29 month = december year = 1912 }
 	action = {
 		name = "ACTION_NAME_WAR"
+		ai_chance = 67
 		command = { type = war which = OTT }
-		command = { trigger = { exists = GRE NOT = { war = { country = GRE country = OTT } } } type = war which = OTT }
-		command = { trigger = { exists = BUL NOT = { war = { country = BUL country = OTT } } } type = war which = OTT }
+		command = { trigger = { exists = BUL NOT = { war = { country = BUL country = OTT } } } type = trigger which = 450351 }
+		command = { trigger = { exists = GRE NOT = { war = { country = GRE country = OTT } } } type = trigger which = 450352 }
+		command = { type = setflag which = balkan_war_1_started }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = relation which = BUL value = -30 }
+		command = { type = relation which = GRE value = -30 }
 	}
 }
 
-# [231725] BUL | 1913 | Outbreak of the Second Balkan War
+# [231725] BUL | 1913 | Outbreak of the Second Balkan War (Sandbox)
 event = {
 	id = 231725
 	country = BUL
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
 		exists = BUL
 		exists = SER
 		NOT = { war = { country = BUL country = SER } }
@@ -591,8 +656,17 @@ event = {
 	deathdate = { day = 29 month = july year = 1913 }
 	action = {
 		name = "ACTION_NAME_WAR"
+		ai_chance = 67
 		command = { type = war which = SER }
-		command = { trigger = { exists = GRE } type = war which = GRE }
+		command = { trigger = { exists = GRE NOT = { war = { country = BUL country = GRE } } } type = war which = GRE }
+		command = { type = setflag which = balkan_war_2_started }
+	}
+	action = {
+		name = "ACTION_NAME_REFUSE"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = relation which = SER value = 25 }
+		command = { type = relation which = GRE value = 25 }
 	}
 }
 
