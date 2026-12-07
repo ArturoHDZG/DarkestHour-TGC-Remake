@@ -1,0 +1,1683 @@
+# ============================================================================
+# File: events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt
+# Historical & Sandbox 1900-1916 Geopolitical Chains (v1.1.0)
+# IDs: 450291 - 450342 (52 events)
+# Dual Pattern:
+#   - Sandbox (no Director flag): Binary choices (ai_chance = 67/33) with heavy
+#     penalties & war escalation if ahistorical path is chosen.
+#   - Director (force_early_conflicts / force_pre_ww1_crises / force_sarajevo_crisis):
+#     Deterministic single-option historical events for both AI and player.
+# ============================================================================
+
+# ============================================================================
+# CHAIN 1: UNION OF SWEDEN AND NORWAY (1905) [450291 - 450299]
+# ============================================================================
+
+# [450291] SWE | 11 Mar 1905 | The Consular Crisis
+event = {
+	id = 450291
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 11 month = march year = 1905 }
+	offset = 3
+	deathdate = { day = 29 month = may year = 1905 }
+
+	name = "EVT_450291_NAME"
+	desc = "EVT_450291_DESC"
+
+	action = {
+		name = "EVT_450291_A"
+		command = { type = dissent value = 2 }
+		command = { type = setflag which = norway_consular_crisis }
+	}
+}
+
+# [450292] SWE | 7 Jun 1905 | Storting Dissolves the Union (Sandbox)
+event = {
+	id = 450292
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 7 month = june year = 1905 }
+	offset = 1
+	deathdate = { day = 29 month = july year = 1905 }
+
+	name = "EVT_450292_NAME"
+	desc = "EVT_450292_DESC"
+
+	action_a = {
+		name = "EVT_450292_A"
+		ai_chance = 67
+		command = { type = dissent value = 3 }
+		command = { type = setflag which = swe_accepts_talks }
+	}
+	action_b = {
+		name = "EVT_450292_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = ENG value = -40 }
+		command = { type = relation which = U08 value = -30 }
+		command = { type = relation which = RUS value = -30 }
+		command = { type = setflag which = swe_refused_storting }
+	}
+}
+
+# [450293] SWE | 7 Jun 1905 | Storting Dissolves the Union (Director)
+event = {
+	id = 450293
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = force_early_conflicts
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 7 month = june year = 1905 }
+	offset = 1
+	deathdate = { day = 29 month = july year = 1905 }
+
+	name = "EVT_450292_NAME"
+	desc = "EVT_450292_DESC"
+
+	action = {
+		name = "EVT_450292_A"
+		command = { type = dissent value = 3 }
+		command = { type = setflag which = swe_accepts_talks }
+	}
+}
+
+# [450294] SWE | 20 Jun 1905 | Norwegian Armed Uprising (Sandbox Escalation)
+event = {
+	id = 450294
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = swe_refused_storting
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 20 month = june year = 1905 }
+	offset = 2
+	deathdate = { day = 29 month = august year = 1905 }
+
+	name = "EVT_450294_NAME"
+	desc = "EVT_450294_DESC"
+
+	action_a = {
+		name = "EVT_450294_A"
+		ai_chance = 50
+		command = { type = dissent value = 5 }
+		command = { type = supplies value = -500 }
+		command = { type = setflag which = swe_accepts_talks }
+	}
+	action_b = {
+		name = "EVT_450294_B"
+		ai_chance = 50
+		command = { type = independence which = NOR value = 1 when = 0 }
+		command = { type = war which = NOR }
+		command = { type = dissent value = 10 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = ENG value = -80 }
+		command = { type = relation which = FRA value = -50 }
+		command = { type = relation which = RUS value = -50 }
+		command = { type = name where = SWE which = "" }
+		command = { type = flag_ext where = SWE which = "" }
+	}
+}
+
+# [450295] SWE | 13 Aug 1905 | Norwegian Dissolution Plebiscite (99.95%)
+event = {
+	id = 450295
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/election_time"
+
+	trigger = {
+		flag = swe_accepts_talks
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 13 month = august year = 1905 }
+	offset = 1
+	deathdate = { day = 10 month = september year = 1905 }
+
+	name = "EVT_450295_NAME"
+	desc = "EVT_450295_DESC"
+
+	action = {
+		name = "EVT_450295_A"
+		command = { type = dissent value = 1 }
+		command = { type = setflag which = norway_referendum_done }
+	}
+}
+
+# [450296] SWE | 13 Sep 1905 | Karlstad Fortress Crisis (Sandbox)
+event = {
+	id = 450296
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		flag = norway_referendum_done
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 13 month = september year = 1905 }
+	offset = 1
+	deathdate = { day = 20 month = october year = 1905 }
+
+	name = "EVT_450296_NAME"
+	desc = "EVT_450296_DESC"
+
+	action_a = {
+		name = "EVT_450296_A"
+		ai_chance = 67
+		command = { type = setflag which = karlstad_agreed }
+	}
+	action_b = {
+		name = "EVT_450296_B"
+		ai_chance = 33
+		command = { type = independence which = NOR value = 1 when = 0 }
+		command = { type = war which = NOR }
+		command = { type = dissent value = 8 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = ENG value = -60 }
+		command = { type = relation which = U08 value = -40 }
+		command = { type = name where = SWE which = "" }
+		command = { type = flag_ext where = SWE which = "" }
+	}
+}
+
+# [450297] SWE | 13 Sep 1905 | Karlstad Fortress Crisis (Director)
+event = {
+	id = 450297
+	random = no
+	country = SWE
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = force_early_conflicts
+		flag = norway_referendum_done
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 13 month = september year = 1905 }
+	offset = 1
+	deathdate = { day = 20 month = october year = 1905 }
+
+	name = "EVT_450296_NAME"
+	desc = "EVT_450296_DESC"
+
+	action = {
+		name = "EVT_450296_A"
+		command = { type = setflag which = karlstad_agreed }
+	}
+}
+
+# [450298] SWE | 26 Oct 1905 | Abdication of Oscar II & Formal Dissolution
+event = {
+	id = 450298
+	random = no
+	country = SWE
+	style = 2
+	picture = "nwo/peace_in_our_time"
+
+	trigger = {
+		flag = karlstad_agreed
+		owned = { province = 483 data = SWE }
+		NOT = { exists = NOR }
+	}
+	date = { day = 26 month = october year = 1905 }
+	offset = 1
+	deathdate = { day = 29 month = december year = 1906 }
+
+	name = "EVT_450298_NAME"
+	desc = "EVT_450298_DESC"
+
+	action = {
+		name = "EVT_450298_A"
+		command = { type = independence which = NOR value = 1 when = 0 }
+		command = { type = name where = SWE which = "" }
+		command = { type = flag_ext where = SWE which = "" }
+		command = { type = dissent value = -5 }
+		command = { type = relation which = NOR value = 50 }
+		command = { type = relation which = ENG value = 30 }
+		command = { type = relation which = DEN value = 30 }
+		command = { type = setflag which = norway_peaceful_1905 }
+	}
+}
+
+# [450299] NOR | 18 Nov 1905 | Election of King Haakon VII
+event = {
+	id = 450299
+	random = no
+	country = NOR
+	style = 2
+	picture = "GLOBAL/election_time"
+
+	trigger = {
+		flag = norway_peaceful_1905
+		exists = NOR
+	}
+	date = { day = 18 month = november year = 1905 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1906 }
+
+	name = "EVT_450299_NAME"
+	desc = "EVT_450299_DESC"
+
+	action = {
+		name = "EVT_450299_A"
+		command = { type = dissent value = -5 }
+		command = { type = domestic which = democratic value = 1 }
+		command = { type = relation which = DEN value = 50 }
+		command = { type = relation which = ENG value = 50 }
+		command = { type = relation which = SWE value = 30 }
+	}
+}
+
+# ============================================================================
+# CHAIN 2: TIBET - GREAT GAME & DE FACTO INDEPENDENCE (1903-1913) [450300 - 450309]
+# ============================================================================
+
+# [450300] ENG | 12 Dec 1903 | The Younghusband Expedition to Tibet (Sandbox)
+event = {
+	id = 450300
+	random = no
+	country = ENG
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		exists = TIB
+		NOT = { war = { country = ENG country = TIB } }
+	}
+	date = { day = 12 month = december year = 1903 }
+	offset = 5
+	deathdate = { day = 29 month = august year = 1904 }
+
+	name = "EVT_450300_NAME"
+	desc = "EVT_450300_DESC"
+
+	action_a = {
+		name = "EVT_450300_A"
+		ai_chance = 67
+		command = { type = supplies value = -200 }
+		command = { type = money value = -50 }
+		command = { type = relation which = TIB value = -60 }
+		command = { type = relation which = RUS value = -30 }
+		command = { type = setflag which = younghusband_dispatched }
+	}
+	action_b = {
+		name = "EVT_450300_B"
+		ai_chance = 33
+		command = { type = relation which = TIB value = -10 }
+		command = { type = relation which = U02 value = -10 }
+	}
+}
+
+# [450301] ENG | 12 Dec 1903 | The Younghusband Expedition to Tibet (Director)
+event = {
+	id = 450301
+	random = no
+	country = ENG
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = force_early_conflicts
+		exists = TIB
+		NOT = { war = { country = ENG country = TIB } }
+	}
+	date = { day = 12 month = december year = 1903 }
+	offset = 5
+	deathdate = { day = 29 month = august year = 1904 }
+
+	name = "EVT_450300_NAME"
+	desc = "EVT_450300_DESC"
+
+	action = {
+		name = "EVT_450300_A"
+		command = { type = supplies value = -200 }
+		command = { type = money value = -50 }
+		command = { type = relation which = TIB value = -60 }
+		command = { type = relation which = RUS value = -30 }
+		command = { type = setflag which = younghusband_dispatched }
+	}
+}
+
+# [450302] TIB | 7 Sep 1904 | The Treaty of Lhasa (Sandbox)
+event = {
+	id = 450302
+	random = no
+	country = TIB
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		flag = younghusband_dispatched
+		exists = ENG
+	}
+	date = { day = 7 month = september year = 1904 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1904 }
+
+	name = "EVT_450302_NAME"
+	desc = "EVT_450302_DESC"
+
+	action_a = {
+		name = "EVT_450302_A"
+		ai_chance = 67
+		command = { type = relation which = ENG value = 60 }
+		command = { type = relation which = U02 value = 60 }
+		command = { type = relation which = RUS value = -40 }
+		command = { type = dissent value = 3 }
+		command = { type = money value = -150 }
+		command = { type = setflag which = lhasa_treaty_signed }
+	}
+	action_b = {
+		name = "EVT_450302_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = supplies value = -300 }
+		command = { type = relation which = ENG value = -120 }
+		command = { type = relation which = U02 value = -100 }
+		command = { type = setflag which = lhasa_treaty_rejected }
+	}
+}
+
+# [450303] TIB | 7 Sep 1904 | The Treaty of Lhasa (Director)
+event = {
+	id = 450303
+	random = no
+	country = TIB
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = force_early_conflicts
+		flag = younghusband_dispatched
+		exists = ENG
+	}
+	date = { day = 7 month = september year = 1904 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1904 }
+
+	name = "EVT_450302_NAME"
+	desc = "EVT_450302_DESC"
+
+	action = {
+		name = "EVT_450302_A"
+		command = { type = relation which = ENG value = 60 }
+		command = { type = relation which = U02 value = 60 }
+		command = { type = relation which = RUS value = -40 }
+		command = { type = dissent value = 3 }
+		command = { type = money value = -150 }
+		command = { type = setflag which = lhasa_treaty_signed }
+	}
+}
+
+# [450304] ENG | 20 Sep 1904 | British Storming of Lhasa (Sandbox Escalation)
+event = {
+	id = 450304
+	random = no
+	country = ENG
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = lhasa_treaty_rejected
+		exists = TIB
+	}
+	date = { day = 20 month = september year = 1904 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1905 }
+
+	name = "EVT_450304_NAME"
+	desc = "EVT_450304_DESC"
+
+	action_a = {
+		name = "EVT_450304_A"
+		ai_chance = 67
+		command = { type = war which = TIB }
+		command = { type = dissent value = 2 }
+		command = { type = relation which = RUS value = -50 }
+		command = { type = relation which = UCH value = -40 }
+	}
+	action_b = {
+		name = "EVT_450304_B"
+		ai_chance = 33
+		command = { type = dissent value = 4 }
+		command = { type = supplies value = -300 }
+	}
+}
+
+# [450305] UCH | 27 Apr 1906 | Anglo-Chinese Convention on Tibet
+event = {
+	id = 450305
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = lhasa_treaty_signed
+		exists = ENG
+		exists = TIB
+	}
+	date = { day = 27 month = april year = 1906 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1907 }
+
+	name = "EVT_450305_NAME"
+	desc = "EVT_450305_DESC"
+
+	action = {
+		name = "EVT_450305_A"
+		command = { type = money value = -100 }
+		command = { type = relation which = ENG value = 25 }
+	}
+}
+
+# [450306] UCH | 12 Feb 1910 | Zhao Erfeng Enters Lhasa (Sandbox)
+event = {
+	id = 450306
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = TIB
+		puppet = { country = TIB country = UCH }
+	}
+	date = { day = 12 month = february year = 1910 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1911 }
+
+	name = "EVT_450306_NAME"
+	desc = "EVT_450306_DESC"
+
+	action_a = {
+		name = "EVT_450306_A"
+		ai_chance = 67
+		command = { type = supplies value = -200 }
+		command = { type = relation which = TIB value = -100 }
+		command = { type = relation which = ENG value = -25 }
+		command = { type = setflag which = dalai_lama_exiled }
+	}
+	action_b = {
+		name = "EVT_450306_B"
+		ai_chance = 33
+		command = { type = relation which = TIB value = 25 }
+		command = { type = dissent value = 1 }
+	}
+}
+
+# [450307] UCH | 12 Feb 1910 | Zhao Erfeng Enters Lhasa (Director)
+event = {
+	id = 450307
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = TIB
+		puppet = { country = TIB country = UCH }
+	}
+	date = { day = 12 month = february year = 1910 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1911 }
+
+	name = "EVT_450306_NAME"
+	desc = "EVT_450306_DESC"
+
+	action = {
+		name = "EVT_450306_A"
+		command = { type = supplies value = -200 }
+		command = { type = relation which = TIB value = -100 }
+		command = { type = relation which = ENG value = -25 }
+		command = { type = setflag which = dalai_lama_exiled }
+	}
+}
+
+# [450308] TIB | 23 Jan 1913 | Proclamation of the 13th Dalai Lama (Sandbox)
+event = {
+	id = 450308
+	random = no
+	country = TIB
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		puppet = { country = TIB country = UCH }
+		OR = {
+			flag = qing_abdicated_1912
+			event = 326025
+		}
+	}
+	date = { day = 23 month = january year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1914 }
+
+	name = "EVT_450308_NAME"
+	desc = "EVT_450308_DESC"
+
+	action_a = {
+		name = "EVT_450308_A"
+		ai_chance = 67
+		command = { type = end_puppet }
+		command = { type = dissent value = -5 }
+		command = { type = relation which = UCH value = -80 }
+		command = { type = relation which = ENG value = 40 }
+		command = { type = relation which = U02 value = 40 }
+	}
+	action_b = {
+		name = "EVT_450308_B"
+		ai_chance = 33
+		command = { type = dissent value = 10 }
+		command = { type = supplies value = -300 }
+		command = { type = relation which = ENG value = -40 }
+	}
+}
+
+# [450309] TIB | 23 Jan 1913 | Proclamation of the 13th Dalai Lama (Director)
+event = {
+	id = 450309
+	random = no
+	country = TIB
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		puppet = { country = TIB country = UCH }
+	}
+	date = { day = 23 month = january year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1914 }
+
+	name = "EVT_450308_NAME"
+	desc = "EVT_450308_DESC"
+
+	action = {
+		name = "EVT_450308_A"
+		command = { type = end_puppet }
+		command = { type = dissent value = -5 }
+		command = { type = relation which = UCH value = -80 }
+		command = { type = relation which = ENG value = 40 }
+		command = { type = relation which = U02 value = 40 }
+	}
+}
+
+# ============================================================================
+# CHAIN 3: QING CHINA, OUTER MONGOLIA & TANNU URIANKHAI (1911-1914) [450310 - 450319, 450340]
+# ============================================================================
+
+# [450310] UCH | 1 Dec 1911 | Independence of Outer Mongolia (Sandbox)
+event = {
+	id = 450310
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		owned = { province = 1124 data = UCH }
+		NOT = { exists = MON }
+	}
+	date = { day = 1 month = december year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1912 }
+
+	name = "EVT_450310_NAME"
+	desc = "EVT_450310_DESC"
+
+	action_a = {
+		name = "EVT_450310_A"
+		ai_chance = 67
+		command = { type = independence which = MON value = 1 when = 0 }
+		command = { type = flag_ext where = MON which = _14 }
+		command = { type = dissent value = -2 }
+		command = { type = relation which = MON value = -60 }
+		command = { type = setflag which = mongolia_independent_1911 }
+	}
+	action_b = {
+		name = "EVT_450310_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = supplies value = -400 }
+		command = { type = relation which = RUS value = -80 }
+		command = { type = setflag which = uch_marches_on_urga }
+	}
+}
+
+# [450311] UCH | 1 Dec 1911 | Independence of Outer Mongolia (Director)
+event = {
+	id = 450311
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		owned = { province = 1124 data = UCH }
+		NOT = { exists = MON }
+	}
+	date = { day = 1 month = december year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1912 }
+
+	name = "EVT_450310_NAME"
+	desc = "EVT_450310_DESC"
+
+	action = {
+		name = "EVT_450310_A"
+		command = { type = independence which = MON value = 1 when = 0 }
+		command = { type = flag_ext where = MON which = _14 }
+		command = { type = dissent value = -2 }
+		command = { type = relation which = MON value = -60 }
+		command = { type = setflag which = mongolia_independent_1911 }
+	}
+}
+
+# [450312] MON | 29 Dec 1911 | Enthronement of the Bogd Khan
+event = {
+	id = 450312
+	random = no
+	country = MON
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = mongolia_independent_1911
+		exists = MON
+	}
+	date = { day = 29 month = december year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1913 }
+
+	name = "EVT_450312_NAME"
+	desc = "EVT_450312_DESC"
+
+	action = {
+		name = "EVT_450312_A"
+		command = { type = dissent value = -5 }
+		command = { type = supplies value = 200 }
+		command = { type = relation which = RUS value = 60 }
+		command = { type = relation which = TIB value = 40 }
+	}
+}
+
+# [450313] UCH | 15 Dec 1911 | Russian Cossack Ultimatum at Urga (Sandbox Escalation)
+event = {
+	id = 450313
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = uch_marches_on_urga
+		owned = { province = 1124 data = UCH }
+		NOT = { exists = MON }
+	}
+	date = { day = 15 month = december year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1912 }
+
+	name = "EVT_450313_NAME"
+	desc = "EVT_450313_DESC"
+
+	action_a = {
+		name = "EVT_450313_A"
+		ai_chance = 50
+		command = { type = independence which = MON value = 1 when = 0 }
+		command = { type = flag_ext where = MON which = _14 }
+		command = { type = dissent value = 6 }
+		command = { type = money value = -500 }
+		command = { type = relation which = RUS value = -40 }
+		command = { type = setflag which = mongolia_independent_1911 }
+	}
+	action_b = {
+		name = "EVT_450313_B"
+		ai_chance = 50
+		command = { type = independence which = MON value = 1 when = 0 }
+		command = { type = flag_ext where = MON which = _14 }
+		command = { type = war which = MON }
+		command = { type = dissent value = 10 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = RUS value = -120 }
+		command = { type = setflag which = mongolia_war_1911 }
+	}
+}
+
+# [450314] RUS | 25 Dec 1911 | Russo-Chinese Crisis over Outer Mongolia
+event = {
+	id = 450314
+	random = no
+	country = RUS
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = mongolia_war_1911
+		war = { country = UCH country = MON }
+		NOT = { war = { country = RUS country = UCH } }
+	}
+	date = { day = 25 month = december year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1912 }
+
+	name = "EVT_450314_NAME"
+	desc = "EVT_450314_DESC"
+
+	action_a = {
+		name = "EVT_450314_A"
+		ai_chance = 67
+		command = { type = war which = UCH }
+		command = { type = alliance which = MON }
+		command = { type = dissent value = 2 }
+		command = { type = relation which = UCH value = -100 }
+	}
+	action_b = {
+		name = "EVT_450314_B"
+		ai_chance = 33
+		command = { type = supplies value = -300 }
+		command = { type = relation which = MON value = 40 }
+	}
+}
+
+# [450315] RUS | 3 Nov 1912 | Russo-Mongolian Agreement of Urga
+event = {
+	id = 450315
+	random = no
+	country = RUS
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		exists = MON
+		NOT = { war = { country = RUS country = MON } }
+	}
+	date = { day = 3 month = november year = 1912 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+
+	name = "EVT_450315_NAME"
+	desc = "EVT_450315_DESC"
+
+	action = {
+		name = "EVT_450315_A"
+		command = { type = relation which = MON value = 60 }
+		command = { type = supplies value = -100 }
+	}
+}
+
+# [450316] RUS | 17 Apr 1914 | Protectorate of Tannu Uriankhai (Sandbox)
+event = {
+	id = 450316
+	random = no
+	country = RUS
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { owned = { province = 1119 data = RUS } }
+		OR = {
+			owned = { province = 1119 data = UCH }
+			owned = { province = 1119 data = MON }
+		}
+	}
+	date = { day = 17 month = april year = 1914 }
+	offset = 2
+	deathdate = { day = 25 month = june year = 1914 }
+
+	name = "EVT_450316_NAME"
+	desc = "EVT_450316_DESC"
+
+	action_a = {
+		name = "EVT_450316_A"
+		ai_chance = 67
+		command = { type = setflag which = rus_claims_uriankhai }
+	}
+	action_b = {
+		name = "EVT_450316_B"
+		ai_chance = 33
+		command = { type = relation which = MON value = -10 }
+	}
+}
+
+# [450317] RUS | 17 Apr 1914 | Protectorate of Tannu Uriankhai (Director)
+event = {
+	id = 450317
+	random = no
+	country = RUS
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { owned = { province = 1119 data = RUS } }
+		OR = {
+			owned = { province = 1119 data = UCH }
+			owned = { province = 1119 data = MON }
+		}
+	}
+	date = { day = 17 month = april year = 1914 }
+	offset = 2
+	deathdate = { day = 25 month = june year = 1914 }
+
+	name = "EVT_450316_NAME"
+	desc = "EVT_450316_DESC"
+
+	action = {
+		name = "EVT_450316_A"
+		command = { type = setflag which = rus_claims_uriankhai }
+	}
+}
+
+# [450318] UCH | 20 Apr 1914 | Cession of Tannu Uriankhai (Sandbox)
+event = {
+	id = 450318
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		flag = rus_claims_uriankhai
+		owned = { province = 1119 data = UCH }
+		exists = RUS
+	}
+	date = { day = 20 month = april year = 1914 }
+	offset = 2
+	deathdate = { day = 29 month = june year = 1914 }
+
+	name = "EVT_450318_NAME"
+	desc = "EVT_450318_DESC"
+
+	action_a = {
+		name = "EVT_450318_A"
+		ai_chance = 67
+		command = { type = secedeprovince which = RUS value = 1119 }
+		command = { type = dissent value = 2 }
+		command = { type = relation which = RUS value = -20 }
+	}
+	action_b = {
+		name = "EVT_450318_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = RUS value = -100 }
+		command = { type = war which = RUS }
+	}
+}
+
+# [450319] UCH | 20 Apr 1914 | Cession of Tannu Uriankhai (Director)
+event = {
+	id = 450319
+	random = no
+	country = UCH
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		flag = rus_claims_uriankhai
+		owned = { province = 1119 data = UCH }
+		exists = RUS
+	}
+	date = { day = 20 month = april year = 1914 }
+	offset = 2
+	deathdate = { day = 29 month = june year = 1914 }
+
+	name = "EVT_450318_NAME"
+	desc = "EVT_450318_DESC"
+
+	action = {
+		name = "EVT_450318_A"
+		command = { type = secedeprovince which = RUS value = 1119 }
+		command = { type = dissent value = 2 }
+		command = { type = relation which = RUS value = -20 }
+	}
+}
+
+# [450340] MON | 20 Apr 1914 | Cession of Tannu Uriankhai (Fallback if MON owns 1119)
+event = {
+	id = 450340
+	random = no
+	country = MON
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = rus_claims_uriankhai
+		owned = { province = 1119 data = MON }
+		exists = RUS
+	}
+	date = { day = 20 month = april year = 1914 }
+	offset = 2
+	deathdate = { day = 29 month = june year = 1914 }
+
+	name = "EVT_450318_NAME"
+	desc = "EVT_450318_DESC"
+
+	action = {
+		name = "EVT_450318_A"
+		command = { type = secedeprovince which = RUS value = 1119 }
+		command = { type = relation which = RUS value = 20 }
+	}
+}
+
+# ============================================================================
+# CHAIN 4: SAUDI ARABIA (SAU) VS JEBEL SHAMMAR (U52) (1902-1913) [450320 - 450325]
+# ============================================================================
+
+# [450320] U52 | 15 Jan 1902 | Ibn Saud Recaptures Riyadh (Sandbox)
+event = {
+	id = 450320
+	random = no
+	country = U52
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		owned = { province = 1045 data = U52 }
+		NOT = { exists = SAU }
+	}
+	date = { day = 15 month = january year = 1902 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1902 }
+
+	name = "EVT_450320_NAME"
+	desc = "EVT_450320_DESC"
+
+	action_a = {
+		name = "EVT_450320_A"
+		ai_chance = 67
+		command = { type = independence which = SAU value = 1 when = 0 }
+		command = { type = name where = SAU which = SAU14 }
+		command = { type = flag_ext where = SAU which = _14 }
+		command = { type = relation which = SAU value = -150 }
+		command = { type = setflag which = sau_riyadh_1902 }
+	}
+	action_b = {
+		name = "EVT_450320_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = supplies value = -300 }
+		command = { type = setflag which = u52_held_riyadh }
+	}
+}
+
+# [450321] U52 | 15 Jan 1902 | Ibn Saud Recaptures Riyadh (Director)
+event = {
+	id = 450321
+	random = no
+	country = U52
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = force_early_conflicts
+		owned = { province = 1045 data = U52 }
+		NOT = { exists = SAU }
+	}
+	date = { day = 15 month = january year = 1902 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1902 }
+
+	name = "EVT_450320_NAME"
+	desc = "EVT_450320_DESC"
+
+	action = {
+		name = "EVT_450320_A"
+		command = { type = independence which = SAU value = 1 when = 0 }
+		command = { type = name where = SAU which = SAU14 }
+		command = { type = flag_ext where = SAU which = _14 }
+		command = { type = relation which = SAU value = -150 }
+		command = { type = setflag which = sau_riyadh_1902 }
+	}
+}
+
+# [450322] U52 | 10 Jan 1903 | Najdi Revolt & Return of Al Saud (Sandbox Escalation)
+event = {
+	id = 450322
+	random = no
+	country = U52
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = u52_held_riyadh
+		owned = { province = 1045 data = U52 }
+		NOT = { exists = SAU }
+	}
+	date = { day = 10 month = january year = 1903 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1904 }
+
+	name = "EVT_450322_NAME"
+	desc = "EVT_450322_DESC"
+
+	action_a = {
+		name = "EVT_450322_A"
+		ai_chance = 50
+		command = { type = independence which = SAU value = 1 when = 0 }
+		command = { type = name where = SAU which = SAU14 }
+		command = { type = flag_ext where = SAU which = _14 }
+		command = { type = dissent value = 5 }
+		command = { type = setflag which = sau_riyadh_1902 }
+	}
+	action_b = {
+		name = "EVT_450322_B"
+		ai_chance = 50
+		command = { type = independence which = SAU value = 1 when = 0 }
+		command = { type = name where = SAU which = SAU14 }
+		command = { type = flag_ext where = SAU which = _14 }
+		command = { type = war which = SAU }
+		command = { type = dissent value = 10 }
+		command = { type = supplies value = -300 }
+	}
+}
+
+# [450323] SAU | 13 Apr 1906 | Victory at Rawdat Muhanna (Qasim)
+event = {
+	id = 450323
+	random = no
+	country = SAU
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		exists = SAU
+		exists = U52
+	}
+	date = { day = 13 month = april year = 1906 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1907 }
+
+	name = "EVT_450323_NAME"
+	desc = "EVT_450323_DESC"
+
+	action = {
+		name = "EVT_450323_A"
+		command = { type = dissent value = -3 }
+		command = { type = supplies value = 200 }
+		command = { type = relation which = U52 value = -50 }
+	}
+}
+
+# [450324] SAU | 8 May 1913 | Saudi Expansion toward Al-Hasa (Sandbox)
+event = {
+	id = 450324
+	random = no
+	country = SAU
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = SAU
+		exists = OTT
+	}
+	date = { day = 8 month = may year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+
+	name = "EVT_450324_NAME"
+	desc = "EVT_450324_DESC"
+
+	action_a = {
+		name = "EVT_450324_A"
+		ai_chance = 67
+		command = { type = dissent value = -2 }
+		command = { type = money value = 150 }
+		command = { type = relation which = OTT value = -50 }
+		command = { type = relation which = ENG value = 40 }
+	}
+	action_b = {
+		name = "EVT_450324_B"
+		ai_chance = 33
+		command = { type = dissent value = 6 }
+		command = { type = relation which = OTT value = -120 }
+		command = { type = war which = OTT }
+	}
+}
+
+# [450325] SAU | 8 May 1913 | Saudi Expansion toward Al-Hasa (Director)
+event = {
+	id = 450325
+	random = no
+	country = SAU
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = SAU
+		exists = OTT
+	}
+	date = { day = 8 month = may year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+
+	name = "EVT_450324_NAME"
+	desc = "EVT_450324_DESC"
+
+	action = {
+		name = "EVT_450324_A"
+		command = { type = dissent value = -2 }
+		command = { type = money value = 150 }
+		command = { type = relation which = OTT value = -50 }
+		command = { type = relation which = ENG value = 40 }
+	}
+}
+
+# ============================================================================
+# CHAIN 5: QATAR (U51) OTTOMAN TO BRITISH PROTECTORATE (1913-1916) [450326 - 450330, 450341]
+# ============================================================================
+
+# [450326] U51 | 17 Jul 1913 | Accession of Sheikh Abdullah bin Jassim Al Thani
+event = {
+	id = 450326
+	random = no
+	country = U51
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		exists = U51
+	}
+	date = { day = 17 month = july year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1914 }
+
+	name = "EVT_450326_NAME"
+	desc = "EVT_450326_DESC"
+
+	action = {
+		name = "EVT_450326_A"
+		command = { type = relation which = ENG value = 25 }
+		command = { type = relation which = OTT value = -15 }
+	}
+}
+
+# [450327] U51 | 19 Aug 1915 | Ottoman Evacuation of Doha (Sandbox)
+event = {
+	id = 450327
+	random = no
+	country = U51
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		NOT = { flag = force_sarajevo_crisis }
+		puppet = { country = U51 country = OTT }
+		war = { country = ENG country = OTT }
+	}
+	date = { day = 19 month = august year = 1915 }
+	offset = 3
+	deathdate = { day = 29 month = october year = 1916 }
+
+	name = "EVT_450327_NAME"
+	desc = "EVT_450327_DESC"
+
+	action_a = {
+		name = "EVT_450327_A"
+		ai_chance = 67
+		command = { type = end_puppet }
+		command = { type = peace which = ENG value = 1 }
+		command = { type = relation which = ENG value = 50 }
+		command = { type = relation which = OTT value = -60 }
+		command = { type = setflag which = qatar_ottomans_left }
+	}
+	action_b = {
+		name = "EVT_450327_B"
+		ai_chance = 33
+		command = { type = dissent value = 6 }
+		command = { type = supplies value = -200 }
+		command = { type = relation which = ENG value = -80 }
+	}
+}
+
+# [450328] U51 | 19 Aug 1915 | Ottoman Evacuation of Doha (Director)
+event = {
+	id = 450328
+	random = no
+	country = U51
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = force_sarajevo_crisis
+		puppet = { country = U51 country = OTT }
+		war = { country = ENG country = OTT }
+	}
+	date = { day = 19 month = august year = 1915 }
+	offset = 3
+	deathdate = { day = 29 month = october year = 1916 }
+
+	name = "EVT_450327_NAME"
+	desc = "EVT_450327_DESC"
+
+	action = {
+		name = "EVT_450327_A"
+		command = { type = end_puppet }
+		command = { type = peace which = ENG value = 1 }
+		command = { type = relation which = ENG value = 50 }
+		command = { type = relation which = OTT value = -60 }
+		command = { type = setflag which = qatar_ottomans_left }
+	}
+}
+
+# [450329] U51 | 3 Nov 1916 | The Anglo-Qatari Treaty of 1916 (Sandbox)
+event = {
+	id = 450329
+	random = no
+	country = U51
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		NOT = { flag = force_sarajevo_crisis }
+		flag = qatar_ottomans_left
+		exists = ENG
+		NOT = { puppet = { country = U51 country = OTT } }
+		NOT = { war = { country = U51 country = ENG } }
+	}
+	date = { day = 3 month = november year = 1916 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1918 }
+
+	name = "EVT_450329_NAME"
+	desc = "EVT_450329_DESC"
+
+	action_a = {
+		name = "EVT_450329_A"
+		ai_chance = 67
+		command = { type = relation which = ENG value = 50 }
+		command = { type = trigger which = 450341 }
+	}
+	action_b = {
+		name = "EVT_450329_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = money value = -150 }
+		command = { type = relation which = ENG value = -80 }
+	}
+}
+
+# [450330] U51 | 3 Nov 1916 | The Anglo-Qatari Treaty of 1916 (Director)
+event = {
+	id = 450330
+	random = no
+	country = U51
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = force_sarajevo_crisis
+		flag = qatar_ottomans_left
+		exists = ENG
+		NOT = { puppet = { country = U51 country = OTT } }
+		NOT = { war = { country = U51 country = ENG } }
+	}
+	date = { day = 3 month = november year = 1916 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1918 }
+
+	name = "EVT_450329_NAME"
+	desc = "EVT_450329_DESC"
+
+	action = {
+		name = "EVT_450329_A"
+		command = { type = relation which = ENG value = 50 }
+		command = { type = trigger which = 450341 }
+	}
+}
+
+# [450341] ENG | Triggered | British Protectorate over Qatar
+event = {
+	id = 450341
+	random = no
+	country = ENG
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	name = "EVT_450341_NAME"
+	desc = "EVT_450341_DESC"
+
+	action = {
+		name = "EVT_450341_A"
+		command = { type = make_puppet which = U51 }
+		command = { type = relation which = U51 value = 50 }
+	}
+}
+
+# ============================================================================
+# CHAIN 6 & 7: AUSTRALIA (1901), CUBA (1902), HONDURAS & NICARAGUA (1909-1912)
+# [450331 - 450339, 450342]
+# ============================================================================
+
+# [450331] AST | 1 Jan 1901 | Federation of the Commonwealth of Australia
+event = {
+	id = 450331
+	random = no
+	country = AST
+	style = 2
+	picture = "GLOBAL/election_time"
+
+	trigger = {
+		exists = AST
+	}
+	date = { day = 1 month = january year = 1901 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1901 }
+
+	name = "EVT_450331_NAME"
+	desc = "EVT_450331_DESC"
+
+	action = {
+		name = "EVT_450331_A"
+		command = { type = dissent value = -5 }
+		command = { type = construct which = ic where = -1 value = 1 }
+		command = { type = relation which = ENG value = 25 }
+	}
+}
+
+# [450332] CUB | 20 May 1902 | Republic of Cuba & Platt Amendment (Sandbox)
+event = {
+	id = 450332
+	random = no
+	country = CUB
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		NOT = { flag = force_early_conflicts }
+		exists = USA
+		puppet = { country = CUB country = USA }
+	}
+	date = { day = 20 month = may year = 1902 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1903 }
+
+	name = "EVT_450332_NAME"
+	desc = "EVT_450332_DESC"
+
+	action_a = {
+		name = "EVT_450332_A"
+		ai_chance = 67
+		command = { type = dissent value = -5 }
+		command = { type = relation which = USA value = 50 }
+	}
+	action_b = {
+		name = "EVT_450332_B"
+		ai_chance = 33
+		command = { type = end_puppet }
+		command = { type = dissent value = 10 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = USA value = -120 }
+	}
+}
+
+# [450333] CUB | 20 May 1902 | Republic of Cuba & Platt Amendment (Director)
+event = {
+	id = 450333
+	random = no
+	country = CUB
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	trigger = {
+		flag = force_early_conflicts
+		exists = USA
+		puppet = { country = CUB country = USA }
+	}
+	date = { day = 20 month = may year = 1902 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1903 }
+
+	name = "EVT_450332_NAME"
+	desc = "EVT_450332_DESC"
+
+	action = {
+		name = "EVT_450332_A"
+		command = { type = dissent value = -5 }
+		command = { type = relation which = USA value = 50 }
+	}
+}
+
+# [450334] HON | 26 Jan 1911 | US Intervention in Honduras (Sandbox)
+event = {
+	id = 450334
+	random = no
+	country = HON
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = USA
+		NOT = { puppet = { country = HON country = USA } }
+		NOT = { war = { country = HON country = USA } }
+	}
+	date = { day = 26 month = january year = 1911 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1912 }
+
+	name = "EVT_450334_NAME"
+	desc = "EVT_450334_DESC"
+
+	action_a = {
+		name = "EVT_450334_A"
+		ai_chance = 67
+		command = { type = dissent value = -2 }
+		command = { type = relation which = USA value = 40 }
+		command = { type = trigger which = 450338 }
+	}
+	action_b = {
+		name = "EVT_450334_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = USA value = -90 }
+	}
+}
+
+# [450335] HON | 26 Jan 1911 | US Intervention in Honduras (Director)
+event = {
+	id = 450335
+	random = no
+	country = HON
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = USA
+		NOT = { puppet = { country = HON country = USA } }
+		NOT = { war = { country = HON country = USA } }
+	}
+	date = { day = 26 month = january year = 1911 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1912 }
+
+	name = "EVT_450334_NAME"
+	desc = "EVT_450334_DESC"
+
+	action = {
+		name = "EVT_450334_A"
+		command = { type = dissent value = -2 }
+		command = { type = relation which = USA value = 40 }
+		command = { type = trigger which = 450338 }
+	}
+}
+
+# [450338] USA | Triggered | Honduran Rail & Banana Concessions Secured
+event = {
+	id = 450338
+	random = no
+	country = USA
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	name = "EVT_450338_NAME"
+	desc = "EVT_450338_DESC"
+
+	action = {
+		name = "EVT_450338_A"
+		command = { type = make_puppet which = HON }
+		command = { type = relation which = HON value = 40 }
+	}
+}
+
+# [450342] NIC | 1 Dec 1909 | The Knox Note & Fall of Zelaya
+event = {
+	id = 450342
+	random = no
+	country = NIC
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		exists = USA
+		NOT = { puppet = { country = NIC country = USA } }
+	}
+	date = { day = 1 month = december year = 1909 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1910 }
+
+	name = "EVT_450342_NAME"
+	desc = "EVT_450342_DESC"
+
+	action = {
+		name = "EVT_450342_A"
+		command = { type = dissent value = 4 }
+		command = { type = relation which = USA value = -40 }
+	}
+}
+
+# [450336] NIC | 4 Aug 1912 | US Marine Landing in Nicaragua (Sandbox)
+event = {
+	id = 450336
+	random = no
+	country = NIC
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		exists = USA
+		NOT = { puppet = { country = NIC country = USA } }
+		NOT = { war = { country = NIC country = USA } }
+	}
+	date = { day = 4 month = august year = 1912 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+
+	name = "EVT_450336_NAME"
+	desc = "EVT_450336_DESC"
+
+	action_a = {
+		name = "EVT_450336_A"
+		ai_chance = 67
+		command = { type = dissent value = -2 }
+		command = { type = relation which = USA value = 40 }
+		command = { type = trigger which = 450339 }
+	}
+	action_b = {
+		name = "EVT_450336_B"
+		ai_chance = 33
+		command = { type = dissent value = 10 }
+		command = { type = construct which = ic where = -1 value = -1 }
+		command = { type = relation which = USA value = -120 }
+		command = { type = war which = USA }
+	}
+}
+
+# [450337] NIC | 4 Aug 1912 | US Marine Landing in Nicaragua (Director)
+event = {
+	id = 450337
+	random = no
+	country = NIC
+	style = 2
+	picture = "GLOBAL/news_paper"
+
+	trigger = {
+		flag = force_pre_ww1_crises
+		exists = USA
+		NOT = { puppet = { country = NIC country = USA } }
+		NOT = { war = { country = NIC country = USA } }
+	}
+	date = { day = 4 month = august year = 1912 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+
+	name = "EVT_450336_NAME"
+	desc = "EVT_450336_DESC"
+
+	action = {
+		name = "EVT_450336_A"
+		command = { type = dissent value = -2 }
+		command = { type = relation which = USA value = 40 }
+		command = { type = trigger which = 450339 }
+	}
+}
+
+# [450339] USA | Triggered | Nicaraguan Customs & Canal Treaty Secured
+event = {
+	id = 450339
+	random = no
+	country = USA
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	name = "EVT_450339_NAME"
+	desc = "EVT_450339_DESC"
+
+	action = {
+		name = "EVT_450339_A"
+		command = { type = make_puppet which = NIC }
+		command = { type = relation which = NIC value = 40 }
+	}
+}
