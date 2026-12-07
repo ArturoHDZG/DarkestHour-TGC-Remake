@@ -47,11 +47,11 @@ country = {
     defense_lobby     = 8
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 245075 } # Iyasu V
-  headofgovernment       = { type = 9 id = 245077 } # Mikael of Wollo
-  foreignminister        = { type = 9 id = 245072 } # Dejazmach Beyene Yimer
-  armamentminister       = { type = 9 id = 245076 } # Habte Giyorgis Dinegde
-  ministerofsecurity     = { type = 9 id = 245079 } # Habte Giyorgis Dinegde
+  headofstate            = { type = 9 id = 1511415 } # Iyasu V
+  headofgovernment       = { type = 9 id = 1511416 } # Mikael of Wollo
+  foreignminister        = { type = 9 id = 1511417 } # Dejazmach Beyene Yimer
+  armamentminister       = { type = 9 id = 1511418 } # Habte Giyorgis Dinegde
+  ministerofsecurity     = { type = 9 id = 1511419 } # Habte Giyorgis Dinegde
   ministerofintelligence = { type = 9 id = 245078 } # Habte Giyorgis Dinegde
   chiefofstaff           = { type = 9 id = 245068 } # Habte Giyorgis Dinegde
   chiefofarmy            = { type = 9 id = 245065 } # Habte Giyorgis Dinegde

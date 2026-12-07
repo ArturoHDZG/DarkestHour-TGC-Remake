@@ -50,9 +50,9 @@ country = {
     defense_lobby     = 2
     interventionism   = 1
   }
-  headofstate            = { type = 9 id = 385083 } # Marie-Adélaïde
+  headofstate            = { type = 9 id = 1511088 } # Marie-Adélaïde
   headofgovernment       = { type = 9 id = 385076 } # Paul Eyschen
   foreignminister        = { type = 9 id = 385072 } # Paul Eyschen
   armamentminister       = { type = 9 id = 385088 } # Mathias Mongenast
-  ministerofsecurity     = { type = 9 id = 385092 } # Pierre Braun
+  ministerofsecurity     = { type = 9 id = 1511089 } # Pierre Braun
 }

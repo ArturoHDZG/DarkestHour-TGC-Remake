@@ -52,6 +52,15 @@ country = {
     interventionism   = 3
   }
 
+  headofstate            = { type = 9 id = 1511467 }
+  headofgovernment       = { type = 9 id = 1511468 }
+  foreignminister        = { type = 9 id = 290095 }
+  armamentminister       = { type = 9 id = 1511469 }
+  ministerofsecurity     = { type = 9 id = 1511470 }
+  chiefofstaff           = { type = 9 id = 1511471 }
+  chiefofarmy            = { type = 9 id = 1511472 }
+  chiefofnavy            = { type = 9 id = 1511473 }
+
   landunit = {
     id       = { type = 23600 id = 1 }
     name     = "1st Division"

@@ -54,6 +54,15 @@ country = {
     interventionism   = 5
   }
 
+  headofstate            = { type = 9 id = 1511302 }
+  headofgovernment       = { type = 9 id = 1511303 }
+  foreignminister        = { type = 9 id = 1511304 }
+  armamentminister       = { type = 9 id = 1511305 }
+  ministerofsecurity     = { type = 9 id = 1511306 }
+  chiefofstaff           = { type = 9 id = 1511307 }
+  chiefofarmy            = { type = 9 id = 1511308 }
+  chiefofnavy            = { type = 9 id = 1511309 }
+
   landunit = {
     id       = { type = 17600 id = 1 }
     name     = "Ejército del Perú"

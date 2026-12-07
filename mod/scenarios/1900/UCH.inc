@@ -67,13 +67,13 @@ country = {
   }
   headofstate            = { type = 9 id = 1325450 } # Empress Dowager Cixi
   headofgovernment       = { type = 9 id = 1325451 } # Prince Qing (Yikuang)
-  foreignminister        = { type = 9 id = 1325102 } # Sun Baoqi
-  armamentminister       = { type = 9 id = 1325103 } # Xiong Xiling
-  ministerofsecurity     = { type = 9 id = 1325105 } # Zhu Qiqian
+  foreignminister        = { type = 9 id = 1511479 } # Sun Baoqi
+  armamentminister       = { type = 9 id = 1511480 } # Xiong Xiling
+  ministerofsecurity     = { type = 9 id = 1511481 } # Zhu Qiqian
   ministerofintelligence = { type = 9 id = 1325104 } # Zhou Ziqi
-  chiefofstaff           = { type = 9 id = 1325106 } # Duan Qirui
-  chiefofarmy            = { type = 9 id = 1325107 } # Duan Qirui
-  chiefofnavy            = { type = 9 id = 1325108 } # Liu Guangxiong
+  chiefofstaff           = { type = 9 id = 1511482 } # Duan Qirui
+  chiefofarmy            = { type = 9 id = 1511483 } # Duan Qirui
+  chiefofnavy            = { type = 9 id = 1511484 } # Liu Guangxiong
   chiefofair             = { type = 9 id = 1325109 } # Duan Qirui
   dormant_leaders        = { 50368 55375 }
 

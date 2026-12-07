@@ -58,14 +58,14 @@ country = {
     defense_lobby     = 2
     interventionism   = 4
   }
-  headofstate            = { type = 9 id = 225175 } # Ronald Munro-Ferguson
-  headofgovernment       = { type = 9 id = 225167 } # Joseph Cook
-  foreignminister        = { type = 9 id = 225163 } # Patrick Glynn
-  armamentminister       = { type = 9 id = 225170 } # John Forrest
-  ministerofsecurity     = { type = 9 id = 225174 } # Joseph Cook
-  ministerofintelligence = { type = 9 id = 225168 } # Harold Jones
-  chiefofstaff           = { type = 9 id = 225159 } # Gordon Legge
-  chiefofarmy            = { type = 9 id = 225176 } # William Throsby Bridges
+  headofstate            = { type = 9 id = 1511135 } # Ronald Munro-Ferguson
+  headofgovernment       = { type = 9 id = 1511136 } # Joseph Cook
+  foreignminister        = { type = 9 id = 1511137 } # Patrick Glynn
+  armamentminister       = { type = 9 id = 1511138 } # John Forrest
+  ministerofsecurity     = { type = 9 id = 1511139 } # Joseph Cook
+  ministerofintelligence = { type = 9 id = 1511140 } # Harold Jones
+  chiefofstaff           = { type = 9 id = 1511141 } # Gordon Legge
+  chiefofarmy            = { type = 9 id = 1511142 } # William Throsby Bridges
   chiefofnavy            = { type = 9 id = 225157 } # W.R. Creswell
   chiefofair             = { type = 9 id = 225177 } # Henry Petre
 

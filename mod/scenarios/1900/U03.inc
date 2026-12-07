@@ -44,7 +44,13 @@ country = {
     defense_lobby     = 3
     interventionism   = 5
   }
-  headofstate            = { type = 9 id = 830202 } # Joost van Vollenhoven
+  headofstate            = { type = 9 id = 1511492 } # Joost van Vollenhoven
+  headofgovernment       = { type = 9 id = 1511493 }
+  foreignminister        = { type = 9 id = 1511494 }
+  armamentminister       = { type = 9 id = 1511495 }
+  ministerofsecurity     = { type = 9 id = 1511496 }
+  chiefofstaff           = { type = 9 id = 1511497 }
+  chiefofarmy            = { type = 9 id = 1511498 }
 
   landunit = {
     id       = { type = 13500 id = 186 }

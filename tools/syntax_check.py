@@ -164,6 +164,55 @@ def check_revolt():
 
     return depth, overlaps, bad_tokens
 
+def check_scenario_nesting():
+    minister_slots = {
+        "headofstate", "headofgovernment", "foreignminister", "armamentminister",
+        "ministerofsecurity", "ministerofintelligence", "chiefofstaff",
+        "chiefofarmy", "chiefofnavy", "chiefofair",
+    }
+    nesting_errs = []
+    for f in sorted(glob.glob("scenarios/*/*.inc")):
+        with open(f, "r", encoding="latin-1") as fh:
+            lines = fh.read().splitlines()
+        stack = []
+        for ln, line in enumerate(lines, 1):
+            clean = []
+            in_str = False
+            for ch in line:
+                if ch == '"':
+                    in_str = not in_str
+                if ch == "#" and not in_str:
+                    break
+                clean.append(ch)
+            cl = "".join(clean)
+            if in_str:
+                nesting_errs.append((f, ln, "UNBALANCED_QUOTE", cl.strip()))
+            m_key = re.match(r"^\s*([A-Za-z0-9_]+)\s*=\s*\{", cl)
+            lhs = m_key.group(1).lower() if m_key else None
+            if lhs in minister_slots:
+                parent = stack[-1].lower() if stack else "ROOT"
+                if parent != "country":
+                    nesting_errs.append((f, ln, lhs, parent))
+            i = 0
+            while i < len(cl):
+                if cl[i] == '"':
+                    j = cl.find('"', i + 1)
+                    i = (j + 1) if j != -1 else len(cl)
+                    continue
+                if cl[i] == "{":
+                    pre = cl[:i].rstrip()
+                    mk = re.search(r"([A-Za-z0-9_]+)\s*=\s*$", pre)
+                    stack.append(mk.group(1) if mk else "ANON")
+                elif cl[i] == "}":
+                    if stack:
+                        stack.pop()
+                    else:
+                        nesting_errs.append((f, ln, "EXTRA_CLOSE_BRACE", "ROOT"))
+                i += 1
+        if stack:
+            nesting_errs.append((f, 0, "UNCLOSED_BLOCK", "/".join(stack)))
+    return nesting_errs
+
 if __name__ == "__main__":
     if os.path.isdir("mod"):
         os.chdir("mod")
@@ -172,6 +221,7 @@ if __name__ == "__main__":
     bad_enc = check_csv_encoding()
     eng = check_engine_rules()
     rev_depth, rev_ov, rev_tok = check_revolt()
+    scen_nest = check_scenario_nesting()
 
     print("=" * 72)
     print("  TGC REMAKE - EUROPA ENGINE SYNTAX & BILINGUAL CSV VERIFICATION")
@@ -183,18 +233,19 @@ if __name__ == "__main__":
     print(f"  Rows missing Spanish  : {len(miss_es)}")
     print(f"  UTF-8/BOM CSV defects : {len(bad_enc)}")
     print(f"  Engine-rule defects   : {len(eng)}")
+    print(f"  Scenario nesting errs : {len(scen_nest)}")
     print(f"  revolt.txt brace depth: {rev_depth}")
     print(f"  revolt.txt overlaps   : {len(rev_ov)}")
     print(f"  revolt.txt bad tokens : {len(rev_tok)}")
 
-    ok = not (br or syn or d31 or bad_c or miss_es or bad_enc or eng or rev_depth != 0 or rev_ov or rev_tok)
+    ok = not (br or syn or d31 or bad_c or miss_es or bad_enc or eng or scen_nest or rev_depth != 0 or rev_ov or rev_tok)
     print("  Status:", "PASSED [OK]" if ok else "ISSUES DETECTED [WARN]")
     print("=" * 72)
 
     for grp_name, grp in [
         ("Brace", br), ("Syntax", syn), ("Day31", d31), ("CSVCols", bad_c),
         ("MissingES", miss_es), ("CSVEncoding", bad_enc), ("Engine", eng),
-        ("RevoltOverlap", rev_ov), ("RevoltToken", rev_tok)
+        ("ScenarioNest", scen_nest), ("RevoltOverlap", rev_ov), ("RevoltToken", rev_tok)
     ]:
         for item in grp[:10]:
             print(f"  [{grp_name}] {item}")

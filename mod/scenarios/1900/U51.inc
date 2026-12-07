@@ -38,12 +38,12 @@ country = {
     defense_lobby     = 5
     interventionism   = 1
   }
-  headofstate            = { type = 9 id = 1070001 } # Abdullah bin Jassim Al Thani
-  headofgovernment       = { type = 9 id = 1070002 } # Abdullah bin Jassim Al Thani
-  foreignminister        = { type = 9 id = 1070003 } # Abdullah bin Jassim Al Thani
-  armamentminister       = { type = 9 id = 1070004 } # Abdullah bin Jassim Al Thani
-  ministerofsecurity     = { type = 9 id = 1070005 } # Abdullah bin Jassim Al Thani
+  headofstate            = { type = 9 id = 1511506 } # Abdullah bin Jassim Al Thani
+  headofgovernment       = { type = 9 id = 1511507 } # Abdullah bin Jassim Al Thani
+  foreignminister        = { type = 9 id = 1511508 } # Abdullah bin Jassim Al Thani
+  armamentminister       = { type = 9 id = 1511509 } # Abdullah bin Jassim Al Thani
+  ministerofsecurity     = { type = 9 id = 1511510 } # Abdullah bin Jassim Al Thani
   ministerofintelligence = { type = 9 id = 1070006 } # Abdullah bin Jassim Al Thani
-  chiefofstaff           = { type = 9 id = 1070007 } # Abdullah bin Jassim Al Thani
-  chiefofarmy            = { type = 9 id = 1070008 } # Abdullah bin Jassim Al Thani
+  chiefofstaff           = { type = 9 id = 1511511 } # Abdullah bin Jassim Al Thani
+  chiefofarmy            = { type = 9 id = 1511512 } # Abdullah bin Jassim Al Thani
 }

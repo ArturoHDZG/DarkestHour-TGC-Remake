@@ -53,6 +53,14 @@ country = {
     interventionism   = 2
   }
 
+  headofstate            = { type = 9 id = 1511401 }
+  headofgovernment       = { type = 9 id = 1511402 }
+  foreignminister        = { type = 9 id = 1511403 }
+  armamentminister       = { type = 9 id = 1511404 }
+  ministerofsecurity     = { type = 9 id = 1511405 }
+  chiefofstaff           = { type = 9 id = 1511406 }
+  chiefofarmy            = { type = 9 id = 1511407 }
+
   landunit = {
     id       = { type = 10400 id = 1 }
     name     = "Kabul Corps"

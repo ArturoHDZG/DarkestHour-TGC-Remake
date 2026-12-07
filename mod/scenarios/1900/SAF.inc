@@ -49,10 +49,12 @@ country = {
   }
 
   headofstate            = { type = 9 id = 425150 } # Paul Kruger
-  headofgovernment       = { type = 9 id = 425106 } # Christiaan De Wet
-  foreignminister        = { type = 9 id = 425102 } # Louis Botha
-  armamentminister       = { type = 9 id = 425113 } # Christiaan De Wet
-  chiefofstaff           = { type = 9 id = 425097 } # Christiaan Beyers
+  headofgovernment       = { type = 9 id = 1511150 } # Christiaan De Wet
+  foreignminister        = { type = 9 id = 1511151 } # Louis Botha
+  armamentminister       = { type = 9 id = 1511152 } # Christiaan De Wet
+  chiefofstaff           = { type = 9 id = 1511154 } # Christiaan Beyers
+  ministerofsecurity     = { type = 9 id = 1511153 }
+  chiefofarmy            = { type = 9 id = 1511155 }
 
   landunit = {
     id       = { type = 27900 id = 1 }

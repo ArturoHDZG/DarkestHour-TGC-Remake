@@ -55,8 +55,13 @@ country = {
     defense_lobby     = 2
     interventionism   = 2
   }
-  headofstate            = { type = 9 id = 395058 } # Tribhuhvan Bir Bikram Shah
-  headofgovernment       = { type = 9 id = 395057 } # Chandra Rana
+  headofstate            = { type = 9 id = 1511440 } # Tribhuhvan Bir Bikram Shah
+  headofgovernment       = { type = 9 id = 1511441 } # Chandra Rana
+  foreignminister        = { type = 9 id = 1511442 }
+  armamentminister       = { type = 9 id = 1511443 }
+  ministerofsecurity     = { type = 9 id = 1511444 }
+  chiefofstaff           = { type = 9 id = 1511445 }
+  chiefofarmy            = { type = 9 id = 1511446 }
 
   landunit = {
     id       = { type = 31500 id = 1 }

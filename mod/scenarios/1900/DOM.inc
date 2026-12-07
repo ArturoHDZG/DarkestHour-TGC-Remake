@@ -45,6 +45,14 @@ country = {
     interventionism   = 1
   }
 
+  headofstate            = { type = 9 id = 1511252 }
+  headofgovernment       = { type = 9 id = 1511253 }
+  foreignminister        = { type = 9 id = 1511254 }
+  armamentminister       = { type = 9 id = 1511255 }
+  ministerofsecurity     = { type = 9 id = 1511256 }
+  chiefofstaff           = { type = 9 id = 1511257 }
+  chiefofarmy            = { type = 9 id = 1511258 }
+
   landunit = {
     id       = { type = 28000 id = 75 }
     name     = "Ejército de Rep. Dominicana"

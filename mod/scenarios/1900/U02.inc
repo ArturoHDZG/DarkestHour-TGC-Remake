@@ -48,14 +48,14 @@ country = {
     defense_lobby     = 3
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 825031 } # Charles Hardinge
-  headofgovernment       = { type = 9 id = 825035 } # Robert Crewe-Milnes
-  foreignminister        = { type = 9 id = 825042 } # Robert Crewe-Milnes
-  armamentminister       = { type = 9 id = 825049 } # William Stevenson Meyer
-  ministerofsecurity     = { type = 9 id = 825059 } # Robert Crewe-Milnes
+  headofstate            = { type = 9 id = 1511485 } # Charles Hardinge
+  headofgovernment       = { type = 9 id = 1511486 } # Robert Crewe-Milnes
+  foreignminister        = { type = 9 id = 1511487 } # Robert Crewe-Milnes
+  armamentminister       = { type = 9 id = 1511488 } # William Stevenson Meyer
+  ministerofsecurity     = { type = 9 id = 1511489 } # Robert Crewe-Milnes
   ministerofintelligence = { type = 9 id = 825067 } # George Macaulay Kirkpatrick
-  chiefofstaff           = { type = 9 id = 825074 } # Percy Lake
-  chiefofarmy            = { type = 9 id = 825080 } # Beauchamp Duff
+  chiefofstaff           = { type = 9 id = 1511490 } # Percy Lake
+  chiefofarmy            = { type = 9 id = 1511491 } # Beauchamp Duff
   chiefofnavy            = { type = 9 id = 825084 } # Walter Lumsden
 
   landunit = {

@@ -69,14 +69,14 @@ country = {
     interventionism   = 8
   }
   headofstate            = { type = 9 id = 5549 } # Émile Loubet
-  headofgovernment       = { type = 9 id = 5292 } # René Viviani
-  foreignminister        = { type = 9 id = 5271 } # René Viviani
-  armamentminister       = { type = 9 id = 5322 } # Joseph Noullens
-  ministerofsecurity     = { type = 9 id = 5343 } # Louis Malvy
-  ministerofintelligence = { type = 9 id = 5299 } # Georges Ladoux
-  chiefofstaff           = { type = 9 id = 5247 } # Emile Belin
-  chiefofarmy            = { type = 9 id = 5235 } # Joseph Joffre
-  chiefofnavy            = { type = 9 id = 5373 } # Louis Pivet
+  headofgovernment       = { type = 9 id = 1511009 } # René Viviani
+  foreignminister        = { type = 9 id = 5273 } # René Viviani
+  armamentminister       = { type = 9 id = 5321 } # Joseph Noullens
+  ministerofsecurity     = { type = 9 id = 1511010 } # Louis Malvy
+  ministerofintelligence = { type = 9 id = 1511011 } # Georges Ladoux
+  chiefofstaff           = { type = 9 id = 1511012 } # Emile Belin
+  chiefofarmy            = { type = 9 id = 1511013 } # Joseph Joffre
+  chiefofnavy            = { type = 9 id = 1511014 } # Louis Pivet
   chiefofair             = { type = 9 id = 5374 } # Auguste Edouard Hirschauer
 
     landunit = {

@@ -41,7 +41,12 @@ jobs:
         run: python tools/syntax_check.py
 
       - name: Build Playable Release Archive
-        run: python tools/build_release.py --version "${{ github.ref_name }}"
+        run: |
+          BASE_ARG=""
+          if [[ "${{ github.ref_name }}" == "v1.1.1" ]]; then
+            BASE_ARG="--base-tag v1.0.0"
+          fi
+          python tools/build_release.py --version "${{ github.ref_name }}" ${BASE_ARG}
 
       - name: Publish GitHub Release
         env:

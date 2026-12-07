@@ -53,6 +53,14 @@ country = {
     interventionism   = 8
   }
 
+  headofstate            = { type = 9 id = 1511295 }
+  headofgovernment       = { type = 9 id = 1511296 }
+  foreignminister        = { type = 9 id = 1511297 }
+  armamentminister       = { type = 9 id = 1511298 }
+  ministerofsecurity     = { type = 9 id = 1511299 }
+  chiefofstaff           = { type = 9 id = 1511300 }
+  chiefofarmy            = { type = 9 id = 1511301 }
+
   landunit = {
     id       = { type = 15600 id = 60 }
     name     = "Ejército del Paraguay"

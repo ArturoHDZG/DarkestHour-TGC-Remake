@@ -58,6 +58,14 @@ country = {
     interventionism   = 2
   }
 
+  headofstate            = { type = 9 id = 1511499 }
+  headofgovernment       = { type = 9 id = 1511500 }
+  foreignminister        = { type = 9 id = 1511501 }
+  armamentminister       = { type = 9 id = 1511502 }
+  ministerofsecurity     = { type = 9 id = 1511503 }
+  chiefofstaff           = { type = 9 id = 1511504 }
+  chiefofarmy            = { type = 9 id = 1511505 }
+
   landunit = {
     id       = { type = 18500 id = 101 }
     name     = "Koninklijk Nederlands Indisch Leger"

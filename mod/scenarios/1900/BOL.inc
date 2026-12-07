@@ -53,6 +53,14 @@ country = {
     interventionism   = 5
   }
 
+  headofstate            = { type = 9 id = 1511209 }
+  headofgovernment       = { type = 9 id = 1511210 }
+  foreignminister        = { type = 9 id = 1511211 }
+  armamentminister       = { type = 9 id = 1511212 }
+  ministerofsecurity     = { type = 9 id = 1511213 }
+  chiefofstaff           = { type = 9 id = 1511214 }
+  chiefofarmy            = { type = 9 id = 1511215 }
+
   landunit = {
     id       = { type = 17000 id = 40 }
     name     = "Ejército Boliviano"

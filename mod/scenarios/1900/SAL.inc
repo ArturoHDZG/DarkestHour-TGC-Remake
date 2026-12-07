@@ -50,14 +50,14 @@ country = {
     defense_lobby     = 5
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 345066 } # Alfonso Quiñónez Molina
-  headofgovernment       = { type = 9 id = 345062 } # Alfonso Quiñónez Molina
-  foreignminister        = { type = 9 id = 345070 } # Francisco Martínez Suárez
-  armamentminister       = { type = 9 id = 345069 } # Pío Romero Bosque
-  ministerofsecurity     = { type = 9 id = 345071 } # Carlos Melendez
+  headofstate            = { type = 9 id = 1511310 } # Alfonso Quiñónez Molina
+  headofgovernment       = { type = 9 id = 1511311 } # Alfonso Quiñónez Molina
+  foreignminister        = { type = 9 id = 1511312 } # Francisco Martínez Suárez
+  armamentminister       = { type = 9 id = 1511313 } # Pío Romero Bosque
+  ministerofsecurity     = { type = 9 id = 1511314 } # Carlos Melendez
   ministerofintelligence = { type = 9 id = 345065 } # Humberto Aberle
-  chiefofstaff           = { type = 9 id = 345074 } # José María Peralta Lagos
-  chiefofarmy            = { type = 9 id = 345072 } # José María Peralta Lagos
+  chiefofstaff           = { type = 9 id = 1511315 } # José María Peralta Lagos
+  chiefofarmy            = { type = 9 id = 1511316 } # José María Peralta Lagos
   chiefofnavy            = { type = 9 id = 345073 } # José María Peralta Lagos
 
   landunit = {

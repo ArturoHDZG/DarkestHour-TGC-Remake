@@ -55,7 +55,13 @@ country = {
     defense_lobby     = 5
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 175180 } # José Vicente Concha
+  headofstate            = { type = 9 id = 1511231 } # José Vicente Concha
+  headofgovernment       = { type = 9 id = 1511232 }
+  foreignminister        = { type = 9 id = 1511233 }
+  armamentminister       = { type = 9 id = 1511234 }
+  ministerofsecurity     = { type = 9 id = 1511235 }
+  chiefofstaff           = { type = 9 id = 1511236 }
+  chiefofarmy            = { type = 9 id = 1511237 }
 
   landunit = {
     id       = { type = 23000 id = 40 }

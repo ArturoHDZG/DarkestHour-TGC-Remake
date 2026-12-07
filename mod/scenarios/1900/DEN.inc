@@ -54,15 +54,15 @@ country = {
     defense_lobby     = 2
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 75134 } # Christian X
-  headofgovernment       = { type = 9 id = 75128 } # Carl Zahle
-  foreignminister        = { type = 9 id = 75117 } # Erik Scavenius
-  armamentminister       = { type = 9 id = 75159 } # Peter Munch
-  ministerofsecurity     = { type = 9 id = 75156 } # Ove Rode
+  headofstate            = { type = 9 id = 1511069 } # Christian X
+  headofgovernment       = { type = 9 id = 1511070 } # Carl Zahle
+  foreignminister        = { type = 9 id = 1511071 } # Erik Scavenius
+  armamentminister       = { type = 9 id = 1511072 } # Peter Munch
+  ministerofsecurity     = { type = 9 id = 1511073 } # Ove Rode
   ministerofintelligence = { type = 9 id = 75157 } # Valdemar Henrik Mensen
-  chiefofstaff           = { type = 9 id = 75160 } # Palle Berthelsen
-  chiefofarmy            = { type = 9 id = 75158 } # Christian X
-  chiefofnavy            = { type = 9 id = 75110 } # Otto Kofoed-Hansen
+  chiefofstaff           = { type = 9 id = 1511074 } # Palle Berthelsen
+  chiefofarmy            = { type = 9 id = 1511075 } # Christian X
+  chiefofnavy            = { type = 9 id = 1511076 } # Otto Kofoed-Hansen
   chiefofair             = { type = 9 id = 75161 } # Christian X
 
   landunit = {

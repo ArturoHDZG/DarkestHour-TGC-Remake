@@ -177,13 +177,14 @@ country = {
     interventionism   = 1
   }
   headofstate            = { type = 9 id = 240337 } # William McKinley
-  headofgovernment       = { type = 9 id = 240309 } # William Jennings Bryan
-  foreignminister        = { type = 9 id = 240285 } # William Jennings Bryan
-  armamentminister       = { type = 9 id = 240345 } # W.G. McAdoo
-  ministerofsecurity     = { type = 9 id = 240365 } # William J. Flynn
-  ministerofintelligence = { type = 9 id = 240311 } # Ralph Van Deman
-  chiefofstaff           = { type = 9 id = 240266 } # William W. Wotherspoon
-  chiefofarmy            = { type = 9 id = 240247 } # William W. Wotherspoon
+  headofgovernment       = { type = 9 id = 240307 } # William Jennings Bryan
+  foreignminister        = { type = 9 id = 240289 } # William Jennings Bryan
+  armamentminister       = { type = 9 id = 240354 } # W.G. McAdoo
+  ministerofsecurity     = { type = 9 id = 1511046 } # William J. Flynn
+  ministerofintelligence = { type = 9 id = 1511047 } # Ralph Van Deman
+  chiefofstaff           = { type = 9 id = 1511048 } # William W. Wotherspoon
+  chiefofarmy            = { type = 9 id = 240253 } # William W. Wotherspoon
+  chiefofnavy            = { type = 9 id = 240259 }
 
       landunit = {
     id       = { type = 10054 id = 1 }
@@ -272,7 +273,7 @@ country = {
       landunit = {
     id       = { type = 10054 id = 44 }
     name     = "US Marines"
-    location = 1968
+    location = 1812
     division = {
       id             = { type = 10054 id = 45 }
       name           = "Advanced Base Force"

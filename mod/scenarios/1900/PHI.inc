@@ -43,7 +43,12 @@ country = {
   }
 
   headofstate            = { type = 9 id = 325012 } # Emilio Aguinaldo
-  headofgovernment       = { type = 9 id = 325002 } # Sergio Osmeña
+  headofgovernment       = { type = 9 id = 1511461 } # Sergio Osmeña
+  foreignminister        = { type = 9 id = 1511462 }
+  armamentminister       = { type = 9 id = 1511463 }
+  ministerofsecurity     = { type = 9 id = 1511464 }
+  chiefofstaff           = { type = 9 id = 1511465 }
+  chiefofarmy            = { type = 9 id = 1511466 }
 
   landunit = {
     id       = { type = 32500 id = 1 }

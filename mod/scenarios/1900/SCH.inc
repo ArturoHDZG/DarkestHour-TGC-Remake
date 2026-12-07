@@ -47,14 +47,14 @@ country = {
     defense_lobby     = 8
     interventionism   = 1
   }
-  headofstate            = { type = 9 id = 80137 } # Arthur Hoffmann
-  headofgovernment       = { type = 9 id = 80156 } # Hans Schatzmann
-  foreignminister        = { type = 9 id = 80128 } # Arthur Hoffmann
-  armamentminister       = { type = 9 id = 80148 } # Giuseppe Motta
-  ministerofsecurity     = { type = 9 id = 80157 } # Eduard Müller 
+  headofstate            = { type = 9 id = 1511124 } # Arthur Hoffmann
+  headofgovernment       = { type = 9 id = 1511125 } # Hans Schatzmann
+  foreignminister        = { type = 9 id = 1511126 } # Arthur Hoffmann
+  armamentminister       = { type = 9 id = 1511127 } # Giuseppe Motta
+  ministerofsecurity     = { type = 9 id = 1511128 } # Eduard Müller 
   ministerofintelligence = { type = 9 id = 80158 } # Camille Decoppet
   chiefofstaff           = { type = 9 id = 80159 } # Theophil Sprecher von Bernegg
-  chiefofarmy            = { type = 9 id = 80123 } # Ulrich Wille
+  chiefofarmy            = { type = 9 id = 1511129 } # Ulrich Wille
   chiefofnavy            = { type = 9 id = 80160 } # Ulrich Wille
   chiefofair             = { type = 9 id = 80118 } # Theodor Real
 

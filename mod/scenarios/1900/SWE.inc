@@ -53,14 +53,15 @@ country = {
     defense_lobby     = 5
     interventionism   = 4
   }
-  headofstate            = { type = 9 id = 40157 } # Gustav V
-  headofgovernment       = { type = 9 id = 40138 } # Hjalmar Hammarskjöld
-  foreignminister        = { type = 9 id = 40120 } # Knut Wallenberg
-  armamentminister       = { type = 9 id = 40166 } # Axel Vennersten
-  ministerofsecurity     = { type = 9 id = 40186 } # Berndt Hasselrot
-  chiefofstaff           = { type = 9 id = 40106 } # Knut Gillis Bildt
-  chiefofarmy            = { type = 9 id = 40094 } # Gustav V
-  chiefofnavy            = { type = 9 id = 40102 } # Ludvig Sidner
+  headofstate            = { type = 9 id = 40155 } # Gustav V
+  headofgovernment       = { type = 9 id = 40130 } # Hjalmar Hammarskjöld
+  foreignminister        = { type = 9 id = 40112 } # Knut Wallenberg
+  armamentminister       = { type = 9 id = 1511121 } # Axel Vennersten
+  ministerofsecurity     = { type = 9 id = 40177 } # Berndt Hasselrot
+  chiefofstaff           = { type = 9 id = 40104 } # Knut Gillis Bildt
+  chiefofarmy            = { type = 9 id = 1511122 } # Gustav V
+  chiefofnavy            = { type = 9 id = 1511123 } # Ludvig Sidner
+  ministerofintelligence = { type = 9 id = 40146 }
 
   landunit = {
     id       = { type = 12111 id = 1 }

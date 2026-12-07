@@ -62,14 +62,14 @@ country = {
     interventionism   = 8
   }
   headofstate            = { type = 9 id = 860001 } # Franz Joseph I
-  headofgovernment       = { type = 9 id = 860005 } # Leopold Berchtold
-  foreignminister        = { type = 9 id = 860011 } # Leopold Berchtold
-  armamentminister       = { type = 9 id = 860017 } # Leon Bilinski
-  ministerofsecurity     = { type = 9 id = 860034 } # Karl Heinold von Udynski
-  ministerofintelligence = { type = 9 id = 860043 } # Oskar von Hranilovic-Cvetassin
-  chiefofstaff           = { type = 9 id = 860048 } # Franz Conrad von Hötzendorf
-  chiefofarmy            = { type = 9 id = 860054 } # Friedrich von Österreich-Teschen
-  chiefofnavy            = { type = 9 id = 860058 } # Anton Haus
+  headofgovernment       = { type = 9 id = 1511022 } # Leopold Berchtold
+  foreignminister        = { type = 9 id = 1511024 } # Leopold Berchtold
+  armamentminister       = { type = 9 id = 1511025 } # Leon Bilinski
+  ministerofsecurity     = { type = 9 id = 1511026 } # Karl Heinold von Udynski
+  ministerofintelligence = { type = 9 id = 1511027 } # Oskar von Hranilovic-Cvetassin
+  chiefofstaff           = { type = 9 id = 1511028 } # Franz Conrad von Hötzendorf
+  chiefofarmy            = { type = 9 id = 1511029 } # Friedrich von Österreich-Teschen
+  chiefofnavy            = { type = 9 id = 1511030 } # Anton Haus
   chiefofair             = { type = 9 id = 860065 } # Milan Emil Uzelac
 
     landunit = {

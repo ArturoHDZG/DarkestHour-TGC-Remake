@@ -58,12 +58,12 @@ country = {
     interventionism   = 4
   }
   headofstate            = { type = 9 id = 90344 } # George I
-  headofgovernment       = { type = 9 id = 90195 } # Eleftherios Venizelos
-  foreignminister        = { type = 9 id = 90187 } # Eleftherios Venizelos
-  armamentminister       = { type = 9 id = 90214 } # Alexandros Diomidis
-  ministerofsecurity     = { type = 9 id = 90228 } # Emmanouil Repoulis
+  headofgovernment       = { type = 9 id = 1511077 } # Eleftherios Venizelos
+  foreignminister        = { type = 9 id = 1511078 } # Eleftherios Venizelos
+  armamentminister       = { type = 9 id = 1511079 } # Alexandros Diomidis
+  ministerofsecurity     = { type = 9 id = 1511080 } # Emmanouil Repoulis
   ministerofintelligence = { type = 9 id = 90237 } # Eksadaktilos Athanasios
-  chiefofstaff           = { type = 9 id = 90238 } # Ioannis Metaxas
+  chiefofstaff           = { type = 9 id = 1511081 } # Ioannis Metaxas
   chiefofarmy            = { type = 9 id = 90239 } # Constantine I
   chiefofnavy            = { type = 9 id = 90240 } # Mark Kerr
 

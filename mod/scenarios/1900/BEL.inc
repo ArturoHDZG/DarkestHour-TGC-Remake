@@ -58,14 +58,14 @@ country = {
     defense_lobby     = 4
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 70187 } # Albert I
-  headofgovernment       = { type = 9 id = 70172 } # Charles de Broqueville
-  foreignminister        = { type = 9 id = 70164 } # Jules Davignon
-  armamentminister       = { type = 9 id = 70190 } # Aloys Van de Vyvere
-  ministerofsecurity     = { type = 9 id = 70196 } # P. Berryer
+  headofstate            = { type = 9 id = 1511061 } # Albert I
+  headofgovernment       = { type = 9 id = 1511062 } # Charles de Broqueville
+  foreignminister        = { type = 9 id = 70170 } # Jules Davignon
+  armamentminister       = { type = 9 id = 70193 } # Aloys Van de Vyvere
+  ministerofsecurity     = { type = 9 id = 1511063 } # P. Berryer
   ministerofintelligence = { type = 9 id = 70183 } # Charles de Broqueville
-  chiefofstaff           = { type = 9 id = 70158 } # Ridder de Selliers de Moranville
-  chiefofarmy            = { type = 9 id = 70156 } # Albert I
+  chiefofstaff           = { type = 9 id = 1511064 } # Ridder de Selliers de Moranville
+  chiefofarmy            = { type = 9 id = 1511065 } # Albert I
   chiefofnavy            = { type = 9 id = 70206 } # Charles de Broqueville
   chiefofair             = { type = 9 id = 70152 } # Clément de Saint-Marcq
 

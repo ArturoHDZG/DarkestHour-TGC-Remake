@@ -56,15 +56,15 @@ country = {
     defense_lobby     = 5
     interventionism   = 4
   }
-  headofstate            = { type = 9 id = 210158 } # Juan Luis Sanfuentes
-  headofgovernment       = { type = 9 id = 210002 } # Gustavo Ross Santa Maria
-  foreignminister        = { type = 9 id = 210003 } # Miguel Cruchaga Tacomal
-  armamentminister       = { type = 9 id = 210194 } # Alfredo Barros Errázuriz
-  ministerofsecurity     = { type = 9 id = 210243 } # Pedro Nicolás Montenegro Onel
+  headofstate            = { type = 9 id = 1511224 } # Juan Luis Sanfuentes
+  headofgovernment       = { type = 9 id = 1511225 } # Gustavo Ross Santa Maria
+  foreignminister        = { type = 9 id = 1511226 } # Miguel Cruchaga Tacomal
+  armamentminister       = { type = 9 id = 1511227 } # Alfredo Barros Errázuriz
+  ministerofsecurity     = { type = 9 id = 1511228 } # Pedro Nicolás Montenegro Onel
   ministerofintelligence = { type = 9 id = 210270 } # Jorge Boonen Rivera
-  chiefofstaff           = { type = 9 id = 210273 } # Jorge Boonen Rivera
-  chiefofarmy            = { type = 9 id = 210278 } # Jorge Boonen Rivera
-  chiefofnavy            = { type = 9 id = 210283 } # Luis Alberto Goñi Simpson
+  chiefofstaff           = { type = 9 id = 1511229 } # Jorge Boonen Rivera
+  chiefofarmy            = { type = 9 id = 1511230 } # Jorge Boonen Rivera
+  chiefofnavy            = { type = 9 id = 210282 } # Luis Alberto Goñi Simpson
   chiefofair             = { type = 9 id = 210289 } # Pedro Pablo Dartnell
 
   landunit = {

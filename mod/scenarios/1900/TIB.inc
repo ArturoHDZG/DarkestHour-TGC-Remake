@@ -49,6 +49,12 @@ country = {
     interventionism   = 1
   }
   headofstate            = { type = 9 id = 440075 } # Thubten Gyatsho
+  headofgovernment       = { type = 9 id = 1511474 }
+  foreignminister        = { type = 9 id = 1511475 }
+  armamentminister       = { type = 9 id = 1511476 }
+  ministerofsecurity     = { type = 9 id = 1511477 }
+  chiefofstaff           = { type = 9 id = 1511478 }
+  chiefofarmy            = { type = 9 id = 440056 }
 
   landunit = {
     id       = { type = 22005 id = 10240 }

@@ -50,9 +50,13 @@ country = {
     defense_lobby     = 5
     interventionism   = 2
   }
-  headofstate            = { type = 9 id = 350098 } # Oreste Zamor
-  headofgovernment       = { type = 9 id = 350089 } # Oreste Zamor
-  foreignminister        = { type = 9 id = 350103 } # Jacques Nicolas Léger
+  headofstate            = { type = 9 id = 1511271 } # Oreste Zamor
+  headofgovernment       = { type = 9 id = 1511272 } # Oreste Zamor
+  foreignminister        = { type = 9 id = 1511273 } # Jacques Nicolas Léger
+  armamentminister       = { type = 9 id = 1511274 }
+  ministerofsecurity     = { type = 9 id = 1511275 }
+  chiefofstaff           = { type = 9 id = 1511276 }
+  chiefofarmy            = { type = 9 id = 1511277 }
 
   landunit = {
     id       = { type = 17500 id = 53 }

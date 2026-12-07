@@ -55,13 +55,13 @@ country = {
     interventionism   = 9
   }
   headofstate            = { type = 9 id = 95205 } # Ferdinand I
-  headofgovernment       = { type = 9 id = 95196 } # Vasil Radoslavov
-  foreignminister        = { type = 9 id = 95185 } # Vasil Radoslavov
+  headofgovernment       = { type = 9 id = 1511066 } # Vasil Radoslavov
+  foreignminister        = { type = 9 id = 1511067 } # Vasil Radoslavov
   armamentminister       = { type = 9 id = 95218 } # Dimitar Tonchev
-  ministerofsecurity     = { type = 9 id = 95233 } # Aleksandar Radolov
+  ministerofsecurity     = { type = 9 id = 95234 } # Aleksandar Radolov
   ministerofintelligence = { type = 9 id = 95202 } # Atanas Vatev
-  chiefofstaff           = { type = 9 id = 95239 } # Pravoslav Tenev
-  chiefofarmy            = { type = 9 id = 95139 } # Kliment Boyadzhiev
+  chiefofstaff           = { type = 9 id = 1511068 } # Pravoslav Tenev
+  chiefofarmy            = { type = 9 id = 1511156 } # Kliment Boyadzhiev
   chiefofnavy            = { type = 9 id = 95151 } # Konstantin Kirkov
   chiefofair             = { type = 9 id = 95138 } # Vasil Zlatarov
 

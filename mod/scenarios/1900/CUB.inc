@@ -54,6 +54,14 @@ country = {
     interventionism   = 3
   }
 
+  headofstate            = { type = 9 id = 1511245 }
+  headofgovernment       = { type = 9 id = 1511246 }
+  foreignminister        = { type = 9 id = 1511247 }
+  armamentminister       = { type = 9 id = 1511248 }
+  ministerofsecurity     = { type = 9 id = 1511249 }
+  chiefofstaff           = { type = 9 id = 1511250 }
+  chiefofarmy            = { type = 9 id = 1511251 }
+
   landunit = {
     id       = { type = 26000 id = 40 }
     name     = "Ejército de Cuba"

@@ -57,13 +57,14 @@ country = {
     interventionism   = 2
   }
   headofstate            = { type = 9 id = 15174 } # Wilhelmina
-  headofgovernment       = { type = 9 id = 15169 } # Pieter Cort van der Linden
-  foreignminister        = { type = 9 id = 15162 } # John Loudon
-  armamentminister       = { type = 9 id = 15176 } # Anthonij Bertling
-  ministerofsecurity     = { type = 9 id = 15190 } # Pieter Cort van der Linden
-  chiefofstaff           = { type = 9 id = 15156 } # Cornelis Snijders
-  chiefofarmy            = { type = 9 id = 15149 } # Cornelis Snijders
+  headofgovernment       = { type = 9 id = 1511082 } # Pieter Cort van der Linden
+  foreignminister        = { type = 9 id = 1511083 } # John Loudon
+  armamentminister       = { type = 9 id = 1511084 } # Anthonij Bertling
+  ministerofsecurity     = { type = 9 id = 15187 } # Pieter Cort van der Linden
+  chiefofstaff           = { type = 9 id = 1511085 } # Cornelis Snijders
+  chiefofarmy            = { type = 9 id = 1511086 } # Cornelis Snijders
   chiefofair             = { type = 9 id = 15148 } # Hendrik Walaardt Sacré
+  chiefofnavy            = { type = 9 id = 1511087 }
 
   landunit = {
     id       = { type = 18500 id = 1 }

@@ -56,13 +56,14 @@ country = {
     interventionism   = 6
   }
   headofstate            = { type = 9 id = 415160 } # Alexander I Obrenovic
-  headofgovernment       = { type = 9 id = 415080 } # Nikola Pasic
-  foreignminister        = { type = 9 id = 415071 } # Nikola Pasic
-  armamentminister       = { type = 9 id = 415103 } # Lazar Pacu
-  ministerofsecurity     = { type = 9 id = 415114 } # Stojan Protic
+  headofgovernment       = { type = 9 id = 1511108 } # Nikola Pasic
+  foreignminister        = { type = 9 id = 1511109 } # Nikola Pasic
+  armamentminister       = { type = 9 id = 1511110 } # Lazar Pacu
+  ministerofsecurity     = { type = 9 id = 1511111 } # Stojan Protic
   ministerofintelligence = { type = 9 id = 415089 } # Dragutin Dimitrijevic
-  chiefofstaff           = { type = 9 id = 415054 } # Radomir Putnik
+  chiefofstaff           = { type = 9 id = 1511112 } # Radomir Putnik
   chiefofair             = { type = 9 id = 415041 } # Kosta Miletic
+  chiefofarmy            = { type = 9 id = 1511113 }
 
     landunit = {
     id       = { type = 10200 id = 1 }

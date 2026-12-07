@@ -47,7 +47,12 @@ country = {
   }
 
   headofstate            = { type = 9 id = 265059 } # Gojong
-  headofgovernment       = { type = 9 id = 265060 } # Yoon Yong-sun
+  headofgovernment       = { type = 9 id = 1511420 } # Yoon Yong-sun
+  foreignminister        = { type = 9 id = 1511421 }
+  armamentminister       = { type = 9 id = 1511422 }
+  ministerofsecurity     = { type = 9 id = 1511423 }
+  chiefofstaff           = { type = 9 id = 1511424 }
+  chiefofarmy            = { type = 9 id = 1511425 }
 
   landunit = {
     id       = { type = 26500 id = 1 }

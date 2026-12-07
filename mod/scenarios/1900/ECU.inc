@@ -54,6 +54,14 @@ country = {
     interventionism   = 1
   }
 
+  headofstate            = { type = 9 id = 1511259 }
+  headofgovernment       = { type = 9 id = 1511260 }
+  foreignminister        = { type = 9 id = 1511261 }
+  armamentminister       = { type = 9 id = 1511262 }
+  ministerofsecurity     = { type = 9 id = 1511263 }
+  chiefofstaff           = { type = 9 id = 190139 }
+  chiefofarmy            = { type = 9 id = 190138 }
+
   landunit = {
     id       = { type = 10800 id = 1 }
     name     = "Ejército Ecuatoriano"

@@ -60,14 +60,14 @@ country = {
     interventionism   = 7
   }
   headofstate            = { type = 9 id = 515096 } # Nikolay II
-  headofgovernment       = { type = 9 id = 515106 } # Ivan Goremykin
-  foreignminister        = { type = 9 id = 515116 } # Sergey Sazonov
-  armamentminister       = { type = 9 id = 515123 } # Petr Bark
-  ministerofsecurity     = { type = 9 id = 515146 } # Nikolay Maklakov
+  headofgovernment       = { type = 9 id = 1511031 } # Ivan Goremykin
+  foreignminister        = { type = 9 id = 1511032 } # Sergey Sazonov
+  armamentminister       = { type = 9 id = 1511033 } # Petr Bark
+  ministerofsecurity     = { type = 9 id = 1511034 } # Nikolay Maklakov
   ministerofintelligence = { type = 9 id = 515157 } # Nikolay Monkevits
-  chiefofstaff           = { type = 9 id = 515170 } # Nikolay Yanushkevich
-  chiefofarmy            = { type = 9 id = 515179 } # Nikolay Romanov
-  chiefofnavy            = { type = 9 id = 515189 } # Alexander Rusin
+  chiefofstaff           = { type = 9 id = 1511035 } # Nikolay Yanushkevich
+  chiefofarmy            = { type = 9 id = 1511036 } # Nikolay Romanov
+  chiefofnavy            = { type = 9 id = 1511037 } # Alexander Rusin
   chiefofair             = { type = 9 id = 515193 } # Alexander Mikhailovich
 
     landunit = {

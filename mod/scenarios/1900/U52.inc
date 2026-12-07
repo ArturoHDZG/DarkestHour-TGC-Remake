@@ -56,6 +56,14 @@ country = {
     interventionism   = 4
   }
 
+  headofstate            = { type = 9 id = 1511513 }
+  headofgovernment       = { type = 9 id = 1511514 }
+  foreignminister        = { type = 9 id = 1511515 }
+  armamentminister       = { type = 9 id = 1511516 }
+  ministerofsecurity     = { type = 9 id = 1511517 }
+  chiefofstaff           = { type = 9 id = 1511518 }
+  chiefofarmy            = { type = 9 id = 1511519 }
+
   landunit = {
     id       = { type = 25400 id = 1 }
     name     = "Rashidian army"

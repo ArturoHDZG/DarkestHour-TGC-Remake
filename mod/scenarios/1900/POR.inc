@@ -53,9 +53,13 @@ country = {
     interventionism   = 3
   }
   headofstate            = { type = 9 id = 20216 } # Carlos I
-  headofgovernment       = { type = 9 id = 20124 } # Bernadino Machado
-  chiefofstaff           = { type = 9 id = 20077 } # João José Sinel de Cordes
-  chiefofarmy            = { type = 9 id = 20069 } # João José Sinel de Cordes
+  headofgovernment       = { type = 9 id = 1511096 } # Bernadino Machado
+  chiefofstaff           = { type = 9 id = 1511100 } # João José Sinel de Cordes
+  chiefofarmy            = { type = 9 id = 1511101 } # João José Sinel de Cordes
+  foreignminister        = { type = 9 id = 1511097 }
+  armamentminister       = { type = 9 id = 1511098 }
+  ministerofsecurity     = { type = 9 id = 1511099 }
+  chiefofnavy            = { type = 9 id = 1511102 }
 
   landunit = {
     id       = { type = 19600 id = 1000 }

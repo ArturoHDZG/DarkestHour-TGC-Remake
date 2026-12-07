@@ -55,6 +55,14 @@ country = {
     interventionism   = 1
   }
 
+  headofstate            = { type = 9 id = 1511323 }
+  headofgovernment       = { type = 9 id = 1511324 }
+  foreignminister        = { type = 9 id = 1511325 }
+  armamentminister       = { type = 9 id = 1511326 }
+  ministerofsecurity     = { type = 9 id = 1511327 }
+  chiefofstaff           = { type = 9 id = 1511328 }
+  chiefofarmy            = { type = 9 id = 1511329 }
+
   landunit = {
     id       = { type = 13700 id = 40 }
     name     = "Ejército de Uruguay"

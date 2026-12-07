@@ -43,14 +43,14 @@ country = {
     defense_lobby     = 8
     interventionism   = 6
   }
-  headofstate            = { type = 9 id = 315081 } # Adolfo Díaz
-  headofgovernment       = { type = 9 id = 315076 } # Adolfo Díaz
-  foreignminister        = { type = 9 id = 315082 } # Bartolomé Martínez González
-  armamentminister       = { type = 9 id = 315083 } # Diego Manuel Chamorro Bolaños
-  ministerofsecurity     = { type = 9 id = 315087 } # Gilbert D. Hatfield
+  headofstate            = { type = 9 id = 1511288 } # Adolfo Díaz
+  headofgovernment       = { type = 9 id = 1511289 } # Adolfo Díaz
+  foreignminister        = { type = 9 id = 1511290 } # Bartolomé Martínez González
+  armamentminister       = { type = 9 id = 1511291 } # Diego Manuel Chamorro Bolaños
+  ministerofsecurity     = { type = 9 id = 1511292 } # Gilbert D. Hatfield
   ministerofintelligence = { type = 9 id = 315077 } # Emiliano Chamorro
-  chiefofstaff           = { type = 9 id = 315084 } # Emiliano Chamorro Vargas
-  chiefofarmy            = { type = 9 id = 315085 } # Emiliano Chamorro Vargas
+  chiefofstaff           = { type = 9 id = 1511293 } # Emiliano Chamorro Vargas
+  chiefofarmy            = { type = 9 id = 1511294 } # Emiliano Chamorro Vargas
   chiefofnavy            = { type = 9 id = 315086 } # Emiliano Chamorro Vargas
 
   landunit = {

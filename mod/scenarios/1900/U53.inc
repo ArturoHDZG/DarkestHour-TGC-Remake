@@ -38,13 +38,13 @@ country = {
     defense_lobby     = 1
     interventionism   = 1
   }
-  headofstate            = { type = 9 id = 1080001 } # Hamdan bin Zayed bin Khalifa Al Nahyan
-  headofgovernment       = { type = 9 id = 1080002 } # Hamdan bin Zayed bin Khalifa Al Nahyan
-  foreignminister        = { type = 9 id = 1080003 } # Hamdan bin Zayed bin Khalifa Al Nahyan
-  armamentminister       = { type = 9 id = 1080004 } # Hamdan bin Zayed bin Khalifa Al Nahyan
-  ministerofsecurity     = { type = 9 id = 1080005 } # Hamdan bin Zayed bin Khalifa Al Nahyan
+  headofstate            = { type = 9 id = 1511520 } # Hamdan bin Zayed bin Khalifa Al Nahyan
+  headofgovernment       = { type = 9 id = 1511521 } # Hamdan bin Zayed bin Khalifa Al Nahyan
+  foreignminister        = { type = 9 id = 1511522 } # Hamdan bin Zayed bin Khalifa Al Nahyan
+  armamentminister       = { type = 9 id = 1511523 } # Hamdan bin Zayed bin Khalifa Al Nahyan
+  ministerofsecurity     = { type = 9 id = 1511524 } # Hamdan bin Zayed bin Khalifa Al Nahyan
   ministerofintelligence = { type = 9 id = 1080006 } # Hamdan bin Zayed bin Khalifa Al Nahyan
-  chiefofstaff           = { type = 9 id = 1080013 } # Percy Zachariah Cox
-  chiefofarmy            = { type = 9 id = 1080014 } # Percy Zachariah Cox
+  chiefofstaff           = { type = 9 id = 1511525 } # Percy Zachariah Cox
+  chiefofarmy            = { type = 9 id = 1511526 } # Percy Zachariah Cox
   chiefofnavy            = { type = 9 id = 1080015 } # Percy Zachariah Cox
 }

@@ -59,12 +59,12 @@ country = {
     interventionism   = 6
   }
   headofstate            = { type = 9 id = 390056 } # Nikola I
-  headofgovernment       = { type = 9 id = 390047 } # Janko Vukotic
-  foreignminister        = { type = 9 id = 390043 } # Petar Plamenac
-  armamentminister       = { type = 9 id = 390057 } # Risto Popovic
-  ministerofsecurity     = { type = 9 id = 390061 } # Savo Vuletic
-  chiefofstaff           = { type = 9 id = 390040 } # Bozidar Jankovic
-  chiefofarmy            = { type = 9 id = 390035 } # Janko Vukotic
+  headofgovernment       = { type = 9 id = 1511090 } # Janko Vukotic
+  foreignminister        = { type = 9 id = 1511091 } # Petar Plamenac
+  armamentminister       = { type = 9 id = 1511092 } # Risto Popovic
+  ministerofsecurity     = { type = 9 id = 1511093 } # Savo Vuletic
+  chiefofstaff           = { type = 9 id = 1511094 } # Bozidar Jankovic
+  chiefofarmy            = { type = 9 id = 1511095 } # Janko Vukotic
 
   landunit = {
     id       = { type = 10300 id = 1 }

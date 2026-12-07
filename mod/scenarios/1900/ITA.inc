@@ -8,6 +8,7 @@
 
 country = {
   tag                = ITA
+  name               = ITA_MON
   ai                 = "Majors/ITA/ITA_1914.ai"
   ai_settings        = { }
   capital            = 419 # Rome
@@ -95,15 +96,15 @@ country = {
     defense_lobby     = 7
     interventionism   = 8
   }
-  headofstate            = { type = 9 id = 25501 } # Vittorio Emanuele III
-  headofgovernment       = { type = 9 id = 25511 } # Antonio Salandra
-  foreignminister        = { type = 9 id = 25531 } # Antonino Paternò-Castello
-  armamentminister       = { type = 9 id = 25562 } # Domenico Grandi
-  ministerofsecurity     = { type = 9 id = 25582 } # Antonio Salandra
+  headofstate            = { type = 9 id = 1511038 } # Vittorio Emanuele III
+  headofgovernment       = { type = 9 id = 1511039 } # Antonio Salandra
+  foreignminister        = { type = 9 id = 1511040 } # Antonino Paternò-Castello
+  armamentminister       = { type = 9 id = 1511041 } # Domenico Grandi
+  ministerofsecurity     = { type = 9 id = 1511042 } # Antonio Salandra
   ministerofintelligence = { type = 9 id = 25604 } # Rosolino Poggi
-  chiefofstaff           = { type = 9 id = 25611 } # Luigi Cadorna
-  chiefofarmy            = { type = 9 id = 25621 } # Luigi Cadorna
-  chiefofnavy            = { type = 9 id = 25631 } # Paolo Thaon di Revel
+  chiefofstaff           = { type = 9 id = 1511043 } # Luigi Cadorna
+  chiefofarmy            = { type = 9 id = 1511044 } # Luigi Cadorna
+  chiefofnavy            = { type = 9 id = 1511045 } # Paolo Thaon di Revel
   chiefofair             = { type = 9 id = 25641 } # Maurizio Moris
 
     landunit = {

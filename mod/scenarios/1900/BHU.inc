@@ -54,4 +54,12 @@ country = {
     defense_lobby     = 1
     interventionism   = 2
   }
+
+  headofstate            = { type = 9 id = 1511408 }
+  headofgovernment       = { type = 9 id = 1511409 }
+  foreignminister        = { type = 9 id = 1511410 }
+  armamentminister       = { type = 9 id = 1511411 }
+  ministerofsecurity     = { type = 9 id = 1511412 }
+  chiefofstaff           = { type = 9 id = 1511413 }
+  chiefofarmy            = { type = 9 id = 1511414 }
 }

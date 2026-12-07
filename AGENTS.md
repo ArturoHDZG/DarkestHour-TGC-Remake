@@ -110,7 +110,9 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
 6. **`README.md` & `CHANGELOG.md` Maintenance (Mandatory on Every Release):**
    - Keep [README.md](README.md) clean: display **only the latest version** badges, installation instructions, audit counts, and highlights, with a direct link to [CHANGELOG.md](CHANGELOG.md).
    - Move superseded version summaries into [CHANGELOG.md](CHANGELOG.md) under **Deprecated / Absorbed Releases** on every new major, minor patch, or hotfix release.
-7. **Mandatory Pre-Release Playtest ZIP Before Publishing:**
-   - Before creating/pushing ANY release tag (`vX.Y.Z` — major, patch, or hotfix), ALWAYS run `tools/build_release.py --version vX.Y.Z` on the current branch and deliver the resulting preview ZIP (via artifacts) so the user can test it in-game first. **Never** tag or publish a release without user playtest confirmation.
+7. **Mandatory Pre-Release Playtest ZIP on Working Branch (Purged Before Merge):**
+   - Develop upcoming fixes/patches on a dedicated working branch (e.g., `hotfix/v1.1.1`, `patch/v1.2.0`).
+   - Before creating/pushing ANY release tag (`vX.Y.Z` — major, patch, or hotfix), ALWAYS run `tools/build_release.py --version vX.Y.Z`, place the resulting preview ZIP inside `playtest/` on the **working branch** (pushed to GitHub), and share the direct GitHub download link so the user can test it in-game first.
+   - **Purge Before Merge:** Once playtest is approved, ALWAYS delete/purge `playtest/` (and all preview ZIPs) from the branch BEFORE merging into `main` and tagging the release so `main` stays 100% free of test archives. **Never** tag or publish a release without user playtest confirmation.
 
 

@@ -54,6 +54,14 @@ country = {
     interventionism   = 3
   }
 
+  headofstate            = { type = 9 id = 1511330 }
+  headofgovernment       = { type = 9 id = 180100 }
+  foreignminister        = { type = 9 id = 1511331 }
+  armamentminister       = { type = 9 id = 1511332 }
+  ministerofsecurity     = { type = 9 id = 1511333 }
+  chiefofstaff           = { type = 9 id = 1511334 }
+  chiefofarmy            = { type = 9 id = 180089 }
+
   landunit = {
     id       = { type = 15800 id = 45 }
     name     = "Ejército Venezolano"

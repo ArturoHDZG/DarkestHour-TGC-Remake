@@ -58,13 +58,14 @@ country = {
     defense_lobby     = 2
     interventionism   = 2
   }
-  headofstate            = { type = 9 id = 220165 } # Prince Arthur
-  headofgovernment       = { type = 9 id = 220160 } # Robert Borden
-  foreignminister        = { type = 9 id = 220181 } # Louis Coderre
-  armamentminister       = { type = 9 id = 220172 } # William White
-  ministerofsecurity     = { type = 9 id = 220179 } # William Roche
-  chiefofstaff           = { type = 9 id = 220180 } # Willoughby Gwatkin
+  headofstate            = { type = 9 id = 1511130 } # Prince Arthur
+  headofgovernment       = { type = 9 id = 1511131 } # Robert Borden
+  foreignminister        = { type = 9 id = 1511132 } # Louis Coderre
+  armamentminister       = { type = 9 id = 220169 } # William White
+  ministerofsecurity     = { type = 9 id = 1511133 } # William Roche
+  chiefofstaff           = { type = 9 id = 220146 } # Willoughby Gwatkin
   chiefofnavy            = { type = 9 id = 220145 } # Charles Kingsmill
+  chiefofarmy            = { type = 9 id = 1511134 }
 
   landunit = {
     id       = { type = 20000 id = 1 }

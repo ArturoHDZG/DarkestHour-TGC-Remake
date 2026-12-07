@@ -56,13 +56,13 @@ country = {
     interventionism   = 8
   }
   headofstate            = { type = 9 id = 50324 } # Meiji
-  headofgovernment       = { type = 9 id = 50266 } # Okuma Shigenobu
-  foreignminister        = { type = 9 id = 50251 } # Kato Takaaki
-  armamentminister       = { type = 9 id = 50302 } # Wakatsuki Reijiro
-  ministerofsecurity     = { type = 9 id = 50319 } # Okuma Shigenobu
-  chiefofstaff           = { type = 9 id = 50320 } # Yamagata Aritomo
-  chiefofarmy            = { type = 9 id = 50008 } # Kanin Kotohito
-  chiefofnavy            = { type = 9 id = 50223 } # Ijuin Goro
+  headofgovernment       = { type = 9 id = 1511054 } # Okuma Shigenobu
+  foreignminister        = { type = 9 id = 1511055 } # Kato Takaaki
+  armamentminister       = { type = 9 id = 1511056 } # Wakatsuki Reijiro
+  ministerofsecurity     = { type = 9 id = 1511057 } # Okuma Shigenobu
+  chiefofstaff           = { type = 9 id = 1511058 } # Yamagata Aritomo
+  chiefofarmy            = { type = 9 id = 1511059 } # Kanin Kotohito
+  chiefofnavy            = { type = 9 id = 1511060 } # Ijuin Goro
   chiefofair             = { type = 9 id = 50322 } # Yamagata Aritomo
 
   landunit = {

@@ -56,10 +56,14 @@ country = {
     defense_lobby     = 2
     interventionism   = 6
   }
-  headofstate            = { type = 9 id = 215107 } # Arthur Foljambe
-  headofgovernment       = { type = 9 id = 215002 } # Michael Joseph Savage
-  ministerofsecurity     = { type = 9 id = 215110 } # Francis Bell
+  headofstate            = { type = 9 id = 1511143 } # Arthur Foljambe
+  headofgovernment       = { type = 9 id = 1511144 } # Michael Joseph Savage
+  ministerofsecurity     = { type = 9 id = 1511147 } # Francis Bell
   chiefofnavy            = { type = 9 id = 215102 } # Percival Hall-Thompson
+  foreignminister        = { type = 9 id = 1511145 }
+  armamentminister       = { type = 9 id = 1511146 }
+  chiefofstaff           = { type = 9 id = 1511148 }
+  chiefofarmy            = { type = 9 id = 1511149 }
 
   landunit = {
     id       = { type = 10600 id = 1 }

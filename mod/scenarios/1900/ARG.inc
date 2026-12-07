@@ -54,9 +54,14 @@ country = {
     defense_lobby     = 4
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 165216 } # Roque Sáenz Peña
-  headofgovernment       = { type = 9 id = 165212 } # Roque Sáenz Peña
-  foreignminister        = { type = 9 id = 165207 } # José Luis Muratore
+  headofstate            = { type = 9 id = 1511201 } # Roque Sáenz Peña
+  headofgovernment       = { type = 9 id = 1511202 } # Roque Sáenz Peña
+  foreignminister        = { type = 9 id = 1511203 } # José Luis Muratore
+  armamentminister       = { type = 9 id = 1511204 }
+  ministerofsecurity     = { type = 9 id = 1511205 }
+  chiefofstaff           = { type = 9 id = 1511206 }
+  chiefofarmy            = { type = 9 id = 1511207 }
+  chiefofnavy            = { type = 9 id = 1511208 }
 
   landunit = {
     id       = { type = 12000 id = 1 }

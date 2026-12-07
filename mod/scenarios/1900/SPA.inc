@@ -52,13 +52,13 @@ country = {
     interventionism   = 5
   }
   headofstate            = { type = 9 id = 35204 } # Alfonso XIII
-  headofgovernment       = { type = 9 id = 35210 } # Eduardo Dato e Iradier
-  foreignminister        = { type = 9 id = 35220 } # Salvador Bermúdez de Castro
-  armamentminister       = { type = 9 id = 35239 } # Gabino Bugallal
-  ministerofsecurity     = { type = 9 id = 35265 } # José Sánchez-Guerra
-  chiefofstaff           = { type = 9 id = 35285 } # Ramón Echagüe
-  chiefofarmy            = { type = 9 id = 35302 } # Ramón Echagüe
-  chiefofnavy            = { type = 9 id = 35320 } # Augusto Miranda
+  headofgovernment       = { type = 9 id = 1511114 } # Eduardo Dato e Iradier
+  foreignminister        = { type = 9 id = 1511115 } # Salvador Bermúdez de Castro
+  armamentminister       = { type = 9 id = 1511116 } # Gabino Bugallal
+  ministerofsecurity     = { type = 9 id = 1511117 } # José Sánchez-Guerra
+  chiefofstaff           = { type = 9 id = 1511118 } # Ramón Echagüe
+  chiefofarmy            = { type = 9 id = 1511119 } # Ramón Echagüe
+  chiefofnavy            = { type = 9 id = 1511120 } # Augusto Miranda
   chiefofair             = { type = 9 id = 35329 } # Alfredo Kindelán
 
   landunit = {

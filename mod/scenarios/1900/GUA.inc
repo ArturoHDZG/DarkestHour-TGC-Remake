@@ -51,6 +51,14 @@ country = {
     interventionism   = 4
   }
 
+  headofstate            = { type = 9 id = 1511264 }
+  headofgovernment       = { type = 9 id = 1511265 }
+  foreignminister        = { type = 9 id = 1511266 }
+  armamentminister       = { type = 9 id = 1511267 }
+  ministerofsecurity     = { type = 9 id = 1511268 }
+  chiefofstaff           = { type = 9 id = 1511269 }
+  chiefofarmy            = { type = 9 id = 1511270 }
+
   landunit = {
     id       = { type = 16500 id = 65 }
     name     = "Ejército de Guatemala"

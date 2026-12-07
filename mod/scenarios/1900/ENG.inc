@@ -129,13 +129,13 @@ country = {
   }
   headofstate            = { type = 9 id = 10430 } # Queen Victoria
   headofgovernment       = { type = 9 id = 10431 } # Lord Salisbury
-  foreignminister        = { type = 9 id = 10218 } # Edward Grey
-  armamentminister       = { type = 9 id = 10224 } # David Lloyd George
-  ministerofsecurity     = { type = 9 id = 10254 } # Reginald McKenna
-  ministerofintelligence = { type = 9 id = 10262 } # George Macdonagh
-  chiefofstaff           = { type = 9 id = 10283 } # Charles Douglas
-  chiefofarmy            = { type = 9 id = 10291 } # Henry Wilson
-  chiefofnavy            = { type = 9 id = 10300 } # Louis of Battenberg
+  foreignminister        = { type = 9 id = 1511001 } # Edward Grey
+  armamentminister       = { type = 9 id = 1511003 } # David Lloyd George
+  ministerofsecurity     = { type = 9 id = 1511004 } # Reginald McKenna
+  ministerofintelligence = { type = 9 id = 1511005 } # George Macdonagh
+  chiefofstaff           = { type = 9 id = 1511006 } # Charles Douglas
+  chiefofarmy            = { type = 9 id = 1511007 } # Henry Wilson
+  chiefofnavy            = { type = 9 id = 1511008 } # Louis of Battenberg
   chiefofair             = { type = 9 id = 10305 } # David Henderson
 
       landunit = {

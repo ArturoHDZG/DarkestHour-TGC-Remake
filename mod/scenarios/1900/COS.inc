@@ -51,14 +51,14 @@ country = {
     defense_lobby     = 3
     interventionism   = 2
   }
-  headofstate            = { type = 9 id = 310112 } # Alfredo González Flores
-  headofgovernment       = { type = 9 id = 310106 } # Alfredo González Flores
-  foreignminister        = { type = 9 id = 310118 } # Manuel Castro Quesada
-  armamentminister       = { type = 9 id = 310119 } # Ricardo Jiménez Oreamuno
-  ministerofsecurity     = { type = 9 id = 310117 } # Francisco Aguilar Barquero
+  headofstate            = { type = 9 id = 1511238 } # Alfredo González Flores
+  headofgovernment       = { type = 9 id = 1511239 } # Alfredo González Flores
+  foreignminister        = { type = 9 id = 1511240 } # Manuel Castro Quesada
+  armamentminister       = { type = 9 id = 1511241 } # Ricardo Jiménez Oreamuno
+  ministerofsecurity     = { type = 9 id = 1511242 } # Francisco Aguilar Barquero
   ministerofintelligence = { type = 9 id = 310111 } # Juan Bautista Quirós Segura
-  chiefofstaff           = { type = 9 id = 310105 } # Federico Tinoco Granados
-  chiefofarmy            = { type = 9 id = 310101 } # Federico Tinoco Granados
+  chiefofstaff           = { type = 9 id = 1511243 } # Federico Tinoco Granados
+  chiefofarmy            = { type = 9 id = 1511244 } # Federico Tinoco Granados
   chiefofnavy            = { type = 9 id = 310103 } # Federico Tinoco Granados
 
   landunit = {

@@ -65,14 +65,14 @@ country = {
     interventionism   = 10
   }
   headofstate            = { type = 9 id = 855001 } # Wilhelm II
-  headofgovernment       = { type = 9 id = 855004 } # Theobald von Bethmann Hollweg
-  foreignminister        = { type = 9 id = 855010 } # Gottlieb von Jagow
-  armamentminister       = { type = 9 id = 855050 } # Hermann Kühn
-  ministerofsecurity     = { type = 9 id = 855056 } # Clemens von Delbrück
+  headofgovernment       = { type = 9 id = 1511015 } # Theobald von Bethmann Hollweg
+  foreignminister        = { type = 9 id = 1511016 } # Gottlieb von Jagow
+  armamentminister       = { type = 9 id = 1511017 } # Hermann Kühn
+  ministerofsecurity     = { type = 9 id = 1511018 } # Clemens von Delbrück
   ministerofintelligence = { type = 9 id = 855067 } # Walter Nicolai
-  chiefofstaff           = { type = 9 id = 855072 } # Helmuth von Moltke
-  chiefofarmy            = { type = 9 id = 855080 } # Hermman von Stein
-  chiefofnavy            = { type = 9 id = 855094 } # Hugo von Pohl
+  chiefofstaff           = { type = 9 id = 1511019 } # Helmuth von Moltke
+  chiefofarmy            = { type = 9 id = 1511020 } # Hermman von Stein
+  chiefofnavy            = { type = 9 id = 1511021 } # Hugo von Pohl
   chiefofair             = { type = 9 id = 855100 } # Walter von Eberhardt
   dormant_leaders        = { 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558 559 560 561 562 563 564 565 566 567 568 569 570 571 572 573 574 575 576 577 578 579 }
   dormant_ministers      = { 855200 855201 855202 855203 855204 855205 855206 855207 855208 855209 855210 855211 855212 855213 855214 855215 855216 855217 855218 855219 855220 855221 855222 855223 855224 855225 855226 855227 855228 855229 855230 855231 855232 855233 855234 855235 855236 855237 855238 855239 855240 855241 855242 855243 855244 855245 855246 855247 855248 855249 855250 855251 855252 855253 855254 855255 855256 855257 855258 855259 855260 855261 855262 855263 855264 855265 855266 855267 855268 855269 855300 855301 855302 855303 855304 855305 855306 855307 855308 855309 855310 855311 855312 855313 855314 855315 855316 855317 855318 855319 855320 855321 855322 855323 855324 855325 855326 855327 855328 855329 855330 855331 855332 855333 855334 855335 855336 855337 855338 855339 855340 855341 855342 855343 855344 855345 855346 855347 855348 855349 855350 855351 855352 855353 855354 855355 }

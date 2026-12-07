@@ -61,14 +61,14 @@ country = {
     defense_lobby     = 2
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 400029 } # Taimur bin Feisal
-  headofgovernment       = { type = 9 id = 400030 } # Robert Arthur Edward Benn
-  foreignminister        = { type = 9 id = 400031 } # Taimur bin Feisal
-  armamentminister       = { type = 9 id = 400032 } # Taimur bin Feisal
-  ministerofsecurity     = { type = 9 id = 400033 } # Taimur bin Feisal
+  headofstate            = { type = 9 id = 1511447 } # Taimur bin Feisal
+  headofgovernment       = { type = 9 id = 1511448 } # Robert Arthur Edward Benn
+  foreignminister        = { type = 9 id = 1511449 } # Taimur bin Feisal
+  armamentminister       = { type = 9 id = 1511450 } # Taimur bin Feisal
+  ministerofsecurity     = { type = 9 id = 1511451 } # Taimur bin Feisal
   ministerofintelligence = { type = 9 id = 400034 } # Taimur bin Feisal
-  chiefofstaff           = { type = 9 id = 400035 } # Percy Zachariah Cox
-  chiefofarmy            = { type = 9 id = 400036 } # Percy Zachariah Cox
+  chiefofstaff           = { type = 9 id = 1511452 } # Percy Zachariah Cox
+  chiefofarmy            = { type = 9 id = 1511453 } # Percy Zachariah Cox
   chiefofnavy            = { type = 9 id = 400037 } # Percy Zachariah Cox
 
   landunit = {

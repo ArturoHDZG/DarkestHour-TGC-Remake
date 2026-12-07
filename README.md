@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Full%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Full Release"></a>
-  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Patch-v1.1.0%20Cumulative-d97706?style=for-the-badge&logo=github" alt="Download v1.1.0 Cumulative Patch"></a>
+  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1"><img src="https://img.shields.io/badge/Hotfix-v1.1.1%20Full%20Cumulative-d97706?style=for-the-badge&logo=github" alt="Download v1.1.1 Cumulative Hotfix"></a>
   <a href="https://www.moddb.com/mods/tcg-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TCG Remake on ModDB"></a>
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Official%20Thread-1d4ed8?style=for-the-badge" alt="TCG Remake on Paradox Plaza"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/actions/workflows/audit.yml"><img src="https://img.shields.io/github/actions/workflow/status/ArturoHDZG/DarkestHour-TGC-Remake/audit.yml?style=for-the-badge&label=Mod%20Audit" alt="Mod Audit Status"></a>
@@ -21,7 +21,7 @@
 <p align="center">
   <a href="#-english--welcome-to-the-century">English</a> •
   <a href="#-español--un-siglo-para-reescribir-la-historia">Español</a> •
-  <a href="#-latest-release--última-versión-v110">Latest (v1.1.0)</a> •
+  <a href="#-latest-release--última-versión-v111">Latest (v1.1.1)</a> •
   <a href="CHANGELOG.md">Changelog (All Versions)</a> •
   <a href="https://www.moddb.com/mods/tcg-remake">ModDB</a> •
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox Plaza</a> •
@@ -37,7 +37,7 @@
 > **If you enjoyed this work and spent hours rewriting history, you can buy me a coffee!** ☕  
 > *Si te gustó mi trabajo y disfrutaste reescribiendo un siglo de historia, puedes invitarme un café.*
 >
-> Developing, researching, writing, and balancing **14,842 historical and alternate-history events**, **40,429 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,337 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!
+> Developing, researching, writing, and balancing **14,845 historical and alternate-history events**, **40,845 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,339 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!
 >
 > <!-- Official donation link -->
 > [![Buy Me a Coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Coffee%20☕-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/arturohdzg)
@@ -57,19 +57,19 @@ Forget abrupt endgame walls after 1945 or empty minor nations waiting on the sid
   * **Branch 1 — *Pax Germanica*** (`flag = cpvictory`): What if the Central Powers won the Great War? Navigate a German-led *Mitteleuropa*, a surviving Austro-Hungarian Federation (`U09`), and a Berlin–Baghdad Ottoman sphere (`OTT`).
   * **Branch 2 — *Pax Fascista*** (`flag = pax_fascista`): Survive or shatter an Axis-dominated world, command exiled governments from Ottawa, or ignite global resistance across occupied *Reichskommissariats*.
   * **Branch 3 — *Pax Sovietica*** (`flag = pax_sovietica`): Steer a world under Eurasian socialist hegemony, People's Republics across Europe, reform movements, and Sino-Soviet multipolar rivalry.
-* **👑 All 10 Great Powers Rebuilt & Leveled**: Germany (`U08`/`GER`), Britain (`ENG`), France (`FRA`/`U01`), USA (`USA`), Russia/USSR (`RUS`/`SOV`), Italy (`ITA`/`RSI`), Japan (`JAP`), China (`CHI`/`CHC`), Austria-Hungary/Austria (`U09`/`AUS`), and the Ottoman Empire/Turkey (`OTT`/`TUR`).
+* **👑 All 10 Great Powers Rebuilt & Leveled**: Germany (`U08`/`GER`), Britain (`ENG`), France (`FRA`/`U01`), USA (`USA`), Russia/USSR (`RUS`/`SOV`), Italy (`ITA`/`U14`), Japan (`JAP`), China (`UCH`/`CHI`/`CHC`), Austria-Hungary/Austria (`U09`/`AUS`), and the Ottoman Empire/Turkey (`OTT`/`TUR`).
 * **🌎 Every Nation Matters — 11 Cultural-Political World Blocks + Minor Uplift**:
   * Over **880 new regional & systemic events** across the British Commonwealth, Francophonie & Quebec, Ibero-America & Iberia (incl. Portugal), North Africa, the Middle East, Sub-Saharan Africa, India/Pakistan/Bangladesh, Southeast Asia, Nordic/Baltic Europe, Central-Balkan Europe, and Interior Asia/Caucasus/Korea.
   * **No Empty Tags Left Behind**: Previously empty formables and microstates (Trieste, Bangladesh, Quebec, United Baltic Duchy, Crimea, California, Texas, Euskadi, Central Asia, and more) now have full cabinets, leaders, tech teams, native rosters, and **industrial & economic uplift events** (`450001`–`450100`).
 * **🏙️ Modernized Urban Map**: **183 urban provinces** brought to life with city sprites, custom illustrations, and clean 1900 & 1914 campaign starts.
 
-### 🚀 Quick Installation (v1.0.0 Full + v1.1.0 Cumulative Patch)
+### 🚀 Quick Installation (v1.0.0 Full + v1.1.1 Cumulative Hotfix)
 1. Download **`TCG_Remake_v1.0.0_Full.zip`** from the [**v1.0.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) and extract it into your Darkest Hour `Mods` folder so files sit at:
    ```text
    <Your Darkest Hour Folder>\Mods\TCG Remake\
    ```
    *(Double-check that `db\`, `config\`, `gfx\`, `map\`, and `scenarios\` sit directly inside `Mods\TCG Remake\` without an extra nested folder).*
-2. Download the latest cumulative patch (**`TCG_Remake_v1.1.0_Patch.zip`**) from [**v1.1.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0) and extract it directly into `<Your Darkest Hour Folder>\Mods\`, accepting to **overwrite** existing files inside `TCG Remake\`. *(Patches are cumulative over `v1.0.0`—you do **NOT** need `v1.0.1` or `v1.0.2`).*
+2. Download the latest cumulative hotfix (**`TCG_Remake_v1.1.1_Hotfix.zip`**) from [**v1.1.1 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1) and extract it directly into `<Your Darkest Hour Folder>\Mods\`, accepting to **overwrite** existing files inside `TCG Remake\`. *(Special one-time cumulative build over `v1.0.0`—absorbs `v1.0.1`, `v1.0.2`, and `v1.1.0`, so players on any earlier `v1.x` version only need this single file!)*
 3. Open **Darkest Hour Launcher**, choose **`TCG Remake`**, select **English** or **Spanish**, and play!
 
 ### ⚠️ Language Support Notice (English & Spanish Only)
@@ -97,12 +97,12 @@ Olvídate de campañas que se quedan sin contenido tras 1945 o países menores v
   * **Rescate de naciones vacías y bonificaciones industriales**: Microestados y países formables que antes tenían 0 eventos ahora cuentan con eventos propios, gabinetes, líderes, equipos tecnológicos y bonificaciones jugables de CI y recursos.
 * **🏙️ Mapa Urbano Renovado**: **183 provincias urbanas** con ilustraciones y sprites propios para jugar desde **1900** o **1914**.
 
-### 🚀 Instalación Rápida (v1.0.0 Completa + Parche Acumulativo v1.1.0)
+### 🚀 Instalación Rápida (v1.0.0 Completa + Hotfix Acumulativo v1.1.1)
 1. Descarga el paquete completo **`TCG_Remake_v1.0.0_Full.zip`** desde el [**Release v1.0.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) y descomprímelo dentro de la carpeta `Mods` de tu Darkest Hour para que quede así:
    ```text
    <Carpeta de Darkest Hour>\Mods\TCG Remake\
    ```
-2. Descarga el parche acumulativo **`TCG_Remake_v1.1.0_Patch.zip`** desde el [**Release v1.1.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0) y descomprímelo directamente dentro de `<Carpeta de Darkest Hour>\Mods\`, aceptando **sobrescribir** los archivos existentes dentro de `TCG Remake\`. *(Los parches son acumulativos sobre `v1.0.0`: **NO** necesitas descargar `v1.0.1` ni `v1.0.2`).*
+2. Descarga el último hotfix acumulativo (**`TCG_Remake_v1.1.1_Hotfix.zip`**) desde el [**Release v1.1.1**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1) y descomprímelo directamente dentro de `<Carpeta de Darkest Hour>\Mods\`, aceptando **sobrescribir** los archivos existentes dentro de `TCG Remake\`. *(Paquete especial acumulativo directamente sobre `v1.0.0`: absorbe `v1.0.1`, `v1.0.2` y `v1.1.0`, así que vengas de la versión que vengas solo necesitas descargar este único archivo).*
 3. Abre el **Launcher de Darkest Hour**, selecciona **`TCG Remake`**, elige idioma **Español** o **English**, ¡y a jugar!
 
 ### ⚠️ Aviso Importante de Idiomas (Solo Español e Inglés)
@@ -117,26 +117,26 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
 
 | Domain / Dominio | Verified Inventory | Audit Status |
 | :--- | :--- | :---: |
-| **Events & Registry** (`db/events/`, `db/TGC-events.txt`) | **569 files** / **14,842 events** (`0` duplicate IDs, `0` broken event refs, `0` self-loops) | **PASSED [OK]** |
-| **Ministers** (`db/ministers/`, `db/ministers.txt`) | **266 files** / **40,429 ministers** (`0` malformed rows, `0` missing BMPs, `0` NA loyalties) | **PASSED [OK]** |
+| **Events & Registry** (`db/events/`, `db/TGC-events.txt`) | **569 files** / **14,845 events** (`0` duplicate IDs, `0` broken event refs, `0` self-loops) | **PASSED [OK]** |
+| **Ministers** (`db/ministers/`, `db/ministers.txt`) | **266 files** / **40,845 ministers** (`0` malformed rows, `0` missing BMPs, `0` NA loyalties) | **PASSED [OK]** |
 | **Leaders** (`db/leaders/`, `db/leaders.txt`) | **277 files** / **170,874 leaders** (`>=200` per branch across `276` tags, `0` mojibake) | **PASSED [OK]** |
 | **Tech Teams** (`db/tech/teams/`, `db/teams.txt`) | **276 files** / **22,514 teams** (`0` missing pics, native historical rosters) | **PASSED [OK]** |
 | **Techs & Units** (`db/tech/`, `db/units/`) | **1,214 technologies** / **110 unit files** (`0` broken reqs, `0` invalid event unit models) | **PASSED [OK]** |
-| **AI Profiles** (`ai/`, `db/events/AI/`) | **1,337 `.ai` files** (100% scenario + releasable coverage, `0` brace/area/cmd defects) | **PASSED [OK]** |
-| **Localization & UI** (`config/*.csv`) | **326,953 lines** (`0` duplicate keys, `0` shifted rows, `0` missing Spanish, strict `Windows-1252`) | **PASSED [OK]** |
+| **AI Profiles** (`ai/`, `db/events/AI/`) | **1,339 `.ai` files** (100% scenario + releasable coverage, `0` brace/area/cmd defects) | **PASSED [OK]** |
+| **Localization & UI** (`config/*.csv`) | **326,955 lines** (`0` duplicate keys, `0` shifted rows, `0` missing Spanish, strict `Windows-1252`) | **PASSED [OK]** |
 | **Map, Graphics & Revolters** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces**, **183 urban**, **95** prov illus, **85** city sprites, `0` scenario/revolt errors | **PASSED [OK]** |
 | **Security & Integrity** (`tools/security_check.py`) | Strict anti-injection & SHA-256 binary allowlist verified (`0` violations) | **PASSED [OK]** |
 
 ---
 
-## 🆕 Latest Release / Última Versión: `v1.1.0`
+## 🆕 Latest Release / Última Versión: `v1.1.1`
 
-> **Full release history & deprecated versions (`v1.0.0`, `v1.0.1`, `v1.0.2`):** See [**CHANGELOG.md**](CHANGELOG.md).
+> **Full release history & absorbed versions (`v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`):** See [**CHANGELOG.md**](CHANGELOG.md).
 
-* **1900 Historical Map, Flags & Descriptions:** Removed anachronistic 1900 tags (`MON`, `NOR`, `SAU`) into **Qing Empire (`UCH` + dragon flag)**, **Sweden-Norway (`SWE` + Union flag)**, and **Jebel Shammar (`U52`)**; set `TIB` (`UCH` puppet) and `U51` (`OTT` puppet); restored **Kingdom of Portugal (`POR`)** royal flag until 1910; added **66 bilingual 1900 country descriptions**.
-* **68 New Dual Sandbox / Master Director Events (`450291`–`450358`, 1900–1916):** Full chains for Sweden-Norway (1905), Tibet (1903–1913), Mongolia & Tannu Uriankhai (1911–1914), Arabia `SAU`/`U52` (1902–1913), Qatar (1913–1916), Australia (1901), Cuba (1902), Honduras & Nicaragua (1909–1912), with **anti-annexation safeguards** under the Master Director and **2/3 historical AI (`67/33`)** in Sandbox Mode.
-* **1900–1914 Regional Wars Audit:** Fixed the **Boxer Rebellion** never signing peace in 1901, fixed the **1902 Anglo-Japanese Alliance** (`108666`) so the UK/British Raj do not enter the **Russo-Japanese War**, deduplicated Portsmouth (transferring Port Arthur & South Sakhalin), preserved `UCH` in Xinhai (`231722`), added **Philippine-American War (1902)** resolution, and rebuilt the **Italo-Turkish War (Ouchy)** and **Balkan Wars (London + Albania & Bucharest)**.
-* **Community Fixes & Polish:** Renamed `CON.txt` → `CON_Congo.txt` (Windows reserved filename), translated **2,001 lines** (`400` US/China events) into English, compacted **1,200** button labels, fixed the `transport_pool` bug, removed version tags from scenario headers, archived `~674 MB` of dead `_archive`/`_backup` gfx outside `mod/`, and absorbed all `v1.0.1` + `v1.0.2` fixes (1900 OOBs, 8-bit 51-tile NATO counters, Options UI).
+* **Historical January 1, 1900 Cabinets & Portraits for All 66/66 Nations:** Researched and added authentic 1900 cabinets (**416 new ministers**, `0` duplicates, rescuing all 16 previously empty-cabinet countries) with **219 new Wikimedia Commons portraits** (`36×50` with a crisp **1 px pure white frame**, also applied to all 38 legacy `M_*.bmp` portraits and Porfirio Díaz `M170456.bmp`). Stripped English royal/noble titles and preserved 1914 incumbents for offices that did not yet exist in 1900.
+* **1900 Flags, Names & UI Overflow Fixes:** Fixed the US 1900 flag (removed leftover `_14` syndicalist flag), restored Ethiopia's **Lion of Judah** imperial flag + *Ethiopian Empire*, created the Boer ***Vierkleur*** (`SAF_1900`) flag set, set **Kingdom of Spain** (`SPA_MON`), shortened `Suecia-Noruega` and `Rep. Sudafricana` to prevent UI overflow, set `U08` → **German Empire / Imperio Alemán** (automatically returning to *Germany / Alemania* upon switching to `GER`), and set **Kingdom of Italy / Reino de Italia** until the June 1946 institutional referendum (`166168`).
+* **Far East, Boer War & Veracruz Fixes (incl. Community Feedback):** Relocated 8 existing Russian Siberian/Turkestan corps (20 divisions, zero added units) east to defend against the Boxer Rebellion, added 4 transports + 1904 Russo-Japanese War amphibious AI (`450361`) for Japan, prevented premature Boer War AI white peaces under the Master Director (`450359`–`450360`), and relocated the stray 1914 *US Marines* from Veracruz (`1968`) back to Norfolk (`1812`).
+* **Full Cumulative Exception:** This release is packaged directly over **`v1.0.0`**, absorbing `v1.0.1`, `v1.0.2`, and `v1.1.0` into a single `~5 MB` download. Future hotfixes (`v1.1.2+`) will resume the standard minor-baseline rule.
 
 ---
 

@@ -55,12 +55,12 @@ country = {
     interventionism   = 6
   }
   headofstate            = { type = 9 id = 110158 } # Carol I
-  headofgovernment       = { type = 9 id = 110196 } # Ion I.C. Bratianu
-  foreignminister        = { type = 9 id = 110136 } # Emanoil Porumbaru
-  armamentminister       = { type = 9 id = 110164 } # Emil Costinescu
-  ministerofsecurity     = { type = 9 id = 110185 } # Vasile G. Mortun
-  chiefofstaff           = { type = 9 id = 110127 } # Vasile Zottu
-  chiefofarmy            = { type = 9 id = 110120 } # Ferdinand I
+  headofgovernment       = { type = 9 id = 1511103 } # Ion I.C. Bratianu
+  foreignminister        = { type = 9 id = 1511104 } # Emanoil Porumbaru
+  armamentminister       = { type = 9 id = 1511105 } # Emil Costinescu
+  ministerofsecurity     = { type = 9 id = 1511106 } # Vasile G. Mortun
+  chiefofstaff           = { type = 9 id = 1511107 } # Vasile Zottu
+  chiefofarmy            = { type = 9 id = 110122 } # Ferdinand I
 
     landunit = {
     id       = { type = 16111 id = 1 }

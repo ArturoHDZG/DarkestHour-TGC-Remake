@@ -48,6 +48,14 @@ country = {
     interventionism   = 5
   }
 
+  headofstate            = { type = 9 id = 1511454 }
+  headofgovernment       = { type = 9 id = 1511455 }
+  foreignminister        = { type = 9 id = 1511456 }
+  armamentminister       = { type = 9 id = 1511457 }
+  ministerofsecurity     = { type = 9 id = 1511458 }
+  chiefofstaff           = { type = 9 id = 1511459 }
+  chiefofarmy            = { type = 9 id = 1511460 }
+
   landunit = {
     id       = { type = 16600 id = 1 }
     name     = "Lasgar Parsi"

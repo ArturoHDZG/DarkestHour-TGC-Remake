@@ -45,12 +45,14 @@ country = {
     defense_lobby     = 5
     interventionism   = 2
   }
-  headofstate            = { type = 9 id = 495031 } # Ahmed Sharif es Senussi
-  headofgovernment       = { type = 9 id = 495032 } # Ahmed Sharif es Senussi
-  foreignminister        = { type = 9 id = 495033 } # Ahmed Sharif es Senussi
-  armamentminister       = { type = 9 id = 495034 } # Ahmed Sharif es Senussi
-  ministerofsecurity     = { type = 9 id = 495035 } # Ahmed Sharif es Senussi
+  headofstate            = { type = 9 id = 1511426 } # Ahmed Sharif es Senussi
+  headofgovernment       = { type = 9 id = 1511427 } # Ahmed Sharif es Senussi
+  foreignminister        = { type = 9 id = 1511428 } # Ahmed Sharif es Senussi
+  armamentminister       = { type = 9 id = 1511429 } # Ahmed Sharif es Senussi
+  ministerofsecurity     = { type = 9 id = 1511430 } # Ahmed Sharif es Senussi
   ministerofintelligence = { type = 9 id = 495036 } # Omar Mukhtar
+  chiefofstaff           = { type = 9 id = 1511431 }
+  chiefofarmy            = { type = 9 id = 1511432 }
   dormant_leaders        = { 495040 495041 495042 495043 495044 495045 495046 495047 495048 495049 495050 495051 495052 495053 495054 495055 495056 495057 495058 495059 495060 }
   dormant_ministers      = { 495037 495038 495039 495040 495041 495042 495043 495044 495045 495046 }
 

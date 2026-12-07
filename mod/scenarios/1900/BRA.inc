@@ -54,14 +54,14 @@ country = {
     defense_lobby     = 6
     interventionism   = 3
   }
-  headofstate            = { type = 9 id = 160140 } # Hermes Rodrigues da Fonseca
-  headofgovernment       = { type = 9 id = 160146 } # Venceslau Brás Pereira Gomes
-  foreignminister        = { type = 9 id = 160153 } # Lauro Severiano Müller
-  armamentminister       = { type = 9 id = 160162 } # Rivadávia da Cunha Correia
-  ministerofsecurity     = { type = 9 id = 160174 } # Uladislau Herculano de Freitas Guimarães
-  chiefofstaff           = { type = 9 id = 160187 } # Vespasiano Gonçalves de Albuquerque e Silva
-  chiefofarmy            = { type = 9 id = 160198 } # Vespasiano Gonçalves de Albuquerque e Silva
-  chiefofnavy            = { type = 9 id = 160203 } # Alexandrino Faria de Alencar
+  headofstate            = { type = 9 id = 1511216 } # Hermes Rodrigues da Fonseca
+  headofgovernment       = { type = 9 id = 1511217 } # Venceslau Brás Pereira Gomes
+  foreignminister        = { type = 9 id = 1511218 } # Lauro Severiano Müller
+  armamentminister       = { type = 9 id = 1511219 } # Rivadávia da Cunha Correia
+  ministerofsecurity     = { type = 9 id = 1511220 } # Uladislau Herculano de Freitas Guimarães
+  chiefofstaff           = { type = 9 id = 1511221 } # Vespasiano Gonçalves de Albuquerque e Silva
+  chiefofarmy            = { type = 9 id = 1511222 } # Vespasiano Gonçalves de Albuquerque e Silva
+  chiefofnavy            = { type = 9 id = 1511223 } # Alexandrino Faria de Alencar
   chiefofair             = { type = 9 id = 160212 } # Ricardo Kirk
 
   landunit = {

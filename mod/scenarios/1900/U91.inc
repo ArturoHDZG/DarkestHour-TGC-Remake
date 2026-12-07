@@ -48,7 +48,7 @@ country = {
     interventionism   = 3
   }
   headofstate            = { type = 9 id = 1270021 } # Mubarak Al-Sabah
-  headofgovernment       = { type = 9 id = 1270061 } # William Henry Irvine Shakespear
+  headofgovernment       = { type = 9 id = 1270022 } # William Henry Irvine Shakespear
   foreignminister        = { type = 9 id = 1270023 } # Mubarak Al-Sabah
   armamentminister       = { type = 9 id = 1270024 } # Mubarak Al-Sabah
   ministerofsecurity     = { type = 9 id = 1270025 } # Mubarak Al-Sabah

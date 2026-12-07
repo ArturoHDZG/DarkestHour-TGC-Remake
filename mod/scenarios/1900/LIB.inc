@@ -51,6 +51,14 @@ country = {
     interventionism   = 1
   }
 
+  headofstate            = { type = 9 id = 1511433 }
+  headofgovernment       = { type = 9 id = 1511434 }
+  foreignminister        = { type = 9 id = 1511435 }
+  armamentminister       = { type = 9 id = 1511436 }
+  ministerofsecurity     = { type = 9 id = 1511437 }
+  chiefofstaff           = { type = 9 id = 1511438 }
+  chiefofarmy            = { type = 9 id = 1511439 }
+
   landunit = {
     id       = { type = 25500 id = 1 }
     name     = "Liberian Frontier Force"

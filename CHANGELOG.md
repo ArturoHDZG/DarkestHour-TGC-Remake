@@ -1,47 +1,53 @@
 # Release History & Changelog — TGC Remake
 
-> **Cumulative Release Policy:** All `v1.x` Patches (`v1.1.0`, `v1.2.0`, ...) are **cumulative over `v1.0.0`** — they include every fix from earlier hotfixes and patches. Releases marked **Deprecated / Absorbed** are kept here for historical reference only; you do **NOT** need to download them.
+> **Cumulative Release Policy:** By standard policy, Patches (`vX.Y.0`) are cumulative over `vX.0.0`, while Hotfixes (`vX.Y.Z`) are cumulative over `vX.Y.0`. **One-time exception for `v1.1.1`:** packaged directly over **`v1.0.0`** (also absorbing `v1.1.0`, `v1.0.2`, and `v1.0.1`) so players upgrading from any earlier version only need one single download. Future hotfixes (`v1.1.2+`) will resume the standard `vX.Y.0` baseline. Releases marked **Deprecated / Absorbed** are kept below for reference only.
 
 ---
 
-## Latest: `v1.1.0` — Cumulative Patch (Historical 1900 Overhaul & Regional Wars Audit)
-- **Download:** [`TCG_Remake_v1.1.0_Patch.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0) *(4.54 MB — Cumulative over `v1.0.0`; absorbs `v1.0.1` and `v1.0.2`)*
-- **SHA-256:** `949ac8e44597e1f7baec351f6f40708f118c0ec27e32fa3646ce6e157a42dd61`
+## Latest: `v1.1.1` — Full Cumulative Hotfix (1900 Historical Cabinets for All 66 Nations, Flags & Community Fixes)
+- **Download:** [`TCG_Remake_v1.1.1_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1) *(One-time cumulative build directly over `v1.0.0`; absorbs `v1.1.0`, `v1.0.2`, and `v1.0.1`)*
+- **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
 
 ### English Highlights
-* **1900 Historical Map, Flags & Descriptions Overhaul:**
-  * Removed anachronistic 1900 tags (`MON`, `NOR`, `SAU`) and unified them into **Qing Empire (`UCH` + dragon flag)**, **United Kingdoms of Sweden and Norway (`SWE` + Union flag)**, and **Jebel Shammar (`U52`)**; set **Tibet (`TIB`)** as a Qing puppet and **Qatar (`U51`)** as an Ottoman puppet; restored **Kingdom of Portugal (`POR`)** royal flag/name until 1910 and freed Honduras/Nicaragua from premature US puppet status in 1900.
-  * Added **66 contemporary 1900 country descriptions** in English and Spanish (`scenario_text.csv`).
-* **68 New Dual Sandbox / Master Director Events (`450291`–`450358`, 1900–1916):**
-  * Complete chains for **Sweden-Norway Dissolution (1905)**, **Tibet / Younghusband Expedition (1903–1913)**, **Outer Mongolia & Tannu Uriankhai (1911–1914)**, **Rise of Ibn Saud / Riyadh & Al-Hasa (1902–1913)**, **Qatar Transition (1913–1916)**, **Australian Federation (1901)**, **Republic of Cuba (1902)**, and **US Interventions in Honduras & Nicaragua (1909–1912)**.
-  * Enforces **Master Director** deterministic single-option events with **anti-annexation safeguards** (`lost_national`), while **Sandbox Mode** preserves player agency and the **2/3 historical AI rule (`67/33`)**.
-* **1900–1914 Regional Wars Audit & Critical Fixes:**
-  * Closed the **Boxer Rebellion** cleanly via the 1901 Boxer Protocol (`peace value = 1`); fixed the **1902 Anglo-Japanese Alliance** (`108666`) from full military alliance to `non_aggression` so the UK/British Raj do not enter the **Russo-Japanese War**; deduplicated Russo-Japanese War & **Treaty of Portsmouth** (ceding Port Arthur & South Sakhalin); preserved tag `UCH` in the **Xinhai Revolution** (`231722`); blocked premature 1908 Bosnian WWI outbreaks under the Director; added **Philippine-American War (1902)** resolution; rebuilt the **Italo-Turkish War (Ouchy)** and **First & Second Balkan Wars (London + Albania & Bucharest)** so they no longer start and end on the same day.
-* **Community Fixes & Polish:**
-  * Renamed Windows reserved filename `db/events/Minors/CON.txt` → `CON_Congo.txt` and removed `gfx/skins/CON/`.
-  * Translated **2,001 lines** (`400` US & China/Boxer events) into English and compacted **1,200** option button texts.
-  * Fixed the `transport_pool` bug (Trans-Siberian/Baikal events granting 0 transports to Abyssinia).
-  * Removed version numbers from scenario headers (keeping `TGC Remake v1.1.0` solely on `bg_start.bmp`) and archived `~674 MB` of unused `_archive`/`_backup` assets outside `mod/`.
+* **All 66/66 Nations Equipped with Historical Jan 1, 1900 Cabinets & Real Portraits:**
+  * Researched and implemented authentic 1900 heads of state, prime ministers, cabinets, and military chiefs across **Great Powers, Europe, British Dominions, the Americas/Caribbean, Asia, the Middle East, and Africa** (**416 new ministers**, `IDs 1511001`–`1511526`, `0` duplicates), rescuing **all 16 countries** that previously started 1900 with zero ministers assigned (`AFG`, `BHU`, `BOL`, `CUB`, `DOM`, `ECU`, `GUA`, `LIB`, `PAR`, `PER`, `PRU`, `SIA`, `U05`, `U52`, `URU`, `VEN`).
+  * Downloaded, head-and-shoulders cropped, and inspected **219 new historical portraits** from Wikimedia Commons (`36×50` BMPs with the classic **1 px pure white frame**), and unified the 1 px white frame across all **38** existing `M_*.bmp` portraits plus `M170456.bmp` (Porfirio Díaz).
+  * Stripped anachronistic/English titles (`Cixi`, `Yikuang`, `Sun Yat-Sen`, `Victoria`, `Robert Gascoyne-Cecil`, etc.) and preserved 1914 incumbents for offices that did not exist in 1900 (e.g. `Chief of Air Force`).
+* **1900 Flags, Names & UI Polish:**
+  * Fixed the US 1900 flag (removed leftover `_14` syndicalist flag override in `1900/USA.inc`).
+  * Restored Ethiopia's **Lion of Judah** imperial flag and **Ethiopian Empire** (`ETH_EMP`), added **Kingdom of Spain** (`SPA_MON`), created the historical Boer ***Vierkleur*** (`SAF_1900`) flag set, and abbreviated `Sweden-Norway` / `Suecia-Noruega` and `South African Rep.` / `Rep. Sudafricana` to prevent UI overflow.
+  * Renamed `U08` to **German Empire / Imperio Alemán** across `world_names.csv` (so `U08` retains its imperial name in 1900/1914/*Pax Germanica* and restores *Germany / Alemania* upon switching to `GER`) and added **Kingdom of Italy / Reino de Italia** (`ITA_MON`) for 1900/1914 until the June 1946 institutional referendum (`166168`).
+* **Community Feedback & Scenario Integrity (Zandmar / Veracruz):**
+  * Relocated 8 existing Russian Siberian and Turkestan corps (`20` divisions, zero extra units added) east to defend against the Boxer Rebellion before strategic redeployment unlocks.
+  * Added 4 transports and a dedicated **1904 Russo-Japanese War amphibious AI switch** (`450361`) for Japan, plus **Boer War ferocity switches** (`450359`–`450360`) under the Master Director so the UK and Boers do not sign premature white peaces.
+  * Relocated the stray 1914 *US Marines* unit out of Veracruz (`1968`) back to Norfolk (`1812`), and added a permanent scenario block-nesting & balanced-quote guard to `tools/syntax_check.py`.
 
 ### Resumen en Español
-* **Revisión Histórica de 1900 (Mapa, Banderas y Descripciones):**
-  * Retirados los tags anacrónicos (`MON`, `NOR`, `SAU`) e integrados en el **Imperio Qing (`UCH` + bandera dragón)**, **Suecia-Noruega (`SWE` + bandera unionista)** y **Yebel Shammar (`U52`)**; **Tíbet (`TIB`)** títere Qing y **Catar (`U51`)** títere otomano; **Reino de Portugal (`POR`)** con bandera monárquica hasta 1910 y **66 descripciones de 1900** bilingües.
-* **68 Nuevos Eventos Duales Sandbox / Director Maestro (`450291`–`450358`):**
-  * Cadenas de Suecia-Noruega (1905), Tíbet (1903–1913), Mongolia/Tannu Uriankhai (1911–1914), Arabia `SAU`/`U52` (1902–1913), Catar (1913–1916), Australia (1901), Cuba (1902) e intervenciones en Honduras/Nicaragua (1909–1912), con **colchones anti-anexión** bajo Director y regla **`67/33`** en Sandbox.
-* **Auditoría de Guerras Regionales 1900–1914 y Arreglos de Comunidad:**
-  * Paz obligatoria en Protocolo Bóxer; Alianza Anglo-Japonesa (`108666`) corregida a `non_aggression`; Ruso-Japonesa/Portsmouth deduplicada; Xinhai (`231722`) ya no borra `UCH`; resolución de Filipinas (1902); Ítalo-Turca (Ouchy) y Guerras Balcánicas (Londres + `ALB` y Bucarest) reconstruidas; `CON.txt` → `CON_Congo.txt`; `2,001` líneas traducidas al inglés; bug `transport_pool` corregido y `~674 MB` de archivos muertos retirados de `mod/`.
+* **Gabinetes Históricos del 1 de Enero de 1900 y Retratos Reales para los 66/66 Países:**
+  * Investigados e implementados los gobiernos reales de enero de 1900 en **Grandes Potencias, Europa, Dominios Británicos, América/Caribe, Asia, Medio Oriente y África** (**416 nuevos ministros**, `0` duplicados), rescatando los **16 países** que antes empezaban 1900 con cero ministros asignados.
+  * Procesados **219 retratos históricos nuevos** de Wikimedia Commons (`36×50` con **marco blanco puro de 1 px**), unificado el marco blanco en los `38` retratos `M_*.bmp` previos + Porfirio Díaz (`M170456.bmp`), eliminados títulos en inglés y conservados los titulares de 1914 en carteras inexistentes en 1900 (como `Chief of Air Force`).
+* **Banderas, Nombres Históricos y Ajustes de Interfaz:**
+  * Corregida la bandera de EE. UU. en 1900 (ya no carga la sindicalista `_14`), restaurado el **Imperio de Etiopía** con el León de Judá, añadido **Reino de España**, creada la bandera bóer ***Vierkleur*** (`SAF_1900`), acortados *Suecia-Noruega* y *Rep. Sudafricana*, renombrado `U08` a **Imperio Alemán** (recuperando *Alemania* al transmutar a `GER`) e implantado **Reino de Italia** hasta el referéndum de junio de 1946 (`166168`).
+* **Equilibrio Regional y Correcciones de Comunidad:**
+  * Reubicados 8 cuerpos rusos existentes (`20` divisiones, cero tropas nuevas) hacia Extremo Oriente/Turquestán, `+4` transportes y switch AI anfibio 1904 para Japón (`450361`), switches de ferocidad Bóer bajo el Director (`450359`–`450360`), reubicados los *US Marines* de Veracruz (`1968`) a Norfolk (`1812`), y blindaje permanente de anidamiento y comillas en `syntax_check.py`.
 
 ---
 
 ## Deprecated / Absorbed Releases
 
-### `v1.0.2` — Cumulative Hotfix *(Absorbed in `v1.1.0`)*
-- **Tag:** [`v1.0.2`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.2) | **Status:** **Deprecated (included in `v1.1.0`)**
+### `v1.1.0` — Cumulative Patch *(Absorbed in `v1.1.1`)*
+- **Tag:** [`v1.1.0`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0) | **Status:** **Deprecated (included in `v1.1.1`)**
+- Removed anachronistic 1900 tags (`MON`, `NOR`, `SAU`) into `UCH` (Qing), `SWE` (Sweden-Norway), and `U52` (Jebel Shammar); added `POR_MON` flag/name until 1910; added **66 bilingual 1900 country descriptions** (`scenario_text.csv`).
+- Added **68 Dual Sandbox / Master Director Events** (`450291`–`450358`, 1900–1916) and audited all 1900–1914 regional wars (Boxers, Anglo-Japanese `non_aggression`, RJW/Portsmouth, Xinhai `UCH`, Philippines 1902, Italo-Turkish Ouchy, Balkan Wars London + Albania & Bucharest) with `lost_national` anti-annexation cushions and `67/33` Sandbox AI.
+- Renamed `CON.txt` → `CON_Congo.txt` (Windows reserved filename), translated `2,001` lines + compacted `1,200` buttons, fixed `transport_pool`, removed version numbers from `.eug` headers, and archived `~674 MB` of dead `_archive`/`_backup` gfx outside `mod/`.
+
+### `v1.0.2` — Cumulative Hotfix *(Absorbed in `v1.1.0` & `v1.1.1`)*
+- **Tag:** [`v1.0.2`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.2) | **Status:** **Deprecated (included in `v1.1.1`)**
 - Rebuilt `gfx/map/hoi_counter_strip.bmp` to standard 40-byte `BITMAPINFOHEADER` (`1632×34`, exact `51 × 32` px tiles matching `division_types.txt`) and normalized 3 counter palettes (`CAN_1965`, `CRO_1991`, `ETH_1987`), eliminating NATO counter clipping/offset.
 - Standardized and shortened Options menu labels (`FEOPT_ENDDATE`, `FEOPT_ICTAKEOVER`, `FEOPT_TECHTEAMTAKEOVER`, `FEOPT_DEMWAR` → `EVERYONE CAN START WAR` / `GUERRA SIN RESTRICCIONES`) in `config/text.csv` so they no longer overlap `YES`/`NO`.
 
-### `v1.0.1` — Cumulative Hotfix *(Absorbed in `v1.1.0`)*
-- **Tag:** [`v1.0.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.1) | **Status:** **Deprecated (included in `v1.1.0`)**
+### `v1.0.1` — Cumulative Hotfix *(Absorbed in `v1.1.0` & `v1.1.1`)*
+- **Tag:** [`v1.0.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.1) | **Status:** **Deprecated (included in `v1.1.1`)**
 - Converted `hoi_counter_strip.bmp` and 3 counter palettes from 24-bit to 8-bit indexed (fixing all-pink counters) and removed `counter_vie.jpg`.
 - Normalized 96 inherited `division_development` production queues across 12 countries in `1900/` and normalized 42 `1900/*.inc` OOBs to researched 1900 unit models (`0` air units in 1900).
 - Ensured `scenarios/save games/` is always packaged inside release archives.
