@@ -94,10 +94,16 @@ jobs:
               echo "3. Launch Darkest Hour, select **\`${MOD_FOLDER}\`**, choose **English** or **Spanish**, and play!"
             fi
 
-            if grep -q '^DELETE=' dist/RELEASE_META.txt; then
+            DEL_COUNT=$(grep -c '^DELETE=' dist/RELEASE_META.txt || true)
+            if [[ "$DEL_COUNT" -gt 0 ]]; then
               echo ""
-              echo "### Obsolete Files Removed (also listed in \`OBSOLETE_FILES_TO_REMOVE.txt\`)"
-              grep '^DELETE=' dist/RELEASE_META.txt | sed 's/^DELETE=/- `/' | sed 's/$/`/'
+              echo "### Obsolete Files Removed (${DEL_COUNT} files — full list in \`OBSOLETE_FILES_TO_REMOVE.txt\`)"
+              if [[ "$DEL_COUNT" -le 25 ]]; then
+                grep '^DELETE=' dist/RELEASE_META.txt | sed 's/^DELETE=/- `/' | sed 's/$/`/'
+              else
+                grep '^DELETE=' dist/RELEASE_META.txt | sed 's/^DELETE=//' | grep -Ev '(_archive/|_backup/|events_pics/archive/|skins/CON/)' | head -n 20 | sed 's/^/- `/' | sed 's/$/`/'
+                echo "- *(Plus unused legacy \`_archive\` / \`_backup\` folders removed from \`gfx/\` to save ~674 MB — optional to delete; see \`OBSOLETE_FILES_TO_REMOVE.txt\` inside the archive.)*"
+              fi
             fi
 
             echo ""
