@@ -8,7 +8,7 @@
 
 country = {
   tag                = ETH
-  flag_ext           = _14
+  name               = ETH_EMP
   ai                 = "Minors/ETH_1914.ai"
   ai_settings        = { }
   capital            = 825 # Addis Adeba

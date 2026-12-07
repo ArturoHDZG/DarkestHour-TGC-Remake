@@ -42,8 +42,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `440001` – `440080`: Block 11 — Interior Asia, Caucasus, Korea & Eurasian Factions (`db/events/Blocks/Block11_InteriorAsia_*.txt`)
 - `450001` – `450100`: Final Global Rebalance, 0-Event Tag Rescue & Weak Minor Industrial Uplift (`db/events/Blocks/Global_Minor_Rebalance_Uplift.txt`)
 - `450291` – `450342`: Belle Époque 1900–1916 Dual Sandbox/Director Chains (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
-- `450343` – `450358`: Pre-WWI 1900–1914 Regional Wars Master Director & Sandbox Hardening (`db/events/GLOBAL/Pre_WWI_Historical_Director.txt`)
-- **`450359` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450343` – `450361`: Pre-WWI 1900–1914 Regional Wars Master Director, AI Switches & Sandbox Hardening (`db/events/GLOBAL/Pre_WWI_Historical_Director.txt`)
+- **`450362` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 

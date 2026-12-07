@@ -70,6 +70,7 @@ event = {
 		name = ACTION_NAME_OK
 		command = { type = peace which = SAF value = 1 }
 		command = { type = inherit which = SAF }
+		command = { trigger = { ai = yes } type = ai which = "switch/ferocity_no.ai" }
 		command = { type = setflag which = BoerWar_Historical_End }
 	}
 }
@@ -131,6 +132,8 @@ event = {
 		name = ACTION_NAME_OK
 		command = { type = peace which = RUS value = 1 }
 		command = { type = trigger which = 450358 }
+		command = { trigger = { ai = yes } type = ai which = "Majors/JAP/JAP_1914.ai" }
+		command = { trigger = { ai = yes } type = ai which = "switch/ferocity_no.ai" }
 		command = { type = setflag which = Portsmouth_Peace_Done }
 	}
 }
@@ -794,5 +797,73 @@ event = {
 		command = { trigger = { owned = { province = 1219 data = RUS } } type = secedeprovince which = JAP value = 1219 }
 		command = { trigger = { owned = { province = 1542 data = RUS } } type = secedeprovince which = JAP value = 1542 }
 		command = { type = dissent value = 5 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450359] ENG | 1900 | AI Switch: Prevent Premature White Peace in Boer War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450359
+	country = ENG
+	trigger = {
+		ai = yes
+		flag = force_early_conflicts
+		war = { country = ENG country = SAF }
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 5 month = january year = 1900 }
+	offset = 3
+	deathdate = { day = 29 month = may year = 1902 }
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { type = ai which = "switch/ferocity_yes.ai" }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450360] SAF | 1900 | AI Switch: Prevent Premature White Peace in Boer War
+# ----------------------------------------------------------------------------
+event = {
+	id = 450360
+	country = SAF
+	trigger = {
+		ai = yes
+		flag = force_early_conflicts
+		war = { country = ENG country = SAF }
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 5 month = january year = 1900 }
+	offset = 3
+	deathdate = { day = 29 month = may year = 1902 }
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { type = ai which = "switch/ferocity_yes.ai" }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450361] JAP | 1904 | AI Switch: Russo-Japanese War Amphibious Focus & Ferocity
+# ----------------------------------------------------------------------------
+event = {
+	id = 450361
+	country = JAP
+	trigger = {
+		ai = yes
+		war = { country = JAP country = RUS }
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 8 month = february year = 1904 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1905 }
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { type = ai which = "switch/JAP_1904_RJW.ai" }
 	}
 }

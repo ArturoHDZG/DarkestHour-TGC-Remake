@@ -8,7 +8,7 @@
 
 country = {
   tag                = SPA
-  name               = SPA14
+  name               = SPA_MON
   flag_ext           = _14
   ai                 = "Minors/SPA_1914.ai"
   ai_settings        = { }

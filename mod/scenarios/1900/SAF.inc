@@ -6,7 +6,7 @@
 country = {
   tag                = SAF
   name               = SAF_1900
-  flag_ext           = _14
+  flag_ext           = _1900
   ai                 = "Minors/SAF_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 873 # Pretoria

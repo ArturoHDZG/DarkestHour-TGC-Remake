@@ -1015,7 +1015,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 133 }
     name     = "1-y Turkestanskiy Korpus"
-    location = 252
+    location = 1103
     division = {
       id             = { type = 10848 id = 134 }
       name           = "1-ya Turkestanskaya Strelkovaya Brigada"
@@ -1069,7 +1069,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 138 }
     name     = "2-y Turkestanskiy Korpus"
-    location = 232
+    location = 1099
     division = {
       id             = { type = 10848 id = 139 }
       name           = "4-ya Turkestanskaya Strelkovaya Brigada"
@@ -1107,7 +1107,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 144 }
     name     = "2-y Sibirskiy Korpus"
-    location = 262
+    location = 1190
     division = {
       id             = { type = 10848 id = 145 }
       name           = "4-ya Sibirskaya Strelkovaya Diviziya"
@@ -1131,7 +1131,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 148 }
     name     = "3-y Sibirskiy Korpus"
-    location = 302
+    location = 1176
     division = {
       id             = { type = 10848 id = 149 }
       name           = "7-ya Sibirskaya Strelkovaya Diviziya"
@@ -1153,7 +1153,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 151 }
     name     = "1-y Sibirskiy Korpus"
-    location = 233
+    location = 1191
     division = {
       id             = { type = 10848 id = 152 }
       name           = "1-ya Sibirskaya Strelkovaya Diviziya"
@@ -1179,7 +1179,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 155 }
     name     = "4-y Sibirskiy Korpus"
-    location = 231
+    location = 1169
     division = {
       id             = { type = 10848 id = 156 }
       name           = "3-ya Sibirskaya Strelkovaya Diviziya"
@@ -1201,7 +1201,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 158 }
     name     = "5-y Sibirskiy Korpus"
-    location = 250
+    location = 1162
     division = {
       id             = { type = 10848 id = 159 }
       name           = "6-ya Sibirskaya Strelkovaya Diviziya"
@@ -1223,7 +1223,7 @@ country = {
     landunit = {
     id       = { type = 10848 id = 86 }
     name     = "Turkestanskii Voennyi Okrug"
-    location = 263
+    location = 504
     division = {
       id             = { type = 10848 id = 99 }
       name           = "6-ya Turkestanskaya Strelkovaya Brigada"
