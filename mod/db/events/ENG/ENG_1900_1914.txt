@@ -1639,7 +1639,9 @@ event = {
     desc = EVT_108699_DESC
 
     trigger = {
+        NOT = { flag = force_historical_ww1 }
         exists = U08
+        NOT = { alliance = { country = ENG country = U08 } }
         OR = {
             war = { country = U08 country = BEL }
             war = { country = U08 country = FRA }
@@ -1655,7 +1657,7 @@ event = {
         name = EVT_108699_ACTA
         ai_chance = 90
         command = { trigger = { NOT = { war = { country = ENG country = U08 } } } type = war which = U08 }
-        command = { trigger = { exists = FRA NOT = { alliance = { country = ENG country = FRA } } } type = alliance which = FRA }
+        command = { trigger = { exists = FRA NOT = { war = { country = ENG country = FRA } } NOT = { alliance = { country = ENG country = FRA } } } type = alliance which = FRA }
         command = { type = dissent value = -15 }
         command = { type = domestic which = defense_lobby value = 2 }
         command = { type = supplies value = 8000 }

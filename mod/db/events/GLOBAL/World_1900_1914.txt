@@ -187,13 +187,15 @@ event = {
 	}
 }
 
-# [231707] COL | 1903 | The Separation of Panama
+# [231707] COL | 1903 | The Separation of Panama (Sandbox)
 event = {
 	id = 231707
 	country = COL
 	trigger = {
+		NOT = { flag = force_early_conflicts }
 		exists = COL
-		control = { province = 889 data = COL }
+		NOT = { exists = PAN }
+		owned = { province = 2078 data = COL }
 	}
 	name = "EVT_231707_NAME"
 	desc = "EVT_231707_DESC"
@@ -204,9 +206,11 @@ event = {
 	deathdate = { day = 29 month = december year = 1903 }
 	action = {
 		name = ACTION_NAME_DAMN
-		command = { type = independence which = PAN value = 1 when = 1 }
+		command = { trigger = { exists = USA owned = { province = 889 data = COL } } type = secedeprovince which = USA value = 889 }
+		command = { type = independence which = PAN value = 1 when = 0 }
 		command = { type = dissent value = 10 }
 		command = { type = relation which = USA value = -50 }
+		command = { type = setflag which = Panama_Canal_Secured }
 	}
 }
 
@@ -217,6 +221,7 @@ event = {
 	trigger = {
 		exists = USA
 		exists = PAN
+		owned = { province = 889 data = USA }
 	}
 	name = "EVT_231708_NAME"
 	desc = "EVT_231708_DESC"
@@ -227,7 +232,7 @@ event = {
 	deathdate = { day = 29 month = december year = 1904 }
 	action = {
 		name = ACTION_NAME_SIGN
-		command = { type = secedeprovince which = USA value = 889 }
+		command = { type = addcore which = 889 }
 		command = { type = money value = -250 }
 		command = { type = relation which = PAN value = 50 }
 	}
@@ -411,11 +416,13 @@ event = {
 	}
 }
 
-# [231716] ENG | 1907 | The Anglo-Russian Entente
+# [231716] ENG | 1907 | The Anglo-Russian Entente (Sandbox)
 event = {
 	id = 231716
 	country = ENG
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = Triple_Entente_Formed }
 		exists = ENG
 		exists = RUS
 		NOT = { war = { country = ENG country = RUS } }
@@ -452,8 +459,12 @@ event = {
 	deathdate = { day = 29 month = december year = 1908 }
 	action = {
 		name = ACTION_NAME_OK
-		command = { type = addcore which = 345 }
-		command = { type = addcore which = 346 }
+		command = { type = addcore which = 353 }
+		command = { type = addcore which = 354 }
+		command = { type = addcore which = 355 }
+		command = { type = addcore which = 356 }
+		command = { type = addcore which = 357 }
+		command = { type = addcore which = 358 }
 		command = { type = relation which = SER value = -60 }
 		command = { type = relation which = RUS value = -40 }
 	}
@@ -670,11 +681,13 @@ event = {
 	}
 }
 
-# [231726] U09 | 1914 | Assassination of Archduke Franz Ferdinand
+# [231726] U09 | 1914 | Assassination of Archduke Franz Ferdinand (Sandbox)
 event = {
 	id = 231726
 	country = U09
 	trigger = {
+		NOT = { flag = force_sarajevo_crisis }
+		NOT = { flag = Sarajevo_Crisis_Ignited }
 		exists = U09
 		exists = SER
 	}
@@ -683,10 +696,13 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 	date = { day = 28 month = june year = 1914 }
+	offset = 1
+	deathdate = { day = 29 month = july year = 1914 }
 	action = {
 		name = ACTION_NAME_DAMN
 		command = { type = dissent value = 3 }
 		command = { type = relation which = SER value = -80 }
+		command = { type = setflag which = Sarajevo_Crisis_Ignited }
 	}
 }
 

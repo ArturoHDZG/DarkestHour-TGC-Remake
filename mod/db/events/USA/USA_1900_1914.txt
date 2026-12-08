@@ -1523,9 +1523,21 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_us_join }
+		exists = U08
+		NOT = { war = { country = USA country = U08 } }
+		NOT = { alliance = { country = USA country = U08 } }
+		OR = {
+			war = { country = U08 country = ENG }
+			war = { country = U08 country = FRA }
+		}
+	}
+
 	date = { day = 6 month = april year = 1917 }
 	offset = 5
-	deathdate = { day = 29 month = december year = 1964 }
+	deathdate = { day = 29 month = december year = 1919 }
 
 	name = "EVT_USA_325040_NAME"
 	desc = "EVT_USA_325040_DESC"
@@ -1533,7 +1545,7 @@ event = {
 	action_a = {
 		name = "EVT_USA_325040_A"
 		ai_chance = 95
-		command = { type = war which = U08 }
+		command = { trigger = { exists = U08 NOT = { war = { country = USA country = U08 } } } type = war which = U08 }
 		command = { type = supplies value = 500 }
 		command = { type = manpowerpool value = 250 }
 		command = { type = dissent value = -3 }

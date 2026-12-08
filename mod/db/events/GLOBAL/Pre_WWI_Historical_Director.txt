@@ -22,7 +22,7 @@ event = {
 	deathdate = { day = 29 month = december year = 1914 }
 	action = {
 		name = "EVT_231700_A"
-		command = { }
+		command = { type = setflag which = mode_sandbox }
 	}
 	action = {
 		name = "EVT_231700_B"
@@ -76,16 +76,17 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231762] USA | 1903 | Director: Force Panama Separation & Canal Zone Treaty
+# [231762] COL | 1903 | Director: Force Panama Separation & Canal Zone Treaty
 # ----------------------------------------------------------------------------
 event = {
 	id = 231762
-	country = USA
+	country = COL
 	trigger = {
 		flag = force_early_conflicts
 		exists = USA
 		exists = COL
 		NOT = { exists = PAN }
+		owned = { province = 2078 data = COL }
 	}
 	name = "EVT_231762_NAME"
 	desc = "EVT_231762_DESC"
@@ -96,10 +97,12 @@ event = {
 	deathdate = { day = 29 month = december year = 1904 }
 	action = {
 		name = ACTION_NAME_OK
-		command = { type = independence which = PAN value = 1 when = 1 }
-		command = { type = secedeprovince which = USA value = 889 }
-		command = { type = control which = USA value = 889 }
+		command = { trigger = { owned = { province = 889 data = COL } } type = secedeprovince which = USA value = 889 }
+		command = { type = independence which = PAN value = 1 when = 0 }
+		command = { type = dissent value = 5 }
+		command = { type = relation which = USA value = -40 }
 		command = { type = setflag which = Panama_Canal_Secured }
+		command = { type = trigger which = 231708 }
 	}
 }
 
@@ -215,6 +218,7 @@ event = {
 	country = U09
 	trigger = {
 		flag = force_sarajevo_crisis
+		NOT = { flag = Sarajevo_Crisis_Ignited }
 		exists = U09
 		exists = SER
 		NOT = { war = { country = U09 country = SER } }
@@ -224,10 +228,12 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 	date = { day = 28 month = june year = 1914 }
+	offset = 1
+	deathdate = { day = 29 month = july year = 1914 }
 	action = {
 		name = "ACTION_NAME_WAR"
 		command = { type = dissent value = 5 }
-		command = { type = trigger which = 231034 }
+		command = { type = relation which = SER value = -80 }
 		command = { type = setflag which = Sarajevo_Crisis_Ignited }
 	}
 }
@@ -246,6 +252,7 @@ event = {
 	trigger = {
 		flag = force_early_conflicts
 		exists = UCH
+		NOT = { flag = Boxer_Protocol_Signed }
 	}
 	name = "EVT_450343_NAME"
 	desc = "EVT_450343_DESC"
@@ -261,6 +268,7 @@ event = {
 		command = { trigger = { exists = JAP NOT = { war = { country = UCH country = JAP } } } type = war which = JAP }
 		command = { trigger = { exists = FRA NOT = { war = { country = UCH country = FRA } } } type = war which = FRA }
 		command = { type = dissent value = 4 }
+		command = { type = setflag which = Boxer_Rebellion_Active }
 		command = { type = setflag which = Boxer_War_Active }
 	}
 }
