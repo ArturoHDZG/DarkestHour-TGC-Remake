@@ -29,7 +29,7 @@ country = {
   ownedprovinces         = { 1566 1567 1568 1570 1571 1573 1574 1575 1576 1578 1579 }
   controlledprovinces    = { 1566 1567 1568 1570 1571 1573 1574 1575 1576 1578 1579 }
 
-  techapps               = { 1010 1160 3010 6500 8010 13060 }
+  techapps               = { 1010 1160 3010 6500 8010 13060 3810 }
 
   policy = {
     date              = { year = 0 month = january day = 0 }
@@ -97,6 +97,25 @@ country = {
       model          = 0
       strength       = 60
       experience     = 10
+    }
+  }
+
+  navalunit = {
+    id       = { type = 32500 id = 20 }
+    name     = "1st Philippine Transport Flotilla"
+    location = 1566
+    base     = 1566
+    division = {
+      id             = { type = 32500 id = 21 }
+      name           = "1st Philippine Transport Flotilla"
+      type           = transport
+      model          = 0
+    }
+    division = {
+      id             = { type = 32500 id = 22 }
+      name           = "2nd Philippine Transport Flotilla"
+      type           = transport
+      model          = 0
     }
   }
 }

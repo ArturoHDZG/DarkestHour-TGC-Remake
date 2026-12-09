@@ -155,6 +155,13 @@ country = {
       type           = transport
       model          = 0
     }
+
+    division = {
+      id             = { type = 27111 id = 760 }
+      name           = "4th Australian Transport Flotilla"
+      type           = transport
+      model          = 0
+    }
   }
   navalunit = {
     id       = { type = 27111 id = 950 }

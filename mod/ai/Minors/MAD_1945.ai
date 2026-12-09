@@ -1,6 +1,7 @@
 # TGC Remake - Dedicated AI for MAD (Madagascar)
 # Regional profile: africa | Coastal: yes
 switch = no
+evac_islands = no
 max_front_ratio = 1.2
 max_garrison_prop = 0.3
 min_garrison_prop = 0.2
@@ -60,65 +61,73 @@ construction = {
 	IC_provs = { } 
 }
 
-military = { 
+military = {
 	relative_build_scheme 	= no
-	max_batch_peace 		= 720 
-	max_batch_war 			= 360 
-	max_batch_home_front = 270
-	extra_convoys_war = 0.0500 
-	extra_convoys_peace = 0.0500
-
-	#### Divisions etc...
-	infantry 		= 35
-	cavalry 		= 0
-	motorized 		= 10
-	mechanized 		= 5
-	light_armor 	= 0
-	armor 			= 0
-	paratrooper 	= 0
-	marine 			= 0
-	bergsjaeger 	= 0
-	garrison		= 0
-    hq 				= 0
-	militia 		= 20
-#				70 %
-	interceptor 	= 7
-	multi_role 		= 5
-	cas 			= 5
-	strategic_bomber = 0
-	tactical_bomber = 3
-	naval_bomber 	= 0
-	transport_plane = 0
-	flying_bomb 	= 0
-	flying_rocket 	= 0
-#				20 %
-	battleship 		= 0
-	carrier 		= 0
-	escort_carrier	= 0
-	destroyer 		= 2
-	light_cruiser 	= 0
-	heavy_cruiser 	= 0
-	battlecruiser 	= 0
-	submarine 		= 0
-	nuclear_submarine = 0
-	transports 		= 8
-#				10 %
-
-	#### Brigades
-	artillery 			= 0
-	sp_artillery 		= 5
-	cavalry_brigade	= 0
-	sp_anti_air 	= 0
-	medium_armor 			= 5
-	tank_destroyer 		= 0
-	light_armor_brigade 	= 0
-	heavy_armor 		= 0
-	super_heavy_armor 	= 0
-	armored_car 		= 0
-	anti_air 		= 0
-	police 			= 0
-	engineer 		= 0
-
+	max_batch_peace 		= 360
+	max_batch_war 			= 220
+	max_batch_home_front 	= 180
+	extra_convoys_war 		= 0.0500
+	extra_convoys_peace 	= 0.0500
+	infantry              	= 8
+	cavalry               	= 0
+	motorized             	= 0
+	mechanized            	= 0
+	light_armor           	= 0
+	armor                 	= 0
+	paratrooper           	= 0
+	marine                	= 20
+	bergsjaeger           	= 0
+	garrison              	= 2
+	hq                    	= 0
+	militia               	= 0
+	interceptor           	= 6
+	multi_role            	= 0
+	cas                   	= 0
+	strategic_bomber      	= 0
+	tactical_bomber       	= 0
+	naval_bomber          	= 6
+	transport_plane       	= 0
+	flying_bomb           	= 0
+	flying_rocket         	= 0
+	battleship            	= 0
+	carrier               	= 0
+	light_carrier         	= 0
+	escort_carrier        	= 0
+	destroyer             	= 26
+	light_cruiser         	= 6
+	heavy_cruiser         	= 0
+	battlecruiser         	= 0
+	submarine             	= 14
+	nuclear_submarine     	= 0
+	transports            	= 12
+	artillery             	= 16
+	sp_artillery          	= 0
+	cavalry_brigade       	= 0
+	sp_anti_air           	= 0
+	medium_armor          	= 0
+	tank_destroyer        	= 0
+	light_armor_brigade   	= 0
+	heavy_armor           	= 0
+	super_heavy_armor     	= 0
+	armored_car           	= 0
+	anti_air              	= 6
+	police                	= 0
+	engineer              	= 28
+	amph_armor            	= 30
+	cag 					= 100.000
+	light_cag 				= 100.000
+	escort 					= 100.0000
+	naval_asw 				= 25.0000
+	naval_anti_air_s 		= 20.0000
+	naval_radar_s 			= 15.0000
+	naval_fire_controll_s 	= 20.0000
+	naval_improved_hull_s 	= 10.0000
+	naval_torpedoes_s 		= 25.0000
+	naval_anti_air_l 		= 0.0000
+	naval_radar_l 			= 0.0000
+	naval_fire_controll_l 	= 0.0000
+	naval_improved_hull_l 	= 0.0000
+	floatplane 				= 0.0000
 }
 
 technology = { 
@@ -181,21 +190,49 @@ front = {
 ###################################
 # Invasions and Naval
 ###################################
-invasion = { 
- 	base		= 0.1	#Relative modifier. (lower = specific targets much more important.)
-	random		= 8.0	#How big a random range.  (1.0 = 1%)
-	coastal		= 0.1	#increase to avoid coastal forts more.
-	beach		= 0.1	#higher, avoid worst beaches.
-	distance	= 20.0	#higher = avoid long distance.
-	pocket		= 5.0	#prioritise pockets, ie provinces with no adjacent controlled by same.
-	island		= 0.1	#prioritise taking pure islands.
-	enemy		= 2.0	#higher = much more vary of troops in province.
-	adjacentenemy 	= 2.0	#higher = much more vary of troops nearby
-	air_base	= 1.5 
-	naval_base 	= 0.1 
-	air_support 	= 3.0 
-	redirect 	= priority
-	ignore		= yes
-      
-	target = { } 
+invasion = {
+	invasion			= yes
+	base				= 0.1
+	random				= 5.0
+	coastal				= 0.2
+	beach				= 0.1
+	max_distance		= 1500.0
+	max_staging_distance = 180
+	distance			= 0.3
+	pocket				= 10.0
+	island				= 2.0
+	enemy				= 1.5
+	adjacentenemy		= 1.0
+	air_base			= 0.5
+	naval_base			= 0.1
+	air_support			= 1.5
+	redirect			= priority
+	ignore				= no
+	help_allies			= yes
+	staging_province = {
+		1001
+		1002
+	}
+	target = {
+		
+	}
 } 
+
+
+admiral = {
+	min_org		= 95
+	min_dmg		= 95
+	return_org 	= 55
+	return_dmg 	= 75
+	min_core_attack_fleets = 1
+	num_attack_fleets = 1
+ignore = { }
+	base = {
+		1001
+		1002
+	}
+	target = { }
+	core = {
+		2220
+	}
+}

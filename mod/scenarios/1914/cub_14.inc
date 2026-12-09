@@ -68,4 +68,17 @@ country = {
       strength       = 65
     }
   }
+
+  navalunit = {
+    id       = { type = 26000 id = 4010 }
+    name     = "Flotilla de Transporte Cubana"
+    location = 1776
+    base     = 1776
+    division = {
+      id             = { type = 26000 id = 4011 }
+      name           = "1a. Flotilla de Transporte"
+      type           = transport
+      model          = 0
+    }
+  }
 }

@@ -258,5 +258,18 @@ country = {
       type           = transport
       model          = 0
     }
+
+    division = {
+      id             = { type = 18500 id = 520 }
+      name           = "6e Transport Flotilla"
+      type           = transport
+      model          = 0
+    }
+    division = {
+      id             = { type = 18500 id = 521 }
+      name           = "7e Transport Flotilla"
+      type           = transport
+      model          = 0
+    }
   }
 }
