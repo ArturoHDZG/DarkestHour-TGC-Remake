@@ -13,7 +13,8 @@
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Full%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Full Release"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/Hotfix-v1.1.2%20Cumulative-d97706?style=for-the-badge&logo=github" alt="Download v1.1.2 Cumulative Hotfix"></a>
   <a href="https://www.moddb.com/mods/tcg-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TCG Remake on ModDB"></a>
-  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Official%20Thread-1d4ed8?style=for-the-badge" alt="TCG Remake on Paradox Plaza"></a>
+  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-English%20Thread-1d4ed8?style=for-the-badge" alt="TCG Remake on Paradox Plaza (EN)"></a>
+  <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Hilo%20Espa%C3%B1ol-b91c1c?style=for-the-badge" alt="TCG Remake on Paradox Plaza (ES)"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/actions/workflows/audit.yml"><img src="https://img.shields.io/github/actions/workflow/status/ArturoHDZG/DarkestHour-TGC-Remake/audit.yml?style=for-the-badge&label=Mod%20Audit" alt="Mod Audit Status"></a>
   <a href="docs/TECHNICAL.md"><img src="https://img.shields.io/badge/Docs-Technical%20%26%20Modding-2b3a4a?style=for-the-badge" alt="Technical Docs"></a>
 </p>
@@ -21,11 +22,12 @@
 <p align="center">
   <a href="#-english--welcome-to-the-century">English</a> •
   <a href="#-español--un-siglo-para-reescribir-la-historia">Español</a> •
-  <a href="#-latest-release--última-versión-v112">Latest (v1.1.2)</a> •
-  <a href="CHANGELOG.md">Changelog (All Versions)</a> •
+  <a href="#-latest-release--última-versión-v112">Latest / Última (v1.1.2)</a> •
+  <a href="CHANGELOG.md">Changelog</a> •
   <a href="https://www.moddb.com/mods/tcg-remake">ModDB</a> •
-  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox Plaza</a> •
-  <a href="docs/PERFORMANCE.md">Windows 10/11 Performance Guide ⚡</a> •
+  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox (EN)</a> •
+  <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/">Paradox (ES)</a> •
+  <a href="docs/PERFORMANCE.md">Performance Guide ⚡</a> •
   <a href="#-support-the-project--apoya-el-proyecto">Buy Me a Coffee ☕</a> •
   <a href="docs/TECHNICAL.md">Technical Docs</a>
 </p>
@@ -37,7 +39,8 @@
 > **If you enjoyed this work and spent hours rewriting history, you can buy me a coffee!** ☕  
 > *Si te gustó mi trabajo y disfrutaste reescribiendo un siglo de historia, puedes invitarme un café.*
 >
-> Developing, researching, writing, and balancing **14,845 historical and alternate-history events**, **40,845 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,339 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!
+> Developing, researching, writing, and balancing **14,863 historical and alternate-history events**, **40,845 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,341 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!  
+> *Desarrollar, investigar, redactar y equilibrar **14,863 eventos históricos y ucrónicos**, **40,845 ministros**, **170,874 líderes**, **22,514 equipos tecnológicos** y **1,341 perfiles de IA** a lo largo de todo un siglo tomó cientos de horas de trabajo en solitario. ¡Cualquier apoyo mantiene vivas las actualizaciones, correcciones y futuras expansiones!*
 >
 > <!-- Official donation link -->
 > [![Buy Me a Coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Coffee%20☕-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/arturohdzg)
@@ -111,50 +114,63 @@ Olvídate de campañas que se quedan sin contenido tras 1945 o países menores v
 
 ---
 
-## 📊 Verified Database & Audit Baseline
+## 📊 Verified Database & Audit Baseline / Base de Datos Verificada y Auditoría
 
-Every module in the repository passes the automated **Zero-Defect Suite** ([`tools/security_check.py`](tools/security_check.py), [`tools/master_mod_audit.py`](tools/master_mod_audit.py), [`tools/syntax_check.py`](tools/syntax_check.py)):
+Every module in the repository passes the automated **Zero-Defect Suite** ([`tools/security_check.py`](tools/security_check.py), [`tools/master_mod_audit.py`](tools/master_mod_audit.py), [`tools/syntax_check.py`](tools/syntax_check.py)) / *Cada módulo del repositorio supera la suite automatizada **Cero Defectos***:
 
-| Domain / Dominio | Verified Inventory | Audit Status |
+| Domain / Dominio | Verified Inventory / Inventario Verificado | Audit Status / Estado |
 | :--- | :--- | :---: |
-| **Events & Registry** (`db/events/`, `db/TGC-events.txt`) | **570 files** / **14,863 events** (`0` duplicate IDs, `0` broken event refs, `0` self-loops) | **PASSED [OK]** |
-| **Ministers** (`db/ministers/`, `db/ministers.txt`) | **266 files** / **40,845 ministers** (`0` malformed rows, `0` missing BMPs, `0` NA loyalties) | **PASSED [OK]** |
-| **Leaders** (`db/leaders/`, `db/leaders.txt`) | **277 files** / **170,874 leaders** (`>=200` per branch across `276` tags, `0` mojibake) | **PASSED [OK]** |
-| **Tech Teams** (`db/tech/teams/`, `db/teams.txt`) | **276 files** / **22,514 teams** (`0` missing pics, native historical rosters) | **PASSED [OK]** |
-| **Techs & Units** (`db/tech/`, `db/units/`) | **1,214 technologies** / **110 unit files** (`0` broken reqs, `0` invalid event unit models) | **PASSED [OK]** |
-| **AI Profiles** (`ai/`, `db/events/AI/`) | **1,341 `.ai` files** (100% scenario + releasable + island naval/amphibious coverage, `0` defects) | **PASSED [OK]** |
-| **Localization & UI** (`config/*.csv`) | **327,004 lines** (`0` duplicate keys, `0` shifted rows, `0` overflowing event buttons, strict `Windows-1252`) | **PASSED [OK]** |
-| **Map, Graphics & Revolters** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces**, **183 urban**, **95** prov illus, **85** city sprites, `0` scenario/revolt errors | **PASSED [OK]** |
-| **Security & Integrity** (`tools/security_check.py`) | Strict anti-injection & SHA-256 binary allowlist verified (`0` violations) | **PASSED [OK]** |
+| **Events & Registry / Eventos y Registro** (`db/events/`, `db/TGC-events.txt`) | **570 files / archivos** • **14,863 events / eventos** (`0` duplicates / duplicados, `0` broken refs / refs rotas) | **PASSED [OK]** |
+| **Ministers / Ministros** (`db/ministers/`, `db/ministers.txt`) | **266 files / archivos** • **40,845 ministers / ministros** (`0` malformed / malformados, `0` missing BMPs) | **PASSED [OK]** |
+| **Leaders / Líderes** (`db/leaders/`, `db/leaders.txt`) | **277 files / archivos** • **170,874 leaders / líderes** (`>=200` per branch / por rama en `276` tags, `0` mojibake) | **PASSED [OK]** |
+| **Tech Teams / Equipos Tecnológicos** (`db/tech/teams/`, `db/teams.txt`) | **276 files / archivos** • **22,514 teams / equipos** (`0` missing pics / retratos faltantes) | **PASSED [OK]** |
+| **Techs & Units / Tecnologías y Unidades** (`db/tech/`, `db/units/`) | **1,214 technologies / tecnologías** • **110 unit files / archivos de unidad** (`0` broken reqs / reqs rotos) | **PASSED [OK]** |
+| **AI Profiles / Perfiles de IA** (`ai/`, `db/events/AI/`) | **1,341 `.ai` files / archivos** (100% scenario + releasable + island naval/amphibious coverage / cobertura naval insular, `0` defects) | **PASSED [OK]** |
+| **Localization & UI / Localización e Interfaz** (`config/*.csv`) | **327,004 lines / líneas** (`0` duplicates / duplicados, `0` shifted rows / desplazadas, `0` overflowing buttons / botones desbordados, `Windows-1252`) | **PASSED [OK]** |
+| **Map, Graphics & Revolters / Mapa, Gráficos y Rebeldes** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces / provincias**, **183 urban / urbanas**, **95** prov illus, **85** city sprites, `0` scenario/revolt errors | **PASSED [OK]** |
+| **Security & Integrity / Seguridad e Integridad** (`tools/security_check.py`) | Strict anti-injection & SHA-256 binary allowlist verified / Verificación anti-inyección y binarios SHA-256 (`0` violations) | **PASSED [OK]** |
 
 ---
 
 ## 🆕 Latest Release / Última Versión: `v1.1.2`
 
-> **Full release history & absorbed versions (`v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`):** See [**CHANGELOG.md**](CHANGELOG.md).
+> **Full release history & absorbed versions (`v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`):** See [**CHANGELOG.md**](CHANGELOG.md).  
+> *Historial completo y versiones absorbidas (`v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`): Ver [**CHANGELOG.md**](CHANGELOG.md).*
 
+### 🇬🇧 English
 * **Major Overhaul — Island & Maritime AI Naval/Amphibious Doctrine:** All **29 island and archipelagic nations** (`ENG`, `JAP`, `AST`, `NZL`, `INO`, `U05`, `PHI`, `IRE`, `CUB`, `DOM`, `HAI`, `MAD`, `ICL`, `MLY`, `BRU`, `SAR`, `CYP`, `SCO`, and more) now permanently prioritize fleets, transports, **Marines**, **amphibious armor**, **naval bombers**, and **naval doctrines**—removing legacy alliance invasion shutoffs, expeditionary-force drains, and Japan's 1900–1919 home-water blocks, plus adding scaled starting transport flotillas in 1900 & 1914.
 * **1900–1914 Historical Director & Sandbox Isolation:** Selecting Sandbox Mode at start activates the new **Sandbox Dynamic Engine** (`450370`–`450379`) cleanly without interference from the WWI Director, alongside early-era diplomatic/collision fixes.
 * **UI, Button & Espionage Polish:** Shortened **7,200+** overflowing event action buttons, trimmed Espionage menu labels in English and Spanish to prevent overlaps, and added the missing 1914 French counter palette (`counter_fra_14.bmp`).
 * **Cumulative Hotfix:** Built over **`v1.1.0`** (absorbs `v1.1.1`). Players on `v1.1.0` or `v1.1.1` only need this single file.
 
+### 🇪🇸 Español
+* **Gran Mejora — Doctrina Naval y Anfibia Permanente para Países Insulares:** Las **29 naciones insulares y archipelágicas** (`ENG`, `JAP`, `AST`, `NZL`, `INO`, `U05`, `PHI`, `IRE`, `CUB`, `DOM`, `HAI`, `MAD`, `ICL`, `MLY`, `BRU`, `SAR`, `CYP`, `SCO`, etc.) ahora priorizan permanentemente flotas, transportes, **Infantería de Marina**, **brigadas anfibias**, **bombarderos navales** y **doctrinas navales**—eliminando bloqueos heredados al entrar en alianzas, cesiones masivas de fuerzas expedicionarias y el bloqueo de aguas propias de Japón (1900–1919), además de sumar flotillas de transporte iniciales en 1900 y 1914.
+* **Director Histórico vs. Modo Sandbox (1900–1914):** Elegir Modo Sandbox al inicio activa de forma aislada el nuevo **Motor Dinámico de Sandbox** (`450370`–`450379`) sin interferencias del Director de la PGM, junto con correcciones diplomáticas tempranas.
+* **Interfaz, Botones y Menú de Espionaje:** Recortados más de **7,200** botones de eventos desbordados, ajustadas las etiquetas del menú de Espionaje en español e inglés para evitar solapamientos y añadida la paleta faltante de fichas francesas de 1914 (`counter_fra_14.bmp`).
+* **Hotfix Acumulativo:** Construido sobre **`v1.1.0`** (absorbe `v1.1.1`). Quienes ya tengan `v1.1.0` o `v1.1.1` solo necesitan este archivo.
+
 ---
 
 ## 🌐 Official Community Threads / Hilos Oficiales
 * **ModDB:** [TCG Remake mod for Darkest Hour - ModDB](https://www.moddb.com/mods/tcg-remake)
-* **Paradox Plaza:** [\[RELEASE\] The Grand Campaign — TGC Remake v1.0.0 | Paradox Interactive Forums](https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/)
+* **Paradox Plaza (English):** [\[RELEASE\] The Grand Campaign — TGC Remake v1.0.0 | Paradox Interactive Forums](https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/)
+* **Paradox Plaza (Español):** [\[LANZAMIENTO\] The Grand Campaign — TGC Remake | Paradox Interactive Forums](https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/)
 
 ---
 
-## 🛠️ Performance, Bug Reports & Documentation / Rendimiento y Soporte
-* **Stuttering or low FPS on Windows 10/11?** Check our [**Windows 10/11 Performance Guide (cnc-ddraw, dgVoodoo2, settings.cfg)**](docs/PERFORMANCE.md).
-* **Want the technical specs, ID ranges, audit scripts, and mod architecture?** → Read [**docs/TECHNICAL.md**](docs/TECHNICAL.md) & [**docs/WALKTHROUGH.md**](docs/WALKTHROUGH.md).
-* **Found a bug during gameplay?** Enable `1 # Extra debug logs` in `settings.cfg` and open an Issue with your **`savedebug.txt`** using our [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.md).
-* **Security & Safe Downloads**: Read [SECURITY.md](SECURITY.md) — every release ships with `SHA256SUMS.txt` and zero unauthorized executables.
+## 🛠️ Performance, Bug Reports & Documentation / Rendimiento, Reportes y Documentación
+* **Stuttering or low FPS on Windows 10/11?** Check our [**Windows 10/11 Performance Guide (cnc-ddraw, dgVoodoo2, settings.cfg)**](docs/PERFORMANCE.md).  
+  *¿Tirones o bajos FPS en Windows 10/11? Consulta nuestra [**Guía de Rendimiento para Windows 10/11**](docs/PERFORMANCE.md).*
+* **Want technical specs, ID ranges, audit scripts, and mod architecture?** Read [**docs/TECHNICAL.md**](docs/TECHNICAL.md) & [**docs/WALKTHROUGH.md**](docs/WALKTHROUGH.md).  
+  *¿Buscas especificaciones técnicas, rangos de IDs, scripts de auditoría o arquitectura del mod? Lee [**docs/TECHNICAL.md**](docs/TECHNICAL.md) y [**docs/WALKTHROUGH.md**](docs/WALKTHROUGH.md).*
+* **Found a bug during gameplay?** Enable `1 # Extra debug logs` in `settings.cfg` and open an Issue with your **`savedebug.txt`** using our [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.md).  
+  *¿Encontraste un error en partida? Activa `1 # Extra debug logs` en `settings.cfg` y abre un Issue adjuntando tu **`savedebug.txt`** con nuestra [plantilla de reporte](.github/ISSUE_TEMPLATE/bug_report.md).*
+* **Security & Safe Downloads:** Read [SECURITY.md](SECURITY.md) — every release ships with `SHA256SUMS.txt` and zero unauthorized executables.  
+  *Seguridad y descargas verificadas: Lee [SECURITY.md](SECURITY.md); cada versión incluye `SHA256SUMS.txt` y cero ejecutables no autorizados.*
 
 ---
 
 ## 📜 Credits / Créditos
-* **Original Mod Base**: *The Grand Campaign (v2.4.90)* created by **ejwith9953**, *World in Flames 2 (WiF2)* contributors, and all original creators credited in [`mod/Readme.txt`](mod/Readme.txt).
-* **Base Game**: *Darkest Hour: A Hearts of Iron Game* by the **Darkest Hour Team**.
-* **TGC Remake Overhaul & Expansion**: **Arturo Hernández Garza** ([ArturoHDZG](https://github.com/ArturoHDZG)).
+* **Original Mod Base / Base Original:** *The Grand Campaign (v2.4.90)* created by / creado por **ejwith9953**, *World in Flames 2 (WiF2)* contributors / colaboradores, and all original creators credited in / y demás autores originales en [`mod/Readme.txt`](mod/Readme.txt).
+* **Base Game / Juego Base:** *Darkest Hour: A Hearts of Iron Game* by the / por **Darkest Hour Team**.
+* **TGC Remake Overhaul & Expansion / Renovación y Expansión:** **Arturo Hernández Garza** ([ArturoHDZG](https://github.com/ArturoHDZG)).
