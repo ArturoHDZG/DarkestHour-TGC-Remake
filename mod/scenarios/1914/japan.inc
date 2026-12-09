@@ -724,6 +724,31 @@ country = {
       type           = transport
       model          = 0
     }
+
+    division = {
+      id             = { type = 30111 id = 569 }
+      name           = "5 Sentai"
+      type           = transport
+      model          = 0
+    }
+    division = {
+      id             = { type = 30111 id = 576 }
+      name           = "6 Sentai"
+      type           = transport
+      model          = 0
+    }
+    division = {
+      id             = { type = 30111 id = 577 }
+      name           = "7 Sentai"
+      type           = transport
+      model          = 0
+    }
+    division = {
+      id             = { type = 30111 id = 578 }
+      name           = "8 Sentai"
+      type           = transport
+      model          = 0
+    }
   }
 
   airunit = { 

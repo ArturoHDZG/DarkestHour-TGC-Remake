@@ -38,7 +38,7 @@ country = {
   controlledprovinces    = { 1781 }
   claimedprovinces       = { 1780 }
 
-  techapps               = { 1010 6500 6510 13060 }
+  techapps               = { 1010 6500 6510 13060 3810 }
 
   policy = {
     date              = { year = 0 month = january day = 0 }
@@ -68,6 +68,19 @@ country = {
       type           = infantry
       model          = 0
       strength       = 15
+    }
+  }
+
+  navalunit = {
+    id       = { type = 17500 id = 5310 }
+    name     = "Flottille de Transport Haïtienne"
+    location = 1781
+    base     = 1781
+    division = {
+      id             = { type = 17500 id = 5311 }
+      name           = "1e Flottille de Transport"
+      type           = transport
+      model          = 0
     }
   }
 }

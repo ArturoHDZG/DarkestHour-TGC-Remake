@@ -91,5 +91,12 @@ country = {
       type           = transport
       model          = 0
     }
+
+    division = {
+      id             = { type = 10600 id = 16 }
+      name           = "2nd NZ Transport Flotilla"
+      type           = transport
+      model          = 0
+    }
   }
 }

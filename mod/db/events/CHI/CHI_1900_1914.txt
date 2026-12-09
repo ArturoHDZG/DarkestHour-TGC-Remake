@@ -1379,30 +1379,36 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 
+	trigger = {
+		exists = UCH
+		exists = JAP
+		NOT = { war = { country = UCH country = JAP } }
+	}
+
 	date = { day = 18 month = january year = 1915 }
 	offset = 5
-	deathdate = { day = 29 month = december year = 1964 }
+	deathdate = { day = 29 month = december year = 1917 }
 
 	name = "EVT_CHI_326036_NAME"
 	desc = "EVT_CHI_326036_DESC"
 
 	action_a = {
 		name = "EVT_CHI_326036_A"
-		ai_chance = 95
+		ai_chance = 67
 		command = { type = relation which = JAP value = -60 }
 		command = { type = relation which = USA value = 40 }
 		command = { type = dissent value = -2 }
 	}
 	action_b = {
 		name = "EVT_CHI_326036_B"
-		ai_chance = 3
+		ai_chance = 20
 		command = { type = relation which = JAP value = 10 }
 		command = { type = dissent value = 3 }
 	}
 	action_c = {
 		name = "EVT_CHI_326036_C"
-		ai_chance = 2
-		command = { trigger = { NOT = { flag = force_historical_ww1 } } type = war which = JAP }
+		ai_chance = 13
+		command = { trigger = { NOT = { flag = force_historical_ww1 } exists = JAP NOT = { war = { country = UCH country = JAP } } } type = war which = JAP }
 		command = { type = supplies value = -400 }
 		command = { type = dissent value = 6 }
 	}

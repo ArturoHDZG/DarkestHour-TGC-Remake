@@ -57,4 +57,17 @@ country = {
       strength       = 5
     }
   }
+
+  navalunit = {
+    id       = { type = 28000 id = 7510 }
+    name     = "Flotilla de Transporte Dominicana"
+    location = 1780
+    base     = 1780
+    division = {
+      id             = { type = 28000 id = 7511 }
+      name           = "1a. Flotilla de Transporte"
+      type           = transport
+      model          = 0
+    }
+  }
 }

@@ -113,7 +113,7 @@ def check_engine_rules():
         eofs = [i for i, l in enumerate(body, 1) if l.startswith("#EOF;")]
         if eofs and eofs != [len(body)]:
             problems.append((path, eofs[0], "#EOF is not the last line"))
-    bad_cmd = re.compile(r"type = (metal|energy|oil|rare_materials) value|which = (political_right|closed_society|hawk_lobby|centralized|authoritarian|protectionism)|type = set_country_flag|type = domestic_slider|(?m:^[ \t]*tag[ \t]*=[ \t]*[A-Z0-9]{3}[ \t]*$)")
+    bad_cmd = re.compile(r"type = (metal|energy|oil|rare_materials) value|which = (political_right|closed_society|hawk_lobby|centralized|authoritarian|protectionism)|type = set_country_flag|type = domestic_slider|(?m:^[ \t]*tag[ \t]*=[ \t]*[A-Z0-9]{3}[ \t]*$)|(?m:^[ \t]*(?:belligerence|lost_national|lost_VP|lost_IC)[ \t]*=[ \t]*[0-9-]+)")
     for path in glob.glob("db/events/**/*.txt", recursive=True):
         with open(path, "r", encoding="latin-1") as f:
             txt = f.read()
