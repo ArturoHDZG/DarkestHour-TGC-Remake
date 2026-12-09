@@ -12,9 +12,9 @@
 <p align="center">
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Full%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Full Release"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/Hotfix-v1.1.2%20Cumulative-d97706?style=for-the-badge&logo=github" alt="Download v1.1.2 Cumulative Hotfix"></a>
-  <a href="https://www.moddb.com/mods/tcg-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TCG Remake on ModDB"></a>
-  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-English%20Thread-1d4ed8?style=for-the-badge" alt="TCG Remake on Paradox Plaza (EN)"></a>
-  <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Hilo%20Espa%C3%B1ol-b91c1c?style=for-the-badge" alt="TCG Remake on Paradox Plaza (ES)"></a>
+  <a href="https://www.moddb.com/mods/tgc-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TGC Remake on ModDB"></a>
+  <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-English%20Thread-1d4ed8?style=for-the-badge" alt="TGC Remake on Paradox Plaza (EN)"></a>
+  <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Hilo%20Espa%C3%B1ol-b91c1c?style=for-the-badge" alt="TGC Remake on Paradox Plaza (ES)"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/actions/workflows/audit.yml"><img src="https://img.shields.io/github/actions/workflow/status/ArturoHDZG/DarkestHour-TGC-Remake/audit.yml?style=for-the-badge&label=Mod%20Audit" alt="Mod Audit Status"></a>
   <a href="docs/TECHNICAL.md"><img src="https://img.shields.io/badge/Docs-Technical%20%26%20Modding-2b3a4a?style=for-the-badge" alt="Technical Docs"></a>
 </p>
@@ -24,7 +24,7 @@
   <a href="#-español--un-siglo-para-reescribir-la-historia">Español</a> •
   <a href="#-latest-release--última-versión-v112">Latest / Última (v1.1.2)</a> •
   <a href="CHANGELOG.md">Changelog</a> •
-  <a href="https://www.moddb.com/mods/tcg-remake">ModDB</a> •
+  <a href="https://www.moddb.com/mods/tgc-remake">ModDB</a> •
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox (EN)</a> •
   <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/">Paradox (ES)</a> •
   <a href="docs/PERFORMANCE.md">Performance Guide ⚡</a> •
@@ -152,7 +152,7 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
 ---
 
 ## 🌐 Official Community Threads / Hilos Oficiales
-* **ModDB:** [TCG Remake mod for Darkest Hour - ModDB](https://www.moddb.com/mods/tcg-remake)
+* **ModDB:** [TGC Remake mod for Darkest Hour - ModDB](https://www.moddb.com/mods/tgc-remake)
 * **Paradox Plaza (English):** [\[RELEASE\] The Grand Campaign — TGC Remake v1.0.0 | Paradox Interactive Forums](https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/)
 * **Paradox Plaza (Español):** [\[LANZAMIENTO\] The Grand Campaign — TGC Remake | Paradox Interactive Forums](https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/)
 
