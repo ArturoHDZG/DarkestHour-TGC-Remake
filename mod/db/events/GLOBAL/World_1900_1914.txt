@@ -106,11 +106,13 @@ event = {
 	}
 }
 
-# [231704] ENG | 1902 | The Anglo-Japanese Alliance
+# [231704] ENG | 1902 | The Anglo-Japanese Alliance (Sandbox)
 event = {
 	id = 231704
 	country = ENG
 	trigger = {
+		NOT = { flag = force_early_conflicts }
+		NOT = { flag = Anglo_Japanese_Alliance }
 		exists = ENG
 		exists = JAP
 		NOT = { war = { country = ENG country = JAP } }
@@ -122,11 +124,19 @@ event = {
 	date = { day = 29 month = january year = 1902 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1902 }
-	action = {
-		name = ACTION_NAME_SIGN
+	action_a = {
+		name = "EVT_231704_A"
+		ai_chance = 67
 		command = { type = relation which = JAP value = 50 }
 		command = { type = non_aggression which = JAP where = ENG }
 		command = { type = setflag which = Anglo_Japanese_Alliance }
+	}
+	action_b = {
+		name = "EVT_231704_B"
+		ai_chance = 33
+		command = { type = relation which = JAP value = -25 }
+		command = { type = relation which = RUS value = 25 }
+		command = { type = dissent value = 2 }
 	}
 }
 
@@ -238,11 +248,13 @@ event = {
 	}
 }
 
-# [231709] FRA | 1904 | The Entente Cordiale
+# [231709] FRA | 1904 | The Entente Cordiale (Sandbox)
 event = {
 	id = 231709
 	country = FRA
 	trigger = {
+		NOT = { flag = force_early_conflicts }
+		NOT = { flag = Entente_Cordiale }
 		exists = FRA
 		exists = ENG
 		NOT = { war = { country = FRA country = ENG } }
@@ -254,11 +266,19 @@ event = {
 	date = { day = 8 month = april year = 1904 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1904 }
-	action = {
-		name = ACTION_NAME_SIGN
+	action_a = {
+		name = "EVT_231709_A"
+		ai_chance = 67
 		command = { type = relation which = ENG value = 60 }
 		command = { type = non_aggression which = ENG where = FRA }
 		command = { type = setflag which = Entente_Cordiale }
+	}
+	action_b = {
+		name = "EVT_231709_B"
+		ai_chance = 33
+		command = { type = relation which = ENG value = -35 }
+		command = { type = relation which = U08 value = 20 }
+		command = { type = dissent value = 3 }
 	}
 }
 
@@ -370,11 +390,13 @@ event = {
 	}
 }
 
-# [231714] U08 | 1905 | First Moroccan Crisis (Tangier Crisis)
+# [231714] U08 | 1905 | First Moroccan Crisis (Tangier Crisis - Sandbox)
 event = {
 	id = 231714
 	country = U08
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = First_Moroccan_Crisis_Done }
 		exists = U08
 		exists = FRA
 	}
@@ -385,11 +407,21 @@ event = {
 	date = { day = 29 month = march year = 1905 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1905 }
-	action = {
-		name = ACTION_NAME_OK
+	action_a = {
+		name = "EVT_231714_A"
+		ai_chance = 67
 		command = { type = relation which = FRA value = -30 }
 		command = { type = relation which = ENG value = -20 }
 		command = { type = belligerence value = 2 }
+		command = { type = setflag which = First_Moroccan_Crisis_Done }
+	}
+	action_b = {
+		name = "EVT_231714_B"
+		ai_chance = 33
+		command = { type = relation which = FRA value = 20 }
+		command = { type = relation which = ENG value = 15 }
+		command = { type = dissent value = 3 }
+		command = { type = setflag which = First_Moroccan_Crisis_Done }
 	}
 }
 
@@ -434,19 +466,29 @@ event = {
 	date = { day = 29 month = august year = 1907 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1907 }
-	action = {
-		name = ACTION_NAME_SIGN
+	action_a = {
+		name = "EVT_231716_A"
+		ai_chance = 67
 		command = { type = relation which = RUS value = 50 }
 		command = { type = non_aggression which = RUS where = ENG }
 		command = { type = setflag which = Triple_Entente_Formed }
 	}
+	action_b = {
+		name = "EVT_231716_B"
+		ai_chance = 33
+		command = { type = relation which = RUS value = -30 }
+		command = { type = relation which = U08 value = 25 }
+		command = { type = dissent value = 2 }
+	}
 }
 
-# [231717] U09 | 1908 | The Bosnian Crisis
+# [231717] U09 | 1908 | The Bosnian Crisis (Sandbox)
 event = {
 	id = 231717
 	country = U09
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = Bosnian_Crisis_Done }
 		exists = U09
 		exists = SER
 	}
@@ -457,8 +499,9 @@ event = {
 	date = { day = 6 month = october year = 1908 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1908 }
-	action = {
-		name = ACTION_NAME_OK
+	action_a = {
+		name = "EVT_231717_A"
+		ai_chance = 67
 		command = { type = addcore which = 353 }
 		command = { type = addcore which = 354 }
 		command = { type = addcore which = 355 }
@@ -467,6 +510,15 @@ event = {
 		command = { type = addcore which = 358 }
 		command = { type = relation which = SER value = -60 }
 		command = { type = relation which = RUS value = -40 }
+		command = { type = setflag which = Bosnian_Crisis_Done }
+	}
+	action_b = {
+		name = "EVT_231717_B"
+		ai_chance = 33
+		command = { type = relation which = SER value = 25 }
+		command = { type = relation which = RUS value = 25 }
+		command = { type = dissent value = 4 }
+		command = { type = setflag which = Bosnian_Crisis_Done }
 	}
 }
 
@@ -492,11 +544,13 @@ event = {
 	}
 }
 
-# [231719] JAP | 1910 | Japan-Korea Annexation Treaty
+# [231719] JAP | 1910 | Japan-Korea Annexation Treaty (Sandbox)
 event = {
 	id = 231719
 	country = JAP
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = korea_annexed_1910 }
 		exists = JAP
 		exists = KOR
 		NOT = { war = { country = JAP country = KOR } }
@@ -508,10 +562,19 @@ event = {
 	date = { day = 22 month = august year = 1910 }
 	offset = 3
 	deathdate = { day = 29 month = december year = 1910 }
-	action = {
-		name = ACTION_NAME_OK
-		command = { type = inherit which = KOR }
-		command = { type = belligerence value = 3 }
+	action_a = {
+		name = "EVT_231719_A"
+		ai_chance = 67
+		command = { type = trigger which = 450363 }
+	}
+	action_b = {
+		name = "EVT_231719_B"
+		ai_chance = 33
+		command = { type = make_puppet which = KOR }
+		command = { type = relation which = KOR value = 40 }
+		command = { type = relation which = RUS value = 20 }
+		command = { type = dissent value = 4 }
+		command = { type = setflag which = korea_annexed_1910 }
 	}
 }
 
@@ -537,11 +600,13 @@ event = {
 	}
 }
 
-# [231721] U08 | 1911 | Second Moroccan Crisis (Agadir Crisis)
+# [231721] U08 | 1911 | Second Moroccan Crisis (Agadir Crisis - Sandbox)
 event = {
 	id = 231721
 	country = U08
 	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = Second_Moroccan_Crisis_Done }
 		exists = U08
 		exists = FRA
 	}
@@ -552,11 +617,21 @@ event = {
 	date = { day = 1 month = july year = 1911 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1911 }
-	action = {
-		name = ACTION_NAME_OK
+	action_a = {
+		name = "EVT_231721_A"
+		ai_chance = 67
 		command = { type = relation which = FRA value = -40 }
 		command = { type = relation which = ENG value = -30 }
 		command = { type = belligerence value = 2 }
+		command = { type = setflag which = Second_Moroccan_Crisis_Done }
+	}
+	action_b = {
+		name = "EVT_231721_B"
+		ai_chance = 33
+		command = { type = relation which = FRA value = 25 }
+		command = { type = relation which = ENG value = 20 }
+		command = { type = dissent value = 3 }
+		command = { type = setflag which = Second_Moroccan_Crisis_Done }
 	}
 }
 

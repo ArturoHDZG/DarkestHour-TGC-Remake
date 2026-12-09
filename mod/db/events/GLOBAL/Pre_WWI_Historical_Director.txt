@@ -875,3 +875,227 @@ event = {
 		command = { type = ai which = "switch/JAP_1904_RJW.ai" }
 	}
 }
+
+# ============================================================================
+# LOTE 5: ERA 1 DIPLOMATIC CRISES DIRECTOR PAIRS & KOREA 1910 DUAL CHAIN
+# IDs: 450362 - 450369
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450362] JAP | 1910 | Director: Japan-Korea Annexation Treaty (Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450362
+	country = JAP
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = korea_annexed_1910 }
+		exists = JAP
+		exists = KOR
+		NOT = { war = { country = JAP country = KOR } }
+	}
+	name = "EVT_231719_NAME"
+	desc = "EVT_231719_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 22 month = august year = 1910 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1910 }
+	action = {
+		name = ACTION_NAME_SIGN
+		command = { type = inherit which = KOR }
+		command = { type = belligerence value = 3 }
+		command = { type = setflag which = korea_annexed_1910 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450363] KOR | 1910 | Sandbox: The Seoul Annexation Ultimatum (Triggered by 231719)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450363
+	country = KOR
+	name = "EVT_450363_NAME"
+	desc = "EVT_450363_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action_a = {
+		name = "EVT_450363_A"
+		ai_chance = 67
+		command = { type = trigger which = 450369 }
+	}
+	action_b = {
+		name = "EVT_450363_B"
+		ai_chance = 33
+		command = { trigger = { exists = JAP NOT = { war = { country = KOR country = JAP } } } type = war which = JAP }
+		command = { type = dissent value = 5 }
+		command = { type = supplies value = 300 }
+		command = { type = manpowerpool value = 15 }
+		command = { type = relation which = RUS value = 30 }
+		command = { type = relation which = UCH value = 30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450369] JAP | 1910 | Sandbox: Formal Annexation of Korea (Triggered by 450363)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450369
+	country = JAP
+	name = "EVT_231719_NAME"
+	desc = "EVT_231719_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = ACTION_NAME_SIGN
+		command = { trigger = { exists = KOR } type = inherit which = KOR }
+		command = { type = belligerence value = 3 }
+		command = { type = setflag which = korea_annexed_1910 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450364] ENG | 1902 | Director: The Anglo-Japanese Alliance (Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450364
+	country = ENG
+	trigger = {
+		flag = force_early_conflicts
+		NOT = { flag = Anglo_Japanese_Alliance }
+		exists = ENG
+		exists = JAP
+		NOT = { war = { country = ENG country = JAP } }
+	}
+	name = "EVT_231704_NAME"
+	desc = "EVT_231704_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 29 month = january year = 1902 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1902 }
+	action = {
+		name = ACTION_NAME_SIGN
+		command = { type = relation which = JAP value = 50 }
+		command = { type = non_aggression which = JAP where = ENG }
+		command = { type = setflag which = Anglo_Japanese_Alliance }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450365] FRA | 1904 | Director: The Entente Cordiale (Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450365
+	country = FRA
+	trigger = {
+		flag = force_early_conflicts
+		NOT = { flag = Entente_Cordiale }
+		exists = FRA
+		exists = ENG
+		NOT = { war = { country = FRA country = ENG } }
+	}
+	name = "EVT_231709_NAME"
+	desc = "EVT_231709_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 8 month = april year = 1904 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1904 }
+	action = {
+		name = ACTION_NAME_SIGN
+		command = { type = relation which = ENG value = 60 }
+		command = { type = non_aggression which = ENG where = FRA }
+		command = { type = setflag which = Entente_Cordiale }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450366] U08 | 1905 | Director: First Moroccan Crisis (Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450366
+	country = U08
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = First_Moroccan_Crisis_Done }
+		exists = U08
+		exists = FRA
+	}
+	name = "EVT_231714_NAME"
+	desc = "EVT_231714_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 29 month = march year = 1905 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1905 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = relation which = FRA value = -30 }
+		command = { type = relation which = ENG value = -20 }
+		command = { type = belligerence value = 2 }
+		command = { type = setflag which = First_Moroccan_Crisis_Done }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450367] U09 | 1908 | Director: The Bosnian Crisis (Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450367
+	country = U09
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = Bosnian_Crisis_Done }
+		exists = U09
+		exists = SER
+	}
+	name = "EVT_231717_NAME"
+	desc = "EVT_231717_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 6 month = october year = 1908 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1908 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = addcore which = 353 }
+		command = { type = addcore which = 354 }
+		command = { type = addcore which = 355 }
+		command = { type = addcore which = 356 }
+		command = { type = addcore which = 357 }
+		command = { type = addcore which = 358 }
+		command = { type = relation which = SER value = -60 }
+		command = { type = relation which = RUS value = -40 }
+		command = { type = setflag which = Bosnian_Crisis_Done }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450368] U08 | 1911 | Director: Second Moroccan Crisis (Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450368
+	country = U08
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = Second_Moroccan_Crisis_Done }
+		exists = U08
+		exists = FRA
+	}
+	name = "EVT_231721_NAME"
+	desc = "EVT_231721_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 1 month = july year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1911 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = relation which = FRA value = -40 }
+		command = { type = relation which = ENG value = -30 }
+		command = { type = belligerence value = 2 }
+		command = { type = setflag which = Second_Moroccan_Crisis_Done }
+	}
+}
+
