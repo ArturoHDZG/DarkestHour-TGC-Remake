@@ -106,8 +106,13 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
    - Any deleted/renamed files since the baseline tag are recorded in `OBSOLETE_FILES_TO_REMOVE.txt` inside the archive.
 4. **In-Game Version Visibility:**
    - Every release build automatically stamps `TGC Remake vX.Y.Z` onto `gfx/interface/frontend/bg_start.bmp` inside the packaged archive so players always see the active version on the main menu (keeping scenario headers clean).
-5. **Bilingual Community Changelog (ModDB / Paradox Plaza):**
-   - Every new patch or hotfix release MUST be accompanied by a concise bilingual (**English & Spanish**) changelog summary ready to post on **ModDB** and **Paradox Plaza**, detailing the fixes, noting that the release is cumulative (no prior hotfixes/patches required), and specifying the exact extraction path (`<Darkest Hour>\Mods\`).
+5. **Bilingual Community Changelog (ModDB / Paradox Plaza — STRICT BBCODE FORMAT):**
+   - Every new patch or hotfix release MUST be accompanied by a concise bilingual (**English & Spanish**) community post in **strict XenForo / Paradox Plaza BBCode** (never Markdown!) inside a copyable text block, using ONLY these tags so toggling BBCode in the forum editor formats automatically:
+     - `[HEADING=1]...[/HEADING]`, `[HEADING=2]...[/HEADING]`, `[HEADING=3]...[/HEADING]`
+     - `[B]...[/B]`, `[URL]...[/URL]`, `[ICODE]...[/ICODE]`, `[QUOTE]...[/QUOTE]`, `[HR][/HR]`
+     - `[LIST]` with `[*]` items (`[/LIST]`)
+   - Keep tone **player-facing and non-technical** (avoid internal event IDs, file names, or engine jargon; highlight headline gameplay improvements prominently and summarize minor fixes briefly).
+   - Always include: GitHub Release `[URL]`, bilingual `[QUOTE]` noting cumulative scope (`vX.Y.Z` over its baseline), and exact extraction path `[ICODE]<Darkest Hour>\Mods\[/ICODE]`.
 6. **`README.md` & `CHANGELOG.md` Maintenance (Mandatory on Every Release):**
    - Keep [README.md](README.md) clean: display **only the latest version** badges, installation instructions, audit counts, and highlights, with a direct link to [CHANGELOG.md](CHANGELOG.md).
    - Move superseded version summaries into [CHANGELOG.md](CHANGELOG.md) under **Deprecated / Absorbed Releases** on every new major, minor patch, or hotfix release.
