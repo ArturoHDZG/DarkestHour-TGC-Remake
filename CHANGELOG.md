@@ -4,39 +4,44 @@
 
 ---
 
-## Latest: `v1.1.1` — Full Cumulative Hotfix (1900 Historical Cabinets for All 66 Nations, Flags & Community Fixes)
-- **Download:** [`TCG_Remake_v1.1.1_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1) *(One-time cumulative build directly over `v1.0.0`; absorbs `v1.1.0`, `v1.0.2`, and `v1.0.1`)*
+## Latest: `v1.1.2` — Cumulative Hotfix (Island Naval & Amphibious AI Overhaul, 1900–1914 Flow, Sandbox & UI Fixes)
+- **Download:** [`TCG_Remake_v1.1.2_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.2) *(Cumulative over `v1.1.0`; absorbs `v1.1.1`. Players on `v1.0.0`–`v1.0.2` should install `v1.1.0` or `v1.1.1` first, then `v1.1.2`.)*
 - **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
 
 ### English Highlights
-* **All 66/66 Nations Equipped with Historical Jan 1, 1900 Cabinets & Real Portraits:**
-  * Researched and implemented authentic 1900 heads of state, prime ministers, cabinets, and military chiefs across **Great Powers, Europe, British Dominions, the Americas/Caribbean, Asia, the Middle East, and Africa** (**416 new ministers**, `IDs 1511001`–`1511526`, `0` duplicates), rescuing **all 16 countries** that previously started 1900 with zero ministers assigned (`AFG`, `BHU`, `BOL`, `CUB`, `DOM`, `ECU`, `GUA`, `LIB`, `PAR`, `PER`, `PRU`, `SIA`, `U05`, `U52`, `URU`, `VEN`).
-  * Downloaded, head-and-shoulders cropped, and inspected **219 new historical portraits** from Wikimedia Commons (`36×50` BMPs with the classic **1 px pure white frame**), and unified the 1 px white frame across all **38** existing `M_*.bmp` portraits plus `M170456.bmp` (Porfirio Díaz).
-  * Stripped anachronistic/English titles (`Cixi`, `Yikuang`, `Sun Yat-Sen`, `Victoria`, `Robert Gascoyne-Cecil`, etc.) and preserved 1914 incumbents for offices that did not exist in 1900 (e.g. `Chief of Air Force`).
-* **1900 Flags, Names & UI Polish:**
-  * Fixed the US 1900 flag (removed leftover `_14` syndicalist flag override in `1900/USA.inc`).
-  * Restored Ethiopia's **Lion of Judah** imperial flag and **Ethiopian Empire** (`ETH_EMP`), added **Kingdom of Spain** (`SPA_MON`), created the historical Boer ***Vierkleur*** (`SAF_1900`) flag set, and abbreviated `Sweden-Norway` / `Suecia-Noruega` and `South African Rep.` / `Rep. Sudafricana` to prevent UI overflow.
-  * Renamed `U08` to **German Empire / Imperio Alemán** across `world_names.csv` (so `U08` retains its imperial name in 1900/1914/*Pax Germanica* and restores *Germany / Alemania* upon switching to `GER`) and added **Kingdom of Italy / Reino de Italia** (`ITA_MON`) for 1900/1914 until the June 1946 institutional referendum (`166168`).
-* **Community Feedback & Scenario Integrity (Zandmar / Veracruz):**
-  * Relocated 8 existing Russian Siberian and Turkestan corps (`20` divisions, zero extra units added) east to defend against the Boxer Rebellion before strategic redeployment unlocks.
-  * Added 4 transports and a dedicated **1904 Russo-Japanese War amphibious AI switch** (`450361`) for Japan, plus **Boer War ferocity switches** (`450359`–`450360`) under the Master Director so the UK and Boers do not sign premature white peaces.
-  * Relocated the stray 1914 *US Marines* unit out of Veracruz (`1968`) back to Norfolk (`1812`), and added a permanent scenario block-nesting & balanced-quote guard to `tools/syntax_check.py`.
+* **Major Overhaul — Island & Maritime AI Naval/Amphibious Doctrine (1900–2000+):**
+  * All **29 island and archipelagic nations** (`ENG`, `JAP`, `AST`, `NZL`, `INO`, `U05`, `PHI`, `IRE`, `CUB`, `DOM`, `HAI`, `MAD`, `ICL`, `MLY`, `BRU`, `SAR`, `CYP`, `SCO`, `U12`, `U60`, `U71`, `U73`, `U75`, `U76`, `U79`, `U83`, `U89`, `U92`, `U98`) now permanently prioritize **naval & amphibious warfare**: building fleets, transports, **Marines**, **amphibious armor**, and **naval bombers** ahead of standard land armies, and researching **Naval Doctrines & Naval Techs** first.
+  * Removed legacy AI shackles that blocked Japan's home waters in 1900–1919, turned off invasions when island nations joined alliances (`Invasion_Shutoff`), and gave away `75–90%` of island armies as expeditionary forces (`exp_force_ratio`).
+  * Added scaled starting transport flotillas in **1900** and **1914** for **Japan**, **Australia**, **New Zealand**, **Dutch East Indies**, **Philippines**, **Cuba**, **Dominican Republic**, and **Haiti**.
+* **1900–1914 Historical Director vs. Sandbox Mode:**
+  * Selecting **Sandbox Mode** (`231700` Option A) now cleanly activates the new **Sandbox Dynamic Engine** (`450370`–`450379`) while preventing the 1914 WWI Director (`231034`) from overriding your sandbox world.
+  * Resolved early-era event collisions (Panama Canal cession, Bosnia cores, US/China/Germany/Britain diplomatic & alliance guards) and normalized Sandbox AI branching to `67/33`.
+* **UI, Button Length & Counter Polish:**
+  * Shortened over **7,200** overflowing event action buttons across `event_text.csv` and trimmed **Espionage menu** labels (foreign & domestic) in English and Spanish so nothing clips or overlaps numbers.
+  * Added the missing 1914 French counter palette (`counter_fra_14.bmp`).
 
 ### Resumen en Español
-* **Gabinetes Históricos del 1 de Enero de 1900 y Retratos Reales para los 66/66 Países:**
-  * Investigados e implementados los gobiernos reales de enero de 1900 en **Grandes Potencias, Europa, Dominios Británicos, América/Caribe, Asia, Medio Oriente y África** (**416 nuevos ministros**, `0` duplicados), rescatando los **16 países** que antes empezaban 1900 con cero ministros asignados.
-  * Procesados **219 retratos históricos nuevos** de Wikimedia Commons (`36×50` con **marco blanco puro de 1 px**), unificado el marco blanco en los `38` retratos `M_*.bmp` previos + Porfirio Díaz (`M170456.bmp`), eliminados títulos en inglés y conservados los titulares de 1914 en carteras inexistentes en 1900 (como `Chief of Air Force`).
-* **Banderas, Nombres Históricos y Ajustes de Interfaz:**
-  * Corregida la bandera de EE. UU. en 1900 (ya no carga la sindicalista `_14`), restaurado el **Imperio de Etiopía** con el León de Judá, añadido **Reino de España**, creada la bandera bóer ***Vierkleur*** (`SAF_1900`), acortados *Suecia-Noruega* y *Rep. Sudafricana*, renombrado `U08` a **Imperio Alemán** (recuperando *Alemania* al transmutar a `GER`) e implantado **Reino de Italia** hasta el referéndum de junio de 1946 (`166168`).
-* **Equilibrio Regional y Correcciones de Comunidad:**
-  * Reubicados 8 cuerpos rusos existentes (`20` divisiones, cero tropas nuevas) hacia Extremo Oriente/Turquestán, `+4` transportes y switch AI anfibio 1904 para Japón (`450361`), switches de ferocidad Bóer bajo el Director (`450359`–`450360`), reubicados los *US Marines* de Veracruz (`1968`) a Norfolk (`1812`), y blindaje permanente de anidamiento y comillas en `syntax_check.py`.
+* **Gran Mejora — Doctrina Naval y Anfibia Permanente para Países Insulares (1900–2000+):**
+  * Las **29 naciones insulares y archipelágicas** (`ENG`, `JAP`, `AST`, `NZL`, `INO`, `U05`, `PHI`, `IRE`, `CUB`, `DOM`, `HAI`, `MAD`, `ICL`, `MLY`, `BRU`, `SAR`, `CYP`, `SCO`, etc.) ahora priorizan de forma permanente la **construcción naval, transportes, Infantería de Marina, brigadas anfibias y bombarderos navales**, además de investigar primero **tecnologías y doctrinas navales**.
+  * Se eliminaron los frenos heredados que bloqueaban las aguas nacionales de Japón (`1900–1919`), apagaban los desembarcos de las islas al entrar en alianzas y regalaban el `75–90 %` de sus tropas como fuerzas expedicionarias.
+  * Añadidas flotillas de transporte iniciales escaladas en **1900** y **1914** para **Japón**, **Australia**, **Nueva Zelanda**, **Indias Orientales Neerlandesas**, **Filipinas**, **Cuba**, **República Dominicana** y **Haití**.
+* **Director Histórico vs. Modo Sandbox (1900–1914):**
+  * Elegir **Modo Sandbox** al inicio activa de forma aislada el nuevo **Motor Dinámico de Sandbox** (`450370`–`450379`) sin interferencias del Director de la PGM (`231034`), y se corrigieron colisiones tempranas (Panamá, Bosnia, EE. UU., China, Reino Unido y Alemania).
+* **Interfaz, Botones y Contadores:**
+  * Recortados más de **7,200 botones de eventos** que desbordaban la ventana y ajustadas las opciones del **menú de Espionaje** en inglés y español para evitar solapamientos.
+  * Añadida la paleta faltante de fichas francesas de 1914 (`counter_fra_14.bmp`).
 
 ---
 
 ## Deprecated / Absorbed Releases
 
-### `v1.1.0` — Cumulative Patch *(Absorbed in `v1.1.1`)*
-- **Tag:** [`v1.1.0`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0) | **Status:** **Deprecated (included in `v1.1.1`)**
+### `v1.1.1` — Full Cumulative Hotfix *(Absorbed in `v1.1.2`)*
+- **Tag:** [`v1.1.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1) | **Status:** **Deprecated (included in `v1.1.2`)**
+- Researched and added historical **Jan 1, 1900 cabinets & 219 real portraits** for all 66/66 nations (`416` new ministers, rescuing 16 empty countries).
+- Fixed US 1900 flag, restored Ethiopian Empire (`ETH_EMP`), Boer *Vierkleur* (`SAF_1900`), `SPA_MON`, `U08` (*German Empire* / *Imperio Alemán*), `ITA_MON` (*Kingdom of Italy* until 1946), relocated Russian corps east for Boxers, +4 JAP 1904 transports, Boer War ferocity switches, and moved stray 1914 US Marines out of Veracruz.
+
+### `v1.1.0` — Cumulative Patch *(Required Base for `v1.1.2` if starting from `v1.0.x`)*
+- **Tag:** [`v1.1.0`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.0) | **Status:** **Active Minor Baseline (required base before `v1.1.2`, or install `v1.1.1` + `v1.1.2`)**
 - Removed anachronistic 1900 tags (`MON`, `NOR`, `SAU`) into `UCH` (Qing), `SWE` (Sweden-Norway), and `U52` (Jebel Shammar); added `POR_MON` flag/name until 1910; added **66 bilingual 1900 country descriptions** (`scenario_text.csv`).
 - Added **68 Dual Sandbox / Master Director Events** (`450291`–`450358`, 1900–1916) and audited all 1900–1914 regional wars (Boxers, Anglo-Japanese `non_aggression`, RJW/Portsmouth, Xinhai `UCH`, Philippines 1902, Italo-Turkish Ouchy, Balkan Wars London + Albania & Bucharest) with `lost_national` anti-annexation cushions and `67/33` Sandbox AI.
 - Renamed `CON.txt` → `CON_Congo.txt` (Windows reserved filename), translated `2,001` lines + compacted `1,200` buttons, fixed `transport_pool`, removed version numbers from `.eug` headers, and archived `~674 MB` of dead `_archive`/`_backup` gfx outside `mod/`.
