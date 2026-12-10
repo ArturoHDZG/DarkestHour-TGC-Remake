@@ -82,14 +82,17 @@ Never reuse IDs already assigned. Always check before creating new events:
 
 ---
 
-## 4. Mandatory Verification Commands (Run After Every Edit)
-Run all three from the repository root (`TCG Remake/`):
+## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
+Run all four checks compactly from the repository root (`verify_all.py --reindex` also refreshes the gitignored JSON lookup cache in `tools/cache/`):
 ```bash
-python tools/security_check.py
-python tools/master_mod_audit.py
-python tools/syntax_check.py
+python tools/verify_all.py --reindex
 ```
+(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`).
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
+
+- **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**
+  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`.
+  - Rebuild cache alone anytime via `python tools/build_mod_index.py` (or `--events-only`). All `.json` maps live in gitignored `tools/cache/`.
 
 ---
 
