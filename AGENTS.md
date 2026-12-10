@@ -44,7 +44,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450291` – `450342`: Belle Époque 1900–1916 Dual Sandbox/Director Chains (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
 - `450343` – `450369`: Pre-WWI 1900–1914 Regional Wars Master Director, AI Switches, Korea 1910 & Era 1 Crisis Pairs (`db/events/GLOBAL/Pre_WWI_Historical_Director.txt`)
 - `450370` – `450379`: Encapsulated State-Driven Sandbox Dynamic Engine (`flag = mode_sandbox`, `db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
-- **`450380` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450380` – `450406`: Exact June 28, 1914 Snapshot Chains — Mexican Revolution (`1908–1914`), Union of South Africa (`1910`), Ottoman Hejaz & Yemen (`1908/1911`), Post-Xinhai China Dudu Autonomy (`1913`) (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
+- **`450407` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 
