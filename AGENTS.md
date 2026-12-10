@@ -46,7 +46,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450370` – `450379`: Encapsulated State-Driven Sandbox Dynamic Engine (`flag = mode_sandbox`, `db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
 - `450380` – `450406`: Exact June 28, 1914 Snapshot Chains — Mexican Revolution (`1908–1914`), Union of South Africa (`1910`), Ottoman Hejaz & Yemen (`1908/1911`), Post-Xinhai China Dudu Autonomy (`1913`) (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
 - `450407` – `450417`: WWI Master Director (`231034`) Deterministic *Pax Germanica* (`force_cp_victory`) & Semi-Deterministic (`semi_entente_ww1` / `semi_cp_ww1`) Chains (`db/events/GLOBAL/WWI_Historical_Director.txt`)
-- **`450418` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450418` – `450424`: Era 2 (`1914–1919`) Encapsulated Sandbox Decisions & Dynamic Catalysts (`flag = mode_sandbox`, `db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
+- **`450425` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 
