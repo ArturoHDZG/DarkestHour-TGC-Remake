@@ -44,7 +44,12 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450291` – `450342`: Belle Époque 1900–1916 Dual Sandbox/Director Chains (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
 - `450343` – `450369`: Pre-WWI 1900–1914 Regional Wars Master Director, AI Switches, Korea 1910 & Era 1 Crisis Pairs (`db/events/GLOBAL/Pre_WWI_Historical_Director.txt`)
 - `450370` – `450379`: Encapsulated State-Driven Sandbox Dynamic Engine (`flag = mode_sandbox`, `db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
-- **`450380` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450380` – `450406`: Exact June 28, 1914 Snapshot Chains — Mexican Revolution (`1908–1914`), Union of South Africa (`1910`), Ottoman Hejaz & Yemen (`1908/1911`), Post-Xinhai China Dudu Autonomy (`1913`) (`db/events/GLOBAL/Belle_Epoque_1900_1916_Chains.txt`)
+- `450407` – `450417`: WWI Master Director (`231034`) Deterministic *Pax Germanica* (`force_cp_victory`) & Semi-Deterministic (`semi_entente_ww1` / `semi_cp_ww1`) Chains (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- `450418` – `450424`: Era 2 (`1914–1919`) Encapsulated Sandbox Decisions & Dynamic Catalysts (`flag = mode_sandbox`, `db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
+- `450425` – `450455`: WWI Global Theaters & Peripheral Diplomacy — Zimmermann Telegram (`zimmermann_pax_pact` + Berlin–Veracruz Axis), African Colonial War / Hard-Mode *Schutztruppe*, South America, West Asia & Neutral Europe (`db/events/GLOBAL/WWI_Global_Theaters_And_Diplomacy.txt`)
+- `450456` – `450475`: Era 2 (`1914–1919`) Domestic & Regional Flavor for 16 Minor/Neutral Nations (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`) (`db/events/GLOBAL/WWI_Minor_Neutral_Flavor.txt`)
+- **`450476` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 
@@ -78,14 +83,17 @@ Never reuse IDs already assigned. Always check before creating new events:
 
 ---
 
-## 4. Mandatory Verification Commands (Run After Every Edit)
-Run all three from the repository root (`TCG Remake/`):
+## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
+Run all four checks compactly from the repository root (`verify_all.py --reindex` also refreshes the gitignored JSON lookup cache in `tools/cache/`):
 ```bash
-python tools/security_check.py
-python tools/master_mod_audit.py
-python tools/syntax_check.py
+python tools/verify_all.py --reindex
 ```
+(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`).
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
+
+- **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**
+  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`.
+  - Rebuild cache alone anytime via `python tools/build_mod_index.py` (or `--events-only`). All `.json` maps live in gitignored `tools/cache/`.
 
 ---
 

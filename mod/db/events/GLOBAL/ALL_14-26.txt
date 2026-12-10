@@ -835,28 +835,11 @@ event = {
 	style = 2
 	picture = "GLOBAL/wargames"
 	decision_picture = "GLOBAL/decision_wargames"
-	date = { day = 28 month = june year = 1914 }
+	date = { day = 26 month = june year = 1914 }
 	offset = 1
 	deathdate = { day = 29 month = december year = 1918 }
 	action = {
 		name = "EVT_ALL_231034_A"
-		command = { type = setflag which = force_rus_rev }
-	}
-	action = {
-		name = "EVT_ALL_231034_B"
-		command = { type = setflag which = force_rus_rev }
-		command = { type = setflag which = force_fall_kai }
-	}
-	action = {
-		name = "EVT_ALL_231034_C"
-		command = { type = setflag which = force_rus_rev }
-		command = { type = setflag which = force_fall_kai }
-		command = { type = setflag which = force_us_join }
-		command = { type = setflag which = force_swe_wwi }
-		command = { type = setflag which = force_historical_ww1 }
-	}
-	action = {
-		name = "EVT_ALL_231034_D"
 		command = { type = setflag which = force_rus_rev }
 		command = { type = setflag which = force_fall_kai }
 		command = { type = setflag which = force_us_join }
@@ -866,8 +849,22 @@ event = {
 		command = { type = setflag which = force_versailles_borders }
 	}
 	action = {
-		name = "ACTION_NAME_NO_NEED"
-		command = {  }
+		name = "EVT_ALL_231034_B"
+		command = { type = setflag which = force_cp_victory }
+		command = { type = setflag which = force_swe_wwi }
+		command = { type = setflag which = force_swe_historical }
+	}
+	action = {
+		name = "EVT_ALL_231034_C"
+		command = { type = setflag which = semi_entente_ww1 }
+	}
+	action = {
+		name = "EVT_ALL_231034_D"
+		command = { type = setflag which = semi_cp_ww1 }
+	}
+	action = {
+		name = "EVT_ALL_231034_E"
+		command = { type = setflag which = mode_sandbox }
 	}
 }
 
@@ -1961,7 +1958,16 @@ event = {
 	random = no
 	trigger = {
 		ai = no
-		flag = force_fall_kai
+		NOT = { flag = mode_sandbox }
+		NOT = { flag = cpvictory }
+		NOT = { flag = force_cp_victory }
+		OR = {
+			flag = force_fall_kai
+			flag = semi_entente_ww1
+			flag = semi_cp_ww1
+			event = 243107
+			event = 147311
+		}
 	}
 	name = "EVT_ALL_231036_NAME"
 	desc = "EVT_ALL_231036_DESC"

@@ -133,9 +133,17 @@ def collect_cumulative_diff(mod_folder_name, base_tag, target_ref="HEAD"):
 
 
 def build_version_overrides(mod_folder_name, ver_str):
-    """Generates in-memory version-stamped bg_start.bmp and 1900/1914.eug overrides."""
+    """Generates in-memory version-stamped bg_start.bmp and clean 1900/1914.eug overrides."""
     base_dir = "mod" if os.path.isdir("mod") else "."
     overrides = {}
+
+    # Ensure clean scenario headers are always shipped in cumulative patches/hotfixes
+    # so players upgrading from legacy v1.0.2 overwrites never retain stale version strings.
+    for scen_rel in ("scenarios/1900.eug", "scenarios/1914.eug"):
+        scen_src = os.path.join(base_dir, scen_rel)
+        if os.path.isfile(scen_src):
+            with open(scen_src, "rb") as sf:
+                overrides[f"{mod_folder_name}/{scen_rel}"] = sf.read()
 
     # 1. Stamp version badge onto gfx/interface/frontend/bg_start.bmp
     bg_rel = "gfx/interface/frontend/bg_start.bmp"

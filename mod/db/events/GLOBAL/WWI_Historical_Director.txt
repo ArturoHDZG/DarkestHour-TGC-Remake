@@ -1,17 +1,20 @@
 # ============================================================================
 # File: events/GLOBAL/WWI_Historical_Director.txt
-# Master Director for Historical World War I Scripting
-# Enforces exact historical timeline when triggered by event 231034
+# Master WWI Director (1914-1919): Historical, Pax Germanica & Semi-Deterministic
+# Governed by 2nd Master Director event 231034 (ALL_14-26.txt)
 # ============================================================================
 
 # ----------------------------------------------------------------------------
-# [231801] JAP | 1914 | Japan Enters the Great War (Japón entra en la Gran Guerra)
+# [231801] JAP | 1914 | Japan Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231801
 	country = JAP
 	trigger = {
-		flag = force_historical_ww1
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
 		exists = JAP
 		exists = U08
 		war = { country = U08 country = ENG }
@@ -36,13 +39,16 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231802] OTT | 1914 | Ottoman Empire Enters the Great War (El Imperio Otomano entra en la Gran Guerra)
+# [231802] OTT | 1914 | Ottoman Empire Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231802
 	country = OTT
 	trigger = {
-		flag = force_historical_ww1
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
 		exists = OTT
 		exists = U08
 		war = { country = U08 country = RUS }
@@ -70,13 +76,16 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231803] ITA | 1915 | Italy Enters the Great War (Italia entra en la Gran Guerra)
+# [231803] ITA | 1915 | Italy Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231803
 	country = ITA
 	trigger = {
-		flag = force_historical_ww1
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
 		exists = ITA
 		exists = U09
 		war = { country = FRA country = U09 }
@@ -104,13 +113,16 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231804] BUL | 1915 | Bulgaria Enters the Great War (Bulgaria entra en la Gran Guerra)
+# [231804] BUL | 1915 | Bulgaria Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231804
 	country = BUL
 	trigger = {
-		flag = force_historical_ww1
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
 		exists = BUL
 		exists = U08
 		war = { country = U08 country = FRA }
@@ -139,7 +151,7 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231805] POR | 1916 | Portugal Enters the Great War (Portugal entra en la Gran Guerra)
+# [231805] POR | 1916 | Portugal Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231805
@@ -171,13 +183,16 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231806] ROM | 1916 | Romania Enters the Great War (Rumanía entra en la Gran Guerra)
+# [231806] ROM | 1916 | Romania Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231806
 	country = ROM
 	trigger = {
-		flag = force_historical_ww1
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
 		exists = ROM
 		exists = U09
 		war = { country = FRA country = U09 }
@@ -203,7 +218,7 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231807] GRE | 1917 | Greece Enters the Great War (Grecia entra en la Gran Guerra)
+# [231807] GRE | 1917 | Greece Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231807
@@ -235,7 +250,7 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231808] CHI | 1917 | China Enters the Great War (China entra en la Gran Guerra)
+# [231808] CHI | 1917 | China Enters the Great War
 # ----------------------------------------------------------------------------
 event = {
 	id = 231808
@@ -264,23 +279,30 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231810] RUS | 1917 | The February Revolution (La Revolución de Febrero)
+# [231810] RUS | 1917 | The February Revolution (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231810
 	country = RUS
 	trigger = {
-		flag = force_rus_rev
+		OR = {
+			flag = force_rus_rev
+			flag = force_cp_victory
+		}
 		exists = RUS
 		atwar = yes
 		NOT = { event = 211025 }
+		OR = {
+			AND = { year = 1917 month = 2 }
+			lost_national = { country = RUS value = 35 }
+		}
 	}
 	name = "EVT_RUS_211025_NAME"
 	desc = "EVT_RUS_211025_DESC"
 	style = 2
 	picture = "GLOBAL/strikesruspetro"
-	date = { day = 8 month = march year = 1917 }
-	offset = 1
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
 	deathdate = { day = 29 month = june year = 1917 }
 	action = {
 		name = ACTION_NAME_OK
@@ -292,22 +314,32 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231811] RUS | 1917 | The October Revolution (La Revolución de Octubre)
+# [231811] RUS | 1917 | The October Revolution (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231811
 	country = RUS
 	trigger = {
-		flag = force_rus_rev
+		OR = {
+			flag = force_rus_rev
+			flag = force_cp_victory
+		}
 		exists = RUS
 		NOT = { event = 211035 }
+		OR = {
+			AND = { year = 1917 month = 10 }
+			AND = {
+				event = 211025
+				lost_national = { country = RUS value = 40 }
+			}
+		}
 	}
 	name = "EVT_RUS_211035_NAME"
 	desc = "EVT_RUS_211035_DESC"
 	style = 2
 	picture = "GLOBAL/news_paper"
-	date = { day = 7 month = november year = 1917 }
-	offset = 1
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
 	deathdate = { day = 28 month = february year = 1918 }
 	action = {
 		name = ACTION_NAME_OK
@@ -317,24 +349,31 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231812] SOV | 1918 | The Treaty of Brest-Litovsk (El Tratado de Brest-Litovsk)
+# [231812] SOV | 1918 | The Treaty of Brest-Litovsk (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231812
 	country = SOV
 	trigger = {
-		flag = force_rus_rev
+		OR = {
+			flag = force_rus_rev
+			flag = force_cp_victory
+		}
 		exists = SOV
 		exists = U08
 		war = { country = SOV country = U08 }
 		NOT = { event = 223425 }
+		OR = {
+			AND = { year = 1918 month = 2 }
+			lost_national = { country = SOV value = 30 }
+		}
 	}
 	name = "EVT_SOV_223425_NAME"
 	desc = "EVT_SOV_223425_DESC"
 	style = 1
 	picture = "GLOBAL/news_paper"
-	date = { day = 3 month = march year = 1918 }
-	offset = 1
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
 	deathdate = { day = 29 month = may year = 1918 }
 	action = {
 		name = ACTION_NAME_OK
@@ -347,14 +386,19 @@ event = {
 	}
 }
 
+# ============================================================================
+# HISTORICAL DETERMINISTIC ARMISTICES (Entente Victory + Anti-Annexation Cushions)
+# ============================================================================
+
 # ----------------------------------------------------------------------------
-# [231815] U08 | 1918 | The Armistice of Compiègne (El Armisticio de Compiègne)
+# [231815] U08 | 1918 | The Armistice of Compiegne (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231815
 	country = U08
 	trigger = {
 		flag = force_fall_kai
+		NOT = { flag = force_cp_victory }
 		exists = U08
 		OR = {
 			war = { country = U08 country = FRA }
@@ -362,13 +406,18 @@ event = {
 			war = { country = U08 country = USA }
 		}
 		NOT = { event = 243107 }
+		OR = {
+			AND = { year = 1918 month = 10 }
+			lost_national = { country = U08 value = 25 }
+			lost_national = { country = FRA value = 35 }
+		}
 	}
 	name = "EVT_U08_243107_NAME"
 	desc = "EVT_U08_243107_DESC"
 	style = 2
 	picture = "GLOBAL/peace_conference"
-	date = { day = 11 month = november year = 1918 }
-	offset = 1
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
 	deathdate = { day = 29 month = december year = 1919 }
 	action = {
 		name = ACTION_NAME_OK
@@ -379,13 +428,14 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231820] BUL | 1918 | Armistice of Salonica (El Armisticio de Salónica)
+# [231820] BUL | 1918 | Armistice of Salonica (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231820
 	country = BUL
 	trigger = {
 		flag = force_versailles_borders
+		NOT = { flag = force_cp_victory }
 		exists = BUL
 		OR = {
 			war = { country = BUL country = FRA }
@@ -394,13 +444,18 @@ event = {
 			war = { country = BUL country = GRE }
 		}
 		NOT = { event = 118024 }
+		OR = {
+			AND = { year = 1918 month = 8 }
+			lost_national = { country = BUL value = 35 }
+			event = 243107
+		}
 	}
 	name = "EVT_BUL_118024_NAME"
 	desc = "EVT_BUL_118024_DESC"
 	style = 2
 	picture = "GLOBAL/diplomatic_campaign"
-	date = { day = 29 month = september year = 1918 }
-	offset = 1
+	date = { day = 1 month = january year = 1916 }
+	offset = 3
 	deathdate = { day = 29 month = december year = 1919 }
 	action = {
 		name = ACTION_NAME_OK
@@ -420,26 +475,32 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231821] OTT | 1918 | Armistice of Mudros (El Armisticio de Mudros)
+# [231821] OTT | 1918 | Armistice of Mudros (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231821
 	country = OTT
 	trigger = {
 		flag = force_versailles_borders
+		NOT = { flag = force_cp_victory }
 		exists = OTT
 		OR = {
 			war = { country = OTT country = ENG }
 			war = { country = OTT country = FRA }
 		}
 		NOT = { event = 196004 }
+		OR = {
+			AND = { year = 1918 month = 9 }
+			lost_national = { country = OTT value = 35 }
+			event = 243107
+		}
 	}
 	name = "EVT_OTT_196004_NAME"
 	desc = "EVT_OTT_196004_DESC"
 	style = 2
 	picture = "GLOBAL/diplomatic_campaign"
-	date = { day = 29 month = october year = 1918 }
-	offset = 1
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
 	deathdate = { day = 29 month = december year = 1919 }
 	action = {
 		name = ACTION_NAME_OK
@@ -456,13 +517,14 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231822] U09 | 1918 | Dissolution of Austria-Hungary (Disolución del Imperio austrohúngaro)
+# [231822] U09 | 1918 | Dissolution of Austria-Hungary (with Anti-Annexation Cushion)
 # ----------------------------------------------------------------------------
 event = {
 	id = 231822
 	country = U09
 	trigger = {
 		flag = force_versailles_borders
+		NOT = { flag = force_cp_victory }
 		exists = U09
 		OR = {
 			war = { country = U09 country = ITA }
@@ -471,13 +533,18 @@ event = {
 			war = { country = U09 country = SER }
 		}
 		NOT = { event = 244018 }
+		OR = {
+			AND = { year = 1918 month = 10 }
+			lost_national = { country = U09 value = 30 }
+			event = 243107
+		}
 	}
 	name = "EVT_U09_244018_NAME"
 	desc = "EVT_U09_244018_DESC"
 	style = 2
 	picture = "GLOBAL/news_paper"
-	date = { day = 3 month = november year = 1918 }
-	offset = 1
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
 	deathdate = { day = 29 month = december year = 1919 }
 	action = {
 		name = ACTION_NAME_OK
@@ -495,13 +562,14 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [231823] U08 | 1919 | The Treaty of Versailles (El Tratado de Versalles)
+# [231823] U08 | 1919 | The Treaty of Versailles
 # ----------------------------------------------------------------------------
 event = {
 	id = 231823
 	country = U08
 	trigger = {
 		flag = force_versailles_borders
+		NOT = { flag = force_cp_victory }
 		exists = U08
 		event = 243107
 		NOT = { event = 243086 }
@@ -517,5 +585,320 @@ event = {
 		name = ACTION_NAME_OK
 		command = { type = trigger which = 243086 }
 		command = { type = setflag which = Versailles_Executed }
+	}
+}
+
+# ============================================================================
+# DETERMINISTIC PAX GERMANICA DIRECTOR CHAIN (flag = force_cp_victory)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450407] FRA | 1918 | Kaiserschlacht Breakthrough & Armistice in the West
+# ----------------------------------------------------------------------------
+event = {
+	id = 450407
+	country = FRA
+	trigger = {
+		flag = force_cp_victory
+		exists = U08
+		exists = FRA
+		war = { country = U08 country = FRA }
+		NOT = { flag = cpvictory }
+		OR = {
+			AND = { year = 1918 month = 6 }
+			lost_national = { country = FRA value = 35 }
+			lost_national = { country = U08 value = 25 }
+		}
+	}
+	name = "EVT_450407_NAME"
+	desc = "EVT_450407_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1919 }
+	action = {
+		name = "EVT_450407_A"
+		command = { type = trigger which = 147308 }
+		command = { type = peace which = U08 value = 0 }
+		command = { trigger = { war = { country = FRA country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = FRA country = U09 } } type = peace which = U09 value = 1 }
+		command = { trigger = { war = { country = FRA country = OTT } } type = peace which = OTT value = 1 }
+		command = { trigger = { war = { country = FRA country = BUL } } type = peace which = BUL value = 1 }
+		command = { type = trigger which = 450408 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450408] U08 | Triggered | Dawn of Pax Germanica (Central Powers Victory)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450408
+	country = U08
+	name = "EVT_450408_NAME"
+	desc = "EVT_450408_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450408_A"
+		command = { type = setflag which = cpvictory }
+		command = { type = sleepevent which = 243146 }
+		command = { type = dissent value = -15 }
+		command = { trigger = { war = { country = U08 country = FRA } } type = peace which = FRA value = 0 }
+		command = { trigger = { war = { country = U08 country = ENG } } type = peace which = ENG value = 0 }
+		command = { trigger = { war = { country = U08 country = ITA } } type = peace which = ITA value = 1 }
+		command = { trigger = { war = { country = U08 country = SER } } type = peace which = SER value = 1 }
+		command = { trigger = { war = { country = U08 country = BEL } } type = peace which = BEL value = 1 }
+		command = { trigger = { war = { country = U08 country = ROM } } type = peace which = ROM value = 1 }
+		command = { trigger = { war = { country = U08 country = JAP } } type = peace which = JAP value = 1 }
+		command = { trigger = { war = { country = U08 country = POR } } type = peace which = POR value = 1 }
+		command = { trigger = { war = { country = U08 country = GRE } } type = peace which = GRE value = 1 }
+		command = { trigger = { war = { country = U08 country = USA } } type = peace which = USA value = 1 }
+		command = { trigger = { war = { country = U08 country = RUS } } type = peace which = RUS value = 1 }
+		command = { trigger = { war = { country = U08 country = SOV } } type = peace which = SOV value = 1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450409] ENG | 1918 | Peace with Honor: The Armistice of London
+# ----------------------------------------------------------------------------
+event = {
+	id = 450409
+	country = ENG
+	trigger = {
+		flag = force_cp_victory
+		flag = cpvictory
+		exists = ENG
+		exists = U08
+		OR = {
+			war = { country = ENG country = U08 }
+			war = { country = ENG country = U09 }
+			war = { country = ENG country = OTT }
+			war = { country = ENG country = BUL }
+		}
+	}
+	name = "EVT_450409_NAME"
+	desc = "EVT_450409_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 1 month = january year = 1915 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1920 }
+	action = {
+		name = "EVT_450409_A"
+		command = { trigger = { war = { country = ENG country = U08 } } type = peace which = U08 value = 0 }
+		command = { trigger = { war = { country = ENG country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = ENG country = U09 } } type = peace which = U09 value = 1 }
+		command = { trigger = { war = { country = ENG country = OTT } } type = peace which = OTT value = 1 }
+		command = { trigger = { war = { country = ENG country = BUL } } type = peace which = BUL value = 1 }
+		command = { type = dissent value = 5 }
+	}
+}
+
+# ============================================================================
+# SEMI-DETERMINISTIC WAR BALANCE (No Forced Treaties - Full Battlefield Agency)
+# ============================================================================
+
+# [450410] ENG | Semi-Deterministic Entente Strategic Mobilization
+event = {
+	id = 450410
+	country = ENG
+	trigger = {
+		flag = semi_entente_ww1
+		exists = ENG
+		war = { country = U08 country = FRA }
+	}
+	name = "EVT_450410_NAME"
+	desc = "EVT_450410_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = august year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = industrial_modifier which = total value = 8 }
+		command = { type = supplies value = 4000 }
+		command = { type = manpowerpool value = 150 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450411] FRA | Semi-Deterministic Entente Strategic Mobilization
+event = {
+	id = 450411
+	country = FRA
+	trigger = {
+		flag = semi_entente_ww1
+		exists = FRA
+		war = { country = U08 country = FRA }
+	}
+	name = "EVT_450410_NAME"
+	desc = "EVT_450410_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = august year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = industrial_modifier which = total value = 8 }
+		command = { type = supplies value = 4000 }
+		command = { type = manpowerpool value = 150 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450412] RUS | Semi-Deterministic Entente Strategic Mobilization
+event = {
+	id = 450412
+	country = RUS
+	trigger = {
+		flag = semi_entente_ww1
+		exists = RUS
+		war = { country = U08 country = RUS }
+	}
+	name = "EVT_450410_NAME"
+	desc = "EVT_450410_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = august year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = industrial_modifier which = total value = 8 }
+		command = { type = supplies value = 4000 }
+		command = { type = manpowerpool value = 200 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450413] U08 | Semi-Deterministic Central Powers Strategic Mobilization
+event = {
+	id = 450413
+	country = U08
+	trigger = {
+		flag = semi_cp_ww1
+		exists = U08
+		war = { country = U08 country = FRA }
+	}
+	name = "EVT_450413_NAME"
+	desc = "EVT_450413_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = august year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = industrial_modifier which = total value = 10 }
+		command = { type = supplies value = 5000 }
+		command = { type = manpowerpool value = 200 }
+		command = { type = dissent value = -6 }
+	}
+}
+
+# [450414] U09 | Semi-Deterministic Central Powers Strategic Mobilization
+event = {
+	id = 450414
+	country = U09
+	trigger = {
+		flag = semi_cp_ww1
+		exists = U09
+		war = { country = U08 country = FRA }
+	}
+	name = "EVT_450413_NAME"
+	desc = "EVT_450413_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = august year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = industrial_modifier which = total value = 8 }
+		command = { type = supplies value = 4000 }
+		command = { type = manpowerpool value = 150 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450415] OTT | Semi-Deterministic Central Powers Strategic Mobilization
+event = {
+	id = 450415
+	country = OTT
+	trigger = {
+		flag = semi_cp_ww1
+		exists = OTT
+		OR = {
+			war = { country = OTT country = RUS }
+			war = { country = OTT country = ENG }
+		}
+	}
+	name = "EVT_450413_NAME"
+	desc = "EVT_450413_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = november year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = industrial_modifier which = total value = 8 }
+		command = { type = supplies value = 3000 }
+		command = { type = manpowerpool value = 120 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450416] USA | 1916 | Semi-Deterministic Entente Diplomatic Tilt
+event = {
+	id = 450416
+	country = USA
+	trigger = {
+		flag = semi_entente_ww1
+		exists = USA
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = USA country = U08 } }
+	}
+	name = "EVT_450416_NAME"
+	desc = "EVT_450416_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 1 month = june year = 1916 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = domestic which = interventionism value = 2 }
+		command = { type = relation which = ENG value = 40 }
+		command = { type = relation which = FRA value = 40 }
+		command = { type = relation which = U08 value = -40 }
+	}
+}
+
+# [450417] USA | 1916 | Semi-Deterministic Central Powers Neutrality Tilt
+event = {
+	id = 450417
+	country = USA
+	trigger = {
+		flag = semi_cp_ww1
+		exists = USA
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = USA country = U08 } }
+	}
+	name = "EVT_450417_NAME"
+	desc = "EVT_450417_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 1 month = june year = 1916 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = domestic which = interventionism value = -2 }
+		command = { type = relation which = U08 value = 30 }
+		command = { type = relation which = ENG value = -25 }
 	}
 }

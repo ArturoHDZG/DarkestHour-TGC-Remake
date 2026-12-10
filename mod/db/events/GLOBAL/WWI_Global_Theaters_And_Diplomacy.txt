@@ -1,0 +1,1046 @@
+# ============================================================================
+# File: events/GLOBAL/WWI_Global_Theaters_And_Diplomacy.txt
+# WWI Global Theaters & Peripheral Diplomacy (1914-1922)
+# - Zimmermann Telegram (Deterministic Historical, Pax Germanica, Semi-Det 67/33)
+# - African Colonial War (Maritz Rebellion, Lettow-Vorbeck & Semi-Det Hard Mode)
+# - South America (Brazil 1917, Argentina, Chile, ABC Pact)
+# - West Asia (Afghanistan 1915/1919 & Persia 1915-1919)
+# - Neutral Europe (Spain 1915/1917, Netherlands 1914, Easter Rising 1916)
+# - Pax Germanica Berlin-Veracruz Axis Link (1922)
+# ID Allocation: 450425 - 450455
+# ============================================================================
+
+# ============================================================================
+# SECTION A: ZIMMERMANN TELEGRAM REFORM & PAX GERMANICA LINK (450425 - 450431)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450425] U08 | 1917 | Zimmermann Telegram (Historical Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450425
+	random = no
+	country = U08
+	trigger = {
+		flag = force_historical_ww1
+		exists = U08
+		exists = USA
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = U08 country = USA } }
+		OR = { exists = MEX exists = U57 }
+	}
+	name = "EVT_450425_NAME"
+	desc = "EVT_450425_DESC"
+	style = 2
+	picture = "GLOBAL/zimmermann_telegram"
+	date = { day = 16 month = january year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = june year = 1917 }
+	action = {
+		name = "EVT_450425_A"
+		command = { type = belligerence value = 2 }
+		command = { trigger = { exists = ENG } type = trigger which = 143218 }
+		command = { type = trigger which = 316415 }
+		command = { type = trigger which = 450429 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450426] U08 | 1917 | Zimmermann-Carranza Secret Mission (Pax Germanica Det.)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450426
+	random = no
+	country = U08
+	trigger = {
+		flag = force_cp_victory
+		exists = U08
+		exists = USA
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = U08 country = USA } }
+		OR = { exists = MEX exists = U57 }
+	}
+	name = "EVT_450426_NAME"
+	desc = "EVT_450426_DESC"
+	style = 2
+	picture = "GLOBAL/zimmermann_telegram"
+	date = { day = 16 month = january year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = "EVT_450426_A"
+		command = { type = money value = -400 }
+		command = { type = oilpool value = 1200 }
+		command = { type = setflag which = zimmermann_pax_pact }
+		command = { type = trigger which = 450430 }
+		command = { type = trigger which = 450431 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450427] U08 | 1917 | Zimmermann Telegram (Semi-Deterministic Entente 67/33)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450427
+	random = no
+	country = U08
+	trigger = {
+		flag = semi_entente_ww1
+		exists = U08
+		exists = USA
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = U08 country = USA } }
+		OR = { exists = MEX exists = U57 }
+	}
+	name = "EVT_450425_NAME"
+	desc = "EVT_450427_DESC"
+	style = 2
+	picture = "GLOBAL/zimmermann_telegram"
+	date = { day = 16 month = january year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action_a = {
+		name = "EVT_450427_A"
+		ai_chance = 67
+		command = { type = belligerence value = 2 }
+		command = { trigger = { exists = ENG } type = trigger which = 143218 }
+		command = { type = trigger which = 316415 }
+		command = { type = trigger which = 450429 }
+	}
+	action_b = {
+		name = "EVT_450427_B"
+		ai_chance = 33
+		command = { type = money value = -500 }
+		command = { type = oilpool value = 1000 }
+		command = { type = setflag which = zimmermann_pax_pact }
+		command = { type = trigger which = 450430 }
+		command = { type = trigger which = 450431 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450428] U08 | 1917 | Zimmermann Telegram (Semi-Deterministic CP 67/33)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450428
+	random = no
+	country = U08
+	trigger = {
+		flag = semi_cp_ww1
+		exists = U08
+		exists = USA
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = U08 country = USA } }
+		OR = { exists = MEX exists = U57 }
+	}
+	name = "EVT_450426_NAME"
+	desc = "EVT_450427_DESC"
+	style = 2
+	picture = "GLOBAL/zimmermann_telegram"
+	date = { day = 16 month = january year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action_a = {
+		name = "EVT_450427_B"
+		ai_chance = 67
+		command = { type = money value = -400 }
+		command = { type = oilpool value = 1200 }
+		command = { type = setflag which = zimmermann_pax_pact }
+		command = { type = trigger which = 450430 }
+		command = { type = trigger which = 450431 }
+	}
+	action_b = {
+		name = "EVT_450427_A"
+		ai_chance = 33
+		command = { type = belligerence value = 2 }
+		command = { trigger = { exists = ENG } type = trigger which = 143218 }
+		command = { type = trigger which = 316415 }
+		command = { type = trigger which = 450429 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450429] MEX/U57 | Triggered | Mexico Rejects the Zimmermann Telegram
+# ----------------------------------------------------------------------------
+event = {
+	id = 450429
+	random = no
+	tag = { MEX U57 }
+	name = "EVT_450429_NAME"
+	desc = "EVT_450429_DESC"
+	style = 2
+	picture = "GLOBAL/zimmermann_telegram"
+	action = {
+		name = "EVT_450429_A"
+		command = { type = relation which = USA value = 20 }
+		command = { type = relation which = U08 value = -20 }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450430] MEX/U57 | Triggered | The Secret Gulf Accord (Zimmermann-Carranza)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450430
+	random = no
+	tag = { MEX U57 }
+	name = "EVT_450430_NAME"
+	desc = "EVT_450430_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action_a = {
+		name = "EVT_450430_A"
+		ai_chance = 67
+		command = { type = money value = 1200 }
+		command = { type = supplies value = 2000 }
+		command = { type = relation which = U08 value = 65 }
+		command = { type = relation which = USA value = -25 }
+		command = { type = setflag which = zimmermann_pax_pact }
+	}
+	action_b = {
+		name = "EVT_450429_A"
+		trigger = { NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = relation which = USA value = 15 }
+		command = { type = clrflag which = zimmermann_pax_pact }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450431] USA | Triggered | Southern Border Alert & Gulf Deterrence
+# ----------------------------------------------------------------------------
+event = {
+	id = 450431
+	random = no
+	country = USA
+	name = "EVT_450431_NAME"
+	desc = "EVT_450431_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = domestic which = interventionism value = -2 }
+		command = { type = dissent value = 3 }
+		command = { trigger = { exists = MEX } type = relation which = MEX value = -35 }
+		command = { trigger = { exists = U57 } type = relation which = U57 value = -35 }
+	}
+}
+
+# ============================================================================
+# SECTION B: AFRICAN COLONIAL WAR & HARD-MODE SCHUTZTRUPPE (450432 - 450439)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450432] SAF | Oct 1914 | The Maritz Rebellion (Historical Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450432
+	random = no
+	country = SAF
+	trigger = {
+		flag = force_historical_ww1
+		exists = SAF
+		war = { country = SAF country = U08 }
+	}
+	name = "EVT_450432_NAME"
+	desc = "EVT_450432_DESC"
+	style = 2
+	picture = "GLOBAL/north_africa_war"
+	date = { day = 9 month = october year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = march year = 1915 }
+	action = {
+		name = "EVT_450432_A"
+		command = { type = dissent value = 6 }
+		command = { type = supplies value = -500 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450433] SAF | Oct 1914 | The Maritz Rebellion (Semi-Det / Pax Germ. / Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450433
+	random = no
+	country = SAF
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		exists = SAF
+		war = { country = SAF country = U08 }
+	}
+	name = "EVT_450432_NAME"
+	desc = "EVT_450433_DESC"
+	style = 2
+	picture = "GLOBAL/north_africa_war"
+	date = { day = 9 month = october year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1916 }
+	action_a = {
+		name = "EVT_450433_A"
+		ai_chance = 67
+		command = { type = dissent value = 10 }
+		command = { type = supplies value = -1200 }
+		command = { type = money value = -400 }
+	}
+	action_b = {
+		name = "EVT_450433_B"
+		trigger = { NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = dissent value = 5 }
+		command = { type = supplies value = -600 }
+		command = { type = domestic which = defense_lobby value = -1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450434] U08 | Nov 1914 | Lettow-Vorbeck & East African Schutztruppe (Hard Mode)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450434
+	random = no
+	country = U08
+	trigger = {
+		OR = {
+			flag = semi_cp_ww1
+			flag = force_cp_victory
+		}
+		exists = U08
+		war = { country = U08 country = ENG }
+		control = { province = 850 data = U08 }
+	}
+	name = "EVT_450434_NAME"
+	desc = "EVT_450434_DESC"
+	style = 2
+	picture = "GER/afrika_korps_desert"
+	date = { day = 4 month = november year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = "EVT_450434_A"
+		command = { type = supplies value = 1500 where = 850 }
+		command = { type = manpowerpool value = 25 }
+		command = { type = add_corps which = "Schutztruppe Ostafrika" value = land where = 850 }
+		command = { type = add_division which = "1. Askari-Brigade" value = militia when = 1 }
+		command = { type = add_division which = "2. Askari-Brigade" value = militia when = 1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450435] U08 | Dec 1914 | Fortified Defense of Kamerun & Southwest Africa
+# ----------------------------------------------------------------------------
+event = {
+	id = 450435
+	random = no
+	country = U08
+	trigger = {
+		OR = {
+			flag = semi_cp_ww1
+			flag = force_cp_victory
+		}
+		exists = U08
+		war = { country = U08 country = ENG }
+		OR = {
+			control = { province = 911 data = U08 }
+			control = { province = 883 data = U08 }
+		}
+	}
+	name = "EVT_450435_NAME"
+	desc = "EVT_450435_DESC"
+	style = 2
+	picture = "GER/afrika_korps_desert"
+	date = { day = 1 month = december year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = "EVT_450435_A"
+		command = { trigger = { control = { province = 911 data = U08 } } type = supplies value = 1200 where = 911 }
+		command = { trigger = { control = { province = 911 data = U08 } } type = add_corps which = "Schutztruppe Kamerun" value = land where = 911 }
+		command = { trigger = { control = { province = 911 data = U08 } } type = add_division which = "Kamerun-Askari" value = militia when = 1 }
+		command = { trigger = { control = { province = 883 data = U08 } } type = supplies value = 1000 where = 883 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450436] U08 | Persistent (180d) | Askari Guerrilla Supply & Colonial Sustainment
+# ----------------------------------------------------------------------------
+event = {
+	id = 450436
+	random = no
+	country = U08
+	persistent = yes
+	save_date = yes
+	trigger = {
+		OR = {
+			flag = semi_cp_ww1
+			flag = force_cp_victory
+			flag = semi_entente_ww1
+			flag = mode_sandbox
+		}
+		exists = U08
+		war = { country = U08 country = ENG }
+		OR = {
+			control = { province = 850 data = U08 }
+			control = { province = 911 data = U08 }
+			control = { province = 883 data = U08 }
+		}
+		OR = {
+			NOT = { event = 450436 }
+			event = { id = 450436 days = 180 }
+		}
+	}
+	name = "EVT_450436_NAME"
+	desc = "EVT_450436_DESC"
+	style = 2
+	picture = "GER/afrika_korps_desert"
+	date = { day = 15 month = february year = 1915 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { control = { province = 850 data = U08 } OR = { flag = semi_cp_ww1 flag = force_cp_victory } } type = supplies value = 900 where = 850 }
+		command = { trigger = { control = { province = 850 data = U08 } OR = { flag = semi_entente_ww1 flag = mode_sandbox } } type = supplies value = 450 where = 850 }
+		command = { trigger = { control = { province = 911 data = U08 } OR = { flag = semi_cp_ww1 flag = force_cp_victory } } type = supplies value = 750 where = 911 }
+		command = { trigger = { control = { province = 883 data = U08 } OR = { flag = semi_cp_ww1 flag = force_cp_victory } } type = supplies value = 650 where = 883 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450437] ENG | 1915-1917 | Imperial Drain in the East African Campaign
+# ----------------------------------------------------------------------------
+event = {
+	id = 450437
+	random = no
+	country = ENG
+	trigger = {
+		OR = {
+			flag = semi_cp_ww1
+			flag = force_cp_victory
+		}
+		exists = ENG
+		war = { country = ENG country = U08 }
+		control = { province = 850 data = U08 }
+	}
+	name = "EVT_450437_NAME"
+	desc = "EVT_450437_DESC"
+	style = 2
+	picture = "GLOBAL/north_africa_war"
+	date = { day = 1 month = september year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = supplies value = -1500 }
+		command = { type = money value = -400 }
+		command = { type = dissent value = 3 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450438] ENG | 1915-1918 | Fall of German West Africa (Togo & Kamerun)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450438
+	random = no
+	country = ENG
+	trigger = {
+		exists = ENG
+		war = { country = ENG country = U08 }
+		NOT = { control = { province = 950 data = U08 } }
+		NOT = { control = { province = 911 data = U08 } }
+	}
+	name = "EVT_450438_NAME"
+	desc = "EVT_450438_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 1 month = march year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = dissent value = -3 }
+		command = { type = money value = 500 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450439] U08 | 1919 | Triumph of Lettow-Vorbeck & Birth of Mittelafrika
+# ----------------------------------------------------------------------------
+event = {
+	id = 450439
+	random = no
+	country = U08
+	trigger = {
+		flag = cpvictory
+		exists = U08
+	}
+	name = "EVT_450439_NAME"
+	desc = "EVT_450439_DESC"
+	style = 2
+	picture = "GER/afrika_korps_desert"
+	date = { day = 15 month = april year = 1919 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1922 }
+	action = {
+		name = "EVT_450439_A"
+		command = { type = dissent value = -5 }
+		command = { type = money value = 1000 }
+		command = { type = manpowerpool value = 40 }
+		command = { type = industrial_modifier which = total value = 2 }
+	}
+}
+
+# ============================================================================
+# SECTION C: SOUTH AMERICA IN THE GREAT WAR (450440 - 450445)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450440] BRA | Oct 1917 | Sinking of the Macau & Brazil Enters WWI (Hist. Det.)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450440
+	random = no
+	country = BRA
+	trigger = {
+		flag = force_historical_ww1
+		exists = BRA
+		exists = U08
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = BRA country = U08 } }
+		NOT = { alliance = { country = BRA country = U08 } }
+	}
+	name = "EVT_450440_NAME"
+	desc = "EVT_450440_DESC"
+	style = 2
+	picture = "GLOBAL/naval_blockade"
+	date = { day = 26 month = october year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = alliance which = ENG when = 1 }
+		command = { type = war which = U08 }
+		command = { type = relation which = USA value = 40 }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450441] BRA | Oct 1917 | South Atlantic U-Boat Crisis (Semi-Entente / Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450441
+	random = no
+	country = BRA
+	trigger = {
+		OR = {
+			flag = semi_entente_ww1
+			flag = mode_sandbox
+		}
+		exists = BRA
+		exists = U08
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = BRA country = U08 } }
+	}
+	name = "EVT_450440_NAME"
+	desc = "EVT_450440_DESC"
+	style = 2
+	picture = "GLOBAL/naval_blockade"
+	date = { day = 26 month = october year = 1917 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1918 }
+	action_a = {
+		name = "ACTION_NAME_WAR"
+		ai_chance = 67
+		command = { type = alliance which = ENG when = 1 }
+		command = { type = war which = U08 }
+		command = { type = relation which = USA value = 40 }
+	}
+	action_b = {
+		name = "EVT_450441_B"
+		ai_chance = 33
+		command = { type = money value = 400 }
+		command = { type = dissent value = 2 }
+		command = { type = relation which = U08 value = 20 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450442] BRA | Oct 1917 | South Atlantic U-Boat Crisis (Pax Germ. / Semi-CP)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450442
+	random = no
+	country = BRA
+	trigger = {
+		OR = {
+			flag = force_cp_victory
+			flag = semi_cp_ww1
+		}
+		exists = BRA
+		exists = U08
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = BRA country = U08 } }
+	}
+	name = "EVT_450442_NAME"
+	desc = "EVT_450442_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 26 month = october year = 1917 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1918 }
+	action_a = {
+		name = "EVT_450441_B"
+		ai_chance = 67
+		command = { type = money value = 600 }
+		command = { type = relation which = U08 value = 45 }
+		command = { type = dissent value = -2 }
+	}
+	action_b = {
+		name = "ACTION_NAME_WAR"
+		trigger = { NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = alliance which = ENG when = 1 }
+		command = { type = war which = U08 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450443] ARG | 1915 | Granary of the Atlantic & Argentine Neutrality
+# ----------------------------------------------------------------------------
+event = {
+	id = 450443
+	random = no
+	country = ARG
+	trigger = {
+		exists = ARG
+		war = { country = U08 country = ENG }
+		atwar = no
+	}
+	name = "EVT_450443_NAME"
+	desc = "EVT_450443_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 15 month = april year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1917 }
+	action_a = {
+		name = "EVT_450443_A"
+		ai_chance = 67
+		command = { type = money value = 900 }
+		command = { type = domestic which = free_market value = 1 }
+		command = { type = dissent value = -3 }
+	}
+	action_b = {
+		name = "EVT_450443_B"
+		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = money value = 400 }
+		command = { type = supplies value = 1200 }
+		command = { type = domestic which = defense_lobby value = 1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450444] CHL | 1915 | The Nitrate Boom & South Pacific Neutrality
+# ----------------------------------------------------------------------------
+event = {
+	id = 450444
+	random = no
+	country = CHL
+	trigger = {
+		exists = CHL
+		war = { country = U08 country = ENG }
+		atwar = no
+	}
+	name = "EVT_450444_NAME"
+	desc = "EVT_450444_DESC"
+	style = 2
+	picture = "GLOBAL/naval_blockade"
+	date = { day = 1 month = june year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1917 }
+	action_a = {
+		name = "EVT_450444_A"
+		ai_chance = 67
+		command = { type = money value = 800 }
+		command = { type = industrial_modifier which = total value = 3 }
+		command = { type = dissent value = -2 }
+	}
+	action_b = {
+		name = "EVT_450444_B"
+		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = money value = 350 }
+		command = { type = supplies value = 1000 }
+		command = { type = relation which = U08 value = 30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450445] ARG | May 1915 | The ABC Non-Aggression Pact (Argentina-Brazil-Chile)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450445
+	random = no
+	country = ARG
+	trigger = {
+		exists = ARG
+		exists = BRA
+		exists = CHL
+		NOT = { war = { country = ARG country = BRA } }
+		NOT = { war = { country = ARG country = CHL } }
+	}
+	name = "EVT_450445_NAME"
+	desc = "EVT_450445_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 25 month = may year = 1915 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = "EVT_450445_A"
+		command = { type = relation which = BRA value = 40 }
+		command = { type = relation which = CHL value = 40 }
+		command = { type = dissent value = -3 }
+	}
+}
+
+# ============================================================================
+# SECTION D: WEST ASIA - AFGHANISTAN & PERSIA (450446 - 450450)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450446] AFG | Oct 1915 | Niedermayer-Hentig Mission (Historical Deterministic)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450446
+	random = no
+	country = AFG
+	trigger = {
+		flag = force_historical_ww1
+		exists = AFG
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = AFG country = ENG } }
+	}
+	name = "EVT_450446_NAME"
+	desc = "EVT_450446_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 2 month = october year = 1915 }
+	offset = 15
+	deathdate = { day = 29 month = june year = 1916 }
+	action = {
+		name = "EVT_450446_A"
+		command = { type = money value = 400 }
+		command = { type = relation which = ENG value = 25 }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450447] AFG | Oct 1915 | Niedermayer-Hentig Mission (Semi-Det / CP / Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450447
+	random = no
+	country = AFG
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		exists = AFG
+		war = { country = U08 country = ENG }
+		NOT = { war = { country = AFG country = ENG } }
+	}
+	name = "EVT_450446_NAME"
+	desc = "EVT_450447_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 2 month = october year = 1915 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1917 }
+	action_a = {
+		name = "EVT_450447_A"
+		ai_chance = 67
+		command = { type = supplies value = 1000 }
+		command = { type = money value = 300 }
+		command = { type = relation which = U08 value = 55 }
+		command = { trigger = { exists = OTT } type = relation which = OTT value = 55 }
+		command = { type = relation which = ENG value = -50 }
+		command = { type = domestic which = defense_lobby value = 1 }
+	}
+	action_b = {
+		name = "EVT_450446_A"
+		trigger = { NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = money value = 450 }
+		command = { type = relation which = ENG value = 30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450448] AFG | May 1919 | Third Anglo-Afghan War & Treaty of Rawalpindi
+# ----------------------------------------------------------------------------
+event = {
+	id = 450448
+	random = no
+	country = AFG
+	trigger = {
+		exists = AFG
+		exists = ENG
+	}
+	name = "EVT_450448_NAME"
+	desc = "EVT_450448_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 3 month = may year = 1919 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1920 }
+	action = {
+		name = "EVT_450448_A"
+		command = { type = dissent value = -5 }
+		command = { type = domestic which = defense_lobby value = 1 }
+		command = { type = relation which = ENG value = -20 }
+		command = { type = money value = 300 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450449] PER | 1915 | The Persian Campaign: Violation of Neutrality
+# ----------------------------------------------------------------------------
+event = {
+	id = 450449
+	random = no
+	country = PER
+	trigger = {
+		exists = PER
+		exists = OTT
+		war = { country = OTT country = ENG }
+		atwar = no
+	}
+	name = "EVT_450449_NAME"
+	desc = "EVT_450449_DESC"
+	style = 2
+	picture = "GLOBAL/north_africa_war"
+	date = { day = 1 month = march year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1917 }
+	action_a = {
+		name = "EVT_450449_A"
+		ai_chance = 67
+		command = { type = dissent value = 4 }
+		command = { type = supplies value = 600 }
+		command = { type = relation which = ENG value = -25 }
+		command = { type = relation which = OTT value = -20 }
+	}
+	action_b = {
+		name = "EVT_450449_B"
+		trigger = { NOT = { flag = force_historical_ww1 } }
+		ai_chance = 33
+		command = { type = supplies value = 1000 }
+		command = { type = money value = 400 }
+		command = { type = relation which = U08 value = 45 }
+		command = { type = relation which = OTT value = 45 }
+		command = { type = relation which = ENG value = -50 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450450] PER | 1919 | The Anglo-Persian Agreement & Iranian Nationalism
+# ----------------------------------------------------------------------------
+event = {
+	id = 450450
+	random = no
+	country = PER
+	trigger = {
+		exists = PER
+		atwar = no
+	}
+	name = "EVT_450450_NAME"
+	desc = "EVT_450450_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 9 month = august year = 1919 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1921 }
+	action_a = {
+		name = "EVT_450450_A"
+		ai_chance = 67
+		command = { type = dissent value = -3 }
+		command = { type = domestic which = defense_lobby value = 1 }
+		command = { type = relation which = ENG value = -30 }
+		command = { type = oilpool value = 1000 }
+	}
+	action_b = {
+		name = "EVT_450450_B"
+		trigger = { NOT = { flag = cpvictory } }
+		ai_chance = 33
+		command = { type = money value = 600 }
+		command = { type = relation which = ENG value = 40 }
+		command = { type = dissent value = 5 }
+	}
+}
+
+# ============================================================================
+# SECTION E: NEUTRAL EUROPE & HOME FRONTS (450451 - 450454)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450451] SPA | 1915 | The Economic Boom of Spanish Neutrality
+# ----------------------------------------------------------------------------
+event = {
+	id = 450451
+	random = no
+	country = SPA
+	trigger = {
+		exists = SPA
+		war = { country = U08 country = FRA }
+		atwar = no
+	}
+	name = "EVT_450451_NAME"
+	desc = "EVT_450451_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 1 month = may year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = "EVT_450451_A"
+		command = { type = money value = 1000 }
+		command = { type = industrial_modifier which = total value = 4 }
+		command = { type = dissent value = 2 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450452] SPA | Aug 1917 | The Spanish Crisis of 1917
+# ----------------------------------------------------------------------------
+event = {
+	id = 450452
+	random = no
+	country = SPA
+	trigger = {
+		exists = SPA
+		war = { country = U08 country = FRA }
+		atwar = no
+	}
+	name = "EVT_450452_NAME"
+	desc = "EVT_450452_DESC"
+	style = 2
+	picture = "GLOBAL/aar_dworkerstrike"
+	date = { day = 13 month = august year = 1917 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1918 }
+	action_a = {
+		name = "EVT_450452_A"
+		ai_chance = 67
+		command = { type = dissent value = 6 }
+		command = { type = domestic which = defense_lobby value = 1 }
+	}
+	action_b = {
+		name = "EVT_450452_B"
+		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
+		ai_chance = 33
+		command = { type = money value = -700 }
+		command = { type = dissent value = -2 }
+		command = { type = domestic which = democratic value = 1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450453] HOL | 1914 | Dutch Armed Neutrality & Belgian Refugees
+# ----------------------------------------------------------------------------
+event = {
+	id = 450453
+	random = no
+	country = HOL
+	trigger = {
+		exists = HOL
+		war = { country = U08 country = FRA }
+		atwar = no
+	}
+	name = "EVT_450453_NAME"
+	desc = "EVT_450453_DESC"
+	style = 2
+	picture = "GLOBAL/german_mobilization2"
+	date = { day = 10 month = october year = 1914 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = "EVT_450453_A"
+		command = { type = money value = -300 }
+		command = { type = supplies value = 1000 }
+		command = { type = domestic which = defense_lobby value = 1 }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450454] ENG | Apr 1916 | The Easter Rising in Dublin
+# ----------------------------------------------------------------------------
+event = {
+	id = 450454
+	random = no
+	country = ENG
+	trigger = {
+		exists = ENG
+		NOT = { exists = IRE }
+		war = { country = ENG country = U08 }
+	}
+	name = "EVT_450454_NAME"
+	desc = "EVT_450454_DESC"
+	style = 2
+	picture = "GLOBAL/aar_dworkerstrike"
+	date = { day = 9 month = april year = 1918 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action_a = {
+		name = "EVT_450454_A"
+		ai_chance = 67
+		command = { type = dissent value = 3 }
+		command = { type = manpowerpool value = 25 }
+		command = { type = province_revoltrisk which = 30 value = 8 }
+		command = { type = province_revoltrisk which = 34 value = 12 }
+	}
+	action_b = {
+		name = "EVT_450454_B"
+		trigger = { NOT = { flag = force_historical_ww1 } }
+		ai_chance = 33
+		command = { type = dissent value = 1 }
+		command = { type = supplies value = -500 }
+	}
+}
+
+# ============================================================================
+# SECTION F: PAX GERMANICA BERLIN-VERACRUZ AXIS LINK (450455)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450455] U08 | 1922 | The Berlin-Veracruz Oil & Trade Axis (Zimmermann Fruit)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450455
+	random = no
+	country = U08
+	trigger = {
+		flag = cpvictory
+		flag = zimmermann_pax_pact
+		exists = U08
+		OR = { exists = MEX exists = U57 }
+	}
+	name = "EVT_450455_NAME"
+	desc = "EVT_450455_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 15 month = may year = 1922 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1930 }
+	action = {
+		name = "EVT_450455_A"
+		command = { type = oilpool value = 2500 }
+		command = { type = money value = 1500 }
+		command = { trigger = { exists = MEX } type = relation which = MEX value = 75 }
+		command = { trigger = { exists = U57 } type = relation which = U57 value = 75 }
+		command = { trigger = { exists = USA } type = relation which = USA value = -35 }
+		command = { type = dissent value = -3 }
+	}
+}

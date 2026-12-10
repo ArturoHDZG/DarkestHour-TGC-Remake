@@ -928,7 +928,7 @@ event = {
 	}
 	date = { day = 20 month = april year = 1914 }
 	offset = 2
-	deathdate = { day = 29 month = june year = 1914 }
+	deathdate = { day = 20 month = june year = 1914 }
 
 	name = "EVT_450318_NAME"
 	desc = "EVT_450318_DESC"
@@ -966,7 +966,7 @@ event = {
 	}
 	date = { day = 20 month = april year = 1914 }
 	offset = 2
-	deathdate = { day = 29 month = june year = 1914 }
+	deathdate = { day = 20 month = june year = 1914 }
 
 	name = "EVT_450318_NAME"
 	desc = "EVT_450318_DESC"
@@ -994,7 +994,7 @@ event = {
 	}
 	date = { day = 20 month = april year = 1914 }
 	offset = 2
-	deathdate = { day = 29 month = june year = 1914 }
+	deathdate = { day = 20 month = june year = 1914 }
 
 	name = "EVT_450318_NAME"
 	desc = "EVT_450318_DESC"
@@ -1229,7 +1229,7 @@ event = {
 	}
 	date = { day = 17 month = july year = 1913 }
 	offset = 5
-	deathdate = { day = 29 month = december year = 1914 }
+	deathdate = { day = 29 month = december year = 1913 }
 
 	name = "EVT_450326_NAME"
 	desc = "EVT_450326_DESC"
@@ -1679,5 +1679,829 @@ event = {
 		name = "EVT_450339_A"
 		command = { type = make_puppet which = NIC }
 		command = { type = relation which = NIC value = 40 }
+	}
+}
+# ============================================================================
+# PHASE 2.1: EXACT JUNE 28, 1914 PHOTOGRAPH CHAINS (450380 - 450406)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450380] MEX | 1908 | The Diaz-Creelman Interview
+# ----------------------------------------------------------------------------
+event = {
+	id = 450380
+	random = no
+	country = MEX
+	trigger = {
+		exists = MEX
+		NOT = { flag = mex_creelman_done }
+	}
+	name = "EVT_450380_NAME"
+	desc = "EVT_450380_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 3 month = march year = 1908 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1908 }
+	action = {
+		name = "EVT_450380_A"
+		command = { type = dissent value = 5 }
+		command = { type = domestic which = democratic value = 1 }
+		command = { type = setflag which = mex_creelman_done }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450381] MEX | 1911 | Treaty of Ciudad Juarez & Diaz Resignation (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450381
+	random = no
+	country = MEX
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = mex_diaz_resigned }
+		exists = MEX
+	}
+	name = "EVT_450381_NAME"
+	desc = "EVT_450381_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 25 month = may year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = august year = 1911 }
+	action = {
+		name = "EVT_450381_A"
+		command = { type = headofstate which = 1511527 }
+		command = { type = headofgovernment which = 1511528 }
+		command = { type = sleepminister which = 170456 }
+		command = { type = sleepminister which = 170457 }
+		command = { type = dissent value = -5 }
+		command = { type = setflag which = mex_diaz_resigned }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450382] MEX | 1911 | Treaty of Ciudad Juarez & Diaz Resignation (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450382
+	random = no
+	country = MEX
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = mex_diaz_resigned }
+		exists = MEX
+	}
+	name = "EVT_450381_NAME"
+	desc = "EVT_450381_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 25 month = may year = 1911 }
+	offset = 5
+	deathdate = { day = 29 month = august year = 1911 }
+	action_a = {
+		name = "EVT_450381_A"
+		ai_chance = 67
+		command = { type = headofstate which = 1511527 }
+		command = { type = headofgovernment which = 1511528 }
+		command = { type = sleepminister which = 170456 }
+		command = { type = sleepminister which = 170457 }
+		command = { type = dissent value = -5 }
+		command = { type = setflag which = mex_diaz_resigned }
+	}
+	action_b = {
+		name = "EVT_450382_B"
+		ai_chance = 33
+		command = { type = dissent value = 12 }
+		command = { type = domestic which = democratic value = -2 }
+		command = { type = setflag which = mex_diaz_resisted }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450383] MEX | 1911 | Presidency of Francisco I. Madero
+# ----------------------------------------------------------------------------
+event = {
+	id = 450383
+	random = no
+	country = MEX
+	trigger = {
+		flag = mex_diaz_resigned
+		NOT = { flag = mex_madero_pres }
+		exists = MEX
+	}
+	name = "EVT_450383_NAME"
+	desc = "EVT_450383_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 6 month = november year = 1911 }
+	offset = 3
+	deathdate = { day = 29 month = march year = 1912 }
+	action = {
+		name = "EVT_450383_A"
+		command = { type = headofstate which = 1511529 }
+		command = { type = headofgovernment which = 1511530 }
+		command = { type = domestic which = democratic value = 2 }
+		command = { type = dissent value = 4 }
+		command = { type = setflag which = mex_madero_pres }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450384] MEX | 1913 | The Ten Tragic Days & Huerta's Coup (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450384
+	random = no
+	country = MEX
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = mex_huerta_coup }
+		exists = MEX
+	}
+	name = "EVT_450384_NAME"
+	desc = "EVT_450384_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 19 month = february year = 1913 }
+	offset = 2
+	deathdate = { day = 20 month = march year = 1913 }
+	action = {
+		name = "EVT_450384_A"
+		command = { type = headofstate which = 170106 }
+		command = { type = headofgovernment which = 170108 }
+		command = { type = sleepminister which = 1511529 }
+		command = { type = sleepminister which = 1511530 }
+		command = { type = domestic which = democratic value = -3 }
+		command = { type = dissent value = 10 }
+		command = { type = setflag which = mex_huerta_coup }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450385] MEX | 1913 | The Ten Tragic Days & Huerta's Coup (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450385
+	random = no
+	country = MEX
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		flag = mex_madero_pres
+		NOT = { flag = mex_huerta_coup }
+		exists = MEX
+	}
+	name = "EVT_450384_NAME"
+	desc = "EVT_450384_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 19 month = february year = 1913 }
+	offset = 4
+	deathdate = { day = 20 month = march year = 1913 }
+	action_a = {
+		name = "EVT_450384_A"
+		ai_chance = 67
+		command = { type = headofstate which = 170106 }
+		command = { type = headofgovernment which = 170108 }
+		command = { type = sleepminister which = 1511529 }
+		command = { type = sleepminister which = 1511530 }
+		command = { type = domestic which = democratic value = -3 }
+		command = { type = dissent value = 10 }
+		command = { type = setflag which = mex_huerta_coup }
+	}
+	action_b = {
+		name = "EVT_450385_B"
+		ai_chance = 33
+		command = { type = dissent value = 8 }
+		command = { type = sleepminister which = 170106 }
+		command = { type = sleepminister which = 170108 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450386] MEX | 1913 | Plan of Guadalupe & Mexican Civil War (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450386
+	random = no
+	country = MEX
+	trigger = {
+		flag = force_pre_ww1_crises
+		flag = mex_huerta_coup
+		NOT = { flag = mex_civil_war_1913 }
+		exists = MEX
+	}
+	name = "EVT_450386_NAME"
+	desc = "EVT_450386_DESC"
+	style = 2
+	picture = "GLOBAL/greek_civil_war"
+	date = { day = 26 month = march year = 1913 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1913 }
+	action = {
+		name = "EVT_450386_A"
+		command = { trigger = { NOT = { exists = U57 } } type = independence which = U57 value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = U58 } } type = independence which = U58 value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = U59 } } type = independence which = U59 value = 1 when = 0 }
+		command = { type = trigger which = 450388 }
+		command = { type = setflag which = mex_civil_war_1913 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450387] MEX | 1913 | Plan of Guadalupe & Mexican Civil War (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450387
+	random = no
+	country = MEX
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		flag = mex_huerta_coup
+		NOT = { flag = mex_civil_war_1913 }
+		exists = MEX
+	}
+	name = "EVT_450386_NAME"
+	desc = "EVT_450386_DESC"
+	style = 2
+	picture = "GLOBAL/greek_civil_war"
+	date = { day = 26 month = march year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+	action_a = {
+		name = "EVT_450386_A"
+		ai_chance = 67
+		command = { trigger = { NOT = { exists = U57 } } type = independence which = U57 value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = U58 } } type = independence which = U58 value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = U59 } } type = independence which = U59 value = 1 when = 0 }
+		command = { type = trigger which = 450388 }
+		command = { type = setflag which = mex_civil_war_1913 }
+	}
+	action_b = {
+		name = "EVT_450387_B"
+		ai_chance = 33
+		command = { type = dissent value = 15 }
+		command = { type = money value = -250 }
+		command = { type = domestic which = democratic value = 1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450388] U57 | 1913 | Revolutionary Coalition Against Huerta
+# ----------------------------------------------------------------------------
+event = {
+	id = 450388
+	random = no
+	country = U57
+	name = "EVT_450388_NAME"
+	desc = "EVT_450388_DESC"
+	style = 2
+	picture = "GLOBAL/greek_civil_war"
+	action = {
+		name = "EVT_450388_A"
+		command = { trigger = { exists = U58 } type = alliance which = U58 }
+		command = { trigger = { exists = U59 } type = alliance which = U59 }
+		command = { type = add_corps which = "Ejercito Constitucionalista" value = land where = 1976 }
+		command = { type = add_division value = infantry when = 0 }
+		command = { type = add_division value = militia when = 0 }
+		command = { type = add_division value = militia when = 0 }
+		command = { trigger = { exists = U58 } type = trigger which = 450405 }
+		command = { trigger = { exists = U59 } type = trigger which = 450406 }
+		command = { trigger = { exists = MEX NOT = { war = { country = U57 country = MEX } } } type = war which = MEX }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450405] U58 | 1913 | Formation of the Division del Norte
+# ----------------------------------------------------------------------------
+event = {
+	id = 450405
+	random = no
+	country = U58
+	name = "EVT_450405_NAME"
+	desc = "EVT_450405_DESC"
+	style = 2
+	picture = "GLOBAL/greek_civil_war"
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = add_corps which = "Division del Norte" value = land where = 1977 }
+		command = { type = add_division value = cavalry when = 0 }
+		command = { type = add_division value = militia when = 0 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450406] U59 | 1913 | Liberation Army of the South
+# ----------------------------------------------------------------------------
+event = {
+	id = 450406
+	random = no
+	country = U59
+	name = "EVT_450406_NAME"
+	desc = "EVT_450406_DESC"
+	style = 2
+	picture = "GLOBAL/greek_civil_war"
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = add_corps which = "Ejercito Libertador del Sur" value = land where = 1972 }
+		command = { type = add_division value = militia when = 0 }
+		command = { type = add_division value = militia when = 0 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450389] USA | 1914 | Tampico Affair & Occupation of Veracruz (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450389
+	random = no
+	country = USA
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = usa_veracruz_1914 }
+		exists = USA
+		exists = MEX
+		owned = { province = 1968 data = MEX }
+	}
+	name = "EVT_450389_NAME"
+	desc = "EVT_450389_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 21 month = april year = 1914 }
+	offset = 2
+	deathdate = { day = 20 month = june year = 1914 }
+	action = {
+		name = "EVT_450389_A"
+		command = { type = relation which = MEX value = -50 }
+		command = { type = trigger which = 450391 }
+		command = { type = setflag which = usa_veracruz_1914 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450390] USA | 1914 | Tampico Affair & Occupation of Veracruz (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450390
+	random = no
+	country = USA
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = usa_veracruz_1914 }
+		exists = USA
+		exists = MEX
+		owned = { province = 1968 data = MEX }
+	}
+	name = "EVT_450389_NAME"
+	desc = "EVT_450389_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	date = { day = 21 month = april year = 1914 }
+	offset = 5
+	deathdate = { day = 20 month = june year = 1914 }
+	action_a = {
+		name = "EVT_450389_A"
+		ai_chance = 67
+		command = { type = relation which = MEX value = -50 }
+		command = { type = trigger which = 450391 }
+		command = { type = setflag which = usa_veracruz_1914 }
+	}
+	action_b = {
+		name = "EVT_450390_B"
+		ai_chance = 33
+		command = { type = relation which = MEX value = 20 }
+		command = { type = setflag which = usa_veracruz_1914 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450391] MEX | 1914 | US Marines Land in Veracruz
+# ----------------------------------------------------------------------------
+event = {
+	id = 450391
+	random = no
+	country = MEX
+	name = "EVT_450391_NAME"
+	desc = "EVT_450391_DESC"
+	style = 2
+	picture = "ENG/illustratedwarnews"
+	action = {
+		name = ACTION_NAME_DAMN
+		command = { trigger = { owned = { province = 1968 data = MEX } } type = secedeprovince which = USA value = 1968 }
+		command = { type = dissent value = 5 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450392] ENG | 1910 | South Africa Act: Union of South Africa (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450392
+	random = no
+	country = ENG
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = saf_union_1910 }
+		exists = ENG
+		NOT = { exists = SAF }
+		owned = { province = 873 data = ENG }
+		owned = { province = 872 data = ENG }
+	}
+	name = "EVT_450392_NAME"
+	desc = "EVT_450392_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 30 month = may year = 1910 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1910 }
+	action = {
+		name = "EVT_450392_A"
+		command = { type = independence which = SAF value = 1 when = 0 }
+		command = { type = make_puppet which = SAF }
+		command = { type = dissent value = -2 }
+		command = { type = trigger which = 450394 }
+		command = { type = setflag which = saf_union_1910 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450393] ENG | 1910 | South Africa Act: Union of South Africa (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450393
+	random = no
+	country = ENG
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = saf_union_1910 }
+		exists = ENG
+		NOT = { exists = SAF }
+		owned = { province = 873 data = ENG }
+		owned = { province = 872 data = ENG }
+	}
+	name = "EVT_450392_NAME"
+	desc = "EVT_450392_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 30 month = may year = 1910 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1910 }
+	action_a = {
+		name = "EVT_450392_A"
+		ai_chance = 67
+		command = { type = independence which = SAF value = 1 when = 0 }
+		command = { type = make_puppet which = SAF }
+		command = { type = dissent value = -2 }
+		command = { type = trigger which = 450394 }
+		command = { type = setflag which = saf_union_1910 }
+	}
+	action_b = {
+		name = "EVT_450393_B"
+		ai_chance = 33
+		command = { type = dissent value = 4 }
+		command = { type = setflag which = saf_union_1910 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450394] SAF | 1910 | Constitution of the Union of South Africa
+# ----------------------------------------------------------------------------
+event = {
+	id = 450394
+	random = no
+	country = SAF
+	name = "EVT_450394_NAME"
+	desc = "EVT_450394_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = flag_ext where = SAF which = "_14" }
+		command = { type = headofstate which = 425111 }
+		command = { type = headofgovernment which = 425105 }
+		command = { trigger = { owned = { province = 869 data = SAF } } type = secedeprovince which = ENG value = 869 }
+		command = { trigger = { owned = { province = 870 data = SAF } } type = secedeprovince which = ENG value = 870 }
+		command = { trigger = { owned = { province = 871 data = SAF } } type = secedeprovince which = ENG value = 871 }
+		command = { trigger = { owned = { province = 877 data = SAF } } type = secedeprovince which = ENG value = 877 }
+		command = { trigger = { owned = { province = 882 data = SAF } } type = secedeprovince which = ENG value = 882 }
+		command = { trigger = { owned = { province = 883 data = SAF } } type = secedeprovince which = ENG value = 883 }
+		command = { trigger = { owned = { province = 884 data = SAF } } type = secedeprovince which = ENG value = 884 }
+		command = { trigger = { owned = { province = 885 data = SAF } } type = secedeprovince which = ENG value = 885 }
+		command = { trigger = { owned = { province = 886 data = SAF } } type = secedeprovince which = ENG value = 886 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450395] OTT | 1908 | Sharif Husayn ibn Ali & Hejaz Autonomy (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450395
+	random = no
+	country = OTT
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = hejaz_1908 }
+		exists = OTT
+		NOT = { exists = U50 }
+		owned = { province = 1048 data = OTT }
+		owned = { province = 1049 data = OTT }
+	}
+	name = "EVT_450395_NAME"
+	desc = "EVT_450395_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 1 month = november year = 1908 }
+	offset = 2
+	deathdate = { day = 29 month = march year = 1909 }
+	action = {
+		name = "EVT_450395_A"
+		command = { type = independence which = U50 value = 1 when = 0 }
+		command = { type = relation which = U50 value = 50 }
+		command = { type = trigger which = 450404 }
+		command = { type = setflag which = hejaz_1908 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450396] OTT | 1908 | Sharif Husayn ibn Ali & Hejaz Autonomy (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450396
+	random = no
+	country = OTT
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = hejaz_1908 }
+		exists = OTT
+		NOT = { exists = U50 }
+		owned = { province = 1048 data = OTT }
+		owned = { province = 1049 data = OTT }
+	}
+	name = "EVT_450395_NAME"
+	desc = "EVT_450395_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 1 month = november year = 1908 }
+	offset = 5
+	deathdate = { day = 29 month = march year = 1909 }
+	action_a = {
+		name = "EVT_450395_A"
+		ai_chance = 67
+		command = { type = independence which = U50 value = 1 when = 0 }
+		command = { type = relation which = U50 value = 50 }
+		command = { type = trigger which = 450404 }
+		command = { type = setflag which = hejaz_1908 }
+	}
+	action_b = {
+		name = "EVT_450396_B"
+		ai_chance = 33
+		command = { type = dissent value = 4 }
+		command = { type = setflag which = hejaz_1908 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450404] U50 | 1908 | Borders of the Emirate of Hejaz
+# ----------------------------------------------------------------------------
+event = {
+	id = 450404
+	random = no
+	country = U50
+	name = "EVT_450404_NAME"
+	desc = "EVT_450404_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { owned = { province = 1045 data = U50 } } type = secedeprovince which = OTT value = 1045 }
+		command = { trigger = { owned = { province = 1047 data = U50 } } type = secedeprovince which = OTT value = 1047 }
+		command = { trigger = { owned = { province = 1040 data = U50 } } type = secedeprovince which = OTT value = 1040 }
+		command = { trigger = { owned = { province = 1044 data = U50 } } type = secedeprovince which = OTT value = 1044 }
+		command = { trigger = { owned = { province = 1046 data = U50 } } type = secedeprovince which = OTT value = 1046 }
+		command = { trigger = { owned = { province = 1039 data = U50 } } type = secedeprovince which = OTT value = 1039 }
+		command = { trigger = { owned = { province = 1043 data = U50 } } type = secedeprovince which = OTT value = 1043 }
+		command = { trigger = { owned = { province = 1038 data = U50 } } type = secedeprovince which = OTT value = 1038 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450397] OTT | 1911 | Treaty of Da'an: Yemeni Autonomy (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450397
+	random = no
+	country = OTT
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = yemen_daan_1911 }
+		exists = OTT
+		NOT = { exists = YEM }
+		owned = { province = 1050 data = OTT }
+	}
+	name = "EVT_450397_NAME"
+	desc = "EVT_450397_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 9 month = october year = 1911 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1911 }
+	action = {
+		name = "EVT_450397_A"
+		command = { type = independence which = YEM value = 1 when = 0 }
+		command = { type = make_puppet which = YEM }
+		command = { type = dissent value = -2 }
+		command = { type = setflag which = yemen_daan_1911 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450398] OTT | 1911 | Treaty of Da'an: Yemeni Autonomy (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450398
+	random = no
+	country = OTT
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = yemen_daan_1911 }
+		exists = OTT
+		NOT = { exists = YEM }
+		owned = { province = 1050 data = OTT }
+	}
+	name = "EVT_450397_NAME"
+	desc = "EVT_450397_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 9 month = october year = 1911 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1911 }
+	action_a = {
+		name = "EVT_450397_A"
+		ai_chance = 67
+		command = { type = independence which = YEM value = 1 when = 0 }
+		command = { type = make_puppet which = YEM }
+		command = { type = dissent value = -2 }
+		command = { type = setflag which = yemen_daan_1911 }
+	}
+	action_b = {
+		name = "EVT_450398_B"
+		ai_chance = 33
+		command = { type = dissent value = 5 }
+		command = { type = supplies value = -300 }
+		command = { type = setflag which = yemen_daan_1911 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450399] UCH | 1913 | Provincial Military Governors Autonomy (Director)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450399
+	random = no
+	country = UCH
+	trigger = {
+		flag = force_pre_ww1_crises
+		NOT = { flag = china_dudu_1913 }
+		exists = UCH
+	}
+	name = "EVT_450399_NAME"
+	desc = "EVT_450399_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_beiyangarmy"
+	date = { day = 15 month = august year = 1913 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1913 }
+	action = {
+		name = "EVT_450399_A"
+		command = { trigger = { NOT = { exists = SIK } } type = independence which = SIK value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = CGX } } type = independence which = CGX value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = CYN } } type = independence which = CYN value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = CXB } } type = independence which = CXB value = 1 when = 0 }
+		command = { trigger = { exists = SIK } type = make_puppet which = SIK }
+		command = { trigger = { exists = CGX } type = make_puppet which = CGX }
+		command = { trigger = { exists = CYN } type = make_puppet which = CYN }
+		command = { trigger = { exists = CXB } type = make_puppet which = CXB }
+		command = { trigger = { exists = CXB owned = { province = 1262 data = UCH } } type = secedeprovince which = CXB value = 1262 }
+		command = { trigger = { exists = CYN owned = { province = 1290 data = UCH } } type = secedeprovince which = CYN value = 1290 }
+		command = { trigger = { exists = CYN owned = { province = 1294 data = UCH } } type = secedeprovince which = CYN value = 1294 }
+		command = { trigger = { exists = CGX } type = trigger which = 450401 }
+		command = { trigger = { exists = CXB } type = trigger which = 450402 }
+		command = { trigger = { exists = CYN } type = trigger which = 450403 }
+		command = { type = setflag which = china_dudu_1913 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450400] UCH | 1913 | Provincial Military Governors Autonomy (Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450400
+	random = no
+	country = UCH
+	trigger = {
+		NOT = { flag = force_pre_ww1_crises }
+		NOT = { flag = china_dudu_1913 }
+		exists = UCH
+	}
+	name = "EVT_450399_NAME"
+	desc = "EVT_450399_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_beiyangarmy"
+	date = { day = 15 month = august year = 1913 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1913 }
+	action_a = {
+		name = "EVT_450399_A"
+		ai_chance = 67
+		command = { trigger = { NOT = { exists = SIK } } type = independence which = SIK value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = CGX } } type = independence which = CGX value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = CYN } } type = independence which = CYN value = 1 when = 0 }
+		command = { trigger = { NOT = { exists = CXB } } type = independence which = CXB value = 1 when = 0 }
+		command = { trigger = { exists = SIK } type = make_puppet which = SIK }
+		command = { trigger = { exists = CGX } type = make_puppet which = CGX }
+		command = { trigger = { exists = CYN } type = make_puppet which = CYN }
+		command = { trigger = { exists = CXB } type = make_puppet which = CXB }
+		command = { trigger = { exists = CXB owned = { province = 1262 data = UCH } } type = secedeprovince which = CXB value = 1262 }
+		command = { trigger = { exists = CYN owned = { province = 1290 data = UCH } } type = secedeprovince which = CYN value = 1290 }
+		command = { trigger = { exists = CYN owned = { province = 1294 data = UCH } } type = secedeprovince which = CYN value = 1294 }
+		command = { trigger = { exists = CGX } type = trigger which = 450401 }
+		command = { trigger = { exists = CXB } type = trigger which = 450402 }
+		command = { trigger = { exists = CYN } type = trigger which = 450403 }
+		command = { type = setflag which = china_dudu_1913 }
+	}
+	action_b = {
+		name = "EVT_450400_B"
+		ai_chance = 33
+		command = { type = dissent value = 10 }
+		command = { type = domestic which = democratic value = -1 }
+		command = { type = setflag which = china_dudu_1913 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450401] CGX | 1913 | Guangxi Provincial Borders
+# ----------------------------------------------------------------------------
+event = {
+	id = 450401
+	random = no
+	country = CGX
+	name = "EVT_450401_NAME"
+	desc = "EVT_450401_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_beiyangarmy"
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { owned = { province = 1303 data = CGX } } type = secedeprovince which = UCH value = 1303 }
+		command = { trigger = { owned = { province = 1305 data = CGX } } type = secedeprovince which = UCH value = 1305 }
+		command = { trigger = { owned = { province = 1306 data = CGX } } type = secedeprovince which = UCH value = 1306 }
+		command = { trigger = { owned = { province = 1307 data = CGX } } type = secedeprovince which = UCH value = 1307 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450402] CXB | 1913 | Xibei San Ma Provincial Borders
+# ----------------------------------------------------------------------------
+event = {
+	id = 450402
+	random = no
+	country = CXB
+	name = "EVT_450402_NAME"
+	desc = "EVT_450402_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_beiyangarmy"
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { owned = { province = 1255 data = CXB } } type = secedeprovince which = UCH value = 1255 }
+		command = { trigger = { owned = { province = 1256 data = CXB } } type = secedeprovince which = UCH value = 1256 }
+		command = { trigger = { owned = { province = 1259 data = CXB } } type = secedeprovince which = UCH value = 1259 }
+		command = { trigger = { owned = { province = 1260 data = CXB } } type = secedeprovince which = UCH value = 1260 }
+		command = { trigger = { owned = { province = 1263 data = CXB } } type = secedeprovince which = UCH value = 1263 }
+		command = { trigger = { exists = SIK owned = { province = 1274 data = CXB } } type = secedeprovince which = SIK value = 1274 }
+		command = { trigger = { exists = SIK owned = { province = 1277 data = CXB } } type = secedeprovince which = SIK value = 1277 }
+		command = { trigger = { exists = SIK owned = { province = 1282 data = CXB } } type = secedeprovince which = SIK value = 1282 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450403] CYN | 1913 | Yunnan Provincial Borders
+# ----------------------------------------------------------------------------
+event = {
+	id = 450403
+	random = no
+	country = CYN
+	name = "EVT_450403_NAME"
+	desc = "EVT_450403_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_beiyangarmy"
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { owned = { province = 1296 data = CYN } } type = secedeprovince which = UCH value = 1296 }
+		command = { trigger = { owned = { province = 1297 data = CYN } } type = secedeprovince which = UCH value = 1297 }
+		command = { trigger = { owned = { province = 1298 data = CYN } } type = secedeprovince which = UCH value = 1298 }
+		command = { trigger = { owned = { province = 1299 data = CYN } } type = secedeprovince which = UCH value = 1299 }
+		command = { trigger = { owned = { province = 1300 data = CYN } } type = secedeprovince which = UCH value = 1300 }
+		command = { trigger = { owned = { province = 1302 data = CYN } } type = secedeprovince which = UCH value = 1302 }
+		command = { trigger = { owned = { province = 1304 data = CYN } } type = secedeprovince which = UCH value = 1304 }
 	}
 }

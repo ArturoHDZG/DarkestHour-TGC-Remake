@@ -4,38 +4,43 @@
 
 ---
 
-## Latest: `v1.1.2` — Cumulative Hotfix (Island Naval & Amphibious AI Overhaul, 1900–1914 Flow, Sandbox & UI Fixes)
-- **Download:** [`TCG_Remake_v1.1.2_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.2) *(Cumulative over `v1.1.0`; absorbs `v1.1.1`. Players on `v1.0.0`–`v1.0.2` should install `v1.1.0` or `v1.1.1` first, then `v1.1.2`.)*
+## Latest: `v1.2.0` — Cumulative Patch (Great War Overhaul 1914–1919, Pax Germanica, Semi-Deterministic & Global Theaters)
+- **Download:** [`TCG_Remake_v1.2.0_Patch.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) *(Cumulative over `v1.0.0`: absorbs `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.1.1`, and `v1.1.2`. Any player on `v1.0.0+` only needs this single file!)*
 - **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
 
 ### English Highlights
-* **Major Overhaul — Island & Maritime AI Naval/Amphibious Doctrine (1900–2000+):**
-  * All **29 island and archipelagic nations** (`ENG`, `JAP`, `AST`, `NZL`, `INO`, `U05`, `PHI`, `IRE`, `CUB`, `DOM`, `HAI`, `MAD`, `ICL`, `MLY`, `BRU`, `SAR`, `CYP`, `SCO`, `U12`, `U60`, `U71`, `U73`, `U75`, `U76`, `U79`, `U83`, `U89`, `U92`, `U98`) now permanently prioritize **naval & amphibious warfare**: building fleets, transports, **Marines**, **amphibious armor**, and **naval bombers** ahead of standard land armies, and researching **Naval Doctrines & Naval Techs** first.
-  * Removed legacy AI shackles that blocked Japan's home waters in 1900–1919, turned off invasions when island nations joined alliances (`Invasion_Shutoff`), and gave away `75–90%` of island armies as expeditionary forces (`exp_force_ratio`).
-  * Added scaled starting transport flotillas in **1900** and **1914** for **Japan**, **Australia**, **New Zealand**, **Dutch East Indies**, **Philippines**, **Cuba**, **Dominican Republic**, and **Haiti**.
-* **1900–1914 Historical Director vs. Sandbox Mode:**
-  * Selecting **Sandbox Mode** (`231700` Option A) now cleanly activates the new **Sandbox Dynamic Engine** (`450370`–`450379`) while preventing the 1914 WWI Director (`231034`) from overriding your sandbox world.
-  * Resolved early-era event collisions (Panama Canal cession, Bosnia cores, US/China/Germany/Britain diplomatic & alliance guards) and normalized Sandbox AI branching to `67/33`.
-* **UI, Button Length & Counter Polish:**
-  * Shortened over **7,200** overflowing event action buttons across `event_text.csv` and trimmed **Espionage menu** labels (foreign & domestic) in English and Spanish so nothing clips or overlaps numbers.
-  * Added the missing 1914 French counter palette (`counter_fra_14.bmp`).
+* **1914 World Snapshot & Day-1 Bugfix (`1900 → 1914`):**
+  * Added historical chains for the **Mexican Revolution (1908–1914)** (Madero, *Decena Trágica*, Huerta, Constitutionalists/Villistas/Zapatistas), **Union of South Africa (1910)** with its historical Red Ensign, **Ottoman Hejaz & Yemen (1908/1911)**, and **China Dudu Autonomy (1913)**.
+  * Eliminated the **1914 Scenario Day-1 Event Spam** (`142` pre-1914 events that previously fired on Day 1 with heavy dissent and cash penalties), cleaned stale `v1.0.2` scenario headers, and aligned both **1900** and **1914** scenarios to end on **December 28, 1999**.
+* **Rebuilt 2nd Master Director (`1914–1919`) — 5 Clean Paths:**
+  * Choose between **Historical Rail (Entente Victory)**, **Deterministic *Pax Germanica* (Central Powers Victory)**, **Semi-Deterministic (Entente Advantage)**, **Semi-Deterministic (Central Powers Edge)**, or **Exit to Sandbox Mode**.
+  * Added **anti-annexation cushions** to every WWI armistice and a dedicated **Era 2 Sandbox Dynamic Engine** (`1914–1919`) with active wartime decisions and `67/33` AI catalysts.
+* **Zimmermann Telegram, African Colonial War & 16 Minor/Neutral Nations:**
+  * Reformed the **Zimmermann Telegram** with a clandestine **Zimmermann–Carranza Accord** in *Pax Germanica* & Semi-Deterministic CP runs, linking directly to a **1922 Berlin–Veracruz Oil & Trade Axis**.
+  * Brought **Africa** to life with the **Maritz Rebellion**, **Lettow-Vorbeck's East African *Schutztruppe***, and persistent Askari guerrilla logistics (turning Africa into a genuine challenge in Semi-Deterministic modes).
+  * Added **20 historical domestic/regional events** for **16 previously quiet minor & neutral nations** (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`), plus **South America** (`BRA` 1917, `ARG`, `CHL`, ABC Pact), **West Asia** (Afghanistan 1915/1919, Persia 1915–1919), and **Neutral Europe** (Spain, Netherlands, Ireland 1918) — achieving **78/78 active playable countries** in 1914–1919.
 
 ### Resumen en Español
-* **Gran Mejora — Doctrina Naval y Anfibia Permanente para Países Insulares (1900–2000+):**
-  * Las **29 naciones insulares y archipelágicas** (`ENG`, `JAP`, `AST`, `NZL`, `INO`, `U05`, `PHI`, `IRE`, `CUB`, `DOM`, `HAI`, `MAD`, `ICL`, `MLY`, `BRU`, `SAR`, `CYP`, `SCO`, etc.) ahora priorizan de forma permanente la **construcción naval, transportes, Infantería de Marina, brigadas anfibias y bombarderos navales**, además de investigar primero **tecnologías y doctrinas navales**.
-  * Se eliminaron los frenos heredados que bloqueaban las aguas nacionales de Japón (`1900–1919`), apagaban los desembarcos de las islas al entrar en alianzas y regalaban el `75–90 %` de sus tropas como fuerzas expedicionarias.
-  * Añadidas flotillas de transporte iniciales escaladas en **1900** y **1914** para **Japón**, **Australia**, **Nueva Zelanda**, **Indias Orientales Neerlandesas**, **Filipinas**, **Cuba**, **República Dominicana** y **Haití**.
-* **Director Histórico vs. Modo Sandbox (1900–1914):**
-  * Elegir **Modo Sandbox** al inicio activa de forma aislada el nuevo **Motor Dinámico de Sandbox** (`450370`–`450379`) sin interferencias del Director de la PGM (`231034`), y se corrigieron colisiones tempranas (Panamá, Bosnia, EE. UU., China, Reino Unido y Alemania).
-* **Interfaz, Botones y Contadores:**
-  * Recortados más de **7,200 botones de eventos** que desbordaban la ventana y ajustadas las opciones del **menú de Espionaje** en inglés y español para evitar solapamientos.
-  * Añadida la paleta faltante de fichas francesas de 1914 (`counter_fra_14.bmp`).
+* **Fotografía Histórica de 1914 y Fin del Spam del Día 1 (`1900 → 1914`):**
+  * Añadidas cadenas históricas para la **Revolución Mexicana (1908–1914)** (Madero, Decena Trágica, Huerta, facciones revolucionarias), **Unión Sudafricana (1910)** con su pabellón rojo histórico, **Hiyaz y Yemen otomanos (1908/1911)** y **Autonomía Dudu en China (1913)**.
+  * Eliminado el **spam de eventos del Día 1 en el escenario de 1914** (`142` eventos de 1900–1913 que saltaban juntos al empezar con disensión y pérdidas de dinero), limpiada la cabecera residual `v1.0.2` y unificado el final de **1900** y **1914** al **28 de diciembre de 1999**.
+* **2.º Director Maestro Reestructurado (`1914–1919`) — 5 Rutas Claras:**
+  * Elige entre **Ruta Histórica (Victoria Entente)**, ***Pax Germanica* Determinista (Victoria Potencias Centrales)**, **Semideterminista (Ventaja Entente)**, **Semideterminista (Ventaja Potencias Centrales)** o **Salir a Modo Sandbox**.
+  * Añadidos **colchones anti-anexión** en todos los armisticios de la Gran Guerra y un nuevo **Motor Sandbox Era 2 (`1914–1919`)** con decisiones de guerra y catalizadores `67/33`.
+* **Telegrama Zimmermann, Guerra Colonial en África y 16 Países Menores/Neutrales:**
+  * Reformado el **Telegrama Zimmermann** con el **Acuerdo Secreto Zimmermann–Carranza** en *Pax Germanica* y Semideterminista de Potencias Centrales, enlazando en **1922** con el **Eje Petrolero Berlín–Veracruz**.
+  * Campaña africana viva con la **Rebelión de Maritz**, las ***Schutztruppe* de Lettow-Vorbeck** y logística de guerrilla *Askari* (convirtiendo África en un reto real en modos Semideterministas).
+  * Añadidos **20 eventos históricos** para los **16 países menores y neutrales** (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`), además de **Sudamérica** (Brasil 1917, Argentina, Chile, Pacto ABC), **Oeste Asiático** (Afganistán 1915/1919, Persia 1915–1919) y **Europa Neutral** (España, Países Bajos, Irlanda 1918) — logrando **78/78 países activos** en 1914–1919.
 
 ---
 
 ## Deprecated / Absorbed Releases
 
-### `v1.1.1` — Full Cumulative Hotfix *(Absorbed in `v1.1.2`)*
+### `v1.1.2` — Cumulative Hotfix *(Absorbed in `v1.2.0`)*
+- **Tag:** [`v1.1.2`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.2) | **Status:** **Deprecated (included in `v1.2.0`)**
+- Overhauled **29 island & archipelagic nations** with permanent naval/amphibious AI doctrine, naval-first tech trees, scaled starting transport flotillas (`1900` & `1914`), and removal of legacy invasion shutoffs / expeditionary drains; added **Sandbox Dynamic Engine (`450370`–`450379`)**, shortened `7,200+` overflowing buttons & Espionage menu labels, and added `counter_fra_14.bmp`.
+
+### `v1.1.1` — Full Cumulative Hotfix *(Absorbed in `v1.2.0`)*
 - **Tag:** [`v1.1.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.1) | **Status:** **Deprecated (included in `v1.1.2`)**
 - Researched and added historical **Jan 1, 1900 cabinets & 219 real portraits** for all 66/66 nations (`416` new ministers, rescuing 16 empty countries).
 - Fixed US 1900 flag, restored Ethiopian Empire (`ETH_EMP`), Boer *Vierkleur* (`SAF_1900`), `SPA_MON`, `U08` (*German Empire* / *Imperio Alemán*), `ITA_MON` (*Kingdom of Italy* until 1946), relocated Russian corps east for Boxers, +4 JAP 1904 transports, Boer War ferocity switches, and moved stray 1914 US Marines out of Veracruz.
