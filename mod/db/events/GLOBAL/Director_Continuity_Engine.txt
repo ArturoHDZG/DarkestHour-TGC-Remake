@@ -1,0 +1,598 @@
+# ============================================================================
+# File: events/GLOBAL/Director_Continuity_Engine.txt
+# TGC Remake - 2-Layer Deterministic Director Continuity Engine (1900-1999)
+# ============================================================================
+# ARCHITECTURE (Strictly Deterministic Directors ONLY):
+#   Layer 2 (450476-450478): Tag-agnostic universal mechanical engine (all = yes)
+#     - 450476: Bounded Emergency Reserve Mobilization (1x/war at 30% loss, winner)
+#     - 450477: Progressive War Weariness & Domestic Exhaustion (loser)
+#     - 450478: Post-War Role Cleanup & 15% Reserve Demobilization (silent AI_EVENT)
+#   Layer 1 (450479-450483): Era & Regional Conflict Role Taggers (silent AI_EVENT)
+#     - 450479: Era 1 (1900-1914) Regional Wars (Pre_WWI_Historical_Director)
+#     - 450480: Era 2 (1914-1919) Great War (Historical Entente & Pax Germanica)
+#     - 450481: Era 3 (1920-1939) Interwar Regional Wars (Ethiopia, Spain, China)
+#     - 450482: Era 4 (1939-1947) WWII (Historical Allies & Pax Fascista)
+#     - 450483: Era 5 (1945-1999) Cold War (Historical West & Pax Sovietica)
+#   Secondary Ally Anti-Annexation Shields & Post-War Restoration (450484-450487):
+#     - 450484/450485: Era 2 Historical Entente Secondary Allies (SER/BEL/ROM/GRE/POR/ITA/MTN)
+#     - 450486/450487: Era 2 Pax Germanica Secondary Allies (OTT/U09/BUL)
+#
+# STRICT ISOLATION:
+#   NEVER fires under Sandbox Mode (flag = mode_sandbox) or Open Outcome modes
+#   (flag = semi_entente_ww1 / flag = semi_cp_ww1).
+# ============================================================================
+
+# ============================================================================
+# LAYER 2: UNIVERSAL REUSABLE MECHANICAL ENGINE (450476 - 450478)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450476] ALL | Bounded Emergency National Defense (Destined Winner, 1x/war)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450476
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		atwar = yes
+		local_flag = dir_role_winner
+		NOT = { local_flag = dir_emerg_mobilized }
+		lost_national = { value = 30 }
+	}
+	name = "EVT_450476_NAME"
+	desc = "EVT_450476_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = january year = 1900 }
+	offset = 7
+	deathdate = { day = 29 month = december year = 1999 }
+
+	action = {
+		name = "EVT_450476_A"
+		command = { type = local_setflag which = dir_emerg_mobilized }
+		command = { type = add_division which = "1st National Defense Reserve" value = militia }
+		command = { type = add_division which = "2nd National Defense Reserve" value = militia }
+		command = { trigger = { IC = 30 } type = add_division which = "3rd National Defense Reserve" value = infantry }
+		command = { trigger = { IC = 30 } type = add_division which = "4th National Defense Reserve" value = militia }
+		command = { trigger = { IC = 70 } type = add_division which = "5th National Defense Reserve" value = infantry }
+		command = { trigger = { IC = 70 } type = add_division which = "6th National Defense Reserve" value = infantry }
+		command = { type = supplies value = 1500 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450477] ALL | Progressive War Weariness & Domestic Exhaustion (Destined Loser)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450477
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		atwar = yes
+		local_flag = dir_role_loser
+		NOT = { dissent = 40 }
+		random = 45
+	}
+	name = "EVT_450477_NAME"
+	desc = "EVT_450477_DESC"
+	style = 2
+	picture = "GLOBAL/aar_dworkerstrike"
+	date = { day = 1 month = january year = 1900 }
+	offset = 75
+	deathdate = { day = 29 month = december year = 1999 }
+
+	action = {
+		name = "EVT_450477_A"
+		command = { type = dissent value = 6 }
+		command = { type = supplies value = -500 }
+		command = { trigger = { dissent = 28 } type = local_setflag which = dir_war_exhaustion_peak }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450478] ALL | Post-War Continuity Cleanup & Reserve Demobilization (Silent)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450478
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		atwar = no
+		OR = {
+			local_flag = dir_role_winner
+			local_flag = dir_role_loser
+			local_flag = dir_emerg_mobilized
+			local_flag = dir_war_exhaustion_peak
+		}
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 1 month = january year = 1900 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1999 }
+
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { trigger = { local_flag = dir_emerg_mobilized } type = demobilize which = land when = 0 where = 0 value = 15 }
+		command = { type = local_clrflag which = dir_role_winner }
+		command = { type = local_clrflag which = dir_role_loser }
+		command = { type = local_clrflag which = dir_emerg_mobilized }
+		command = { type = local_clrflag which = dir_war_exhaustion_peak }
+	}
+}
+
+# ============================================================================
+# LAYER 1: ERA & REGIONAL CONFLICT ROLE TAGGERS (450479 - 450483)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450479] ALL | Layer 1 (Era 1: 1900-1914) Regional Wars Role Tagger
+# Retrocompatible with Pre_WWI_Historical_Director.txt
+# ----------------------------------------------------------------------------
+event = {
+	id = 450479
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		atwar = yes
+		NOT = { local_flag = dir_role_winner }
+		NOT = { local_flag = dir_role_loser }
+		OR = {
+			AND = {
+				flag = force_early_conflicts
+				OR = {
+					AND = { country = ENG war = { country = SAF } }
+					AND = { country = SAF war = { country = ENG } }
+					AND = { country = USA war = { country = PHI } }
+					AND = { country = PHI war = { country = USA } }
+					AND = { flag = Boxer_War_Active NOT = { flag = Boxer_Protocol_Signed } country = UCH }
+					AND = { flag = Boxer_War_Active NOT = { flag = Boxer_Protocol_Signed } war = { country = UCH } }
+					AND = { country = JAP war = { country = RUS } }
+					AND = { country = RUS war = { country = JAP } }
+				}
+			}
+			AND = {
+				flag = force_pre_ww1_crises
+				OR = {
+					AND = { country = ITA war = { country = OTT } }
+					AND = { country = OTT war = { country = ITA } }
+					AND = { OR = { country = SER country = BUL country = GRE country = MTN } war = { country = OTT } }
+					AND = { country = OTT OR = { war = { country = SER } war = { country = BUL } war = { country = GRE } } }
+					AND = { NOT = { flag = Balkan_Wars_Settled } year = 1913 OR = { country = SER country = GRE country = ROM country = OTT } war = { country = BUL } }
+					AND = { NOT = { flag = Balkan_Wars_Settled } year = 1913 country = BUL OR = { war = { country = SER } war = { country = GRE } } }
+				}
+			}
+		}
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 1 month = january year = 1900 }
+	offset = 5
+	deathdate = { day = 25 month = june year = 1914 }
+
+	action = {
+		name = "ACTION_NAME_OK"
+		# Destined Winners (Era 1)
+		command = { trigger = { flag = force_early_conflicts country = ENG war = { country = SAF } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_early_conflicts country = USA war = { country = PHI } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_early_conflicts flag = Boxer_War_Active NOT = { flag = Boxer_Protocol_Signed } war = { country = UCH } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_early_conflicts country = JAP war = { country = RUS } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_pre_ww1_crises country = ITA war = { country = OTT } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_pre_ww1_crises OR = { country = SER country = BUL country = GRE country = MTN } war = { country = OTT } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_pre_ww1_crises year = 1913 NOT = { flag = Balkan_Wars_Settled } OR = { country = SER country = GRE country = ROM country = OTT } war = { country = BUL } } type = local_setflag which = dir_role_winner }
+		# Destined Losers (Era 1)
+		command = { trigger = { flag = force_early_conflicts country = SAF war = { country = ENG } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_early_conflicts country = PHI war = { country = USA } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_early_conflicts flag = Boxer_War_Active NOT = { flag = Boxer_Protocol_Signed } country = UCH } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_early_conflicts country = RUS war = { country = JAP } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_pre_ww1_crises country = OTT war = { country = ITA } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_pre_ww1_crises country = OTT OR = { war = { country = SER } war = { country = BUL } war = { country = GRE } } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_pre_ww1_crises year = 1913 NOT = { flag = Balkan_Wars_Settled } country = BUL OR = { war = { country = SER } war = { country = GRE } } } type = local_setflag which = dir_role_loser }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450480] ALL | Layer 1 (Era 2: 1914-1919) Great War Role Tagger
+# Covers Historical Entente (force_historical_ww1) & Pax Germanica (force_cp_victory)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450480
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		NOT = { flag = semi_entente_ww1 }
+		NOT = { flag = semi_cp_ww1 }
+		atwar = yes
+		NOT = { local_flag = dir_role_winner }
+		NOT = { local_flag = dir_role_loser }
+		OR = {
+			AND = {
+				flag = force_historical_ww1
+				NOT = { flag = force_cp_victory }
+				NOT = { flag = Compiegne_Armistice_Done }
+				NOT = { country = SOV }
+				OR = {
+					AND = {
+						OR = { country = FRA country = ENG country = USA alliance = { country = FRA } alliance = { country = ENG } }
+						OR = { war = { country = U08 } war = { country = U09 } war = { country = OTT } war = { country = BUL } }
+					}
+					AND = {
+						OR = { war = { country = FRA } war = { country = ENG } war = { country = USA } }
+						NOT = { country = FRA }
+						NOT = { country = ENG }
+						NOT = { country = USA }
+						NOT = { alliance = { country = FRA } }
+						NOT = { alliance = { country = ENG } }
+					}
+				}
+			}
+			AND = {
+				flag = force_cp_victory
+				NOT = { flag = cpvictory }
+				OR = {
+					AND = {
+						OR = { country = U08 alliance = { country = U08 } }
+						OR = { war = { country = FRA } war = { country = ENG } war = { country = RUS } war = { country = ITA } war = { country = USA } }
+					}
+					AND = {
+						war = { country = U08 }
+						NOT = { country = U08 }
+						NOT = { alliance = { country = U08 } }
+					}
+				}
+			}
+		}
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 28 month = july year = 1914 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1919 }
+
+	action = {
+		name = "ACTION_NAME_OK"
+		# Historical Entente Victory: Entente = Winner, Any foe of FRA/ENG/USA = Loser
+		command = { trigger = { flag = force_historical_ww1 NOT = { flag = force_cp_victory } NOT = { flag = Compiegne_Armistice_Done } OR = { country = FRA country = ENG country = USA alliance = { country = FRA } alliance = { country = ENG } } OR = { war = { country = U08 } war = { country = U09 } war = { country = OTT } war = { country = BUL } } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_historical_ww1 NOT = { flag = force_cp_victory } NOT = { flag = Compiegne_Armistice_Done } NOT = { country = SOV } OR = { war = { country = FRA } war = { country = ENG } war = { country = USA } } NOT = { country = FRA } NOT = { country = ENG } NOT = { country = USA } NOT = { alliance = { country = FRA } } NOT = { alliance = { country = ENG } } } type = local_setflag which = dir_role_loser }
+		# Pax Germanica Victory: Central Powers = Winner, Any foe of U08 = Loser
+		command = { trigger = { flag = force_cp_victory NOT = { flag = cpvictory } OR = { country = U08 alliance = { country = U08 } } OR = { war = { country = FRA } war = { country = ENG } war = { country = RUS } war = { country = ITA } war = { country = USA } } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_cp_victory NOT = { flag = cpvictory } war = { country = U08 } NOT = { country = U08 } NOT = { alliance = { country = U08 } } } type = local_setflag which = dir_role_loser }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450481] ALL | Layer 1 (Era 3: 1920-1939) Interwar Regional Wars Role Tagger
+# Covers Ethiopia (ITA vs ETH), Spain (SPA vs SPR), Early Sino-Japanese (1937-1940)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450481
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		flag = force_interwar_geopolitics
+		atwar = yes
+		NOT = { local_flag = dir_role_winner }
+		NOT = { local_flag = dir_role_loser }
+		OR = {
+			AND = { country = ITA war = { country = ETH } }
+			AND = { country = ETH war = { country = ITA } }
+			AND = { country = SPA war = { country = SPR } }
+			AND = { country = SPR war = { country = SPA } }
+			AND = { NOT = { year = 1941 } country = JAP war = { country = CHI } }
+			AND = { NOT = { year = 1941 } country = CHI war = { country = JAP } }
+		}
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 1 month = january year = 1920 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1940 }
+
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { trigger = { country = ITA war = { country = ETH } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { country = SPA war = { country = SPR } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { NOT = { year = 1941 } country = JAP war = { country = CHI } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { country = ETH war = { country = ITA } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { country = SPR war = { country = SPA } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { NOT = { year = 1941 } country = CHI war = { country = JAP } } type = local_setflag which = dir_role_loser }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450482] ALL | Layer 1 (Era 4: 1939-1947) WWII Role Tagger
+# Covers Historical Allied Victory & Pax Fascista (Axis Victory)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450482
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		atwar = yes
+		NOT = { local_flag = dir_role_winner }
+		NOT = { local_flag = dir_role_loser }
+		OR = {
+			AND = {
+				OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome }
+				NOT = { flag = force_axis_victory_highcastle }
+				NOT = { flag = ThirdReich_Fallen }
+				NOT = { flag = ThirdReich_Fallen_Perfection }
+				OR = {
+					AND = {
+						OR = { country = ENG country = SOV country = USA alliance = { country = ENG } alliance = { country = SOV } alliance = { country = USA } }
+						OR = { war = { country = GER } war = { country = JAP } }
+					}
+					AND = {
+						OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } }
+						NOT = { country = ENG }
+						NOT = { country = SOV }
+						NOT = { country = USA }
+						NOT = { alliance = { country = ENG } }
+						NOT = { alliance = { country = SOV } }
+						NOT = { alliance = { country = USA } }
+					}
+				}
+			}
+			AND = {
+				flag = force_axis_victory_highcastle
+				NOT = { flag = pax_fascista }
+				OR = {
+					AND = {
+						OR = { country = GER country = JAP alliance = { country = GER } }
+						OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } }
+					}
+					AND = {
+						OR = { war = { country = GER } war = { country = JAP } }
+						NOT = { country = GER }
+						NOT = { country = JAP }
+						NOT = { alliance = { country = GER } }
+					}
+				}
+			}
+		}
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 1 month = september year = 1939 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1947 }
+
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { trigger = { OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { country = ENG country = SOV country = USA alliance = { country = ENG } alliance = { country = SOV } alliance = { country = USA } } OR = { war = { country = GER } war = { country = JAP } } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } } NOT = { country = ENG } NOT = { country = SOV } NOT = { country = USA } NOT = { alliance = { country = ENG } } NOT = { alliance = { country = SOV } } NOT = { alliance = { country = USA } } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_axis_victory_highcastle NOT = { flag = pax_fascista } OR = { country = GER country = JAP alliance = { country = GER } } OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_axis_victory_highcastle NOT = { flag = pax_fascista } OR = { war = { country = GER } war = { country = JAP } } NOT = { country = GER } NOT = { country = JAP } NOT = { alliance = { country = GER } } } type = local_setflag which = dir_role_loser }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450483] ALL | Layer 1 (Era 5: 1945-1999) Cold War Role Tagger
+# Covers Historical Western Bloc & Pax Sovietica Deterministic Routes
+# ----------------------------------------------------------------------------
+event = {
+	id = 450483
+	random = no
+	all = yes
+	persistent = yes
+	trigger = {
+		NOT = { flag = mode_sandbox }
+		atwar = yes
+		NOT = { local_flag = dir_role_winner }
+		NOT = { local_flag = dir_role_loser }
+		OR = {
+			AND = {
+				flag = force_cold_war_historical
+				NOT = { flag = force_cold_war_soviet_victory }
+				OR = {
+					AND = { OR = { country = USA alliance = { country = USA } } war = { country = SOV } }
+					AND = { war = { country = USA } NOT = { country = USA } NOT = { alliance = { country = USA } } }
+				}
+			}
+			AND = {
+				flag = force_cold_war_soviet_victory
+				OR = {
+					AND = { OR = { country = SOV alliance = { country = SOV } } war = { country = USA } }
+					AND = { war = { country = SOV } NOT = { country = SOV } NOT = { alliance = { country = SOV } } }
+				}
+			}
+		}
+	}
+	name = "AI_EVENT"
+	desc = "AI_EVENT"
+	style = 0
+	date = { day = 2 month = september year = 1945 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1999 }
+
+	action = {
+		name = "ACTION_NAME_OK"
+		command = { trigger = { flag = force_cold_war_historical NOT = { flag = force_cold_war_soviet_victory } OR = { country = USA alliance = { country = USA } } war = { country = SOV } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_cold_war_historical NOT = { flag = force_cold_war_soviet_victory } war = { country = USA } NOT = { country = USA } NOT = { alliance = { country = USA } } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { flag = force_cold_war_soviet_victory OR = { country = SOV alliance = { country = SOV } } war = { country = USA } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { flag = force_cold_war_soviet_victory war = { country = SOV } NOT = { country = SOV } NOT = { alliance = { country = SOV } } } type = local_setflag which = dir_role_loser }
+	}
+}
+
+# ============================================================================
+# SECONDARY ALLY ANTI-ANNEXATION SHIELDS & POST-WAR RESTORATION (450484-450487)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450484] Entente Secondary Allies | Anti-Annexation Temporary Truce (PGM)
+# Prevents premature annexation of SER/BEL/ROM/GRE/POR/ITA/MTN at 70% loss
+# ----------------------------------------------------------------------------
+event = {
+	id = 450484
+	random = no
+	persistent = yes
+	tag = { SER BEL ROM GRE POR ITA MTN }
+	trigger = {
+		flag = force_historical_ww1
+		NOT = { flag = force_cp_victory }
+		NOT = { flag = Compiegne_Armistice_Done }
+		NOT = { local_flag = dir_ally_knocked_out }
+		atwar = yes
+		lost_national = { value = 70 }
+		OR = {
+			war = { country = U08 }
+			war = { country = U09 }
+			war = { country = BUL }
+			war = { country = OTT }
+		}
+	}
+	name = "EVT_450484_NAME"
+	desc = "EVT_450484_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 1 month = august year = 1914 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1919 }
+
+	action = {
+		name = "EVT_450484_A"
+		command = { type = leave_alliance }
+		command = { trigger = { war = { country = U08 } } type = peace which = U08 value = 1 }
+		command = { trigger = { war = { country = U09 } } type = peace which = U09 value = 1 }
+		command = { trigger = { war = { country = BUL } } type = peace which = BUL value = 1 }
+		command = { trigger = { war = { country = OTT } } type = peace which = OTT value = 1 }
+		command = { type = local_setflag which = dir_ally_knocked_out }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450485] Entente Secondary Allies | Post-War Liberation & Restoration (PGM)
+# Restores knocked-out Entente allies after Compiegne / Entente Victory
+# ----------------------------------------------------------------------------
+event = {
+	id = 450485
+	random = no
+	persistent = yes
+	tag = { SER BEL ROM GRE POR ITA MTN }
+	trigger = {
+		flag = force_historical_ww1
+		local_flag = dir_ally_knocked_out
+		OR = {
+			flag = Compiegne_Armistice_Done
+			flag = German_EndWWI
+			event = 243107
+		}
+	}
+	name = "EVT_450485_NAME"
+	desc = "EVT_450485_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 1 month = january year = 1915 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1921 }
+
+	action = {
+		name = "EVT_450485_A"
+		command = { type = local_clrflag which = dir_ally_knocked_out }
+		command = { type = dissent value = -10 }
+		command = { type = money value = 500 }
+		command = { type = supplies value = 500 }
+		command = { trigger = { exists = FRA } type = relation which = FRA value = 50 }
+		command = { trigger = { exists = ENG } type = relation which = ENG value = 50 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450486] Central Powers Secondary Allies | Anti-Annexation Truce (Pax Germanica)
+# Prevents premature annexation of OTT/U09/BUL at 70% loss before CP victory
+# ----------------------------------------------------------------------------
+event = {
+	id = 450486
+	random = no
+	persistent = yes
+	tag = { OTT U09 BUL }
+	trigger = {
+		flag = force_cp_victory
+		NOT = { flag = cpvictory }
+		NOT = { local_flag = dir_ally_knocked_out }
+		atwar = yes
+		lost_national = { value = 70 }
+		OR = {
+			war = { country = FRA }
+			war = { country = ENG }
+			war = { country = RUS }
+			war = { country = SOV }
+			war = { country = ITA }
+			war = { country = USA }
+		}
+	}
+	name = "EVT_450484_NAME"
+	desc = "EVT_450486_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 1 month = august year = 1914 }
+	offset = 3
+	deathdate = { day = 29 month = december year = 1919 }
+
+	action = {
+		name = "EVT_450484_A"
+		command = { type = leave_alliance }
+		command = { trigger = { war = { country = FRA } } type = peace which = FRA value = 1 }
+		command = { trigger = { war = { country = ENG } } type = peace which = ENG value = 1 }
+		command = { trigger = { war = { country = RUS } } type = peace which = RUS value = 1 }
+		command = { trigger = { war = { country = SOV } } type = peace which = SOV value = 1 }
+		command = { trigger = { war = { country = ITA } } type = peace which = ITA value = 1 }
+		command = { trigger = { war = { country = SER } } type = peace which = SER value = 1 }
+		command = { trigger = { war = { country = ROM } } type = peace which = ROM value = 1 }
+		command = { trigger = { war = { country = GRE } } type = peace which = GRE value = 1 }
+		command = { trigger = { war = { country = USA } } type = peace which = USA value = 1 }
+		command = { type = local_setflag which = dir_ally_knocked_out }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450487] Central Powers Secondary Allies | Imperial Victory Rewards (Pax Germanica)
+# Re-integrates & rewards knocked-out OTT/U09/BUL once cpvictory is achieved
+# ----------------------------------------------------------------------------
+event = {
+	id = 450487
+	random = no
+	persistent = yes
+	tag = { OTT U09 BUL }
+	trigger = {
+		flag = force_cp_victory
+		flag = cpvictory
+		local_flag = dir_ally_knocked_out
+	}
+	name = "EVT_450487_NAME"
+	desc = "EVT_450487_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 1 month = january year = 1915 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1921 }
+
+	action = {
+		name = "EVT_450487_A"
+		command = { type = local_clrflag which = dir_ally_knocked_out }
+		command = { trigger = { exists = U08 NOT = { alliance = { country = U08 } } } type = alliance which = U08 when = 1 }
+		command = { type = dissent value = -12 }
+		command = { type = money value = 1000 }
+		command = { type = supplies value = 1500 }
+		command = { trigger = { exists = U08 } type = relation which = U08 value = 60 }
+	}
+}
