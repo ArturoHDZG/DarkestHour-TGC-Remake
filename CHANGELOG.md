@@ -4,8 +4,28 @@
 
 ---
 
-## Latest: `v1.2.0` — Cumulative Patch (Great War Overhaul 1914–1919, Pax Germanica, Semi-Deterministic & Global Theaters)
-- **Download:** [`TCG_Remake_v1.2.0_Patch.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) *(Cumulative over `v1.0.0`: absorbs `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.1.1`, and `v1.1.2`. Any player on `v1.0.0+` only needs this single file!)*
+## Latest: `v1.2.1` — Cumulative Hotfix *(Over `v1.2.0`)*
+- **Download:** [`TCG_Remake_v1.2.1_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) *(Cumulative hotfix over **`v1.2.0`**: install `v1.0.0` + `v1.2.0` first, then extract `v1.2.1` into `<Darkest Hour>\Mods\` overwriting `TCG Remake\`.)*
+- **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
+
+### English Highlights
+* **2-Layer Deterministic Continuity Engine & Anti-Annexation Shields (`1900–1999`):**
+  * Added a universal **War Continuity Engine** (`450476`–`450487`) strictly for Deterministic Director timelines (never firing in Sandbox or Open Outcome modes): bounded emergency national defense reserves for destined winners (`1x/war` at `30%` loss), progressive home-front war weariness on destined losers leading to plausible domestic collapse, and automatic post-war reserve demobilization.
+  * Widened the destined-winner anti-annexation cushion to **`80%`** across WWI and Pre-WWI historical closures, and added **`70%` temporary truce shields** for secondary allies (`SER`, `BEL`, `ROM`, `GRE`, `POR`, `ITA`, `MTN` on Entente; `OTT`, `U09`, `BUL` in *Pax Germanica*) so no minor ally is annexed prematurely and all return/receive rewards at the final peace treaty.
+* **AI Profile Guard (`SOV` & 8 Nations):** Prevented `Releasable_AI_Init.txt` (`1900–2005`) from overwriting early WWI/Interwar AI profiles (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`) with 1936/1945 profiles.
+* **UI & Director Clarity:** Renamed the WWI Director (`231034`) open-outcome options to **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** (*Guerra Abierta*) so players immediately know no surrender is forced, and shortened **`14` overlapping English tech category headlines** (`Mobility Focus`, `Manpower Focus`, `Warsaw Pact`, `Firepower Focus`, `Grand Battleplan`, etc.).
+
+### Resumen en Español
+* **Motor de Continuidad Determinista en 2 Capas y Escudos Anti-Anexión (`1900–1999`):**
+  * Añadido un **Motor de Continuidad Bélica** (`450476`–`450487`) exclusivo de rutas Deterministas (inactivo en Sandbox y Guerra Abierta): reservas defensivas de emergencia acotadas (`1` vez por guerra al `30%` de pérdida), hastío de guerra progresivo en el bando destinado a perder hasta provocar un colapso interno verosímil, y desmovilización automática al terminar la guerra.
+  * Ampliado al **`80%`** el colchón anti-anexión del ganador guionizado en PGM y Pre-PGM, y añadidos **escudos de tregua temporal al `70%`** para aliados secundarios (`SER`, `BEL`, `ROM`, `GRE`, `POR`, `ITA`, `MTN` en Entente; `OTT`, `U09`, `BUL` en *Pax Germanica*) para impedir anexiones prematuras y restaurarlos/premiarlos al firmarse la paz final.
+* **Blindaje de Perfiles IA (`SOV` y 8 Naciones):** Evitado que `Releasable_AI_Init.txt` sobrescriba las IAs tempranas de PGM/Entreguerras (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`) con perfiles de 1936/1945.
+* **Claridad de Interfaz y Director:** Renombradas las opciones abiertas de `231034` a **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** (*Guerra Abierta: Ligera Ventaja Entente / Centrales*) y acortadas **`14` cabeceras largas del árbol tecnológico en inglés** que se solapaban entre columnas.
+
+---
+
+## Baseline Minor Patch: `v1.2.0` — Cumulative Patch (Great War Overhaul 1914–1919, Pax Germanica, Semi-Deterministic & Global Theaters)
+- **Download:** [`TCG_Remake_v1.2.0_Patch.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) *(Cumulative over `v1.0.0`: absorbs `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.1.1`, and `v1.1.2`. Required base before `v1.2.1`!)*
 - **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
 
 ### English Highlights

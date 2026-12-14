@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Full%20v1.0.0-2ea44f?style=for-the-badge&logo=github" alt="Download v1.0.0 Full Release"></a>
   <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Patch-v1.2.0%20Cumulative-d97706?style=for-the-badge&logo=github" alt="Download v1.2.0 Cumulative Patch"></a>
+  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1"><img src="https://img.shields.io/badge/Hotfix-v1.2.1%20Latest-0ea5e9?style=for-the-badge&logo=github" alt="Download v1.2.1 Hotfix"></a>
   <a href="https://www.moddb.com/mods/tgc-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TGC Remake on ModDB"></a>
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-English%20Thread-1d4ed8?style=for-the-badge" alt="TGC Remake on Paradox Plaza (EN)"></a>
   <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Hilo%20Espa%C3%B1ol-b91c1c?style=for-the-badge" alt="TGC Remake on Paradox Plaza (ES)"></a>
@@ -22,7 +23,7 @@
 <p align="center">
   <a href="#-english--welcome-to-the-century">English</a> •
   <a href="#-español--un-siglo-para-reescribir-la-historia">Español</a> •
-  <a href="#-latest-release--última-versión-v120">Latest / Última (v1.2.0)</a> •
+  <a href="#-latest-release--última-versión-v121">Latest / Última (v1.2.1)</a> •
   <a href="CHANGELOG.md">Changelog</a> •
   <a href="https://www.moddb.com/mods/tgc-remake">ModDB</a> •
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox (EN)</a> •
@@ -66,14 +67,15 @@ Forget abrupt endgame walls after 1945 or empty minor nations waiting on the sid
   * **No Empty Tags Left Behind**: Previously empty formables and microstates (Trieste, Bangladesh, Quebec, United Baltic Duchy, Crimea, California, Texas, Euskadi, Central Asia, and more) now have full cabinets, leaders, tech teams, native rosters, and **industrial & economic uplift events** (`450001`–`450100`).
 * **🏙️ Modernized Urban Map**: **183 urban provinces** brought to life with city sprites, custom illustrations, and clean 1900 & 1914 campaign starts.
 
-### 🚀 Quick Installation (v1.0.0 Full + v1.2.0 Cumulative Patch)
+### 🚀 Quick Installation (v1.0.0 Full + v1.2.0 Patch + v1.2.1 Hotfix)
 1. Download **`TCG_Remake_v1.0.0_Full.zip`** from the [**v1.0.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) and extract it into your Darkest Hour `Mods` folder so files sit at:
    ```text
    <Your Darkest Hour Folder>\Mods\TCG Remake\
    ```
    *(Double-check that `db\`, `config\`, `gfx\`, `map\`, and `scenarios\` sit directly inside `Mods\TCG Remake\` without an extra nested folder).*
-2. Download **`TCG_Remake_v1.2.0_Patch.zip`** from the [**v1.2.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) and extract it directly into `<Your Darkest Hour Folder>\Mods\`, accepting to **overwrite** existing files inside `TCG Remake\`. *(Cumulative over `v1.0.0`: absorbs `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.1.1`, and `v1.1.2`—anyone on `v1.0.0+` only needs `v1.2.0`!)*
-3. Open **Darkest Hour Launcher**, choose **`TCG Remake`**, select **English** or **Spanish**, and play!
+2. Download **`TCG_Remake_v1.2.0_Patch.zip`** from the [**v1.2.0 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) and extract it directly into `<Your Darkest Hour Folder>\Mods\`, accepting to **overwrite** existing files inside `TCG Remake\`. *(Cumulative over `v1.0.0`: absorbs `v1.0.1`–`v1.1.2`.)*
+3. Download **`TCG_Remake_v1.2.1_Hotfix.zip`** from the [**v1.2.1 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) and extract it into `<Your Darkest Hour Folder>\Mods\`, accepting to **overwrite** `TCG Remake\`.
+4. Open **Darkest Hour Launcher**, choose **`TCG Remake`**, select **English** or **Spanish**, and play!
 
 ### ⚠️ Language Support Notice (English & Spanish Only)
 > **This mod is officially localized ONLY in English and Spanish.**  
@@ -100,13 +102,14 @@ Olvídate de campañas que se quedan sin contenido tras 1945 o países menores v
   * **Rescate de naciones vacías y bonificaciones industriales**: Microestados y países formables que antes tenían 0 eventos ahora cuentan con eventos propios, gabinetes, líderes, equipos tecnológicos y bonificaciones jugables de CI y recursos.
 * **🏙️ Mapa Urbano Renovado**: **183 provincias urbanas** con ilustraciones y sprites propios para jugar desde **1900** o **1914**.
 
-### 🚀 Instalación Rápida (v1.0.0 Completa + Parche Acumulativo v1.2.0)
+### 🚀 Instalación Rápida (v1.0.0 Completa + Parche v1.2.0 + Hotfix v1.2.1)
 1. Descarga el paquete completo **`TCG_Remake_v1.0.0_Full.zip`** desde el [**Release v1.0.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.0.0) y descomprímelo dentro de la carpeta `Mods` de tu Darkest Hour para que quede así:
    ```text
    <Carpeta de Darkest Hour>\Mods\TCG Remake\
    ```
-2. Descarga **`TCG_Remake_v1.2.0_Patch.zip`** desde el [**Release v1.2.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) y descomprímelo directamente dentro de `<Carpeta de Darkest Hour>\Mods\`, aceptando **sobrescribir** los archivos existentes dentro de `TCG Remake\`. *(Acumulativo sobre `v1.0.0`: absorbe `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.1.1` y `v1.1.2`; si ya tienes `v1.0.0` o cualquier versión posterior, solo necesitas este parche.)*
-3. Abre el **Launcher de Darkest Hour**, selecciona **`TCG Remake`**, elige idioma **Español** o **English**, ¡y a jugar!
+2. Descarga **`TCG_Remake_v1.2.0_Patch.zip`** desde el [**Release v1.2.0**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) y descomprímelo directamente dentro de `<Carpeta de Darkest Hour>\Mods\`, aceptando **sobrescribir** `TCG Remake\`. *(Acumulativo sobre `v1.0.0`: absorbe `v1.0.1`–`v1.1.2`.)*
+3. Descarga **`TCG_Remake_v1.2.1_Hotfix.zip`** desde el [**Release v1.2.1**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) y descomprímelo dentro de `<Carpeta de Darkest Hour>\Mods\`, aceptando **sobrescribir** `TCG Remake\`.
+4. Abre el **Launcher de Darkest Hour**, selecciona **`TCG Remake`**, elige idioma **Español** o **English**, ¡y a jugar!
 
 ### ⚠️ Aviso Importante de Idiomas (Solo Español e Inglés)
 > **El mod solo está localizado oficialmente al Español y al Inglés.**  
@@ -120,34 +123,32 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
 
 | Domain / Dominio | Verified Inventory / Inventario Verificado | Audit Status / Estado |
 | :--- | :--- | :---: |
-| **Events & Registry / Eventos y Registro** (`db/events/`, `db/TGC-events.txt`) | **571 files / archivos** • **14,959 events / eventos** (`0` duplicates / duplicados, `0` broken refs / refs rotas) | **PASSED [OK]** |
+| **Events & Registry / Eventos y Registro** (`db/events/`, `db/TGC-events.txt`) | **572 files / archivos** • **14,971 events / eventos** (`0` duplicates / duplicados, `0` broken refs / refs rotas) | **PASSED [OK]** |
 | **Ministers / Ministros** (`db/ministers/`, `db/ministers.txt`) | **266 files / archivos** • **40,849 ministers / ministros** (`0` malformed / malformados, `0` missing BMPs) | **PASSED [OK]** |
 | **Leaders / Líderes** (`db/leaders/`, `db/leaders.txt`) | **277 files / archivos** • **170,874 leaders / líderes** (`>=200` per branch / por rama en `276` tags, `0` mojibake) | **PASSED [OK]** |
 | **Tech Teams / Equipos Tecnológicos** (`db/tech/teams/`, `db/teams.txt`) | **276 files / archivos** • **22,514 teams / equipos** (`0` missing pics / retratos faltantes) | **PASSED [OK]** |
 | **Techs & Units / Tecnologías y Unidades** (`db/tech/`, `db/units/`) | **1,214 technologies / tecnologías** • **110 unit files / archivos de unidad** (`0` broken reqs / reqs rotos) | **PASSED [OK]** |
 | **AI Profiles / Perfiles de IA** (`ai/`, `db/events/AI/`) | **1,341 `.ai` files / archivos** (100% scenario + releasable + island naval/amphibious coverage / cobertura naval insular, `0` defects) | **PASSED [OK]** |
-| **Localization & UI / Localización e Interfaz** (`config/*.csv`) | **327,251 lines / líneas** (`0` duplicates / duplicados, `0` shifted rows / desplazadas, `0` overflowing buttons / botones desbordados, `Windows-1252`) | **PASSED [OK]** |
+| **Localization & UI / Localización e Interfaz** (`config/*.csv`) | **327,272 lines / líneas** (`0` duplicates / duplicados, `0` shifted rows / desplazadas, `0` overflowing buttons / botones desbordados, `Windows-1252`) | **PASSED [OK]** |
 | **Map, Graphics & Revolters / Mapa, Gráficos y Rebeldes** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces / provincias**, **183 urban / urbanas**, **95** prov illus, **85** city sprites, `0` scenario/revolt errors | **PASSED [OK]** |
 | **Security & Integrity / Seguridad e Integridad** (`tools/security_check.py`) | Strict anti-injection & SHA-256 binary allowlist verified / Verificación anti-inyección y binarios SHA-256 (`0` violations) | **PASSED [OK]** |
 
 ---
 
-## 🆕 Latest Release / Última Versión: `v1.2.0`
+## 🆕 Latest Release / Última Versión: `v1.2.1`
 
-> **Full release history & absorbed versions (`v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`):** See [**CHANGELOG.md**](CHANGELOG.md).  
-> *Historial completo y versiones absorbidas (`v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`): Ver [**CHANGELOG.md**](CHANGELOG.md).*
+> **Full release history & earlier versions (`v1.2.0`, `v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`):** See [**CHANGELOG.md**](CHANGELOG.md).  
+> *Historial completo y versiones anteriores (`v1.2.0`, `v1.1.2`, `v1.1.1`, `v1.1.0`, `v1.0.2`, `v1.0.1`, `v1.0.0`): Ver [**CHANGELOG.md**](CHANGELOG.md).*
 
 ### 🇬🇧 English
-* **1914 Snapshot & Day-1 Bugfix (`1900 → 1914`):** Added exact 1914 transition chains (**Mexican Revolution 1908–1914**, **Union of South Africa 1910** with Red Ensign, **Hejaz & Yemen**, **China Dudu Autonomy 1913**), eliminated the **1914 Day-1 event spam** (`142` pre-1914 events), cleaned legacy `v1.0.2` scenario headers, and unified both **1900** and **1914** scenarios to end on **December 28, 1999**.
-* **Rebuilt 2nd Master Director (`1914–1919`):** Five clear choices (**Historical Entente Victory**, **Deterministic *Pax Germanica***, **Semi-Deterministic Entente**, **Semi-Deterministic Central Powers**, and **Sandbox Mode**) with mandatory anti-annexation armistice cushions and a dedicated **Era 2 Sandbox Dynamic Engine** (`67/33` AI catalysts & wartime decisions).
-* **Zimmermann Telegram, African Colonial War & 78/78 Active Nations:** Added the clandestine **Zimmermann–Carranza Accord** linking to a **1922 Berlin–Veracruz Axis**, **Lettow-Vorbeck's *Schutztruppe* & Maritz Rebellion** (making Africa a true challenge in Semi-Deterministic modes), plus **South America**, **West Asia**, **Neutral Europe**, and **20 historical events** for **16 previously quiet minor/neutral nations**.
-* **Cumulative Patch:** Built over **`v1.0.0`** (absorbs `v1.0.1`–`v1.1.2`). Anyone on `v1.0.0+` only needs this single file.
+* **2-Layer Deterministic Continuity Engine (`1900–1999`):** Added bounded emergency defense reserves for destined winners (`1x/war` at `30%` loss), progressive home-front war weariness on destined losers leading to plausible domestic collapse, automatic post-war reserve demobilization, **`80%`** winner cushions in WWI & Pre-WWI, and **`70%` anti-annexation truce shields** for secondary allies (`SER`, `BEL`, `ROM`, `GRE`, `POR`, `ITA`, `MTN` / `OTT`, `U09`, `BUL`)—strictly isolated from Sandbox & Open Outcome modes.
+* **AI Profile Protection (`SOV` & 8 Nations):** Prevented late-era fallback events from overwriting early WWI/Interwar AI profiles (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`).
+* **Director & Tech Tree UI Clarity:** Clarified `231034` open-outcome options as **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** and shortened **`14` overlapping English tech headlines**.
 
 ### 🇪🇸 Español
-* **Fotografía de 1914 y Fin del Spam del Día 1 (`1900 → 1914`):** Añadidas las cadenas de transición a 1914 (**Revolución Mexicana 1908–1914**, **Unión Sudafricana 1910** con pabellón rojo, **Hiyaz y Yemen**, **Autonomía Dudu en China 1913**), eliminado el **spam del Día 1 en 1914** (`142` eventos previos), limpiada la cabecera residual `v1.0.2` y unificado el final de **1900** y **1914** al **28 de diciembre de 1999**.
-* **2.º Director Maestro Reestructurado (`1914–1919`):** Cinco rutas claras (**Ruta Histórica Entente**, ***Pax Germanica* Determinista**, **Semideterminista Entente**, **Semideterminista Potencias Centrales** y **Modo Sandbox**) con colchones anti-anexión en cada armisticio y **Motor Sandbox Era 2** (`67/33` y decisiones bélicas).
-* **Telegrama Zimmermann, África Colonial y 78/78 Naciones Activas:** Incorporado el **Acuerdo Secreto Zimmermann–Carranza** conectado al **Eje Berlín–Veracruz (1922)**, **Lettow-Vorbeck y la Rebelión de Maritz** (convirtiendo África en un reto real en Semideterminista), **Sudamérica**, **Oeste Asiático**, **Europa Neutral** y **20 eventos históricos** para los **16 países menores/neutrales**.
-* **Parche Acumulativo:** Construido sobre **`v1.0.0`** (absorbe `v1.0.1`–`v1.1.2`). Quien tenga `v1.0.0` o posterior solo necesita este archivo.
+* **Motor de Continuidad Determinista en 2 Capas (`1900–1999`):** Añadidas reservas defensivas de emergencia acotadas (`1x` por guerra al `30%` de pérdida), hastío de guerra progresivo en el bando destinado a perder hasta colapso interno verosímil, desmovilización automática posguerra, colchones del **`80%`** en PGM y Pre-PGM, y **escudos anti-anexión al `70%`** para aliados secundarios (`SER`, `BEL`, `ROM`, `GRE`, `POR`, `ITA`, `MTN` / `OTT`, `U09`, `BUL`)—estrictamente aislado de Sandbox y Guerra Abierta.
+* **Blindaje de Perfiles IA (`SOV` y 8 Naciones):** Evitado que eventos de respaldo posguerra sobrescriban las IAs tempranas de PGM/Entreguerras (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`).
+* **Claridad en Director y Árbol Tech:** Renombradas las opciones abiertas de `231034` a **`Guerra Abierta: Ligera Ventaja Entente / Centrales`** y acortadas **`14` cabeceras largas del árbol tecnológico en inglés**.
 
 ---
 
