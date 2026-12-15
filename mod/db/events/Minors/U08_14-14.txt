@@ -1075,7 +1075,11 @@ event = {
 	id = 243084
 	country = U08
 	trigger = {
-		event = 243083
+		OR = {
+			event = 243083
+			flag = cpvictory
+		}
+		exists = BEL
 		NOT = { event = 243116 }
 		NOT = { event = 243101 }
 		OR = {
@@ -1096,7 +1100,7 @@ event = {
 	offset = 5
 	deathdate = { day = 29 month = december year = 1925 }
 	action_a = {
-		ai_chance = 95
+		ai_chance = 67
 		name = "EVT_U08_243084_A"
 		command = { type = make_puppet which = BEL  }
 		command = { type = addclaim which = 108 }
@@ -1114,7 +1118,8 @@ event = {
 		command = { type = trigger which = 110064  }
 	}
 	action_b = {
-		ai_chance = 5
+		trigger = { NOT = { flag = force_cp_victory } }
+		ai_chance = 33
 		name = "EVT_U08_243084_B"
 		command = { type = make_puppet which = BEL }
 		command = { type = addclaim which = 894 }

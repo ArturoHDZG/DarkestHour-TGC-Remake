@@ -27,15 +27,17 @@ event = {
 	deathdate = { day = 29 month = december year = 1921 }
 	action = {
 		name = "EVT_231850_A"
-		command = { type = secedeprovince which = U08 value = 96 }
-		command = { type = secedeprovince which = U08 value = 106 }
+		command = { trigger = { exists = LUX } type = inherit which = LUX }
+		command = { type = addcore which = 109 } # Luxembourg
+		command = { type = addclaim which = 96 } # Longwy
+		command = { type = addclaim which = 106 } # Nancy
+		command = { trigger = { NOT = { event = 147308 } exists = FRA } type = trigger which = 450534 }
 		command = { type = money value = 2000 }
 		command = { type = dissent value = -10 }
 		command = { type = setflag which = Treaty_Of_Paris_Done }
 	}
 }
 
-# [231851] U08 | 1919 | The Treaty of London: The Birth of Mittelafrika
 event = {
 	id = 231851
 	country = U08
@@ -55,6 +57,7 @@ event = {
 	deathdate = { day = 29 month = december year = 1921 }
 	action = {
 		name = "EVT_231851_A"
+		command = { type = trigger which = 450521 }
 		command = { type = relation which = ENG value = 20 }
 		command = { type = money value = 1500 }
 		command = { type = peacetime_ic_mod value = 5 }
@@ -62,7 +65,6 @@ event = {
 	}
 }
 
-# [231852] U08 | 1920 | Consolidation of Mitteleuropa
 event = {
 	id = 231852
 	country = U08
@@ -80,14 +82,26 @@ event = {
 	deathdate = { day = 29 month = december year = 1922 }
 	action = {
 		name = "EVT_231852_A"
+		# Sweden annexes Finland as Northern war prize (Finland ceases to exist)
+		command = { trigger = { exists = SWE } type = secederegion which = SWE value = "Finland" }
+		command = { trigger = { exists = SWE } type = trigger which = 450525 }
+		# Consolidate United Baltic Duchy (U37: Estonia + Latvia) and Mitteleuropa puppets
+		command = { trigger = { exists = EST } type = inherit which = EST }
+		command = { trigger = { exists = LAT } type = inherit which = LAT }
+		command = { trigger = { NOT = { exists = POL } } type = independence which = POL value = 0 when = 0 }
+		command = { trigger = { NOT = { exists = LIT } } type = independence which = LIT value = 0 when = 0 }
+		command = { trigger = { NOT = { exists = U37 } } type = independence which = U37 value = 0 when = 0 }
+		command = { trigger = { NOT = { exists = BLR } } type = independence which = BLR value = 0 when = 0 }
+		command = { trigger = { NOT = { exists = UKR } } type = independence which = UKR value = 0 when = 0 }
 		command = { trigger = { exists = POL } type = make_puppet which = POL }
+		command = { trigger = { exists = LIT } type = make_puppet which = LIT }
+		command = { trigger = { exists = U37 } type = make_puppet which = U37 }
+		command = { trigger = { exists = BLR } type = make_puppet which = BLR }
 		command = { trigger = { exists = UKR } type = make_puppet which = UKR }
-		command = { trigger = { exists = FIN } type = relation which = FIN value = 50 }
 		command = { type = setflag which = Mitteleuropa_Hegemony }
 	}
 }
 
-# [231853] U09 | 1919 | Postwar Settlement in the Danubian Monarchy
 event = {
 	id = 231853
 	country = U09
@@ -105,12 +119,14 @@ event = {
 	action = {
 		name = ACTION_NAME_OK
 		command = { type = dissent value = -10 }
+		command = { type = addcore which = 394 } # Belluno
+		command = { type = addcore which = 405 } # Udine
 		command = { trigger = { exists = SER } type = make_puppet which = SER }
 		command = { trigger = { exists = MTN } type = make_puppet which = MTN }
+		command = { trigger = { exists = ROM } type = relation which = ROM value = 45 }
 	}
 }
 
-# [231854] OTT | 1919 | The Ottoman Renaissance
 event = {
 	id = 231854
 	country = OTT
@@ -128,13 +144,26 @@ event = {
 	action = {
 		name = ACTION_NAME_OK
 		command = { type = dissent value = -15 }
-		command = { type = addcore which = 1790 }
-		command = { type = addcore which = 1860 }
+		# Reintegrate rebellious Hejaz (U50) and Kuwait (U91)
+		command = { trigger = { exists = U50 } type = inherit which = U50 }
+		command = { trigger = { exists = U91 } type = inherit which = U91 }
+		command = { type = addcore which = 386 } # Kars
+		command = { type = addcore which = 388 } # Nicosia
+		command = { type = addcore which = 1041 } # Kuwait
+		command = { type = addcore which = 1048 } # Medina
+		command = { type = addcore which = 1049 } # Mecca
+		command = { type = addcore which = 840 } # Suqutra
+		command = { type = addcore which = 815 } # Massawa
+		command = { type = addcore which = 816 } # Assab
+		command = { type = addcore which = 817 } # Asmara
+		# Consolidate Ottoman sphere over Iran, Afghanistan and Persian Gulf
+		command = { trigger = { exists = PER } type = relation which = PER value = 60 }
+		command = { trigger = { exists = AFG } type = relation which = AFG value = 60 }
+		command = { trigger = { exists = U53 } type = relation which = U53 value = 50 }
 		command = { type = set_domestic which = defense_lobby value = 1 }
 	}
 }
 
-# [231855] BUL | 1919 | The Realization of Greater Bulgaria
 event = {
 	id = 231855
 	country = BUL
@@ -152,8 +181,17 @@ event = {
 	action = {
 		name = ACTION_NAME_OK
 		command = { type = dissent value = -10 }
-		command = { type = addcore which = 363 }
-		command = { type = addcore which = 370 }
+		command = { type = addcore which = 307 } # Dobrich
+		command = { type = addcore which = 310 } # Constantza
+		command = { type = addcore which = 313 } # Sulina
+		command = { type = addcore which = 314 } # Calarasi
+		command = { type = addcore which = 328 } # Kumanovo
+		command = { type = addcore which = 334 } # Tetovo
+		command = { type = addcore which = 363 } # Xanthi
+		command = { type = addcore which = 370 } # Alexandroupoli
+		command = { trigger = { exists = ROM } type = trigger which = 450528 }
+		command = { trigger = { exists = SER } type = trigger which = 450529 }
+		command = { trigger = { exists = GRE } type = trigger which = 450535 }
 	}
 }
 
@@ -981,5 +1019,357 @@ event = {
 		name = ACTION_NAME_GREAT
 		command = { type = dissent value = -50 }
 		command = { type = money value = 5000 }
+	}
+}
+
+# =============================================================================
+# PAX GERMANICA (1919-1923) TERRITORIAL TRANSFERS, NORDIC ALARM & SILENT USSR
+# [450521-450530, 450532-450535]
+# =============================================================================
+
+# [450521] ENG | 1919 | Treaty of Potsdam: Partition of British Africa & Irish Sovereignty
+event = {
+	id = 450521
+	random = no
+	country = ENG
+	name = "EVT_450521_NAME"
+	desc = "EVT_450521_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	action = {
+		name = "EVT_450521_A"
+		# British Central, East & West Africa -> Imperial Germany (U08 Mittelafrika)
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "North Nigeria" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "South Nigeria" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "Gold Coast" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "Kenya" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "Uganda" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "Tanganyika" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "North Rhodesia" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "South Rhodesia" }
+		command = { trigger = { exists = U08 } type = secedearea which = U08 value = "Bechuanaland" }
+		command = { trigger = { exists = U08 } type = secedeprovince which = U08 value = 964 } # Freetown
+		command = { trigger = { exists = U08 } type = secedeprovince which = U08 value = 979 } # Banjul
+		# British Somaliland & Jubaland -> Austria-Hungary (U09 Horn of Africa)
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 832 } # Hargeisa
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 838 } # Kismayo
+		# Egypt, Sinai, Sudan & Cyprus -> Ottoman Empire (OTT)
+		command = { trigger = { exists = OTT } type = secederegion which = OTT value = "Egypt" }
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 1004 } # El Arish
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 1005 } # Sharm el Sheikh
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 1006 } # Al Qantarah
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 1007 } # Bur Tawfiq
+		command = { trigger = { exists = OTT } type = secederegion which = OTT value = "Sudan" }
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 388 } # Nicosia
+		# Full Unified Irish Sovereignty (IRE: 30-36)
+		command = { trigger = { NOT = { exists = IRE } } type = independence which = IRE value = 1 when = 0 }
+		command = { trigger = { exists = IRE } type = end_mastery which = IRE }
+		command = { trigger = { exists = IRE } type = secedeprovince which = IRE value = 35 } # Londonderry
+		command = { trigger = { exists = IRE } type = secedeprovince which = IRE value = 36 } # Belfast
+		# British Raj (U02), ANZAC, minor islands & Americas remain British; trigger sub-restitutions
+		command = { type = trigger which = 450522 }
+		command = { trigger = { exists = AST } type = trigger which = 450523 }
+		command = { trigger = { exists = JAP } type = trigger which = 450524 }
+		command = { trigger = { exists = U02 exists = OTT } type = trigger which = 450532 }
+		command = { trigger = { exists = SAF exists = U08 } type = trigger which = 450533 }
+		command = { type = dissent value = 6 }
+	}
+}
+
+# [450522] ENG | 1919 | Preservation of the British Raj (Narrative Justification)
+event = {
+	id = 450522
+	random = no
+	country = ENG
+	name = "EVT_450522_NAME"
+	desc = "EVT_450522_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = "EVT_450522_A"
+		command = { type = dissent value = -3 }
+		command = { trigger = { exists = U02 } type = relation which = U02 value = 40 }
+		command = { trigger = { exists = AST } type = relation which = AST value = 30 }
+		command = { trigger = { exists = NZL } type = relation which = NZL value = 30 }
+	}
+}
+
+# [450523] AST | 1919 | Potsdam Pacific Restitution (German New Guinea & Bismarcks)
+event = {
+	id = 450523
+	random = no
+	country = AST
+	name = "EVT_450523_NAME"
+	desc = "EVT_450523_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450523_A"
+		command = { type = removecore which = 1234 } # Buna
+		command = { type = removecore which = 1602 } # Lae
+		command = { type = removecore which = 1603 } # Mount Hagen
+		command = { type = removecore which = 1605 } # Wewak
+		command = { type = removecore which = 1610 } # Mendi
+		command = { type = secedeprovince which = U08 value = 1234 } # Buna
+		command = { type = secedeprovince which = U08 value = 1587 } # Bougainville
+		command = { type = secedeprovince which = U08 value = 1602 } # Lae
+		command = { type = secedeprovince which = U08 value = 1603 } # Mount Hagen
+		command = { type = secedeprovince which = U08 value = 1605 } # Wewak
+		command = { type = secedeprovince which = U08 value = 1610 } # Mendi
+		command = { type = secedeprovince which = U08 value = 1682 } # Nauru
+		command = { type = secedeprovince which = U08 value = 1724 } # Manus
+		command = { type = secedeprovince which = U08 value = 1725 } # Kavieng
+		command = { type = secedeprovince which = U08 value = 1726 } # Rabaul
+		command = { type = secedeprovince which = U08 value = 1727 } # Kimbe
+		command = { type = dissent value = 3 }
+	}
+}
+
+# [450524] JAP | 1919 | Potsdam Pacific Restitution (Qingdao & Micronesia)
+event = {
+	id = 450524
+	random = no
+	country = JAP
+	name = "EVT_450524_NAME"
+	desc = "EVT_450524_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450524_A"
+		command = { type = secedeprovince which = U08 value = 1328 } # Qingdao
+		command = { type = secedearea which = U08 value = "Carolinese" }
+		command = { type = secedearea which = U08 value = "North Marianes" }
+		command = { type = secedeprovince which = U08 value = 1674 } # Bikini
+		command = { type = secedeprovince which = U08 value = 1675 } # Eniwetok
+		command = { type = secedeprovince which = U08 value = 1676 } # Kwajalein
+		command = { type = secedeprovince which = U08 value = 1677 } # Majuro
+		command = { type = secedeprovince which = U08 value = 1681 } # Wotje
+		command = { type = dissent value = 5 }
+		command = { type = relation which = U08 value = -30 }
+	}
+}
+
+# [450525] SWE | 1920 | Annexation of Finland: Triumph of the Northern Crown
+event = {
+	id = 450525
+	random = no
+	country = SWE
+	name = "EVT_450525_NAME"
+	desc = "EVT_450525_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = "EVT_450525_A"
+		command = { trigger = { exists = FIN } type = inherit which = FIN }
+		command = { type = addcore which = 520 } # Oulu
+		command = { type = addcore which = 521 } # Vaasa
+		command = { type = addcore which = 524 } # Turku
+		command = { type = addcore which = 525 } # Helsinki
+		command = { type = addcore which = 526 } # Ahvenanmaa
+		command = { type = addcore which = 527 } # Tampere
+		command = { type = addcore which = 531 } # Viipuri
+		command = { type = dissent value = -5 }
+		command = { trigger = { exists = DEN } type = trigger which = 450526 }
+		command = { trigger = { exists = NOR } type = trigger which = 450527 }
+	}
+}
+
+# [450526] DEN | 1920 | Scandinavian Alarm: Swedish Annexation of Finland
+event = {
+	id = 450526
+	random = no
+	country = DEN
+	name = "EVT_450526_NAME"
+	desc = "EVT_450526_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	action = {
+		name = "EVT_450526_A"
+		command = { type = setflag which = den_nor_anti_swe_seed }
+		command = { trigger = { exists = NOR } type = relation which = NOR value = 55 }
+		command = { trigger = { exists = ENG } type = relation which = ENG value = 40 }
+		command = { trigger = { exists = FRA } type = relation which = FRA value = 40 }
+		command = { trigger = { exists = SWE } type = relation which = SWE value = -60 }
+		command = { type = dissent value = 2 }
+	}
+}
+
+# [450527] NOR | 1920 | Scandinavian Alarm: Oslo Turns Westward
+event = {
+	id = 450527
+	random = no
+	country = NOR
+	name = "EVT_450527_NAME"
+	desc = "EVT_450527_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	action = {
+		name = "EVT_450527_A"
+		command = { type = setflag which = den_nor_anti_swe_seed }
+		command = { trigger = { exists = DEN } type = relation which = DEN value = 55 }
+		command = { trigger = { exists = ENG } type = relation which = ENG value = 40 }
+		command = { trigger = { exists = FRA } type = relation which = FRA value = 40 }
+		command = { trigger = { exists = SWE } type = relation which = SWE value = -60 }
+		command = { type = dissent value = 2 }
+	}
+}
+
+# [450528] ROM | 1919 | Balkan Settlement: Cession of Dobruja
+event = {
+	id = 450528
+	random = no
+	country = ROM
+	name = "EVT_450528_NAME"
+	desc = "EVT_450528_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450528_A"
+		command = { type = secedeprovince which = BUL value = 307 } # Dobrich
+		command = { type = secedeprovince which = BUL value = 310 } # Constantza
+		command = { type = secedeprovince which = BUL value = 313 } # Sulina
+		command = { type = secedeprovince which = BUL value = 314 } # Calarasi
+		command = { type = dissent value = 4 }
+	}
+}
+
+# [450529] SER | 1919 | Balkan Settlement: Cession of Macedonia
+event = {
+	id = 450529
+	random = no
+	country = SER
+	name = "EVT_450529_NAME"
+	desc = "EVT_450529_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450529_A"
+		command = { type = secedeprovince which = BUL value = 328 } # Kumanovo
+		command = { type = secedeprovince which = BUL value = 334 } # Tetovo
+		command = { type = dissent value = 4 }
+	}
+}
+
+# [450530] SOV | 1922 | Silent Consolidation of the Soviet Union (Pax Germanica)
+event = {
+	id = 450530
+	random = no
+	country = SOV
+	trigger = {
+		flag = cpvictory
+		exists = SOV
+	}
+	name = "EVT_450530_NAME"
+	desc = "EVT_450530_DESC"
+	style = 2
+	picture = "nwo/empire_of_russia"
+	date = { day = 30 month = december year = 1922 }
+	offset = 5
+	deathdate = { day = 20 month = july year = 1923 }
+	action = {
+		name = "EVT_450530_A"
+		command = { trigger = { exists = UER } type = inherit which = UER }
+		command = { trigger = { exists = UTC } type = inherit which = UTC }
+		command = { trigger = { exists = UGS } type = inherit which = UGS }
+		command = { trigger = { exists = UPE } type = inherit which = UPE }
+		command = { trigger = { exists = SIB } type = inherit which = SIB }
+		command = { trigger = { exists = PRI } type = inherit which = PRI }
+		command = { trigger = { exists = TRA } type = inherit which = TRA }
+		command = { trigger = { exists = SWE } type = secederegion which = SWE value = "Finland" }
+		command = { type = alliance where = 3 }
+		command = { type = alliance_name which = "commies" where = 3 }
+		# Quiet diplomatic pivot toward Revanchist Powers and USA as counterweight to Berlin
+		command = { trigger = { exists = ENG } type = relation which = ENG value = 45 }
+		command = { trigger = { exists = FRA } type = relation which = FRA value = 45 }
+		command = { trigger = { exists = ITA } type = relation which = ITA value = 45 }
+		command = { trigger = { exists = USA } type = relation which = USA value = 45 }
+		command = { type = dissent value = -8 }
+		command = { type = setflag which = sov_silent_pax_consolidation }
+	}
+}
+
+# [450532] U02 | 1919 | Cession of Socotra to the Ottoman Empire
+event = {
+	id = 450532
+	random = no
+	country = U02
+	name = "EVT_450532_NAME"
+	desc = "EVT_450532_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450532_A"
+		command = { type = secedeprovince which = OTT value = 840 } # Suqutra
+	}
+}
+
+# [450533] SAF | 1919 | Restitution of German South West Africa
+event = {
+	id = 450533
+	random = no
+	country = SAF
+	name = "EVT_450533_NAME"
+	desc = "EVT_450533_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450533_A"
+		command = { type = secedeprovince which = U08 value = 882 } # Swakopmund
+		command = { type = secedeprovince which = U08 value = 883 } # Luderitz
+		command = { type = secedeprovince which = U08 value = 884 } # Windhoek
+		command = { type = secedeprovince which = U08 value = 885 } # Katima Mulilo
+		command = { type = secedeprovince which = U08 value = 886 } # Tsumeb
+	}
+}
+
+# [450534] FRA | 1919 | Treaty of Paris: Colonial Partition Safeguard (if 147308 skipped)
+event = {
+	id = 450534
+	random = no
+	country = FRA
+	name = "EVT_450534_NAME"
+	desc = "EVT_450534_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450534_A"
+		command = { type = secedeprovince which = U08 value = 96 } # Longwy
+		command = { type = secedeprovince which = U08 value = 106 } # Nancy
+		command = { type = secedearea which = U08 value = "Cameroonian Jungle" }
+		command = { type = secedearea which = U08 value = "Central Africa Plains" }
+		command = { type = secedeprovince which = U08 value = 922 } # Faya
+		command = { trigger = { exists = U09 } type = secederegion which = U09 value = "Algeria" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Senegambia" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Malian Valleys" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Malian Desert" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Mauretania" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Niger" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Volta" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Guinean Coast" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Ivory Coast" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Slave Coast" }
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 943 } # Zinder
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 946 } # Agadez
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1001 } # Tananarive
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1002 } # Tamatave
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1003 } # Fort Dauphin
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 833 } # Djibouti
+		command = { type = end_mastery which = IDC }
+	}
+}
+
+# [450535] GRE | 1919 | Balkan Settlement: Return of Western Thrace
+event = {
+	id = 450535
+	random = no
+	country = GRE
+	name = "EVT_450535_NAME"
+	desc = "EVT_450535_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450535_A"
+		command = { type = secedeprovince which = BUL value = 363 } # Xanthi
+		command = { type = secedeprovince which = BUL value = 370 } # Alexandroupoli
 	}
 }

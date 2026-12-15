@@ -569,6 +569,7 @@ event = {
 	id = 243126
 	country = U08
 	trigger = {
+		NOT = { flag = force_cp_victory }
 		war = { country = U08 country = ENG }
 		OR = { event = 143213 event = 450491 }
 		OR = {
@@ -1420,12 +1421,14 @@ name = "EVT_U08_243051_NAME"
 desc = "EVT_U08_243051_DESC"
 action_a = {
 name = "EVT_U08_243051_A"
-ai_chance = 95
+trigger = { NOT = { flag = force_cp_victory } }
+ai_chance = 67
 command = { type = dissent value = 4 }
 }
 action_b = {
 name = "EVT_U08_243051_B"
-ai_chance = 5
+trigger = { NOT = { flag = force_historical_ww1 } }
+ai_chance = 33
 command = { type = event which = 143409 where = ENG when = 4 }
 command = { type = sleepevent which = 143221 }
 }
@@ -1451,13 +1454,14 @@ name = "EVT_U08_231044_NAME"
 desc = "EVT_U08_231044_DESC"
 action_a = {
 name = "EVT_U08_231044_A"
-ai_chance = 95
+ai_chance = 67
 command = { type = trigger which = 243051 }
 command = { type = resource which = supplies value = -500 }
 }
 action_b = {
 name = "ACTION_NAME_NO"
-ai_chance = 5
+		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
+ai_chance = 33
 command = { type = dissent value = 2 }
 command = { type = sleepevent which = 143221 }
 }

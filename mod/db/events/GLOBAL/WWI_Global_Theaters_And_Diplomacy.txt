@@ -444,6 +444,7 @@ event = {
 	random = no
 	country = ENG
 	trigger = {
+		NOT = { flag = force_cp_victory }
 		exists = ENG
 		war = { country = ENG country = U08 }
 		NOT = { control = { province = 950 data = U08 } }
@@ -630,6 +631,7 @@ event = {
 		command = { type = money value = 900 }
 		command = { type = domestic which = free_market value = 1 }
 		command = { type = dissent value = -3 }
+		command = { trigger = { flag = force_cp_victory } type = relation which = U08 value = 35 }
 	}
 	action_b = {
 		name = "EVT_450443_B"
@@ -662,6 +664,7 @@ event = {
 	deathdate = { day = 29 month = december year = 1917 }
 	action_a = {
 		name = "EVT_450444_A"
+		trigger = { NOT = { flag = force_cp_victory } }
 		ai_chance = 67
 		command = { type = money value = 800 }
 		command = { type = industrial_modifier which = total value = 3 }
@@ -669,7 +672,7 @@ event = {
 	}
 	action_b = {
 		name = "EVT_450444_B"
-		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
+		trigger = { NOT = { flag = force_historical_ww1 } }
 		ai_chance = 33
 		command = { type = money value = 350 }
 		command = { type = supplies value = 1000 }
@@ -826,6 +829,7 @@ event = {
 	deathdate = { day = 29 month = december year = 1917 }
 	action_a = {
 		name = "EVT_450449_A"
+		trigger = { NOT = { flag = force_cp_victory } }
 		ai_chance = 67
 		command = { type = dissent value = 4 }
 		command = { type = supplies value = 600 }
@@ -908,6 +912,7 @@ event = {
 		command = { type = money value = 1000 }
 		command = { type = industrial_modifier which = total value = 4 }
 		command = { type = dissent value = 2 }
+		command = { trigger = { flag = force_cp_victory } type = relation which = U08 value = 35 }
 	}
 }
 
@@ -1003,7 +1008,7 @@ event = {
 	}
 	action_b = {
 		name = "EVT_450454_B"
-		trigger = { NOT = { flag = force_historical_ww1 } }
+		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
 		ai_chance = 33
 		command = { type = dissent value = 1 }
 		command = { type = supplies value = -500 }
@@ -1042,5 +1047,73 @@ event = {
 		command = { trigger = { exists = U57 } type = relation which = U57 value = 75 }
 		command = { trigger = { exists = USA } type = relation which = USA value = -35 }
 		command = { type = dissent value = -3 }
+	}
+}
+
+# =============================================================================
+# MIRROR EVENTS: WEST AFRICA DEFENSE & SIAMESE ALIGNMENT [450516-450517]
+# =============================================================================
+
+# [450516] U08 | 1915 | Successful Defense of Kamerun and Togo (Mirror of 450438)
+event = {
+	id = 450516
+	random = no
+	country = U08
+	trigger = {
+		exists = U08
+		war = { country = U08 country = ENG }
+		OR = {
+			flag = force_cp_victory
+			AND = {
+				flag = semi_cp_ww1
+				OR = {
+					control = { province = 950 data = U08 }
+					control = { province = 911 data = U08 }
+				}
+			}
+		}
+	}
+	name = "EVT_450516_NAME"
+	desc = "EVT_450516_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = march year = 1915 }
+	offset = 20
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = "EVT_450516_A"
+		command = { type = dissent value = -3 }
+		command = { type = money value = 500 }
+		command = { type = supplies value = 1000 }
+		command = { type = morale which = land value = 3 }
+	}
+}
+
+# [450517] SIA | 1917 | Siamese Tilt Toward the Central Powers (Mirror of 410018)
+event = {
+	id = 450517
+	random = no
+	country = SIA
+	trigger = {
+		flag = force_cp_victory
+		exists = SIA
+		exists = U08
+		war = { country = U08 country = FRA }
+	}
+	name = "EVT_450517_NAME"
+	desc = "EVT_450517_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 22 month = july year = 1917 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1919 }
+	action = {
+		name = "EVT_450517_A"
+		command = { type = money value = 600 }
+		command = { type = dissent value = -4 }
+		command = { type = relation which = U08 value = 45 }
+		command = { trigger = { exists = OTT } type = relation which = OTT value = 30 }
+		command = { type = relation which = ENG value = -25 }
+		command = { type = relation which = FRA value = -25 }
 	}
 }

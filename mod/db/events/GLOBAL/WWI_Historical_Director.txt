@@ -1046,10 +1046,7 @@ event = {
 	random = no
 	country = U08
 	trigger = {
-		OR = {
-			flag = force_historical_ww1
-			flag = force_cp_victory
-		}
+		flag = force_historical_ww1
 		exists = U08
 		war = { country = U08 country = ENG }
 		NOT = { event = 243125 }
@@ -1883,5 +1880,148 @@ event = {
 		command = { type = sleepevent which = 143228 }
 		command = { type = sleepevent which = 108699 }
 		command = { type = sleepevent which = 108496 }
+	}
+}
+
+# =============================================================================
+# PAX GERMANICA (1916-1917) MIRROR & INFLECTION EVENTS [450515, 450518-450520]
+# =============================================================================
+
+# [450515] U08 | 1917 | Restricted Channel U-Boat Campaign (Mirror of 450492 - USA Isolated)
+event = {
+	id = 450515
+	random = no
+	country = U08
+	trigger = {
+		flag = force_cp_victory
+		exists = U08
+		war = { country = U08 country = ENG }
+		NOT = { event = 243125 }
+	}
+	name = "EVT_450515_NAME"
+	desc = "EVT_450515_DESC"
+	style = 2
+	picture = "GLOBAL/varyag"
+	date = { day = 1 month = february year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = "EVT_450515_A"
+		command = { type = gain_tech which = 8610 }
+		command = { type = trigger which = 143215 }
+		command = { type = relation which = USA value = 15 }
+		command = { type = sleepevent which = 243125 }
+	}
+}
+
+# [450518] U08 | 1916 | Tactical Triumph at the Skagerrak (Mirror of 450498 Jutland)
+event = {
+	id = 450518
+	random = no
+	country = U08
+	trigger = {
+		flag = force_cp_victory
+		exists = U08
+		war = { country = U08 country = ENG }
+	}
+	name = "EVT_450518_NAME"
+	desc = "EVT_450518_DESC"
+	style = 2
+	picture = "GLOBAL/naval_blockade"
+	date = { day = 30 month = may year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = "EVT_450518_A"
+		command = { type = morale which = naval value = 5 }
+		command = { type = dissent value = -3 }
+		command = { type = supplies value = 2500 }
+		command = { type = money value = 600 }
+	}
+}
+
+# [450519] U08 | 1916 | Imperial Resolve at Verdun (Pax Germanica Attrition Edge)
+event = {
+	id = 450519
+	random = no
+	country = U08
+	trigger = {
+		flag = force_cp_victory
+		exists = U08
+		war = { country = U08 country = FRA }
+	}
+	name = "EVT_450519_NAME"
+	desc = "EVT_450519_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 1 month = march year = 1916 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = "EVT_450519_A"
+		command = { type = morale which = land value = 4 }
+		command = { type = dissent value = -3 }
+		command = { type = supplies value = 2000 }
+		command = { type = manpowerpool value = 40 }
+	}
+}
+
+# [450520] FRA | 1917 | Failure of the Nivelle Offensive and Army Mutinies
+event = {
+	id = 450520
+	random = no
+	country = FRA
+	trigger = {
+		OR = {
+			flag = force_cp_victory
+			flag = semi_cp_ww1
+		}
+		exists = FRA
+		war = { country = FRA country = U08 }
+	}
+	name = "EVT_450520_NAME"
+	desc = "EVT_450520_DESC"
+	style = 2
+	picture = "GLOBAL/aar_dworkerstrike"
+	date = { day = 15 month = may year = 1917 }
+	offset = 7
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = "EVT_450520_A"
+		command = { type = dissent value = 8 }
+		command = { type = supplies value = -2000 }
+		command = { type = manpowerpool value = -40 }
+		command = { type = morale which = land value = -4 }
+	}
+}
+
+# =============================================================================
+# PAX GERMANICA ERA 2 CLOSURE & JULY 25, 1923 HANDOFF [450531]
+# =============================================================================
+
+# [450531] U08 | Jul 24, 1923 | Close of the Great War Era: Triumph of Pax Germanica
+event = {
+	id = 450531
+	random = no
+	country = U08
+	trigger = {
+		flag = force_cp_victory
+		flag = cpvictory
+		exists = U08
+	}
+	name = "EVT_450531_NAME"
+	desc = "EVT_450531_DESC"
+	style = 2
+	picture = "nwo/peace_in_our_time"
+	date = { day = 24 month = july year = 1923 }
+	offset = 1
+	deathdate = { day = 30 month = july year = 1923 }
+	action = {
+		name = "EVT_450531_A"
+		command = { type = alliance where = 1 }
+		command = { type = alliance_leader which = U08 where = 1 }
+		command = { type = alliance_name which = "central" where = 1 }
+		command = { type = clrflag which = force_cp_victory }
+		command = { type = dissent value = -5 }
 	}
 }

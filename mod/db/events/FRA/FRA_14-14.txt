@@ -967,29 +967,45 @@ event = {
 		command = { trigger = { dissent = 60 } type = dissent value = -20 }
 		command = { trigger = { dissent = 55 } type = dissent value = -10 }
 		command = { trigger = { dissent = 50 } type = dissent value = -5 }
-		command = { type = removecore which = 104 }
-		command = { type = removecore which = 105 }
-		command = { type = removecore which = 107 }
-		command = { type = removecore which = 104 }
-		command = { type = removecore which = 105 }
-		command = { type = removecore which = 107 }
-		command = { type = secedearea which = U08 value = "Slave Coast" }
-		command = { type = secedearea which = U08 value = "Ivory Coast" }
-		command = { type = secedearea which = U08 value = "Guinean Coast" }
+		command = { type = removecore which = 104 } # Metz
+		command = { type = removecore which = 105 } # Colmar
+		command = { type = removecore which = 107 } # Strasbourg
+		# French border & Equatorial Africa -> Imperial Germany (U08 Mittelafrika)
+		command = { type = secedeprovince which = U08 value = 96 } # Longwy
+		command = { type = secedeprovince which = U08 value = 106 } # Nancy
 		command = { type = secedearea which = U08 value = "Cameroonian Jungle" }
 		command = { type = secedearea which = U08 value = "Central Africa Plains" }
-		command = { type = secedeprovince which = U08 value = 922 }
-		command = { type = secedearea which = U08 value = "Madagascar" }
-		command = { type = secederegion which = U08 value = "Morocco" }
-		command = { type = end_mastery which = IDC  }
-		command = { type = secedeprovince which = U08 value = 96 }
-		command = { type = secedeprovince which = U08 value = 106 }
-		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA }  } } type = secederegion which = ITA value = "Tunisia" }
-		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA }  } } type = secedeprovince which = ITA value = 833 }
-		command = { trigger = { NOT = { alliance = { country = U08 country = ITA } } } type = secedeprovince which = U08 value = 833 }
-		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA }  } } type = secedeprovince which = ITA value = 94 }
-		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA }  } } type = secedeprovince which = ITA value = 91 }
-		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA }  } } type = secedeprovince which = ITA value = 87 }
+		command = { type = secedeprovince which = U08 value = 922 } # Faya
+		# Algeria, French West Africa, Madagascar & Djibouti -> Austria-Hungary (U09)
+		command = { trigger = { exists = U09 } type = secederegion which = U09 value = "Algeria" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Senegambia" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Malian Valleys" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Malian Desert" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Mauretania" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Niger" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Volta" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Guinean Coast" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Ivory Coast" }
+		command = { trigger = { exists = U09 } type = secedearea which = U09 value = "Slave Coast" }
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 943 } # Zinder
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 946 } # Agadez
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1001 } # Tananarive
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1002 } # Tamatave
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1003 } # Fort Dauphin
+		command = { trigger = { exists = U09 NOT = { alliance = { country = U08 country = ITA } } } type = secedeprovince which = U09 value = 833 } # Djibouti
+		# Fallback to U08 only if U09 does not exist (Sandbox edge case)
+		command = { trigger = { NOT = { exists = U09 } } type = secedearea which = U08 value = "Slave Coast" }
+		command = { trigger = { NOT = { exists = U09 } } type = secedearea which = U08 value = "Ivory Coast" }
+		command = { trigger = { NOT = { exists = U09 } } type = secedearea which = U08 value = "Guinean Coast" }
+		command = { trigger = { NOT = { exists = U09 } NOT = { alliance = { country = U08 country = ITA } } } type = secedeprovince which = U08 value = 833 } # Djibouti
+		# France retains Morocco, Tunisia, minor islands (Reunion/Comoros) & Americas; releases Indochina
+		command = { type = end_mastery which = IDC }
+		# Sandbox Central Powers Italy bonus (only if Italy fought with U08)
+		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA } } } type = secederegion which = ITA value = "Tunisia" }
+		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA } } } type = secedeprovince which = ITA value = 833 } # Djibouti
+		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA } } } type = secedeprovince which = ITA value = 94 } # Corsica
+		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA } } } type = secedeprovince which = ITA value = 91 } # Chambery
+		command = { trigger = { OR = { event = 244017 alliance = { country = U08 country = ITA } } } type = secedeprovince which = ITA value = 87 } # Nice
 		command = { type = demobilize which = land when = 0 where = 0 value = 24 }
 		command = { type = strength which = land when = 0 where = 0 value = 0.33 }
 		command = { type = demobilize which = battleship when = 0 where = 0 value = 6 }
