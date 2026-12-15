@@ -66,6 +66,10 @@ def main():
     p.add_argument("--team", help="List tech teams for TAG")
     p.add_argument("--tech", help="Search techs by ID or keyword")
     p.add_argument("--leader", help="Summarize/search leaders for TAG")
+    p.add_argument("--prov", help="Lookup province by ID or name in map_index.json")
+    p.add_argument("--area", help="List provinces in a Map_1 Area (substring match)")
+    p.add_argument("--region", help="List provinces in a Map_1 Region (substring match)")
+    p.add_argument("--revolt", help="List minimum/extra revolt.txt provinces for TAG")
     p.add_argument("--limit", type=int, default=40, help="Max output lines per query (default 40)")
     args = p.parse_args()
 
@@ -190,6 +194,65 @@ def main():
         for lid, l in hits[: args.limit]:
             print(f"  {lid} | type={l['tp']} | max_sk={l['ms']} | {l['s']}-{l['e']} | {l['n']} | pic={l['p']}")
         return
+
+    if args.prov or args.area or args.region or args.revolt:
+        mpath = os.path.join(CACHE_DIR, "map_index.json")
+        if not os.path.exists(mpath):
+            subprocess.run([sys.executable, os.path.join("tools", "build_map_index.py")], check=True)
+        with open(mpath, "r", encoding="utf-8") as f:
+            mdata = json.load(f)
+        provs = mdata["provinces"]
+
+        if args.prov:
+            q = args.prov.strip()
+            if q.isdigit() and q in provs:
+                hits = [provs[q]]
+            else:
+                ql = q.lower()
+                hits = [
+                    v for v in provs.values()
+                    if ql in v["name"].lower() or ql in v["name_es"].lower()
+                ]
+            print(f"Provinces matching '{q}': {len(hits)} (showing up to {args.limit})")
+            for v in hits[: args.limit]:
+                nbs = ",".join(f"{n}:{provs[str(n)]['name']}" for n in v["neighbors"][:6] if str(n) in provs)
+                print(
+                    f"  [{v['id']}] {v['name']} ({v['name_es']}) | {v['area']} / {v['region']} / {v['continent']} | "
+                    f"{v['terrain']} ({v['x']},{v['y']}) | cores={v['revolt_tags'][:8]} | nbs=[{nbs}]"
+                )
+            return
+
+        if args.area:
+            ql = args.area.lower()
+            for area_name, pids in mdata["by_area"].items():
+                if ql in area_name.lower():
+                    items = ", ".join(f"{pid}:{provs[str(pid)]['name']}" for pid in pids[: args.limit] if str(pid) in provs)
+                    print(f"Area '{area_name}' ({len(pids)} provs): {items}")
+            return
+
+        if args.region:
+            ql = args.region.lower()
+            for reg_name, pids in mdata["by_region"].items():
+                if ql in reg_name.lower():
+                    items = ", ".join(f"{pid}:{provs[str(pid)]['name']}" for pid in pids[: args.limit] if str(pid) in provs)
+                    print(f"Region '{reg_name}' ({len(pids)} provs): {items}")
+            return
+
+        if args.revolt:
+            tag = args.revolt.upper()
+            rec = mdata["by_revolt_tag"].get(tag)
+            if not rec:
+                print(f"Tag {tag} not found in revolt.txt")
+                return
+            cap = rec.get("capital")
+            cap_str = f"{cap}:{provs[str(cap)]['name']}" if cap and str(cap) in provs else str(cap)
+            print(f"Revolt [{tag}] capital={cap_str} | minimum={len(rec['minimum'])} | extra={len(rec['extra'])}")
+            mins = ", ".join(f"{pid}:{provs[str(pid)]['name']}" for pid in rec["minimum"][: args.limit] if str(pid) in provs)
+            print(f"  minimum: {mins}")
+            if rec["extra"]:
+                exts = ", ".join(f"{pid}:{provs[str(pid)]['name']}" for pid in rec["extra"][: args.limit] if str(pid) in provs)
+                print(f"  extra:   {exts}")
+            return
 
     p.print_help()
 

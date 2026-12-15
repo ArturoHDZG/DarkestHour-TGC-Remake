@@ -86,6 +86,13 @@ Never reuse IDs already assigned. Always check before creating new events:
   - **Supported languages**: Only **English** and **Spanish** are officially maintained. Leave columns `2, 3, 5, 6, 7, 8, 9, 10` blank unless intentionally translated by a native speaker.
 - **FORBIDDEN SEMICOLON RULE**: NEVER use `;` inside ANY English or Spanish sentence, title, description, or button text! Even when grammatically valid in prose, `;` acts as the Paradox CSV delimiter and shifts columns, breaking the game UI. Replace `;` with `,`, `.`, `:`, `-`, or rephrase the sentence.
 
+### C. Geographic Intelligence, Historical Research & Territorial Treaties Protocol (`Map_1`)
+When designing, auditing, or modifying peace treaties, partitions, border transfers, or new scenarios:
+1. **Historical Verification First:** Verify historical regions, cities, and border limits (e.g., Versailles, Saint-Germain, Trianon, Sèvres/Lausanne, Riga, Potsdam, *Pax Germanica/Fascista/Soviética*) before writing territorial commands.
+2. **Graph-Based ID Lookup (Never Guess IDs):** Resolve exact province IDs, areas, regions, and `revolt.txt` cores using `tools/cache/map_index.json` via `python tools/query_index.py --prov <ID|NAME>`, `--area <AREA>`, `--region <REGION>`, or `--revolt <TAG>` (rebuild anytime with `python tools/build_map_index.py`).
+3. **Inline Code Traceability:** On every new or edited `secedeprovince`, `addcore`, `removecore`, `control`, `owned`, or `capital` command, append an inline `# <RealProvinceName>` comment (e.g., `command = { type = secedeprovince which = POL value = 224 } # Danzig`).
+4. **Topological Audit & Visual Preview:** Always run `python tools/validate_treaties.py <modified_file> --strict-comments` to validate province IDs, area/region names, comments, and BFS border continuity (flagging accidental enclaves). For complex treaties or new scenario borders, generate a visual PNG preview with `python tools/render_treaty_preview.py --event <ID>` (or `--json`/`--revolt-tags`, saved to gitignored `tools/cache/` or artifacts) for visual inspection.
+
 ---
 
 ## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
@@ -93,12 +100,12 @@ Run all four checks compactly from the repository root (`verify_all.py --reindex
 ```bash
 python tools/verify_all.py --reindex
 ```
-(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`).
+(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`, plus `tools/validate_treaties.py <file>` for territorial events).
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
 
 - **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**
-  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`.
-  - Rebuild cache alone anytime via `python tools/build_mod_index.py` (or `--events-only`). All `.json` maps live in gitignored `tools/cache/`.
+  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`, `--prov ID|NAME`, `--area AREA`, `--region REGION`, `--revolt TAG`.
+  - Rebuild caches anytime via `python tools/build_mod_index.py` (or `--events-only`) and `python tools/build_map_index.py`. All `.json` maps live in gitignored `tools/cache/`.
 
 ---
 
