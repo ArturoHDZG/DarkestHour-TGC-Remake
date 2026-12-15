@@ -59,7 +59,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450456` – `450475`: Era 2 (`1914–1919`) Domestic & Regional Flavor for 16 Minor/Neutral Nations (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`) (`db/events/GLOBAL/WWI_Minor_Neutral_Flavor.txt`)
 - `450476` – `450487`: 2-Layer Deterministic Director Continuity Engine (`1900–1999`) — Universal Emergency Defense, Progressive War Weariness, Post-War Demobilization, 5-Era/Regional Role Taggers & WWI Secondary Ally Anti-Annexation Shields (`db/events/GLOBAL/Director_Continuity_Engine.txt`)
 - `450488` – `450496`: Era 2 (`1914–1923`) Sweden 4-Mode Alignment (`force_historical_ww1` / `force_cp_victory` / `semi_cp_ww1` 67/33) & Deterministic Single-Option Replacements for Gated Geopolitical Decisions (`db/events/GLOBAL/WWI_Historical_Director.txt`)
-- **`450497` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450497` – `450509`: Era 2 (`1916–Jul 24, 1923`) Historical WWI Milestones (Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour, 14 Points Speech, Hundred Days) & Full Historical Closure (Saint-Germain/Trianon Safeguard, Treaty of Riga, Treaty of Lausanne/`TUR`, `allies`/`commies` Alliance Transmutation & July 25, 1923 Handoff) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- **`450510` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 

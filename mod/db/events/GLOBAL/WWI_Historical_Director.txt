@@ -1217,6 +1217,9 @@ event = {
 		command = { type = dissent value = -10 }
 		command = { type = name where = SOV }
 		command = { type = flag_ext where = SOV }
+		command = { type = alliance where = 3 }
+		command = { type = alliance_leader which = SOV where = 3 }
+		command = { type = alliance_name which = "commies" where = 3 }
 		command = { type = sleepevent which = 223157 }
 		command = { type = addcore which = 617 } # Kiev
 		command = { type = addcore which = 608 } # Nezhin
@@ -1276,5 +1279,394 @@ event = {
 		command = { type = addcore which = 592 } # Borisov
 		command = { type = addcore which = 593 } # Polotsk
 		command = { type = addcore which = 248 } # Pinsk
+	}
+}
+
+# ============================================================================
+# [450497-450509] WWI Historical Milestones (1916-1918) & Full Era Closure
+# (1919 - July 24, 1923: Saint-Germain, Riga, Lausanne/TUR, Alliance Handoff)
+# ============================================================================
+
+# [450497] FRA | 1916 | Verdun and the Somme: The War of Attrition
+event = {
+	id = 450497
+	random = no
+	country = FRA
+	trigger = {
+		exists = FRA
+		war = { country = FRA country = U08 }
+	}
+	name = "EVT_450497_NAME"
+	desc = "EVT_450497_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 21 month = february year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = morale which = land value = 3 }
+		command = { type = supplies value = -1500 }
+		command = { type = manpowerpool value = -40 }
+		command = { type = dissent value = 2 }
+	}
+}
+
+# [450498] ENG | 1916 | The Battle of Jutland (Blockade Intact)
+event = {
+	id = 450498
+	random = no
+	country = ENG
+	trigger = {
+		NOT = { flag = force_cp_victory }
+		exists = ENG
+		war = { country = ENG country = U08 }
+	}
+	name = "EVT_450498_NAME"
+	desc = "EVT_450498_DESC"
+	style = 2
+	picture = "GLOBAL/british_navy"
+	date = { day = 30 month = may year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = morale which = naval value = 5 }
+		command = { type = dissent value = -2 }
+		command = { type = relation which = U08 value = -25 }
+	}
+}
+
+# [450499] RUS | 1916 | The Brusilov Offensive
+event = {
+	id = 450499
+	random = no
+	country = RUS
+	trigger = {
+		exists = RUS
+		war = { country = RUS country = U09 }
+	}
+	name = "EVT_450499_NAME"
+	desc = "EVT_450499_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 4 month = june year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = morale which = land value = 5 }
+		command = { type = supplies value = 1500 }
+		command = { type = dissent value = -3 }
+	}
+}
+
+# [450500] ENG | 1916 | The Sykes-Picot Agreement
+event = {
+	id = 450500
+	random = no
+	country = ENG
+	trigger = {
+		NOT = { flag = force_cp_victory }
+		exists = ENG
+		war = { country = ENG country = OTT }
+		alliance = { country = ENG country = FRA }
+	}
+	name = "EVT_450500_NAME"
+	desc = "EVT_450500_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 16 month = may year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1917 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = relation which = FRA value = 25 }
+		command = { type = relation which = OTT value = -25 }
+		command = { type = setflag which = sykes_picot_signed }
+	}
+}
+
+# [450501] ENG | 1917 | The Balfour Declaration
+event = {
+	id = 450501
+	random = no
+	country = ENG
+	trigger = {
+		NOT = { flag = force_cp_victory }
+		exists = ENG
+		war = { country = ENG country = OTT }
+	}
+	name = "EVT_450501_NAME"
+	desc = "EVT_450501_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 2 month = november year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = relation which = USA value = 15 }
+		command = { type = relation which = OTT value = -15 }
+		command = { type = dissent value = -1 }
+		command = { type = setflag which = balfour_declaration_1917 }
+	}
+}
+
+# [450502] USA | 1918 | President Wilson's Fourteen Points Speech
+event = {
+	id = 450502
+	random = no
+	country = USA
+	trigger = {
+		NOT = { flag = force_cp_victory }
+		exists = USA
+		war = { country = USA country = U08 }
+	}
+	name = "EVT_450502_NAME"
+	desc = "EVT_450502_DESC"
+	style = 2
+	picture = "GLOBAL/league_of_nations"
+	date = { day = 8 month = january year = 1918 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = dissent value = -3 }
+		command = { type = relation which = ENG value = 20 }
+		command = { type = relation which = FRA value = 20 }
+		command = { type = relation which = ITA value = 15 }
+		command = { type = setflag which = wilson_14_points_speech }
+	}
+}
+
+# [450503] FRA | 1918 | The Hundred Days Offensive
+event = {
+	id = 450503
+	random = no
+	country = FRA
+	trigger = {
+		flag = force_historical_ww1
+		exists = FRA
+		war = { country = FRA country = U08 }
+	}
+	name = "EVT_450503_NAME"
+	desc = "EVT_450503_DESC"
+	style = 2
+	picture = "GLOBAL/wargames"
+	date = { day = 8 month = august year = 1918 }
+	offset = 3
+	deathdate = { day = 11 month = november year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = morale which = land value = 8 }
+		command = { type = supplies value = 3000 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450504] AUS | 1919 | Ratification of Saint-Germain and Trianon (Historical Safeguard)
+event = {
+	id = 450504
+	random = no
+	country = AUS
+	trigger = {
+		flag = force_historical_ww1
+		exists = AUS
+		OR = {
+			event = 244018
+			event = 324519
+		}
+		NOT = { event = 108081 }
+	}
+	name = "EVT_450504_NAME"
+	desc = "EVT_450504_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 10 month = september year = 1919 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1922 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = dissent value = -2 }
+		command = { type = trigger which = 108081 }
+	}
+}
+
+# [450505] SOV | 1921 | The Treaty of Riga (Historical Polish-Soviet Closure)
+event = {
+	id = 450505
+	random = no
+	country = SOV
+	trigger = {
+		flag = force_historical_ww1
+		exists = SOV
+		exists = POL
+		war = { country = SOV country = POL }
+		OR = {
+			AND = { year = 1921 month = 2 }
+			lost_national = { country = SOV value = 35 }
+			lost_national = { country = POL value = 35 }
+		}
+	}
+	name = "EVT_450505_NAME"
+	desc = "EVT_450505_DESC"
+	style = 1
+	picture = "GLOBAL/peace_conference"
+	date = { day = 1 month = january year = 1919 }
+	offset = 3
+	deathdate = { day = 20 month = july year = 1923 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = peace which = POL value = 0 }
+		command = { type = secedearea which = POL value = "Brest Litovsk" when = 1 }
+		command = { type = secedearea which = POL value = "Grodno" when = 1 }
+		command = { type = secedeprovince which = POL value = 258 when = 1 } # Wilno
+		command = { type = secedearea which = POL value = "Warsaw" when = 2 }
+		command = { type = secedearea which = POL value = "Polotsk" when = 2 }
+		command = { type = secedearea which = POL value = "Krakow" when = 2 }
+		command = { type = secedearea which = POL value = "Poznan" when = 2 }
+		command = { type = secederegion which = SOV value = "Belarus" when = 2 }
+		command = { type = secederegion which = SOV value = "Western Russia" when = 2 }
+		command = { type = secederegion which = SOV value = "Russia" when = 2 }
+		command = { type = secederegion which = SOV value = "Southern Russia" when = 2 }
+		command = { type = secederegion which = SOV value = "Ukraine" when = 2 }
+		command = { type = sleepevent which = 203061 }
+		command = { type = sleepevent which = 223392 }
+		command = { type = trigger which = 203062 }
+		command = { type = dissent value = -5 }
+	}
+}
+
+# [450506] OTT | 1923 | Treaty of Lausanne & Birth of the Republic of Turkey
+event = {
+	id = 450506
+	random = no
+	country = OTT
+	trigger = {
+		flag = force_historical_ww1
+		exists = OTT
+	}
+	name = "EVT_450506_NAME"
+	desc = "EVT_450506_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 24 month = july year = 1923 }
+	offset = 1
+	deathdate = { day = 29 month = july year = 1923 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { war = { country = OTT country = GRE } } type = peace which = GRE value = 0 }
+		command = { trigger = { war = { country = OTT country = ARM } } type = peace which = ARM value = 0 }
+		command = { trigger = { war = { country = OTT country = ENG } } type = peace which = ENG value = 0 }
+		command = { trigger = { war = { country = OTT country = FRA } } type = peace which = FRA value = 0 }
+		command = { trigger = { war = { country = OTT country = ITA } } type = peace which = ITA value = 0 }
+		command = { trigger = { war = { country = OTT country = SOV } } type = peace which = SOV value = 0 }
+		command = { type = leave_alliance }
+		command = { type = sleepevent which = 196060 }
+		command = { type = sleepevent which = 231042 }
+		command = { type = country which = TUR }
+		command = { type = dissent value = -10 }
+		command = { type = set_domestic which = democratic value = 4 }
+		command = { type = set_domestic which = political_left value = 5 }
+		command = { type = headofstate which = 45001 }
+		command = { type = headofgovernment which = 45002 }
+		command = { type = foreignminister which = 45003 }
+		command = { type = armamentminister which = 45027 }
+		command = { type = ministerofsecurity which = 45088 }
+		command = { type = ministerofintelligence which = 45006 }
+		command = { type = chiefofstaff which = 45007 }
+		command = { type = chiefofarmy which = 45089 }
+		command = { type = chiefofnavy which = 45009 }
+		command = { type = chiefofair which = 45010 }
+		command = { trigger = { exists = GRE } type = trigger which = 450507 }
+		command = { trigger = { exists = ARM } type = trigger which = 450509 }
+	}
+}
+
+# [450507] GRE | 1923 | Greek Ratification of the Treaty of Lausanne
+event = {
+	id = 450507
+	random = no
+	country = GRE
+	name = "EVT_450507_NAME"
+	desc = "EVT_450507_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { war = { country = GRE country = TUR } } type = peace which = TUR value = 0 }
+		command = { trigger = { war = { country = GRE country = OTT } } type = peace which = OTT value = 0 }
+		command = { trigger = { exists = TUR } type = secedeprovince which = TUR value = 384 when = 2 } # Gallipoli
+		command = { trigger = { exists = TUR } type = secedeprovince which = TUR value = 385 when = 2 } # Adrianople
+		command = { trigger = { exists = TUR } type = secedeprovince which = TUR value = 1077 when = 2 } # Smyrna
+		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 384 when = 2 } # Gallipoli
+		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 385 when = 2 } # Adrianople
+		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 1077 when = 2 } # Smyrna
+		command = { type = removecore which = 384 } # Gallipoli
+		command = { type = removecore which = 385 } # Adrianople
+		command = { type = removecore which = 409 } # Istanbul
+		command = { type = removecore which = 1065 } # Karabuk
+		command = { type = removecore which = 1066 } # Samsun
+		command = { type = removecore which = 1067 } # Trabzon
+		command = { type = removecore which = 1077 } # Smyrna
+		command = { type = removeclaim which = 1065 }
+		command = { type = removeclaim which = 1066 }
+	}
+}
+
+# [450508] ENG | 1923 | Close of the Great War Era & Interwar Alliance Order
+event = {
+	id = 450508
+	random = no
+	country = ENG
+	trigger = {
+		flag = force_historical_ww1
+		exists = ENG
+		OR = {
+			event = 450506
+			NOT = { exists = OTT }
+		}
+	}
+	name = "EVT_450508_NAME"
+	desc = "EVT_450508_DESC"
+	style = 2
+	picture = "GLOBAL/aar_versailles"
+	date = { day = 24 month = july year = 1923 }
+	offset = 1
+	deathdate = { day = 29 month = december year = 1923 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = alliance where = 2 }
+		command = { type = alliance_leader which = ENG where = 2 }
+		command = { type = alliance_name which = "allies" where = 2 }
+		command = { trigger = { NOT = { flag = lon } } type = setflag which = lon }
+		command = { type = clrflag which = force_historical_ww1 }
+		command = { type = clrflag which = force_fall_kai }
+		command = { type = clrflag which = force_rus_rev }
+		command = { type = clrflag which = force_versailles_borders }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# [450509] ARM | 1923 | Eastern Anatolian Settlement of Lausanne
+event = {
+	id = 450509
+	random = no
+	country = ARM
+	name = "EVT_450509_NAME"
+	desc = "EVT_450509_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { war = { country = ARM country = TUR } } type = peace which = TUR value = 0 }
+		command = { trigger = { war = { country = ARM country = OTT } } type = peace which = OTT value = 0 }
+		command = { trigger = { exists = TUR } type = secedeprovince which = TUR value = 386 when = 2 } # Kars
+		command = { trigger = { exists = TUR } type = secedeprovince which = TUR value = 1063 when = 2 } # Erzurum
+		command = { trigger = { exists = TUR } type = secedeprovince which = TUR value = 1067 when = 2 } # Trabzon
+		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 386 when = 2 } # Kars
+		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 1063 when = 2 } # Erzurum
+		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 1067 when = 2 } # Trabzon
 	}
 }
