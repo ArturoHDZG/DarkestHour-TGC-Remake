@@ -904,3 +904,377 @@ event = {
 		command = { type = relation which = ENG value = -25 }
 	}
 }
+
+# ============================================================================
+# [450488-450496] Deterministic Informative & Sweden 4-Mode Alignment Events
+# Replaces gated 1914-1923 geopolitical decisions in Deterministic Director
+# modes and implements 2/3 Open-Mode Sweden diplomacy (semi_cp_ww1).
+# ============================================================================
+
+# [450488] SWE | 1915 | Sweden Reaffirms Armed Neutrality (Historical Director)
+event = {
+	id = 450488
+	random = no
+	country = SWE
+	trigger = {
+		flag = force_historical_ww1
+		exists = SWE
+		war = { country = U08 country = RUS }
+		NOT = { war = { country = SWE country = RUS } }
+		NOT = { alliance = { country = SWE country = U08 } }
+	}
+	name = "EVT_450488_NAME"
+	desc = "EVT_450488_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 15 month = march year = 1915 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = dissent value = -2 }
+		command = { trigger = { exists = NOR } type = relation which = NOR value = 15 }
+		command = { trigger = { exists = DEN } type = relation which = DEN value = 15 }
+	}
+}
+
+# [450489] SWE | 1915 | Sweden Joins the Central Powers (Pax Germanica Director)
+event = {
+	id = 450489
+	random = no
+	country = SWE
+	trigger = {
+		flag = force_cp_victory
+		exists = SWE
+		exists = U08
+		war = { country = U08 country = RUS }
+		NOT = { alliance = { country = SWE country = U08 } }
+		NOT = { war = { country = SWE country = U08 } }
+	}
+	name = "EVT_450489_NAME"
+	desc = "EVT_450489_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 15 month = april year = 1915 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_WAR
+		command = { type = headofstate which = 40158 }
+		command = { type = headofgovernment which = 40199 }
+		command = { type = relation which = U08 value = 150 }
+		command = { type = relation which = ENG value = -150 }
+		command = { type = relation which = FRA value = -150 }
+		command = { type = relation which = RUS value = -150 }
+		command = { type = alliance which = U08 when = 1 }
+		command = { trigger = { war = { country = U08 country = RUS } } type = war which = RUS }
+		command = { trigger = { war = { country = U08 country = ENG } } type = war which = ENG }
+		command = { trigger = { war = { country = U08 country = FRA } } type = war which = FRA }
+		command = { type = set_domestic which = democratic value = 6 }
+		command = { type = set_domestic which = political_left value = 3 }
+		command = { type = set_domestic which = interventionism value = 9 }
+		command = { type = set_domestic which = defense_lobby value = 7 }
+		command = { type = dissent value = -5 }
+		command = { type = setflag which = Sweden_Empire }
+	}
+}
+
+# [450490] SWE | 1915-1918 | Berlin's Imperial Offer (Open Outcome: Slight CP Edge 67/33)
+event = {
+	id = 450490
+	random = no
+	country = SWE
+	name = "EVT_450490_NAME"
+	desc = "EVT_450490_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		ai_chance = 67
+		name = ACTION_NAME_JOIN_CENTRAL
+		command = { type = headofstate which = 40158 }
+		command = { type = headofgovernment which = 40199 }
+		command = { type = relation which = U08 value = 150 }
+		command = { type = relation which = ENG value = -150 }
+		command = { type = relation which = FRA value = -150 }
+		command = { type = relation which = RUS value = -150 }
+		command = { type = alliance which = U08 when = 1 }
+		command = { type = domestic which = interventionism value = 2 }
+		command = { type = dissent value = 5 }
+		command = { type = setflag which = Sweden_Empire }
+	}
+	action = {
+		ai_chance = 33
+		name = ACTION_NAME_REFUSE
+		command = { type = relation which = U08 value = -20 }
+		command = { type = trigger which = 243055 }
+	}
+}
+
+# [450491] ENG | 1915 | British Naval Blockade of Germany (Deterministic)
+event = {
+	id = 450491
+	random = no
+	country = ENG
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = ENG
+		war = { country = U08 country = ENG }
+		NOT = { event = 143213 }
+	}
+	name = "EVT_ENG_143213_NAME"
+	desc = "EVT_ENG_143213_DESC"
+	style = 2
+	picture = "GLOBAL/naval_blockade"
+	date = { day = 1 month = february year = 1915 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = belligerence value = 8 }
+		command = { type = gain_tech which = 8600 }
+		command = { type = trigger which = 243123 }
+		command = { type = sleepevent which = 143213 }
+	}
+}
+
+# [450492] U08 | 1917 | Unrestricted Submarine Warfare (Deterministic)
+event = {
+	id = 450492
+	random = no
+	country = U08
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = U08
+		war = { country = U08 country = ENG }
+		NOT = { event = 243125 }
+	}
+	name = "EVT_U08_243125_NAME"
+	desc = "EVT_U08_243125_DESC"
+	style = 2
+	picture = "GLOBAL/varyag"
+	date = { day = 1 month = february year = 1917 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = belligerence value = 8 }
+		command = { type = relation which = USA value = -50 }
+		command = { type = relation which = BRA value = -50 }
+		command = { type = gain_tech which = 8610 }
+		command = { type = trigger which = 143215 }
+		command = { type = trigger which = 316414 }
+		command = { type = sleepevent which = 243125 }
+	}
+}
+
+# [450493] U50 | 1916 | The Great Arab Revolt (Deterministic)
+event = {
+	id = 450493
+	random = no
+	country = U50
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = U50
+		exists = OTT
+		war = { country = OTT country = ENG }
+		NOT = { war = { country = U50 country = OTT } }
+		NOT = { event = 274004 }
+	}
+	name = "EVT_U50_274004_NAME"
+	desc = "EVT_U50_274004_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 5 month = june year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1918 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = end_puppet }
+		command = { type = alliance which = ENG when = 1 }
+		command = { type = wakeleader which = 1065007 }
+		command = { type = wakeleader which = 1065008 }
+		command = { type = wakeleader which = 1065009 }
+		command = { type = wakeleader which = 1065010 }
+		command = { type = sleepminister which = 1065002 }
+		command = { type = sleepminister which = 1065022 }
+		command = { type = wakeminister which = 1065011 }
+		command = { type = wakeminister which = 1065012 }
+		command = { type = sleepevent which = 274004 }
+	}
+}
+
+# [450494] ENG | 1916 | British Protectorate over Qatar (Historical Director)
+event = {
+	id = 450494
+	random = no
+	country = ENG
+	trigger = {
+		flag = force_historical_ww1
+		exists = ENG
+		exists = U51
+		NOT = { war = { country = ENG country = U51 } }
+		NOT = { ispuppet = U51 }
+		NOT = { event = 143235 }
+	}
+	name = "EVT_ENG_143235_NAME"
+	desc = "EVT_ENG_143235_DESC"
+	style = 2
+	picture = "ENG/qatar"
+	date = { day = 3 month = november year = 1916 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1922 }
+	action = {
+		name = ACTION_NAME_EXCELLENT
+		command = { trigger = { NOT = { relation = { which = U51 value = 50 } } } type = set_relation which = U51 value = 50 }
+		command = { type = make_puppet which = U51 }
+		command = { type = sleepevent which = 143235 }
+	}
+}
+
+# [450495] JAP | 1915 | The Twenty-One Demands (Deterministic)
+event = {
+	id = 450495
+	random = no
+	country = JAP
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = JAP
+		OR = {
+			exists = UCH
+			AND = {
+				exists = U74
+				NOT = { event = 124036 }
+			}
+		}
+		NOT = { event = 167067 }
+	}
+	name = "EVT_SHARED_00016_NAME"
+	desc = "EVT_SHARED_00016_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_21d"
+	date = { day = 18 month = january year = 1915 }
+	offset = 5
+	deathdate = { day = 29 month = december year = 1916 }
+	action = {
+		name = EVT_JAP_167067_A
+		command = { type = addclaim which = 1331 } # Yantai
+		command = { type = addclaim which = 1328 } # Qingdao
+		command = { trigger = { exists = USA } type = relation which = USA value = -15 }
+		command = { trigger = { exists = GER } type = relation which = GER value = -15 }
+		command = { trigger = { exists = U08 } type = relation which = U08 value = -15 }
+		command = { trigger = { exists = SOV } type = relation which = SOV value = -15 }
+		command = { trigger = { exists = RUS } type = relation which = RUS value = -15 }
+		command = { trigger = { exists = FRA } type = relation which = FRA value = -15 }
+		command = { trigger = { exists = ENG } type = relation which = ENG value = -15 }
+		command = { trigger = { exists = UCH } type = relation which = UCH value = -25 }
+		command = { type = setflag which = 21demands }
+		command = { type = belligerence value = 5 }
+		command = { trigger = { exists = UCH } type = event which = 324239 where = UCH when = 1 }
+		command = { trigger = { NOT = { exists = UCH } } type = event which = 324239 where = U74 when = 1 }
+		command = { type = sleepevent which = 167067 }
+	}
+}
+
+# [450496] SOV | 1922 | Foundation of the USSR (Historical Director)
+event = {
+	id = 450496
+	random = no
+	country = SOV
+	trigger = {
+		flag = force_historical_ww1
+		exists = SOV
+		NOT = { event = 223157 }
+	}
+	name = "EVT_SOV_223157_NAME"
+	desc = "EVT_SOV_223157_DESC"
+	style = 1
+	picture = "GLOBAL/spread_revolution"
+	date = { day = 30 month = december year = 1922 }
+	offset = 5
+	deathdate = { day = 24 month = july year = 1923 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { trigger = { exists = UER } type = inherit which = UER }
+		command = { trigger = { exists = UTC } type = inherit which = UTC }
+		command = { trigger = { exists = UGS } type = inherit which = UGS }
+		command = { trigger = { exists = UPE } type = inherit which = UPE }
+		command = { trigger = { exists = SIB } type = inherit which = SIB }
+		command = { trigger = { exists = PRI } type = inherit which = PRI }
+		command = { trigger = { exists = TRA } type = inherit which = TRA }
+		command = { type = setflag which = RCW_Finished }
+		command = { type = dissent value = -10 }
+		command = { type = name where = SOV }
+		command = { type = flag_ext where = SOV }
+		command = { type = sleepevent which = 223157 }
+		command = { type = addcore which = 617 } # Kiev
+		command = { type = addcore which = 608 } # Nezhin
+		command = { type = addcore which = 613 } # Cherkasy
+		command = { type = addcore which = 610 } # Kremenchug
+		command = { type = addcore which = 612 } # Vinnitsa
+		command = { type = addcore which = 611 } # Zhitomir
+		command = { type = addcore which = 606 } # Sumy
+		command = { type = addcore which = 605 } # Konotop
+		command = { type = addcore which = 637 } # Yevpatoria
+		command = { type = addcore which = 640 } # Kerch
+		command = { type = addcore which = 641 } # Sevastopol
+		command = { type = addcore which = 619 } # Mogilev-Podolsky
+		command = { type = addcore which = 620 } # Balta
+		command = { type = addcore which = 626 } # Odessa
+		command = { type = addcore which = 622 } # Nikolayev
+		command = { type = addcore which = 616 } # Novograd-Volynsky
+		command = { type = addcore which = 635 } # Bakhmut
+		command = { type = addcore which = 627 } # Krivoy Rog
+		command = { type = addcore which = 628 } # Kirovograd
+		command = { type = addcore which = 609 } # Korosten
+		command = { type = addcore which = 629 } # Poltava
+		command = { type = addcore which = 636 } # Kharkov
+		command = { type = addcore which = 630 } # Zaporozhye
+		command = { type = addcore which = 623 } # Melitopol
+		command = { type = addcore which = 624 } # Kherson
+		command = { type = addcore which = 607 } # Chernigov
+		command = { type = addcore which = 638 } # Simferopol
+		command = { type = addcore which = 639 } # Dzhankoy
+		command = { type = addcore which = 631 } # Mariupol
+		command = { type = addcore which = 632 } # Dnepropetrovsk
+		command = { type = addcore which = 615 } # Uman
+		command = { type = addcore which = 625 } # Ochakov
+		command = { type = addcore which = 618 } # Kamenets-Podolsky
+		command = { type = addcore which = 614 } # Proskurov
+		command = { type = addcore which = 621 } # Tiraspol
+		command = { type = addcore which = 633 } # Kupyansk
+		command = { type = addcore which = 634 } # Voroshilovgrad
+		command = { type = addcore which = 707 } # Tskhinvali
+		command = { type = addcore which = 708 } # Kutaisi
+		command = { type = addcore which = 709 } # Tbilisi
+		command = { type = addcore which = 710 } # Sukhumi
+		command = { type = addcore which = 711 } # Yerevan
+		command = { type = addcore which = 712 } # Stepanakert
+		command = { type = addcore which = 713 } # Baku
+		command = { type = addcore which = 714 } # Nakhchivan
+		command = { type = addcore which = 599 } # Minsk
+		command = { type = addcore which = 594 } # Bobruisk
+		command = { type = addcore which = 595 } # Mozyr
+		command = { type = addcore which = 591 } # Orsha
+		command = { type = addcore which = 600 } # Mogilev
+		command = { type = addcore which = 596 } # Slutsk
+		command = { type = addcore which = 597 } # Luban
+		command = { type = addcore which = 601 } # Gomel
+		command = { type = addcore which = 598 } # Rechytsa
+		command = { type = addcore which = 590 } # Vitebsk
+		command = { type = addcore which = 592 } # Borisov
+		command = { type = addcore which = 593 } # Polotsk
+		command = { type = addcore which = 248 } # Pinsk
+	}
+}

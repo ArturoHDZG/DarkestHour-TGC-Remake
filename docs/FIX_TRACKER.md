@@ -96,6 +96,11 @@ Registro centralizado de reportes de comunidad, hotfixes rápidos (`v1.0.x`) y a
 
 ## Backlog Estricto de Cierres Históricos y Transmutación de Alianzas (`v1.2.2+` / `v1.3.0+`)
 
+- **Blindaje de Decisiones Geopolíticas `1914–1923` y Alineamiento de Suecia en 4 Modos (`hotfix/v1.2.2` — Completado):**
+  - Purgado el duplicado `143220` (*Brazil Enters the War* en `BRA_Decisions.txt`), reemplazado en todos los modos por `450440–450442`.
+  - Aisladas **`69` decisiones geopolíticas** en `17` archivos `*_Decisions.txt` exclusivamente a modos abiertos (`mode_sandbox`, `semi_entente_ww1`, `semi_cp_ww1`), bloqueándolas en Directores deterministas (`force_historical_ww1` / `force_cp_victory`).
+  - Implementado el esquema de **4 modos para Suecia (`SWE`)**: `450488` (neutralidad armada informativa en `force_historical_ww1`), `450489` (entrada determinista a las Potencias Centrales en `force_cp_victory`), `450490` (`67/33` a favor de unirse en `semi_cp_ww1`) y `227045/227046` (`67/33` rechazo inverso en `semi_entente_ww1` / `mode_sandbox`).
+  - Reemplazados los **6 hitos históricos críticos** (`450491–450496`: Bloqueo Naval Británico, Guerra Submarina Irrestricta, Revuelta Árabe, Protectorado de Catar, Veintiuna Demandas y Fundación de la URSS) como eventos automáticos deterministas de opción única sin ventanas duplicadas y con compatibilidad completa de referencias `event =` en `6` archivos dependientes.
 - **Parte 1 (`hotfix/v1.2.2`) — Cierre Histórico Integral de la PGM (`1918–1923`):**
   - Auditar en PNG y validar topológicamente los 5 tratados de París (**Versalles** jun. 1919, **Saint-Germain** sept. 1919, **Neuilly** nov. 1919, **Trianón** jun. 1920, **Sèvres** ago. 1920) + tratados de cierre definitivo (**Riga** mar. 1921, **Guerra Civil Rusa / URSS** dic. 1922, **Lausana / `TUR`** jul. 1923, más **Estado Libre Irlandés** 1921–1922 y mandatos de Oriente Medio).
   - Transmutar alianzas pos-PGM (*Triple Entente / Potencias Centrales* → **Aliados** `allies`, **Eje** `axis`, **Comintern** `commies`) con `type = alliance_name` + `endgame_*.bmp`.

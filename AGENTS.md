@@ -58,7 +58,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450425` – `450455`: WWI Global Theaters & Peripheral Diplomacy — Zimmermann Telegram (`zimmermann_pax_pact` + Berlin–Veracruz Axis), African Colonial War / Hard-Mode *Schutztruppe*, South America, West Asia & Neutral Europe (`db/events/GLOBAL/WWI_Global_Theaters_And_Diplomacy.txt`)
 - `450456` – `450475`: Era 2 (`1914–1919`) Domestic & Regional Flavor for 16 Minor/Neutral Nations (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`) (`db/events/GLOBAL/WWI_Minor_Neutral_Flavor.txt`)
 - `450476` – `450487`: 2-Layer Deterministic Director Continuity Engine (`1900–1999`) — Universal Emergency Defense, Progressive War Weariness, Post-War Demobilization, 5-Era/Regional Role Taggers & WWI Secondary Ally Anti-Annexation Shields (`db/events/GLOBAL/Director_Continuity_Engine.txt`)
-- **`450488` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450488` – `450496`: Era 2 (`1914–1923`) Sweden 4-Mode Alignment (`force_historical_ww1` / `force_cp_victory` / `semi_cp_ww1` 67/33) & Deterministic Single-Option Replacements for Gated Geopolitical Decisions (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- **`450497` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 
