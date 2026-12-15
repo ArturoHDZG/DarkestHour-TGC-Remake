@@ -96,10 +96,13 @@ Registro centralizado de reportes de comunidad, hotfixes rápidos (`v1.0.x`) y a
 
 ## Backlog Estricto de Cierres Históricos y Transmutación de Alianzas (`v1.2.2+` / `v1.3.0+`)
 
-- **Transmutación obligatoria de alianzas y pantallas finales (`type = alliance_name` + `gfx/interface/frontend/endgame_*.bmp`):**
-  - **Pos-PGM (Tronco Histórico, `v1.2.2`):** Verificar que tras 1918–1936 desaparezcan *Potencias Centrales* / *Triple Entente* y transmuten limpiamente a las **3 facciones clásicas** (**Aliados** `allies` `where = 2`, **Eje** `axis` `where = 1`, **Comintern** `commies` `where = 3`).
-  - **Pos-SGM (Tronco Histórico, `v1.4.0+`):** Desactivar/disolver el **Eje** y transmutar a **Bloque Occidental / OTAN** (`WESTERNBLOC_1945` → `WESTERNBLOC_1949`) y **Bloque Oriental / Pacto de Varsovia** (`EASTERNBLOC_1945` → `EASTERNBLOC_1955`).
-  - **Ramas Alternas (*Pax Germanica*, *Pax Fascista*, *Pax Soviética*):** Crear sus propios nombres de alianza y gráficos `endgame_<SUFIJO>.bmp` personalizados (ej. *Mitteleuropa / Reichspakt*, *Nuevo Orden / Eje Tripartito*, *Pacto Euroasiático / Internacional Socialista*) para tener un guion completo de alianzas en cada línea temporal.
+- **Parte 1 (`hotfix/v1.2.2`) — Cierre Histórico Integral de la PGM (`1918–1923`):**
+  - Auditar en PNG y validar topológicamente los 5 tratados de París (**Versalles** jun. 1919, **Saint-Germain** sept. 1919, **Neuilly** nov. 1919, **Trianón** jun. 1920, **Sèvres** ago. 1920) + tratados de cierre definitivo (**Riga** mar. 1921, **Guerra Civil Rusa / URSS** dic. 1922, **Lausana / `TUR`** jul. 1923, más **Estado Libre Irlandés** 1921–1922 y mandatos de Oriente Medio).
+  - Transmutar alianzas pos-PGM (*Triple Entente / Potencias Centrales* → **Aliados** `allies`, **Eje** `axis`, **Comintern** `commies`) con `type = alliance_name` + `endgame_*.bmp`.
+- **Parte 2 (`hotfix/v1.2.2`) — Puntos de Inflexión y Cierre Alternativo *Pax Germanica*:**
+  - Guardar para esta rama los hitos de ruptura alternativos: **Jutlandia** (ruptura del bloqueo), **Motines Franceses / Nivelle** (1917), **Suecia pro-imperial (`SWE` / `Sweden_Empire`)**, **Ruptura en el Piave / Caporetto**, **Kaiserschlacht** (`450407`) y cierre territorial completo de *Mitteleuropa*, Brest-Litovsk, África (`Mittelafrika`) y Oriente, más `alliance_name` / `endgame_*.bmp` propios de *Pax Germanica*.
+- **Pos-SGM (Tronco Histórico, `v1.4.0+`):** Desactivar/disolver el **Eje** y transmutar a **Bloque Occidental / OTAN** (`WESTERNBLOC_1945` → `WESTERNBLOC_1949`) y **Bloque Oriental / Pacto de Varsovia** (`EASTERNBLOC_1945` → `EASTERNBLOC_1955`).
+- **Ramas Alternas (*Pax Fascista*, *Pax Soviética*):** Crear sus propios nombres de alianza y gráficos `endgame_<SUFIJO>.bmp` personalizados para tener un guion completo de alianzas en cada línea temporal.
 
 > **Nota sobre mejoras estéticas y revisión de unidades heredadas:** Las observaciones sobre retratos/nombres de *tech teams* alemanes (`Henkel`, `IG Farben`, `Porsche`, `Rheinmetall/Borsig`, `Messerschmitt`), almirantes `U08`, ministros clonados por cobertura ideológica (`1506xxx` / typo `Hermman von Stein`) y la revisión futura de *Infantería de Montaña (`1916 Mnt. Infantry` / velocidad frente a infantería regular)* no rompen el juego y pasan al **ToDo de mejoras estéticas y balance futuro** (`todo_modulos_futuros.md`).
 
