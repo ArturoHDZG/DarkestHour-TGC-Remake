@@ -1670,3 +1670,218 @@ event = {
 		command = { trigger = { exists = OTT NOT = { exists = TUR } } type = secedeprovince which = OTT value = 1067 when = 2 } # Trabzon
 	}
 }
+
+# ============================================================================
+# [450510-450514] Deterministic July-August 1914 War Outbreak Chain
+# Shared identically by Historical (force_historical_ww1) and Pax Germanica
+# (force_cp_victory) Directors: guarantees zero skipped decisions or RNG drift.
+# ============================================================================
+
+# [450510] U09 | 1914 | Ultimatum to Serbia (Deterministic)
+event = {
+	id = 450510
+	random = no
+	country = U09
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = U09
+		exists = SER
+		NOT = { alliance = { country = U09 country = SER } }
+		NOT = { war = { country = U09 country = SER } }
+		NOT = { event = 244013 }
+		OR = {
+			event = 244012
+			flag = Sarajevo_Crisis_Ignited
+		}
+	}
+	name = "EVT_U09_244013_NAME"
+	desc = "EVT_U09_244013_DESC"
+	style = 2
+	picture = "GLOBAL/peace_conference"
+	date = { day = 17 month = july year = 1914 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1914 }
+	action = {
+		name = ACTION_NAME_OK
+		command = { type = domestic which = interventionism value = 1 }
+		command = { type = belligerence value = 5 }
+		command = { type = trigger which = 217001 }
+		command = { type = trigger which = 166097 }
+		command = { type = sleepevent which = 244013 }
+	}
+}
+
+# [450511] U09 | 1914 | Austria-Hungary Declares War on Serbia (Deterministic)
+event = {
+	id = 450511
+	random = no
+	country = U09
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = U09
+		exists = SER
+		NOT = { war = { country = U09 country = SER } }
+		NOT = { event = 244015 }
+		OR = {
+			event = 244014
+			event = 450510
+		}
+	}
+	name = "EVT_U09_244015_NAME"
+	desc = "EVT_U09_244015_DESC"
+	style = 2
+	picture = "Minors/austrohunarmy_march"
+	date = { day = 28 month = july year = 1914 }
+	offset = 1
+	deathdate = { day = 29 month = december year = 1914 }
+	action = {
+		name = "ACTION_NAME_FIGHT"
+		command = { type = domestic which = interventionism value = 1 }
+		command = { type = belligerence value = 5 }
+		command = { type = war which = SER }
+		command = { type = dissent value = -3 }
+		command = { type = addclaim which = 340 } # Sabac
+		command = { type = addclaim which = 342 } # Uzice
+		command = { type = addclaim which = 338 } # Belgrade
+		command = { type = addclaim which = 339 } # Bor
+		command = { type = addclaim which = 330 } # Nis
+		command = { type = addclaim which = 327 } # Krusevac
+		command = { type = addclaim which = 329 } # Pristina
+		command = { trigger = { NOT = { policy = { type = professional_army value = 7 } } } type = trigger which = 329341 }
+		command = { type = trigger which = 211006 }
+		command = { type = trigger which = 152013 }
+		command = { type = sleepevent which = 244015 }
+	}
+}
+
+# [450512] U08 | 1914 | German Declaration of War on Russia (Deterministic)
+event = {
+	id = 450512
+	random = no
+	country = U08
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = U08
+		exists = RUS
+		NOT = { war = { country = U08 country = RUS } }
+		NOT = { alliance = { country = U08 country = RUS } }
+		OR = {
+			war = { country = U09 country = SER }
+			event = 450511
+			flag = Sarajevo_Crisis_Ignited
+		}
+	}
+	name = "EVT_108493_NAME"
+	desc = "EVT_108493_DESC"
+	style = 2
+	picture = "GLOBAL/german_mobilization2"
+	date = { day = 1 month = august year = 1914 }
+	offset = 1
+	deathdate = { day = 29 month = december year = 1914 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = alliance_leader which = U08 where = 1 }
+		command = { type = war which = RUS }
+		command = { type = dissent value = -5 }
+		command = { type = manpowerpool value = 80 }
+		command = { type = supplies value = 4000 }
+		command = { type = domestic which = defense_lobby value = 2 }
+		command = { trigger = { NOT = { policy = { type = professional_army value = 7 } } } type = trigger which = 329341 }
+		command = { type = sleepevent which = 243094 }
+		command = { type = sleepevent which = 108493 }
+		command = { type = sleepevent which = 147252 }
+	}
+}
+
+# [450513] U08 | 1914 | Ultimatum to Belgium and the Schlieffen Plan (Deterministic)
+event = {
+	id = 450513
+	random = no
+	country = U08
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = U08
+		exists = FRA
+		NOT = { war = { country = U08 country = FRA } }
+		OR = {
+			war = { country = U08 country = RUS }
+			event = 450512
+		}
+	}
+	name = "EVT_108494_NAME"
+	desc = "EVT_108494_DESC"
+	style = 2
+	picture = "GLOBAL/decision_westwall"
+	date = { day = 2 month = august year = 1914 }
+	offset = 1
+	deathdate = { day = 29 month = december year = 1914 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { type = belligerence value = 10 }
+		command = { type = war which = FRA }
+		command = { trigger = { exists = BEL NOT = { war = { country = U08 country = BEL } } } type = war which = BEL }
+		command = { trigger = { exists = LUX NOT = { war = { country = U08 country = LUX } } } type = war which = LUX }
+		command = { type = relation which = ENG value = -60 }
+		command = { type = supplies value = 2000 }
+		command = { type = dissent value = -2 }
+		command = { type = trigger which = 147301 }
+		command = { type = sleepevent which = 108494 }
+	}
+}
+
+# [450514] ENG | 1914 | Ultimatum on Belgian Neutrality and Entry into War (Deterministic)
+event = {
+	id = 450514
+	random = no
+	country = ENG
+	trigger = {
+		OR = {
+			flag = force_historical_ww1
+			flag = force_cp_victory
+		}
+		exists = ENG
+		exists = U08
+		NOT = { war = { country = ENG country = U08 } }
+		NOT = { alliance = { country = ENG country = U08 } }
+		OR = {
+			war = { country = U08 country = BEL }
+			war = { country = U08 country = FRA }
+			event = 450513
+		}
+	}
+	name = "EVT_108699_NAME"
+	desc = "EVT_108699_DESC"
+	style = 2
+	picture = "ENG/english_declaration_war"
+	date = { day = 4 month = august year = 1914 }
+	offset = 1
+	deathdate = { day = 29 month = december year = 1914 }
+	action = {
+		name = "ACTION_NAME_WAR"
+		command = { trigger = { exists = FRA NOT = { war = { country = ENG country = FRA } } NOT = { alliance = { country = ENG country = FRA } } } type = alliance which = FRA when = 1 }
+		command = { type = war which = U08 }
+		command = { trigger = { exists = U09 NOT = { war = { country = ENG country = U09 } } } type = war which = U09 }
+		command = { type = dissent value = -15 }
+		command = { type = domestic which = defense_lobby value = 2 }
+		command = { type = supplies value = 8000 }
+		command = { type = manpowerpool value = 50 }
+		command = { trigger = { NOT = { policy = { type = professional_army value = 8 } } } type = trigger which = 329341 }
+		command = { type = sleepevent which = 143184 }
+		command = { type = sleepevent which = 143227 }
+		command = { type = sleepevent which = 143228 }
+		command = { type = sleepevent which = 108699 }
+		command = { type = sleepevent which = 108496 }
+	}
+}

@@ -29,7 +29,10 @@ Every future bugfix, war chain, diplomatic event, or expansion MUST strictly obe
    - **Zero Uncontrolled Drift:** No flavor or country event may declare an ahistorical war, form a binding military alliance that pulls third powers into a scripted war, or overwrite a country tag while a Director is active.
 2. **Sandbox Mode (No Director Active):**
    - **Player Agency & Alt-History Branches:** Without the Director, the player has full freedom through binary/multi-choice events (with real penalties such as dissent, relation hits, IC loss, or war escalation) to steer the timeline off-rails and unlock the alt-history branches (**Pax Germanica**, **Pax Fascista**, **Pax Soviética**).
-   - **2/3 Historical AI Rule (`ai_chance = 67 / 33`):** In Sandbox mode, AI-controlled nations MUST follow a **2/3 historical probability (`ai_chance = 67` historical vs. `33` ahistorical)** on major branching decisions so the world stays historically plausible while still capable of organic divergence.
+   - **Staggered Historical AI Rule (`ai_chance`):** In Sandbox and Open Outcome modes, AI-controlled nations MUST follow a balanced, staggered historical probability curve (eliminating legacy `99/1`, `98/2`, `90/7/3` weights now that Directors handle deterministic rails):
+     - **2 options:** **`67 / 33`** (2/3 historical vs. 1/3 ahistorical)
+     - **3 options:** **`55 / 30 / 15`** (historical majority / tactical variant / strong divergence)
+     - **4 options:** **`50 / 25 / 15 / 10`** (descending from most historical to boldest divergence)
 
 ---
 
@@ -60,7 +63,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450476` – `450487`: 2-Layer Deterministic Director Continuity Engine (`1900–1999`) — Universal Emergency Defense, Progressive War Weariness, Post-War Demobilization, 5-Era/Regional Role Taggers & WWI Secondary Ally Anti-Annexation Shields (`db/events/GLOBAL/Director_Continuity_Engine.txt`)
 - `450488` – `450496`: Era 2 (`1914–1923`) Sweden 4-Mode Alignment (`force_historical_ww1` / `force_cp_victory` / `semi_cp_ww1` 67/33) & Deterministic Single-Option Replacements for Gated Geopolitical Decisions (`db/events/GLOBAL/WWI_Historical_Director.txt`)
 - `450497` – `450509`: Era 2 (`1916–Jul 24, 1923`) Historical WWI Milestones (Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour, 14 Points Speech, Hundred Days) & Full Historical Closure (Saint-Germain/Trianon Safeguard, Treaty of Riga, Treaty of Lausanne/`TUR`, `allies`/`commies` Alliance Transmutation & July 25, 1923 Handoff) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
-- **`450510` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450510` – `450514`: Era 2 (`Jul–Aug 1914`) Shared Deterministic War Outbreak Chain (`force_historical_ww1` & `force_cp_victory`: Ultimatum to Serbia, War on Serbia, War on Russia, Schlieffen Plan, British Entry) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- **`450515` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 
