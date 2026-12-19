@@ -122,3 +122,11 @@ Registro centralizado de reportes de comunidad, hotfixes rápidos (`v1.0.x`) y a
 
 > **Nota sobre mejoras estéticas y revisión de unidades heredadas:** Las observaciones sobre retratos/nombres de *tech teams* alemanes (`Henkel`, `IG Farben`, `Porsche`, `Rheinmetall/Borsig`, `Messerschmitt`), almirantes `U08`, ministros clonados por cobertura ideológica (`1506xxx` / typo `Hermman von Stein`) y la revisión futura de *Infantería de Montaña (`1916 Mnt. Infantry` / velocidad frente a infantería regular)* no rompen el juego y pasan al **ToDo de mejoras estéticas y balance futuro** (`todo_modulos_futuros.md`).
 
+---
+
+## Backlog Activo: Parche `v1.3.0` (Escenario Entreguerras `25 jul. 1923` y Balance)
+
+| ID | Fuente | Descripción | Estado | Archivos afectados |
+| :--- | :--- | :--- | :---: | :--- |
+| **FIX-130-01** | Comunidad (Paradox Plaza) | **Bola de nieve en investigación tecnológica y subsidio repetible (`Subsidize Military Research`):** La decisión heredada `324048` → `324049` (`persistent = yes`, `offset = 120`) permite a la IA y al jugador comprar cada ~4 meses `+0.8` a `+2.5` permanente de `research_mod` **sin límite superior**, más una tecnología gratis (`gain_tech = -1`) y un plano (`gain_tech = -2`), agravado por el coste de dinero por nivel de equipo en `0.025` (`4x` más barato que vanilla `0.1`) y `7` slots activos en `misc.txt`. Pendiente: fijar tope/cooldown realista, revisar/retirar el `gain_tech` gratuito y reequilibrar los parámetros de `research` en `misc.txt`. | Pendiente (`v1.3.0`) | `mod/db/events/GLOBAL/MULTI_Decisions.txt`, `mod/db/events/GLOBAL/MULTI_00-14.txt`, `mod/db/misc.txt` |
+| **NOTE-130-02** | Comunidad (Paradox Plaza) | **Referencia de eventos clásicos para Entreguerras:** Revisar como posible inspiración los mods clásicos *Peace without Victory* (Ericafaq) y *1897* (Fabio). | Referencia | — |
