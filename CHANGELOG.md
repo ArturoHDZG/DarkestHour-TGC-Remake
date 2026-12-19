@@ -4,23 +4,41 @@
 
 ---
 
-## Latest: `v1.2.1` — Cumulative Hotfix *(Over `v1.2.0`)*
-- **Download:** [`TCG_Remake_v1.2.1_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) *(Cumulative hotfix over **`v1.2.0`**: install `v1.0.0` + `v1.2.0` first, then extract `v1.2.1` into `<Darkest Hour>\Mods\` overwriting `TCG Remake\`.)*
+## Latest: `v1.2.2` — Cumulative Hotfix *(Over `v1.2.0`, absorbs `v1.2.1`)*
+- **Download:** [`TCG_Remake_v1.2.2_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.2) *(Cumulative hotfix over **`v1.2.0`**: absorbs `v1.2.1`. Install `v1.0.0` + `v1.2.0` first, then extract `v1.2.2` into `<Darkest Hour>\Mods\` overwriting `TCG Remake\`.)*
 - **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
 
 ### English Highlights
-* **2-Layer Deterministic Continuity Engine & Anti-Annexation Shields (`1900–1999`):**
-  * Added a universal **War Continuity Engine** (`450476`–`450487`) strictly for Deterministic Director timelines (never firing in Sandbox or Open Outcome modes): bounded emergency national defense reserves for destined winners (`1x/war` at `30%` loss), progressive home-front war weariness on destined losers leading to plausible domestic collapse, and automatic post-war reserve demobilization.
-  * Widened the destined-winner anti-annexation cushion to **`80%`** across WWI and Pre-WWI historical closures, and added **`70%` temporary truce shields** for secondary allies (`SER`, `BEL`, `ROM`, `GRE`, `POR`, `ITA`, `MTN` on Entente; `OTT`, `U09`, `BUL` in *Pax Germanica*) so no minor ally is annexed prematurely and all return/receive rewards at the final peace treaty.
-* **AI Profile Guard (`SOV` & 8 Nations):** Prevented `Releasable_AI_Init.txt` (`1900–2005`) from overwriting early WWI/Interwar AI profiles (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`) with 1936/1945 profiles.
-* **UI & Director Clarity:** Renamed the WWI Director (`231034`) open-outcome options to **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** (*Guerra Abierta*) so players immediately know no surrender is forced, and shortened **`14` overlapping English tech category headlines** (`Mobility Focus`, `Manpower Focus`, `Warsaw Pact`, `Firepower Focus`, `Grand Battleplan`, etc.).
+* **Complete Historical WWI Closure (`1916 – July 24, 1923`):**
+  * Fixed **3 critical legacy map/revolter bugs** (`IRE` Ireland previously pointed at Hungary/Romania — now properly set to Dublin/Ireland so the Irish Free State forms cleanly; plus `SCO` Scotland and `RSI`).
+  * Added full historical milestones (Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour Declaration, Fourteen Points, Hundred Days) and locked all Paris/Riga/Lausanne/Ireland peace treaties to clean deterministic resolution under the Historical Director, including the Treaty of Lausanne (`TUR`), post-war `allies`/`commies` alliance transitions, and an exact **July 25, 1923** handoff into the Interwar Director.
+* **Complete *Pax Germanica* WWI Path & Alternate World Order (`1914 – July 24, 1923`):**
+  * Standardized the July 1914 outbreak chain across both deterministic Directors and added **Mirror Events** (*Channel U-Boat Campaign* keeping the USA strictly isolated, *Defense of Kamerun & Togo*, *Skagerrak*, *Verdun Resolve*, *French Nivelle Mutinies*, *Siamese Tilt*, and deterministic *Easter Rising*).
+  * Enacted the full *Pax Germanica* postwar map: **German *Mittelafrika*** & *Mitteleuropa* (incl. **United Baltic Duchy** & Luxembourg annexation), **Austro-Hungarian colonial empire** (Algeria, French West Africa, Madagascar & the entire Horn of Africa), **Ottoman Renaissance** (Libya, Egypt/Sinai, Sudan, Eritrea, Cyprus, Dodecanese & Socotra, fixing bogus American cores), **France** keeping Morocco/Tunisia/minor islands, **Britain** retaining the **British Raj** and freeing unified Ireland, **Sweden annexing Finland** (sparking Denmark–Norway alarm), **Greater Bulgaria**, and a **quiet Soviet Union** pivoting diplomatically toward the Western revanchists and USA.
+* **Geopolitical Decision Isolation, Sandbox & Semi-Open Audit:**
+  * Isolated **`69` geopolitical decisions** (`1914–1923`) exclusively to Sandbox and Open Outcome modes (including the **4-mode Sweden alignment**: neutral in Historical, joins Central Powers in *Pax Germanica*, `67/33` in Semi-Open).
+  * Eliminated branch leaks (blocking Weimar/Sèvres collapses in *Pax Germanica*, British collapse in Historical, and legacy Era 1 flags when switching to Sandbox in 1914).
+  * Added **`Peace with Honor?`** (`67/33` for Britain in Sandbox/Semi-Open modes after Continental collapse) and standardized balanced staggered AI odds (`67/33`, `55/30/15`, `50/25/15/10`) across Open Modes.
 
 ### Resumen en Español
-* **Motor de Continuidad Determinista en 2 Capas y Escudos Anti-Anexión (`1900–1999`):**
-  * Añadido un **Motor de Continuidad Bélica** (`450476`–`450487`) exclusivo de rutas Deterministas (inactivo en Sandbox y Guerra Abierta): reservas defensivas de emergencia acotadas (`1` vez por guerra al `30%` de pérdida), hastío de guerra progresivo en el bando destinado a perder hasta provocar un colapso interno verosímil, y desmovilización automática al terminar la guerra.
-  * Ampliado al **`80%`** el colchón anti-anexión del ganador guionizado en PGM y Pre-PGM, y añadidos **escudos de tregua temporal al `70%`** para aliados secundarios (`SER`, `BEL`, `ROM`, `GRE`, `POR`, `ITA`, `MTN` en Entente; `OTT`, `U09`, `BUL` en *Pax Germanica*) para impedir anexiones prematuras y restaurarlos/premiarlos al firmarse la paz final.
-* **Blindaje de Perfiles IA (`SOV` y 8 Naciones):** Evitado que `Releasable_AI_Init.txt` sobrescriba las IAs tempranas de PGM/Entreguerras (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`) con perfiles de 1936/1945.
-* **Claridad de Interfaz y Director:** Renombradas las opciones abiertas de `231034` a **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** (*Guerra Abierta: Ligera Ventaja Entente / Centrales*) y acortadas **`14` cabeceras largas del árbol tecnológico en inglés** que se solapaban entre columnas.
+* **Cierre Histórico Integral de la Gran Guerra (`1916 – 24 jul. 1923`):**
+  * Corregidos **3 bugs críticos heredados de mapa** (`IRE` Irlanda apuntaba a Hungría/Rumanía — ahora en Dublín/Irlanda para liberar limpiamente el Estado Libre Irlandés; además de `SCO` Escocia y `RSI`).
+  * Añadidos todos los hitos históricos (Verdún/Somme, Jutlandia, Brusílov, Sykes-Picot, Declaración Balfour, 14 Puntos, Cien Días) y cerrados de forma determinista los tratados de Versalles, Saint-Germain/Trianón, Neuilly, Sèvres, Riga y Lausana (`TUR`), la transición de alianzas (`allies`/`commies`) y el empalme exacto al **25 de julio de 1923** con el Director de Entreguerras.
+* **Ruta Completa *Pax Germanica* y Nuevo Orden Mundial (`1914 – 24 jul. 1923`):**
+  * Estandarizado el estallido de julio de 1914 en ambos Directores deterministas y añadidos **Eventos Espejo** (*Campaña Submarina en el Canal* manteniendo aislado a EE. UU., *Defensa de Camerún y Togo*, *Skagerrak*, *Verdún*, *Motines de Nivelle*, *Giro de Siam* y *Levantamiento de Pascua* determinista).
+  * Implementado el mapa real de posguerra *Pax Germanica*: ***Mittelafrika* y *Mitteleuropa* alemanas** (con el **Ducado Báltico Unido** y anexión de Luxemburgo), **imperio colonial austrohúngaro** (Argelia, África Occidental Francesa, Madagascar y Cuerno de África completo), **Renacimiento Otomano** (Libia, Egipto/Sinaí, Sudán, Eritrea, Chipre, Dodecaneso y Socotra, corrigiendo cores erróneos en EE. UU.), **Francia** conservando Marruecos/Túnez/islas menores, **Gran Bretaña** conservando el **Raj Británico** y liberando Irlanda unificada, **Suecia anexando Finlandia** (detonando alarma en Dinamarca y Noruega), **Gran Bulgaria** y una **URSS silenciosa** acercándose diplomáticamente a Occidente y EE. UU.
+* **Blindaje de Decisiones, Sandbox y Modos Semi-Abiertos:**
+  * Aisladas **`69` decisiones geopolíticas** (`1914–1923`) exclusivamente a Sandbox y Guerra Abierta (incluyendo el **alineamiento de Suecia en 4 modos**: neutral en Histórica, se une a Centrales en *Pax Germanica*, `67/33` en Guerra Abierta).
+  * Eliminadas fugas entre ramas (bloqueando Weimar/Sèvres en *Pax Germanica*, colapso británico en Histórica y flags heredados al cambiar a Sandbox en 1914).
+  * Añadido ***¿Paz con Honor?*** (`67/33` para Gran Bretaña en Sandbox/Guerra Abierta tras el colapso continental) y estandarizadas probabilidades escalonadas IA (`67/33`, `55/30/15`, `50/25/15/10`) en modos abiertos.
+
+---
+
+## Absorbed Hotfix: `v1.2.1` — *(Absorbed in `v1.2.2`)*
+- **Tag:** [`v1.2.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) | **Status:** **Deprecated / Absorbed in `v1.2.2`**
+- **2-Layer Deterministic Continuity Engine & Anti-Annexation Shields (`1900–1999`):** Bounded emergency reserves (`1x/war` at `30%` loss), progressive home-front war weariness, post-war demobilization, **`80%`** winner cushions, and **`70%` temporary truce shields** for secondary allies.
+- **AI Profile Guard (`SOV` & 8 Nations):** Prevented late-era fallbacks from overwriting early WWI/Interwar AI profiles (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`).
+- **UI & Director Clarity:** Renamed `231034` open-outcome options to **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** and shortened **`14` overlapping English tech category headlines**.
 
 ---
 
