@@ -22,10 +22,18 @@ Every future bugfix, war chain, diplomatic event, or expansion MUST strictly obe
      1. **Layer 1 Role Tagger (`dir_role_winner` / `dir_role_loser`):** Map every deterministic global and regional war in that era/branch (identifying allies and external belligerents dynamically by war/alliance relation to the scripted winning leader) so **Layer 2 (`450476`–`450478`)** automatically provides bounded emergency reserves (`1x/war` at `30%` loss), progressive war weariness (`+dissent` up to domestic collapse `dissent >= 32`), and automatic post-war `15%` reserve demobilization + flag cleanup (`atwar = no`).
      2. **80% Destined-Winner Cushion & 70% Secondary Ally Shields:** Set the destined-winner's `lost_national` closure cushion to **`80%`** and provide secondary allies a `70%` `lost_national` temporary-truce shield (`dir_ally_knocked_out`) so no secondary ally is annexed prematurely and all knocked-out allies are restored/rewarded (or partitioned if on the losing side) at the final peace treaty.
      3. **Strict Non-Overlap:** Never fire Layer 1/Layer 2 continuity mechanics under `flag = mode_sandbox` or Open Outcome modes (`semi_entente_ww1` / `semi_cp_ww1`).
+   - **Mandatory `decision` Audit & Open-Mode Isolation (Zero Loose Ends):** In every temporal block (`1914–1923`, Interwar, WWII, Cold War, Modern Era) and alternate-history branch, you MUST audit all active `decision = { ... }` events:
+     1. **Restrict Geopolitical Decisions to Open Modes Only:** Any `decision` that starts a war, alters alliances, offers separate/white peace, shifts regime/diplomatic alignment, or changes borders/cores MUST be gated exclusively to Sandbox (`flag = mode_sandbox`) and Open Outcome modes (e.g. `flag = semi_entente_ww1` / `flag = semi_cp_ww1`). Never leave geopolitical `decision` buttons active in Deterministic Director modes where a human player could skip a mandatory event or trigger an ahistorical path.
+     2. **Open-Outcome 2/3 AI Mirroring:** In Open Outcome modes, AI odds on triggered events from those decisions follow the **2/3 rule (`ai_chance = 67 / 33`)** matching the favored bloc (e.g., Sweden `67/33` in favor of joining Central Powers under `semi_cp_ww1`, and `67/33` inverse refusal under `semi_entente_ww1` / Sandbox).
+     3. **Deterministic Informative Replacements:** In all Deterministic Director modes (`force_historical_*`, `force_cp_victory`, `force_axis_victory_*`, `force_cold_war_soviet_victory`, etc.), suppress those `decision` events by flag and replace critical historical/alt-history triggers with **automatic, single-option informative events** that fire deterministically for that branch (e.g., Sweden stays neutral via informative news event in `force_historical_ww1`, vs. Sweden automatically joins Central Powers via single-option event in `force_cp_victory`). Purely domestic/economic/tactical flavor decisions (`Offensive Chit`, `War Bonds`, etc.) may remain open.
+   - **Mirror Event Rule (*Regla Espejo* — Mandatory Symmetry):** Whenever a wartime or diplomatic event grants a bonus/penalty to one side for achieving an objective (e.g., Fall of German West Africa `450438`, Battle of Jutland `450498`, Unrestricted Submarine Warfare `450492`, Siam joining the Entente `410018`), you MUST create a matching **mirror event** for the opposing side when it frustrates or reverses that objective — firing deterministically in the corresponding Director branch (`force_historical_*` vs. `force_cp_victory` / `force_axis_victory_*` / `force_cold_war_soviet_victory`) and resolving dynamically with balanced **`67/33`** bias in Semi-Open modes (`semi_entente_ww1` / `semi_cp_ww1`).
    - **Zero Uncontrolled Drift:** No flavor or country event may declare an ahistorical war, form a binding military alliance that pulls third powers into a scripted war, or overwrite a country tag while a Director is active.
 2. **Sandbox Mode (No Director Active):**
    - **Player Agency & Alt-History Branches:** Without the Director, the player has full freedom through binary/multi-choice events (with real penalties such as dissent, relation hits, IC loss, or war escalation) to steer the timeline off-rails and unlock the alt-history branches (**Pax Germanica**, **Pax Fascista**, **Pax Soviética**).
-   - **2/3 Historical AI Rule (`ai_chance = 67 / 33`):** In Sandbox mode, AI-controlled nations MUST follow a **2/3 historical probability (`ai_chance = 67` historical vs. `33` ahistorical)** on major branching decisions so the world stays historically plausible while still capable of organic divergence.
+   - **Staggered Historical AI Rule (`ai_chance`):** In Sandbox and Open Outcome modes, AI-controlled nations MUST follow a balanced, staggered historical probability curve (eliminating legacy `99/1`, `98/2`, `90/7/3` weights now that Directors handle deterministic rails):
+     - **2 options:** **`67 / 33`** (2/3 historical vs. 1/3 ahistorical)
+     - **3 options:** **`55 / 30 / 15`** (historical majority / tactical variant / strong divergence)
+     - **4 options:** **`50 / 25 / 15 / 10`** (descending from most historical to boldest divergence)
 
 ---
 
@@ -54,7 +62,11 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450425` – `450455`: WWI Global Theaters & Peripheral Diplomacy — Zimmermann Telegram (`zimmermann_pax_pact` + Berlin–Veracruz Axis), African Colonial War / Hard-Mode *Schutztruppe*, South America, West Asia & Neutral Europe (`db/events/GLOBAL/WWI_Global_Theaters_And_Diplomacy.txt`)
 - `450456` – `450475`: Era 2 (`1914–1919`) Domestic & Regional Flavor for 16 Minor/Neutral Nations (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`) (`db/events/GLOBAL/WWI_Minor_Neutral_Flavor.txt`)
 - `450476` – `450487`: 2-Layer Deterministic Director Continuity Engine (`1900–1999`) — Universal Emergency Defense, Progressive War Weariness, Post-War Demobilization, 5-Era/Regional Role Taggers & WWI Secondary Ally Anti-Annexation Shields (`db/events/GLOBAL/Director_Continuity_Engine.txt`)
-- **`450488` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450488` – `450496`: Era 2 (`1914–1923`) Sweden 4-Mode Alignment (`force_historical_ww1` / `force_cp_victory` / `semi_cp_ww1` 67/33) & Deterministic Single-Option Replacements for Gated Geopolitical Decisions (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- `450497` – `450509`: Era 2 (`1916–Jul 24, 1923`) Historical WWI Milestones (Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour, 14 Points Speech, Hundred Days) & Full Historical Closure (Saint-Germain/Trianon Safeguard, Treaty of Riga, Treaty of Lausanne/`TUR`, `allies`/`commies` Alliance Transmutation & July 25, 1923 Handoff) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- `450510` – `450514`: Era 2 (`Jul–Aug 1914`) Shared Deterministic War Outbreak Chain (`force_historical_ww1` & `force_cp_victory`: Ultimatum to Serbia, War on Serbia, War on Russia, Schlieffen Plan, British Entry) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
+- `450515` – `450536`: Era 2 (`1915–Jul 24, 1923`) *Pax Germanica* Mirror/Inflection Events (`U08` Channel U-Boat Campaign, Kamerun/Togo Defense, Skagerrak, Verdun Resolve, `FRA` Nivelle Mutinies, `SIA` CP Tilt), Full *Pax Germanica* Territorial Settlement (Potsdam British Africa Partition, Raj Justification, `AST`/`JAP`/`SAF`/`U02`/`FRA` Restitutions, `SWE` Finland Annexation + `DEN`/`NOR` Alarm, Balkan Dobruja/Macedonia/Thrace, Silent `SOV` Consolidation, July 24, 1923 Era Closure) & Open-Mode `ENG` *Peace with Honor?* (`450536`, `67/33`) (`db/events/GLOBAL/WWI_Historical_Director.txt`, `WWI_Global_Theaters_And_Diplomacy.txt`, `Pax_Germanica_AltHistory.txt`)
+- **`450537` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 ---
 
@@ -86,6 +98,13 @@ Never reuse IDs already assigned. Always check before creating new events:
   - **Supported languages**: Only **English** and **Spanish** are officially maintained. Leave columns `2, 3, 5, 6, 7, 8, 9, 10` blank unless intentionally translated by a native speaker.
 - **FORBIDDEN SEMICOLON RULE**: NEVER use `;` inside ANY English or Spanish sentence, title, description, or button text! Even when grammatically valid in prose, `;` acts as the Paradox CSV delimiter and shifts columns, breaking the game UI. Replace `;` with `,`, `.`, `:`, `-`, or rephrase the sentence.
 
+### C. Geographic Intelligence, Historical Research & Territorial Treaties Protocol (`Map_1`)
+When designing, auditing, or modifying peace treaties, partitions, border transfers, or new scenarios:
+1. **Historical Verification First:** Verify historical regions, cities, and border limits (e.g., Versailles, Saint-Germain, Trianon, Sèvres/Lausanne, Riga, Potsdam, *Pax Germanica/Fascista/Soviética*) before writing territorial commands.
+2. **Graph-Based ID Lookup (Never Guess IDs):** Resolve exact province IDs, areas, regions, and `revolt.txt` cores using `tools/cache/map_index.json` via `python tools/query_index.py --prov <ID|NAME>`, `--area <AREA>`, `--region <REGION>`, or `--revolt <TAG>` (rebuild anytime with `python tools/build_map_index.py`).
+3. **Inline Code Traceability:** On every new or edited `secedeprovince`, `addcore`, `removecore`, `control`, `owned`, or `capital` command, append an inline `# <RealProvinceName>` comment (e.g., `command = { type = secedeprovince which = POL value = 224 } # Danzig`).
+4. **Topological Audit & Visual Preview:** Always run `python tools/validate_treaties.py <modified_file> --strict-comments` to validate province IDs, area/region names, comments, and BFS border continuity (flagging accidental enclaves). For complex treaties or new scenario borders, generate a visual PNG preview with `python tools/render_treaty_preview.py --event <ID>` (or `--json`/`--revolt-tags`, saved to gitignored `tools/cache/` or artifacts) for visual inspection.
+
 ---
 
 ## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
@@ -93,12 +112,12 @@ Run all four checks compactly from the repository root (`verify_all.py --reindex
 ```bash
 python tools/verify_all.py --reindex
 ```
-(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`).
+(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`, plus `tools/validate_treaties.py <file>` for territorial events).
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
 
 - **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**
-  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`.
-  - Rebuild cache alone anytime via `python tools/build_mod_index.py` (or `--events-only`). All `.json` maps live in gitignored `tools/cache/`.
+  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`, `--prov ID|NAME`, `--area AREA`, `--region REGION`, `--revolt TAG`.
+  - Rebuild caches anytime via `python tools/build_mod_index.py` (or `--events-only`) and `python tools/build_map_index.py`. All `.json` maps live in gitignored `tools/cache/`.
 
 ---
 

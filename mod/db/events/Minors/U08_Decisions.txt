@@ -363,6 +363,8 @@ event = {
 	id = 243097
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		exists = BUL
 		NOT = { exists = SER }
 		atwar = U08
@@ -374,6 +376,8 @@ event = {
 		NOT = { alliance = { country = BUL country = FRA } }
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		random = 10
 		exists = BUL
 		NOT = { exists = SER }
@@ -419,6 +423,8 @@ event = {
 	id = 243121
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		flag = 1915_WWI
 		OR = {
 			event = 243120
@@ -433,6 +439,8 @@ event = {
 		}
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		flag = 1915_WWI
 		event = 244031
 		NOT = { war = { country = U08 country = RUS } }
@@ -474,6 +482,8 @@ event = {
 	id = 243124
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = U08 country = ENG }
 		event = 143213
 	}
@@ -481,6 +491,8 @@ event = {
 		submarine = { value = 7 when = now }
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = U08 country = ENG }
 		event = 143213
 		OR = {
@@ -524,6 +536,8 @@ event = {
 	id = 243125
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = U08 country = ENG }
 		event = 243124
 	}
@@ -531,6 +545,8 @@ event = {
 		submarine = { value = 10 when = now }
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = U08 country = ENG }
 		event = 243124
 		OR = {
@@ -755,6 +771,8 @@ event = {
 	random = no
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		OR = {
 			event = 243093
 			AND = {
@@ -775,6 +793,8 @@ event = {
 	}
 	decision_trigger = { }
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		OR = {
 			event = 243093
 			AND = {
@@ -867,6 +887,8 @@ event = {
 	id = 196027
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		event = 196020
 		flag = U08_OTT_Secret_Treaty
 		NOT = { war = { country = OTT country = U08 } }
@@ -884,6 +906,8 @@ event = {
 		supplies = 500
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		event = 196020
 		flag = U08_OTT_Secret_Treaty
 		NOT = { war = { country = OTT country = U08 } }
@@ -923,6 +947,8 @@ event = {
 	id = 243100
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		exists = RUS
 		event = 211026
 		war = { country = RUS country = U08 }
@@ -930,6 +956,8 @@ event = {
 	decision_trigger = {
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		random = 25
 		event = 211026
 		war = { country = RUS country = U08 }
@@ -963,6 +991,8 @@ event = {
 	id = 175007
 	country = U08
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = OTT country = ENG }
 		war = { country = GER country = ENG	}
 		war = { country = LBY country = ENG	}
@@ -977,6 +1007,8 @@ event = {
 		supplies = 500
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = OTT country = ENG }
 		war = { country = GER country = ENG	}
 		war = { country = LBY country = ENG	}
@@ -1138,20 +1170,35 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		atwar = yes
+		exists = SWE
+		NOT = { alliance = { country = U08 country = SWE } }
+		NOT = { war = { country = U08 country = SWE } }
 	}
 	decision_trigger = {
 		event = { id = 243053 }
 		relation = { which = SWE value = 100 }
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		ai = yes
+		atwar = yes
+		exists = SWE
+		NOT = { alliance = { country = U08 country = SWE } }
+		NOT = { war = { country = U08 country = SWE } }
+		random = 25
 	}
 	date = { day = 1 month = march year = 1915 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1918 }
 	action = {
 		ai_chance = 100
 		name = ACTION_NAME_OK
-		command = { type = trigger which = 227045}
+		command = { trigger = { flag = semi_cp_ww1 } type = trigger which = 450490 }
+		command = { trigger = { NOT = { flag = semi_cp_ww1 } } type = trigger which = 227045 }
 	}
 }
 
@@ -1169,16 +1216,24 @@ event = {
 	style = 2
 	picture = "GLOBAL/news_paper"
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		event = { id = 243055 }
+		exists = SWE
+		NOT = { alliance = { country = U08 country = SWE } }
+		NOT = { war = { country = U08 country = SWE } }
 	}
 	decision_trigger = {
 		relation = { which = SWE value = 200 }
 	}
-	date = { day = 0 month = april year = 1915 }
+	date = { day = 1 month = april year = 1915 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1918 }
 	action = {
 		ai_chance = 100
 		name = ACTION_NAME_OK
-		command = { type = trigger which = 227046}
+		command = { trigger = { flag = semi_cp_ww1 } type = trigger which = 450490 }
+		command = { trigger = { NOT = { flag = semi_cp_ww1 } } type = trigger which = 227046 }
 	}
 }
 
@@ -1218,6 +1273,10 @@ event = {
 		policy = { country = USA type = interventionism value = 5 }
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
+		NOT = { flag = semi_entente_ww1 }
+		NOT = { flag = semi_cp_ww1 }
 		war = { country = U08 country = ENG }
 		NOT = {
 			war = { country = U08 country = USA }
@@ -1282,6 +1341,10 @@ event = {
 		policy = { country = USA type = interventionism value = 5 }
 	}
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
+		NOT = { flag = semi_entente_ww1 }
+		NOT = { flag = semi_cp_ww1 }
 		war = { country = U08 country = ENG }
 		NOT = {
 			war = { country = U08 country = USA }

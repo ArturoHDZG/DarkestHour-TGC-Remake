@@ -385,14 +385,15 @@ event = {
 
     action = {
         name = "EVT_166713_A"
-        ai_chance = 85
+        ai_chance = 67
         command = { type = setflag which = ita_pax_defeat_done }
         command = { type = dissent value = 6 }
         command = { type = trigger which = 166714 }
     }
     action = {
         name = "EVT_166713_B"
-        ai_chance = 15
+                trigger = { NOT = { flag = force_cp_victory } }
+ai_chance = 33
         command = { type = setflag which = ita_pax_defeat_done }
         command = { type = dissent value = 15 }
         command = { type = trigger which = 166714 }
@@ -413,7 +414,7 @@ event = {
 
     action = {
         name = "EVT_166714_A"
-        ai_chance = 90
+        ai_chance = 67
         command = { type = peace which = U08 value = 0 }
         command = { type = peace which = U09 value = 0 }
         command = { type = peace which = OTT value = 0 }
@@ -421,7 +422,8 @@ event = {
     }
     action = {
         name = "EVT_166714_B"
-        ai_chance = 10
+                trigger = { NOT = { flag = force_cp_victory } }
+ai_chance = 33
         command = { type = dissent value = 20 }
         command = { type = trigger which = 166715 }
     }
@@ -433,22 +435,27 @@ event = {
     random = no
     country = ITA
     style = 2
-    picture = "archive/trench_warfare"
-
+    picture = "GLOBAL/wargames"
 
     name = "EVT_166715_NAME"
     desc = "EVT_166715_DESC"
 
     action = {
         name = "EVT_166715_A"
-        ai_chance = 85
-        command = { type = secedeprovince which = U09 value = 394 } # Udine/Friuli buffer
+        ai_chance = 67
+        command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 394 } # Belluno
+        command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 405 } # Udine
+        command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 834 } # Gardo
+        command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 835 } # Galkacyo
+        command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 836 } # Mogadishu
+        command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 837 } # Baidoa
         command = { type = dissent value = 4 }
         command = { type = trigger which = 166716 }
     }
     action = {
         name = "EVT_166715_B"
-        ai_chance = 15
+        trigger = { NOT = { flag = force_cp_victory } }
+        ai_chance = 33
         command = { type = dissent value = 6 }
         command = { type = trigger which = 166716 }
     }
@@ -462,20 +469,27 @@ event = {
     style = 2
     picture = "archive/ottoman_troops"
 
-
     name = "EVT_166716_NAME"
     desc = "EVT_166716_DESC"
 
     action = {
         name = "EVT_166716_A"
-        ai_chance = 85
-        command = { type = secedeprovince which = OTT value = 754 } # Tripoli / Libya ports
+        ai_chance = 67
+        command = { trigger = { exists = OTT } type = secederegion which = OTT value = "Libya" }
+        command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 378 } # Kalymnos
+        command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 379 } # Rodos
+        command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 815 } # Massawa
+        command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 816 } # Assab
+        command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 817 } # Asmara
+        command = { trigger = { exists = FRA } type = relation which = FRA value = 45 }
+        command = { trigger = { exists = ENG } type = relation which = ENG value = 45 }
         command = { type = dissent value = 3 }
         command = { type = trigger which = 166717 }
     }
     action = {
         name = "EVT_166716_B"
-        ai_chance = 15
+        trigger = { NOT = { flag = force_cp_victory } }
+        ai_chance = 33
         command = { type = money value = -40 }
         command = { type = trigger which = 166717 }
     }
@@ -495,14 +509,15 @@ event = {
 
     action = {
         name = "EVT_166717_A"
-        ai_chance = 80
+        ai_chance = 67
         command = { type = money value = -100 }
         command = { type = dissent value = 4 }
         command = { type = trigger which = 166718 }
     }
     action = {
         name = "EVT_166717_B"
-        ai_chance = 20
+                trigger = { NOT = { flag = force_cp_victory } }
+ai_chance = 33
         command = { type = supplies value = -80 }
         command = { type = trigger which = 166718 }
     }

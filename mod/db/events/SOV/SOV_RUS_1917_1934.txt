@@ -886,6 +886,8 @@ event = {
 	picture = "GLOBAL/additionaltreaty"
 
 	trigger = {
+		NOT = { flag = cpvictory }
+		NOT = { flag = force_cp_victory }
 		year = 1922
 		NOT = { year = 1924 }
 	}
@@ -899,7 +901,7 @@ event = {
 
 	action = {
 		name = "ACTION_108162_A"
-		ai_chance = 80
+		ai_chance = 55
 		command = { type = foreignminister which = 30100 }
 		command = { type = relation which = GER value = 60 }
 		command = { type = relation which = FRA value = -30 }
@@ -909,14 +911,16 @@ event = {
 	}
 	action = {
 		name = "ACTION_108162_B"
-		ai_chance = 15
+		trigger = { NOT = { flag = force_historical_ww1 } }
+		ai_chance = 30
 		command = { type = relation which = ENG value = 30 }
 		command = { type = relation which = FRA value = 20 }
 		command = { type = relation which = GER value = -10 }
 	}
 	action = {
 		name = "ACTION_108162_C"
-		ai_chance = 5
+		trigger = { NOT = { flag = force_historical_ww1 } }
+		ai_chance = 15
 		command = { type = relation which = GER value = -20 }
 		command = { type = dissent value = 1 }
 	}

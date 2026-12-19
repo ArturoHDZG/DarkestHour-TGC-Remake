@@ -126,6 +126,7 @@ event = {
 	id = 243116
 	country = U08
 	trigger = {
+		NOT = { flag = force_cp_victory }
 		OR = {
 			war = { country = U08 country = FRA }
 			war = { country = U08 country = RUS }
@@ -285,12 +286,16 @@ event = {
 	picture = "GLOBAL/diplomatic_campaign"
 	action_a = {
 		name = "ACTION_NAME_REFUSE_DEMANDS"
-		ai_chance = 99
+		ai_chance = 67
 		command = { type = trigger which = 167058 }
 	}
 	action_b = {
+		trigger = {
+			NOT = { flag = force_historical_ww1 }
+			NOT = { flag = force_cp_victory }
+		}
 		name = "ACTION_NAME_AGREE"
-		ai_chance = 1
+		ai_chance = 33
 		command = { type = trigger which = 167059 }
 		command = { type = dissent value = 5 }
 		command = { type = secederegion which = JAP value = "China" }
@@ -565,8 +570,9 @@ event = {
 	id = 243126
 	country = U08
 	trigger = {
+		NOT = { flag = force_cp_victory }
 		war = { country = U08 country = ENG }
-		event = 143213
+		OR = { event = 143213 event = 450491 }
 		OR = {
 			AND = {
 				ai = no
@@ -700,6 +706,7 @@ event = {
 	id = 243101
 	country = U08
 	trigger = {
+		NOT = { flag = force_cp_victory }
 		OR = {
 			war = { country = U08 country = FRA }
 			war = { country = U08 country = RUS }
@@ -1078,20 +1085,30 @@ event = {
 # Trigger event 243147 in events/Minors/U08_14-18.txt
 # ----------------------------------------------------------------------------
 event = {
-		id = 243146
-		country = U08
-		trigger = { event = 243083 }
+	id = 243146
+	country = U08
+	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = cpvictory }
+		OR = {
+			event = 243083
+			AND = {
+				NOT = { exists = FRA }
+				control = { province = 55 data = U08 } # Paris
+			}
+		}
+	}
 	name = "EVT_U08_243146_NAME"
 	desc = "EVT_U08_243146_DESC"
 	style = 2
 	picture = "GLOBAL/aar_versailles"
 	date = { day = 1 month = january year = 1915 }
-	offset = 30
+	offset = 5
 	deathdate = { day = 29 month = december year = 1926 }
 	action = {
-	name = ACTION_NAME_OK
-	command = { type = dissent value = -10 }
-	command = { type = setflag which = cpvictory }
+		name = ACTION_NAME_OK
+		command = { type = dissent value = -10 }
+		command = { type = setflag which = cpvictory }
 	}
 }
 
@@ -1416,12 +1433,14 @@ name = "EVT_U08_243051_NAME"
 desc = "EVT_U08_243051_DESC"
 action_a = {
 name = "EVT_U08_243051_A"
-ai_chance = 95
+trigger = { NOT = { flag = force_cp_victory } }
+ai_chance = 67
 command = { type = dissent value = 4 }
 }
 action_b = {
 name = "EVT_U08_243051_B"
-ai_chance = 5
+trigger = { NOT = { flag = force_historical_ww1 } }
+ai_chance = 33
 command = { type = event which = 143409 where = ENG when = 4 }
 command = { type = sleepevent which = 143221 }
 }
@@ -1447,13 +1466,14 @@ name = "EVT_U08_231044_NAME"
 desc = "EVT_U08_231044_DESC"
 action_a = {
 name = "EVT_U08_231044_A"
-ai_chance = 95
+ai_chance = 67
 command = { type = trigger which = 243051 }
 command = { type = resource which = supplies value = -500 }
 }
 action_b = {
 name = "ACTION_NAME_NO"
-ai_chance = 5
+		trigger = { NOT = { flag = force_historical_ww1 } NOT = { flag = force_cp_victory } }
+ai_chance = 33
 command = { type = dissent value = 2 }
 command = { type = sleepevent which = 143221 }
 }
