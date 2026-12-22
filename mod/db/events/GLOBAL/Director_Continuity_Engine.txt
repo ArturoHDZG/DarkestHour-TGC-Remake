@@ -337,17 +337,27 @@ event = {
 				NOT = { flag = ThirdReich_Fallen_Perfection }
 				OR = {
 					AND = {
-						OR = { country = ENG country = SOV country = USA alliance = { country = ENG } alliance = { country = SOV } alliance = { country = USA } }
+						OR = { country = ENG country = SOV country = USA }
+						lost_national = { value = 30 }
 						OR = { war = { country = GER } war = { country = JAP } }
 					}
 					AND = {
-						OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } }
-						NOT = { country = ENG }
-						NOT = { country = SOV }
-						NOT = { country = USA }
-						NOT = { alliance = { country = ENG } }
-						NOT = { alliance = { country = SOV } }
-						NOT = { alliance = { country = USA } }
+						year = 1943
+						OR = {
+							AND = {
+								OR = { country = ENG country = SOV country = USA alliance = { country = ENG } alliance = { country = SOV } alliance = { country = USA } }
+								OR = { war = { country = GER } war = { country = JAP } }
+							}
+							AND = {
+								OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } }
+								NOT = { country = ENG }
+								NOT = { country = SOV }
+								NOT = { country = USA }
+								NOT = { alliance = { country = ENG } }
+								NOT = { alliance = { country = SOV } }
+								NOT = { alliance = { country = USA } }
+							}
+						}
 					}
 				}
 			}
@@ -378,8 +388,9 @@ event = {
 
 	action = {
 		name = "ACTION_NAME_OK"
-		command = { trigger = { OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { country = ENG country = SOV country = USA alliance = { country = ENG } alliance = { country = SOV } alliance = { country = USA } } OR = { war = { country = GER } war = { country = JAP } } } type = local_setflag which = dir_role_winner }
-		command = { trigger = { OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } } NOT = { country = ENG } NOT = { country = SOV } NOT = { country = USA } NOT = { alliance = { country = ENG } } NOT = { alliance = { country = SOV } } NOT = { alliance = { country = USA } } } type = local_setflag which = dir_role_loser }
+		command = { trigger = { OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { country = ENG country = SOV country = USA } lost_national = { value = 30 } OR = { war = { country = GER } war = { country = JAP } } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { year = 1943 OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { country = ENG country = SOV country = USA alliance = { country = ENG } alliance = { country = SOV } alliance = { country = USA } } OR = { war = { country = GER } war = { country = JAP } } } type = local_setflag which = dir_role_winner }
+		command = { trigger = { year = 1943 OR = { flag = force_ww2_historical_victory flag = force_ww2_total_outcome } NOT = { flag = force_axis_victory_highcastle } OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } } NOT = { country = ENG } NOT = { country = SOV } NOT = { country = USA } NOT = { alliance = { country = ENG } } NOT = { alliance = { country = SOV } } NOT = { alliance = { country = USA } } } type = local_setflag which = dir_role_loser }
 		command = { trigger = { flag = force_axis_victory_highcastle NOT = { flag = pax_fascista } OR = { country = GER country = JAP alliance = { country = GER } } OR = { war = { country = ENG } war = { country = SOV } war = { country = USA } } } type = local_setflag which = dir_role_winner }
 		command = { trigger = { flag = force_axis_victory_highcastle NOT = { flag = pax_fascista } OR = { war = { country = GER } war = { country = JAP } } NOT = { country = GER } NOT = { country = JAP } NOT = { alliance = { country = GER } } } type = local_setflag which = dir_role_loser }
 	}
