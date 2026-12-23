@@ -1,0 +1,74 @@
+##############################
+# Country definition for AUS (July 25, 1923)
+##############################
+
+country = {
+  tag                = AUS
+  ai                 = "Minors/AUS_1936.ai"
+  ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
+  capital            = 195 # Vienna
+  manpower           = 65
+  research_mod       = 0.65
+  energy             = 1800
+  metal              = 1000
+  rare_materials     = 500
+  oil                = 150
+  supplies           = 350
+  money              = 75
+  transports         = 0
+  escorts            = 0
+
+  nationalprovinces      = { 186 187 188 189 190 191 192 193 194 195 }
+  ownedprovinces         = { 186 187 188 189 190 191 192 193 194 195 }
+  controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 }
+
+  techapps               = { 1010 1020 1030 1040 1050 1060 1070 1160 1170 1180 1190 1200 1210 1220 1310 1320 1330 1340 1830 1840 1850 1910 1920 1930 1940 1950 1960 2290 2300 2310 2860 2870 3010 3020 3030 3110 3120 3210 3220 3610 3620 3720 3810 4500 4510 4520 4530 4600 4610 5010 5050 5080 5190 5310 5316 5600 5610 5700 5710 5800 5810 5820 6500 6510 6530 6590 6600 6610 6620 6630 6640 6650 6660 6670 6680 6690 6700 6710 8010 8020 13060 13070 13080 14000 14010 54020 }
+
+  policy = {
+    date              = { year = 0 month = january day = 0 }
+    democratic        = 8
+    political_left    = 5
+    freedom           = 8
+    free_market       = 6
+    professional_army = 7
+    defense_lobby     = 3
+    interventionism   = 2
+  }
+  headofstate            = { type = 9 id = 115131 } # Michael Hainisch
+  headofgovernment       = { type = 9 id = 115127 } # Ignaz Seipel
+  foreignminister        = { type = 9 id = 115033 } # Leopold Figl
+  armamentminister       = { type = 9 id = 115044 } # Eduard Heinl
+  ministerofsecurity     = { type = 9 id = 115145 } # Egon Glanz
+  ministerofintelligence = { type = 9 id = 115112 } # Oskar Helmer
+  chiefofstaff           = { type = 9 id = 115007 } # Alfred von Jansa
+  chiefofarmy            = { type = 9 id = 115008 } # Wilhelm Zehner
+  chiefofnavy            = { type = 9 id = 115009 } # Paul von Hegedüs
+  chiefofair             = { type = 9 id = 115010 } # Alexander Löhr
+
+  landunit = {
+    id       = { type = 23005 id = 1 }
+    name     = "AUS Corps 1"
+    location = 195
+    division = {
+      id       = { type = 23005 id = 2 }
+      name     = "1-1 Infantry Div."
+      type     = infantry
+      model    = 5
+      strength = 85
+    }
+    division = {
+      id       = { type = 23005 id = 3 }
+      name     = "1-2 Infantry Div."
+      type     = infantry
+      model    = 5
+      strength = 85
+    }
+    division = {
+      id       = { type = 23005 id = 4 }
+      name     = "1-3 Infantry Div."
+      type     = infantry
+      model    = 5
+      strength = 85
+    }
+  }
+}

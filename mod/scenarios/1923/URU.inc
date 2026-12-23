@@ -1,0 +1,60 @@
+##############################
+# Country definition for URU (July 25, 1923)
+##############################
+
+country = {
+  tag                = URU
+  ai                 = "Minors/URU_1914.ai"
+  ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
+  capital            = 2052 # Montevideo
+  manpower           = 16
+  research_mod       = 0.55
+  energy             = 400
+  metal              = 220
+  rare_materials     = 110
+  oil                = 60
+  supplies           = 180
+  money              = 35
+  transports         = 10
+  escorts            = 2
+
+  nationalprovinces      = { 2051 2052 }
+  ownedprovinces         = { 2051 2052 }
+  controlledprovinces    = { 2051 2052 }
+
+  techapps               = { 1010 1020 1030 1040 1050 1060 1160 1170 1180 1190 1200 1310 1320 1830 1840 1910 1920 2290 2300 2310 2860 3010 3020 3110 3210 3810 5080 5310 5600 5610 5700 5710 5800 6500 6510 6530 6590 6600 6610 6680 8010 13060 13070 13080 }
+
+  policy = {
+    date              = { year = 0 month = january day = 0 }
+    democratic        = 5
+    political_left    = 2
+    freedom           = 5
+    free_market       = 5
+    professional_army = 3
+    defense_lobby     = 4
+    interventionism   = 1
+  }
+  headofstate            = { type = 9 id = 195001 } # Gabriel Terra
+  headofgovernment       = { type = 9 id = 195002 } # Gabriel Terra
+  foreignminister        = { type = 9 id = 195003 } # José Espalter
+  armamentminister       = { type = 9 id = 195004 } # Alfredo Baldomir
+  ministerofsecurity     = { type = 9 id = 195005 } # Heinz Glockenberger
+  ministerofintelligence = { type = 9 id = 195006 } # Cristiano Piraguy Trellés
+  chiefofstaff           = { type = 9 id = 195007 } # Manuel Heinz Azpurua
+  chiefofarmy            = { type = 9 id = 195008 } # Jorge Elio Mendoza
+  chiefofnavy            = { type = 9 id = 195009 } # Carlos Jackson Urribé
+  chiefofair             = { type = 9 id = 195010 } # Cosme Alvaréz Berisso
+
+  landunit = {
+    id       = { type = 23084 id = 1 }
+    name     = "URU Corps 1"
+    location = 2052
+    division = {
+      id       = { type = 23084 id = 2 }
+      name     = "1-1 Infantry Div."
+      type     = infantry
+      model    = 4
+      strength = 85
+    }
+  }
+}
