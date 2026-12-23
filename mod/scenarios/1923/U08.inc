@@ -6,7 +6,6 @@ country = {
   tag                = U08
   ai                 = "Minors/U08_1914.ai"
   flag_ext           = _weimar
-  flags              = { loser = yes }
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 163 # Berlin
   manpower           = 180

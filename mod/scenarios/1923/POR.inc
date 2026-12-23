@@ -102,8 +102,8 @@ country = {
   navalunit = {
     id       = { type = 23057 id = 9 }
     name     = "POR Fleet 1"
-    location = 856
-    base     = 856
+    location = 476
+    base     = 476
     division = {
       id       = { type = 23057 id = 10 }
       name     = "POR Light Cruiser 1-1"

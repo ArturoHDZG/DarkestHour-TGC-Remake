@@ -66,6 +66,7 @@ province = {
 province = {
   id = 34 # Dublin
   coastalfort = 2
+  naval_base = { size = 4 current_size = 4 }
 }
 
 province = {
@@ -217,6 +218,7 @@ province = {
   id = 113 # Namur
   ic = -2
   landfort = 1
+  air_base = { size = 2 current_size = 2 }
 }
 
 province = {
@@ -447,6 +449,7 @@ province = {
 province = {
   id = 207 # Prague
   ic = -1
+  air_base = { size = 3 current_size = 3 }
 }
 
 province = {
@@ -494,6 +497,7 @@ province = {
 province = {
   id = 226 # Gdynia
   landfort = 2
+  naval_base = { size = 4 current_size = 4 }
 }
 
 province = {
@@ -526,6 +530,7 @@ province = {
   id = 232 # Warsaw
   ic = -2
   landfort = 5
+  air_base = { size = 3 current_size = 3 }
 }
 
 province = {
@@ -638,6 +643,7 @@ province = {
   ic = -4
   landfort = 2
   coastalfort = 2
+  naval_base = { size = 4 current_size = 4 }
 }
 
 province = {
@@ -786,6 +792,7 @@ province = {
   id = 338 # Belgrade
   ic = 5
   landfort = 2
+  air_base = { size = 2 current_size = 2 }
 }
 
 province = {
@@ -975,6 +982,7 @@ province = {
   landfort = 2
   coastalfort = 1
   air_base = { size = 1 current_size = 1 }
+  naval_base = { size = 6 current_size = 6 }
 }
 
 province = {
@@ -1125,6 +1133,7 @@ province = {
   ic = -1
   landfort = 2
   coastalfort = 3
+  naval_base = { size = 5 current_size = 5 }
 }
 
 province = {
@@ -1808,6 +1817,7 @@ province = {
 province = {
   id = 1075 # Ankara
   anti_air = 4
+  air_base = { size = 2 current_size = 2 }
 }
 
 province = {
@@ -2216,6 +2226,7 @@ province = {
   id = 1554 # Hiroshima
   ic = -1
   naval_base = { size = 10 current_size = 10 }
+  air_base = { size = 4 current_size = 4 }
 }
 
 province = {
@@ -2466,6 +2477,7 @@ province = {
   ic = -7
   coastalfort = 3
   naval_base = { size = 10 current_size = 10 }
+  air_base = { size = 4 current_size = 4 }
 }
 
 province = {
@@ -2864,82 +2876,21 @@ province = {
 
 # Added 1923 Interwar Naval & Air Bases
 province = {
-  id = 34 # Dublin
-  naval_base = { size = 4 current_size = 4 }
-}
-province = {
-  id = 147 # Wilhelmshaven
-  naval_base = { size = 8 current_size = 8 }
-}
-province = {
-  id = 152 # Kiel
-  naval_base = { size = 8 current_size = 8 }
-}
-province = {
-  id = 226 # Gdynia
-  naval_base = { size = 4 current_size = 4 }
-}
-province = {
-  id = 270 # Tallinn
-  naval_base = { size = 4 current_size = 4 }
-}
-province = {
-  id = 377 # Athens
-  naval_base = { size = 6 current_size = 6 }
-}
-province = {
-  id = 409 # Istanbul
-  naval_base = { size = 6 current_size = 6 }
-}
-province = {
-  id = 525 # Helsinki
-  naval_base = { size = 5 current_size = 5 }
-}
-province = {
-  id = 553 # Leningrad
-  naval_base = { size = 8 current_size = 8 }
-}
-province = {
-  id = 1369 # Guangzhou
-  naval_base = { size = 4 current_size = 4 }
-}
-province = {
-  id = 113 # Namur
-  air_base = { size = 2 current_size = 2 }
-}
-province = {
   id = 163 # Berlin
   air_base = { size = 4 current_size = 4 }
 }
-province = {
-  id = 207 # Prague
-  air_base = { size = 3 current_size = 3 }
-}
-province = {
-  id = 232 # Warsaw
-  air_base = { size = 3 current_size = 3 }
-}
-province = {
-  id = 338 # Belgrade
-  air_base = { size = 2 current_size = 2 }
-}
+
 province = {
   id = 418 # Gaeta
   air_base = { size = 4 current_size = 4 }
 }
+
 province = {
   id = 461 # Castellon de la Plana
   air_base = { size = 2 current_size = 2 }
 }
+
 province = {
-  id = 1075 # Ankara
-  air_base = { size = 2 current_size = 2 }
-}
-province = {
-  id = 1554 # Hiroshima
-  air_base = { size = 4 current_size = 4 }
-}
-province = {
-  id = 1795 # New York
-  air_base = { size = 4 current_size = 4 }
+  id = 1369 # Guangzhou
+  naval_base = { size = 4 current_size = 4 }
 }

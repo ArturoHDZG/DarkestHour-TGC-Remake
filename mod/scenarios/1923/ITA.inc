@@ -459,8 +459,8 @@ country = {
   navalunit = {
     id       = { type = 23037 id = 62 }
     name     = "ITA Fleet 3"
-    location = 404
-    base     = 404
+    location = 400
+    base     = 400
     division = {
       id       = { type = 23037 id = 63 }
       name     = "ITA Submarine 3-1"

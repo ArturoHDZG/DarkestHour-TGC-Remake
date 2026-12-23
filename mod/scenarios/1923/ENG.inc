@@ -558,8 +558,8 @@ country = {
   navalunit = {
     id       = { type = 23024 id = 80 }
     name     = "ENG Fleet 5"
-    location = 27
-    base     = 27
+    location = 26
+    base     = 26
     division = {
       id       = { type = 23024 id = 81 }
       name     = "ENG Destroyer 5-1"
@@ -637,8 +637,8 @@ country = {
   navalunit = {
     id       = { type = 23024 id = 93 }
     name     = "ENG Fleet 6"
-    location = 36
-    base     = 36
+    location = 27
+    base     = 27
     division = {
       id       = { type = 23024 id = 94 }
       name     = "ENG Transport 6-1"

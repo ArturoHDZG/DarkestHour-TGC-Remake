@@ -345,8 +345,8 @@ country = {
   navalunit = {
     id       = { type = 23038 id = 44 }
     name     = "JAP Fleet 2"
-    location = 1553
-    base     = 1553
+    location = 1552
+    base     = 1552
     division = {
       id       = { type = 23038 id = 45 }
       name     = "JAP Carrier 2-1"
@@ -424,8 +424,8 @@ country = {
   navalunit = {
     id       = { type = 23038 id = 57 }
     name     = "JAP Fleet 3"
-    location = 1554
-    base     = 1554
+    location = 1553
+    base     = 1553
     division = {
       id       = { type = 23038 id = 58 }
       name     = "JAP Light Cruiser 3-1"
@@ -503,8 +503,8 @@ country = {
   navalunit = {
     id       = { type = 23038 id = 70 }
     name     = "JAP Fleet 4"
-    location = 1557
-    base     = 1557
+    location = 1554
+    base     = 1554
     division = {
       id       = { type = 23038 id = 71 }
       name     = "JAP Destroyer 4-1"
@@ -582,8 +582,8 @@ country = {
   navalunit = {
     id       = { type = 23038 id = 83 }
     name     = "JAP Fleet 5"
-    location = 1558
-    base     = 1558
+    location = 1557
+    base     = 1557
     division = {
       id       = { type = 23038 id = 84 }
       name     = "JAP Transport 5-1"

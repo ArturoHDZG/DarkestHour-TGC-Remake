@@ -487,22 +487,15 @@ def compute_cores_and_claims(tag: str, owned: list, inc14: dict, map_idx: dict) 
     return sorted(owned_set), []
 
 
+def _to_crlf(text: str) -> bytes:
+    """Normalize any line endings strictly to pure Windows CRLF (no CRCRLF, no bare LF)."""
+    norm = text.replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\r\n")
+    return norm.encode("latin-1")
+
+
 def build_bases_and_depots(spec: dict, ports_allowed: set, map_idx: dict) -> tuple:
-    """Copies 1914/bases.inc and guarantees key 1923 naval & air bases exist on valid provinces."""
-    base_txt = open(os.path.join(SCEN_1914, "bases.inc"), encoding="latin-1").read()
-    # Parse existing naval_base and air_base provinces
-    existing_naval = set()
-    existing_air = set()
-    for m in re.finditer(r"province\s*=\s*\{([^}]*(?:\{[^}]*\}[^}]*)*)\}", base_txt, re.S):
-        blk = m.group(1)
-        pm = re.search(r"\bid\s*=\s*(\d+)", blk)
-        if not pm:
-            continue
-        pid = int(pm.group(1))
-        if "naval_base" in blk:
-            existing_naval.add(pid)
-        if "air_base" in blk:
-            existing_air.add(pid)
+    """Copies 1914/bases.inc and merges key 1923 naval & air bases into existing blocks (0 duplicate IDs)."""
+    base_txt = open(os.path.join(SCEN_1914, "bases.inc"), "rb").read().decode("latin-1").replace("\r\n", "\n").replace("\r", "\n")
 
     # Extra 1923 bases (only add naval_base if in ports_allowed!)
     extra_naval = {
@@ -525,27 +518,89 @@ def build_bases_and_depots(spec: dict, ports_allowed: set, map_idx: dict) -> tup
         163: 4, 29: 4, 55: 4, 418: 4, 1795: 4, 1554: 4, 572: 4,
         232: 3, 207: 3, 1075: 2, 113: 2, 461: 2, 338: 2, 316: 2,
     }
-    add_lines = ["", "# Added 1923 Interwar Naval & Air Bases"]
-    for pid, sz in sorted(extra_naval.items()):
-        if pid in ports_allowed and pid not in existing_naval:
-            nm = map_idx["provinces"][str(pid)]["name"]
-            add_lines.append(f"province = {{\n  id = {pid} # {nm}\n  naval_base = {{ size = {sz} current_size = {sz} }}\n}}")
+
+    existing_naval = set()
+    existing_air = set()
+    seen_pids = set()
+
+    # Parse every province = { ... } block with exact brace counting (never truncate nested { }!)
+    merged_parts = []
+    pos = 0
+    for m in re.finditer(r"province\s*=\s*\{", base_txt):
+        if m.start() < pos:
+            continue
+        merged_parts.append(base_txt[pos:m.start()])
+        brace_open = m.end() - 1
+        depth = 0
+        j = brace_open
+        while j < len(base_txt):
+            ch = base_txt[j]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        inner = base_txt[brace_open + 1:j]
+        pm = re.search(r"\bid\s*=\s*(\d+)", inner)
+        if pm:
+            pid = int(pm.group(1))
+            seen_pids.add(pid)
+            if "naval_base" in inner:
+                existing_naval.add(pid)
+            if "air_base" in inner:
+                existing_air.add(pid)
+            additions = []
+            if pid in extra_naval and pid in ports_allowed and pid not in existing_naval:
+                sz = extra_naval[pid]
+                additions.append(f"  naval_base = {{ size = {sz} current_size = {sz} }}")
+                existing_naval.add(pid)
+            if pid in extra_air and pid not in existing_air and str(pid) in map_idx["provinces"]:
+                sz = extra_air[pid]
+                additions.append(f"  air_base = {{ size = {sz} current_size = {sz} }}")
+                existing_air.add(pid)
+            if additions:
+                merged_parts.append("province = {" + inner.rstrip() + "\n" + "\n".join(additions) + "\n}")
+            else:
+                merged_parts.append(base_txt[m.start():j + 1])
+        else:
+            merged_parts.append(base_txt[m.start():j + 1])
+        pos = j + 1
+    merged_parts.append(base_txt[pos:])
+    merged_txt = "".join(merged_parts)
+
+    add_blocks = []
+    for pid in sorted(set(extra_naval.keys()) | set(extra_air.keys())):
+        if pid in seen_pids or str(pid) not in map_idx["provinces"]:
+            continue
+        lines_b = []
+        if pid in extra_naval and pid in ports_allowed and pid not in existing_naval:
+            sz = extra_naval[pid]
+            lines_b.append(f"  naval_base = {{ size = {sz} current_size = {sz} }}")
             existing_naval.add(pid)
-    for pid, sz in sorted(extra_air.items()):
-        if pid not in existing_air and str(pid) in map_idx["provinces"]:
-            nm = map_idx["provinces"][str(pid)]["name"]
-            add_lines.append(f"province = {{\n  id = {pid} # {nm}\n  air_base = {{ size = {sz} current_size = {sz} }}\n}}")
+        if pid in extra_air and pid not in existing_air:
+            sz = extra_air[pid]
+            lines_b.append(f"  air_base = {{ size = {sz} current_size = {sz} }}")
             existing_air.add(pid)
+        if lines_b:
+            nm = map_idx["provinces"][str(pid)]["name"]
+            add_blocks.append(f"province = {{\n  id = {pid} # {nm}\n" + "\n".join(lines_b) + "\n}")
 
-    bases_out = base_txt.rstrip() + "\r\n" + "\r\n".join(add_lines).replace("\n", "\r\n") + "\r\n"
+    if add_blocks:
+        bases_out = merged_txt.rstrip() + "\n\n# Added 1923 Interwar Naval & Air Bases\n" + "\n\n".join(add_blocks) + "\n"
+    else:
+        bases_out = merged_txt.rstrip() + "\n"
     with open(os.path.join(SCEN_1923, "bases.inc"), "wb") as f:
-        f.write(bases_out.encode("latin-1"))
+        f.write(_to_crlf(bases_out))
 
-    # Copy depots.inc cleanly
-    shutil.copyfile(os.path.join(SCEN_1914, "depots.inc"), os.path.join(SCEN_1923, "depots.inc"))
+    # Copy depots.inc cleanly with pure CRLF
+    depots_txt = open(os.path.join(SCEN_1914, "depots.inc"), "rb").read().decode("latin-1")
+    with open(os.path.join(SCEN_1923, "depots.inc"), "wb") as f:
+        f.write(_to_crlf(depots_txt))
 
-    # Copy vp.inc and add key 1923 interwar capitals if missing
-    vp_txt = open(os.path.join(SCEN_1914, "vp.inc"), encoding="latin-1").read()
+    # Copy vp.inc and add key 1923 interwar capitals if missing (pure CRLF)
+    vp_txt = open(os.path.join(SCEN_1914, "vp.inc"), "rb").read().decode("latin-1").replace("\r\n", "\n").replace("\r", "\n")
     existing_vp = set(int(x) for x in re.findall(r"\bid\s*=\s*(\d+)", vp_txt))
     extra_vp = [
         (232, 3, "Warsaw"), (207, 3, "Prague"), (338, 2, "Belgrade"),
@@ -555,15 +610,20 @@ def build_bases_and_depots(spec: dict, ports_allowed: set, map_idx: dict) -> tup
         (1034, 2, "Baghdad"), (1016, 1, "Damascus"), (1172, 1, "Jerusalem"),
         (1369, 2, "Guangzhou"), (1214, 2, "Shenyang"),
     ]
-    vp_adds = ["", "# Additional 1923 Interwar Capital VPs"]
+    vp_adds = []
     for pid, pts, nm in extra_vp:
         if pid not in existing_vp:
             vp_adds.append(f"province = {{ id = {pid} points = {pts} }} # {nm}")
-    vp_out = vp_txt.rstrip() + "\r\n" + "\r\n".join(vp_adds).replace("\n", "\r\n") + "\r\n"
+    if vp_adds:
+        vp_out = vp_txt.rstrip() + "\n\n# Additional 1923 Interwar Capital VPs\n" + "\n".join(vp_adds) + "\n"
+    else:
+        vp_out = vp_txt.rstrip() + "\n"
     with open(os.path.join(SCEN_1923, "vp.inc"), "wb") as f:
-        f.write(vp_out.encode("latin-1"))
+        f.write(_to_crlf(vp_out))
 
-    shutil.copyfile(os.path.join(SCEN_1914, "rebels.inc"), os.path.join(SCEN_1923, "rebels.inc"))
+    reb_txt = open(os.path.join(SCEN_1914, "rebels.inc"), "rb").read().decode("latin-1")
+    with open(os.path.join(SCEN_1923, "rebels.inc"), "wb") as f:
+        f.write(_to_crlf(reb_txt))
     return existing_naval & ports_allowed, existing_air
 
 
@@ -893,13 +953,13 @@ def write_1923_eug(spec: dict, tags_1923: list):
         f"  selectable = {{ {selectable_str} }}",
         "",
         '  ENG = { desc = "ENG_1923_DESC" }',
-        '  FRA = { desc = "FRA_1923_DESC" picture = "scenarios\\data\\propaganda_FRA_WW1.bmp" }',
+        '  FRA = { desc = "FRA_1923_DESC" picture = "scenarios\\data\\propaganda_fra_WW1.bmp" }',
         '  U08 = { desc = "U08_1923_DESC" }',
         '  SOV = { desc = "SOV_1923_DESC" }',
         '  ITA = { desc = "ITA_1923_DESC" picture = "scenarios\\data\\propaganda_ITA_WW1.bmp" }',
         '  TUR = { desc = "TUR_1923_DESC" }',
         '  POL = { desc = "POL_1923_DESC" }',
-        '  JAP = { desc = "JAP_1923_DESC" picture = "scenarios\\data\\propaganda_JAP_WW1.bmp" }',
+        '  JAP = { desc = "JAP_1923_DESC" picture = "scenarios\\data\\propaganda_jap_WW1.bmp" }',
         '  USA = { desc = "USA_1923_DESC" picture = "scenarios\\data\\propaganda_USA_WW1.bmp" }',
         '  CHI = { desc = "CHI_1923_DESC" }',
         "}",
@@ -907,26 +967,6 @@ def write_1923_eug(spec: dict, tags_1923: list):
         "globaldata = {",
         "  startdate = { year = 1923 month = july day = 24 }",
         "  enddate   = { year = 1999 month = december day = 28 }",
-        "  flags = {",
-        "    scenario_1923_historical = yes",
-        "    march_on_rome = yes",
-        "    lon = yes",
-        "    Versailles_Executed = yes",
-        "    Compiegne_Armistice_Done = yes",
-        "    U09_Dissolution_Done = yes",
-        "    OTT_Armistice_Done = yes",
-        "    BUL_Armistice_Done = yes",
-        "    RCW_Finished = yes",
-        "    SOV_Brest_Litovsk_Done = yes",
-        "    Balkan_Wars_Settled = yes",
-        "    Boxer_Protocol_Signed = yes",
-        "    Portsmouth_Peace_Done = yes",
-        "    BoerWar_Historical_End = yes",
-        "    korea_annexed_1910 = yes",
-        "    21demands = yes",
-        "    sykes_picot_signed = yes",
-        "    balfour_declaration_1917 = yes",
-        "  }",
         "  allies = {",
         "    id          = { type = 15000 id = 1 }",
         "    participant = { ENG CAN AST NZL SAF U02 U60 EGY IRQ JOR PAL U51 U53 U91 }",
@@ -966,24 +1006,24 @@ def write_1923_eug(spec: dict, tags_1923: list):
         "    startdate  = { year = 1923 month = july day = 24 }",
         "    expirydate = { year = 1933 month = july day = 24 }",
         "  }",
-        "  dormant_leaders = {",
-        "    281000 281001 281002 281003 281004 281005 281006 281007 281008 281009 281010 281011 281012 281013",
-        "  }",
         "  dormant_ministers = {",
-        "    555550 555551 555552 555553 555554",
         "    1185001 1185002 1185003 1185004 1185005 1185006 1185007 1185008 1185009 1185010",
         "  }",
         "}",
         "",
-        "# Global events database",
+        "# Global events database + 1923 scenario bootstrap event",
         'include = "db\\TGC-events.txt"',
+        'event = "scenarios\\1923\\init_1923_events.txt"',
         "",
         "# Victory points",
         'include = "scenarios\\1923\\vp.inc"',
         "",
-        "# Country definitions (88 playable nations + rebels)",
+        "# Country definitions (88 playable nations + rebels; masters before puppets)",
     ]
-    for tag in sorted(tags_1923):
+    puppets_map = spec.get("puppets", {})
+    masters_first = sorted(t for t in tags_1923 if t not in puppets_map)
+    puppets_after = sorted(t for t in tags_1923 if t in puppets_map)
+    for tag in masters_first + puppets_after:
         eug_lines.append(f'include = "scenarios\\1923\\{tag}.inc"')
     eug_lines.extend([
         'include = "scenarios\\1923\\rebels.inc"',
@@ -993,8 +1033,64 @@ def write_1923_eug(spec: dict, tags_1923: list):
     ])
     out_p = os.path.join(MOD_ROOT, "scenarios", "1923.eug")
     with open(out_p, "wb") as f:
-        f.write("\r\n".join(eug_lines).encode("latin-1"))
-    print(f"WRITTEN: {out_p} ({len(tags_1923)} countries)")
+        f.write(_to_crlf("\n".join(eug_lines)))
+
+    # Write scenario-exclusive bootstrap event file (avoids invalid globaldata.flags / country.flags in .eug/.inc)
+    init_ev = """##############################################################################
+# 1923 Interwar Scenario Bootstrap Event (Scenario-Exclusive)
+# Loaded ONLY by scenarios/1923.eug - sets Era 1-2 historical closure flags,
+# Weimar local loser flag on U08, and sleeps earlier Era 1-2 Master Directors.
+##############################################################################
+
+event = {
+\tid = 450556
+\trandom = no
+\tcountry = U08
+\tpersistent = no
+
+\ttrigger = {
+\t\talways = yes
+\t}
+
+\tname = "EVT_450556_NAME"
+\tdesc = "EVT_450556_DESC"
+\tstyle = 2
+\tpicture = "GLOBAL/wargames"
+
+\tdate = { day = 24 month = july year = 1923 }
+\toffset = 1
+\tdeathdate = { day = 30 month = december year = 1999 }
+
+\taction = {
+\t\tname = "EVT_450556_A"
+\t\tcommand = { type = setflag which = scenario_1923_historical }
+\t\tcommand = { type = setflag which = march_on_rome }
+\t\tcommand = { type = setflag which = lon }
+\t\tcommand = { type = setflag which = Versailles_Executed }
+\t\tcommand = { type = setflag which = Compiegne_Armistice_Done }
+\t\tcommand = { type = setflag which = U09_Dissolution_Done }
+\t\tcommand = { type = setflag which = OTT_Armistice_Done }
+\t\tcommand = { type = setflag which = BUL_Armistice_Done }
+\t\tcommand = { type = setflag which = RCW_Finished }
+\t\tcommand = { type = setflag which = SOV_Brest_Litovsk_Done }
+\t\tcommand = { type = setflag which = Balkan_Wars_Settled }
+\t\tcommand = { type = setflag which = Boxer_Protocol_Signed }
+\t\tcommand = { type = setflag which = Portsmouth_Peace_Done }
+\t\tcommand = { type = setflag which = BoerWar_Historical_End }
+\t\tcommand = { type = setflag which = korea_annexed_1910 }
+\t\tcommand = { type = setflag which = 21demands }
+\t\tcommand = { type = setflag which = sykes_picot_signed }
+\t\tcommand = { type = setflag which = balfour_declaration_1917 }
+\t\tcommand = { type = local_setflag which = loser }
+\t\tcommand = { type = sleepevent which = 231700 }
+\t\tcommand = { type = sleepevent which = 231034 }
+\t}
+}
+"""
+    init_p = os.path.join(SCEN_1923, "init_1923_events.txt")
+    with open(init_p, "wb") as f:
+        f.write(_to_crlf(init_ev))
+    print(f"WRITTEN: {out_p} ({len(tags_1923)} countries) + {init_p}")
 
 
 def main():
@@ -1122,7 +1218,6 @@ def main():
             lines.append(f"  puppet             = {puppets[tag]}")
         if tag == "U08":
             lines.append("  flag_ext           = _weimar")
-            lines.append("  flags              = { loser = yes }")
         lines.extend([
             "  ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }",
             f"  capital            = {cap} # {provs[str(cap)]['name']}",
@@ -1163,8 +1258,9 @@ def main():
         lines.append("")
 
         out_inc = os.path.join(SCEN_1923, f"{tag}.inc")
+        norm = "\n".join(lines).replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\r\n")
         with open(out_inc, "wb") as f:
-            f.write("\r\n".join(lines).encode("latin-1", errors="replace"))
+            f.write(norm.encode("latin-1", errors="replace"))
 
     write_1923_eug(spec, tags_1923)
     update_scenario_text_csv(tags_1923)
