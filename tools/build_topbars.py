@@ -17,12 +17,9 @@ Usage:
 """
 
 import argparse
-import json
 import math
 import os
 import sys
-import urllib.parse
-import urllib.request
 from PIL import Image, ImageDraw, ImageEnhance
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,9 +27,7 @@ SKINS_ROOT = os.path.join(REPO_ROOT, "mod", "gfx", "skins")
 SHIELDS_ROOT = os.path.join(REPO_ROOT, "mod", "gfx", "map", "shields")
 FLAG_CACHE = os.path.join(REPO_ROOT, "tools", "cache", "flags")
 
-USER_AGENT = "TGC-Remake-ModTool/1.0 (https://github.com/ArturoHDZG/DarkestHour-TGC-Remake)"
-
-# Pilot Batch 1 (12 historically accurate Wikimedia Commons flags + alt-history shield fallback option)
+# Pilot Batch 1 (12 historically accurate Wikimedia Commons flags cached locally + alt-history shield fallback)
 PILOT_FLAGS = {
     "U74": ("wiki", "Flag_of_China_(1889–1912).svg"),        # Great Qing Empire (Yellow Dragon Flag)
     "BEL": ("wiki", "Flag_of_Belgium.svg"),                    # Kingdom of Belgium
@@ -49,45 +44,19 @@ PILOT_FLAGS = {
 }
 
 
-def fetch_wiki_png(filename: str) -> str:
-    os.makedirs(FLAG_CACHE, exist_ok=True)
+def resolve_cached_flag_png(filename: str) -> str:
     safe = filename.replace(" ", "_").replace("/", "_")
     out_path = os.path.join(FLAG_CACHE, f"{safe}.png")
-    if os.path.isfile(out_path) and os.path.getsize(out_path) > 500:
-        return out_path
-
-    api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
-        "action": "query",
-        "titles": f"File:{filename}",
-        "prop": "imageinfo",
-        "iiprop": "url",
-        "iiurlwidth": 500,
-        "format": "json",
-    })
-    req = urllib.request.Request(api, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    pages = data.get("query", {}).get("pages", {})
-    url = None
-    for pg in pages.values():
-        ii = pg.get("imageinfo", [])
-        if ii:
-            url = ii[0].get("thumburl") or ii[0].get("url")
-            break
-    if not url:
-        raise RuntimeError(f"Wikimedia Commons file not found: {filename}")
-
-    req_img = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req_img, timeout=20) as r:
-        img_bytes = r.read()
-    with open(out_path, "wb") as f:
-        f.write(img_bytes)
+    if not os.path.isfile(out_path):
+        raise FileNotFoundError(
+            f"Flag PNG not cached locally: {out_path}. Place it in tools/cache/flags/ first."
+        )
     return out_path
 
 
 def load_flag_image(source_type: str, source_name: str) -> Image.Image:
     if source_type == "wiki":
-        path = fetch_wiki_png(source_name)
+        path = resolve_cached_flag_png(source_name)
         im = Image.open(path).convert("RGBA")
         # Flatten any transparency onto white background (standard flag display)
         bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
