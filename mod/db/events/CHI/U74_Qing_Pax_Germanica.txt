@@ -1,0 +1,597 @@
+# ============================================================================
+# File: events/CHI/U74_Qing_Pax_Germanica.txt
+# TGC Remake - Imperial China (U74 / Great Qing Empire) in Pax Germanica
+# Era 2 Restoration Chain (1917 - July 24, 1923)
+# IDs: 450545 - 450555
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450545] U08 | 1917-1918 | German Legation Asylum for the Qing Court in Peking
+# Deterministic single-option in force_cp_victory; 67/33 in open modes
+# ----------------------------------------------------------------------------
+event = {
+	id = 450545
+	random = no
+	country = U08
+	trigger = {
+		OR = {
+			flag = force_cp_victory
+			flag = semi_cp_ww1
+			flag = mode_sandbox
+		}
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = puyi_german_protected }
+		NOT = { flag = puyi_dead }
+		exists = U08
+		OR = {
+			exists = UCH
+			exists = U36
+		}
+		NOT = { war = { country = U08 country = UCH } }
+	}
+	name = "EVT_450545_NAME"
+	desc = "EVT_450545_DESC"
+	style = 2
+	picture = "Minors/ccip_zhangxun"
+	date = { day = 15 month = july year = 1917 }
+	offset = 7
+	deathdate = { day = 29 month = december year = 1918 }
+
+	action = {
+		name = "EVT_450545_A"
+		ai_chance = 67
+		command = { type = money value = -50 }
+		command = { type = setflag which = puyi_german_protected }
+		command = { trigger = { exists = UCH } type = relation which = UCH value = 20 }
+		command = { trigger = { exists = U36 } type = relation which = U36 value = 20 }
+	}
+	action = {
+		trigger = {
+			NOT = { flag = force_cp_victory }
+		}
+		name = "EVT_450545_B"
+		ai_chance = 33
+		command = { type = relation which = UCH value = -10 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450546] U08 | 1919-1922 | The Tsingtao Accord: Berlin Proposes Return of Shandong
+# Requires Pax Germanica (cpvictory) and U08 holding Qingdao (1328)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450546
+	random = no
+	country = U08
+	trigger = {
+		flag = cpvictory
+		OR = {
+			flag = force_cp_victory
+			flag = semi_cp_ww1
+			flag = mode_sandbox
+		}
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = puyi_dead }
+		NOT = { flag = tsungtau_accord_offered }
+		exists = U08
+		control = { province = 1328 data = U08 } # Qingdao
+		OR = {
+			exists = UCH
+			exists = U36
+		}
+	}
+	name = "EVT_450546_NAME"
+	desc = "EVT_450546_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 15 month = july year = 1919 }
+	offset = 10
+	deathdate = { day = 29 month = december year = 1922 }
+
+	action = {
+		name = "EVT_450546_A"
+		ai_chance = 67
+		command = { type = setflag which = tsungtau_accord_offered }
+		command = { type = money value = -150 }
+		command = { trigger = { exists = UCH } type = event which = 450547 where = UCH when = 5 }
+		command = { trigger = { NOT = { exists = UCH } exists = U36 } type = event which = 450548 where = U36 when = 5 }
+	}
+	action = {
+		trigger = {
+			NOT = { flag = force_cp_victory }
+		}
+		name = "EVT_450546_B"
+		ai_chance = 33
+		command = { type = setflag which = tsungtau_accord_offered }
+		command = { type = relation which = UCH value = -30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450547] UCH | 1919-1922 | Peking Signs the Tsingtao Accord
+# Triggered by 450546; hands back Qingdao via 450555 in U08
+# ----------------------------------------------------------------------------
+event = {
+	id = 450547
+	random = no
+	country = UCH
+	name = "EVT_450547_NAME"
+	desc = "EVT_450547_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	action = {
+		name = "EVT_450547_A"
+		ai_chance = 67
+		command = { type = setflag which = tsungtau_accord_signed }
+		command = { type = money value = 250 }
+		command = { type = dissent value = -4 }
+		command = { type = relation which = U08 value = 50 }
+		command = { type = relation which = JAP value = -30 }
+		command = { type = event which = 450555 where = U08 when = 2 }
+	}
+	action = {
+		trigger = {
+			NOT = { flag = force_cp_victory }
+		}
+		name = "EVT_450547_B"
+		ai_chance = 33
+		command = { type = relation which = U08 value = -25 }
+		command = { type = dissent value = 3 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450548] U36 | 1919-1922 | Zhili Signs the Tsingtao Accord (Fallback if UCH merged)
+# Triggered by 450546 if U36 holds Peking
+# ----------------------------------------------------------------------------
+event = {
+	id = 450548
+	random = no
+	country = U36
+	name = "EVT_450547_NAME"
+	desc = "EVT_450547_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+
+	action = {
+		name = "EVT_450547_A"
+		ai_chance = 67
+		command = { type = setflag which = tsungtau_accord_signed }
+		command = { type = money value = 250 }
+		command = { type = dissent value = -4 }
+		command = { type = relation which = U08 value = 50 }
+		command = { type = relation which = JAP value = -30 }
+		command = { type = event which = 450555 where = U08 when = 2 }
+	}
+	action = {
+		trigger = {
+			NOT = { flag = force_cp_victory }
+		}
+		name = "EVT_450547_B"
+		ai_chance = 33
+		command = { type = relation which = U08 value = -25 }
+		command = { type = dissent value = 3 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450555] U08 | 1919-1922 | Handover of Qingdao under the Tsingtao Accord
+# Triggered by 450547/450548 (secedes 1328 from owner U08 to Peking)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450555
+	random = no
+	country = U08
+	name = "EVT_450555_NAME"
+	desc = "EVT_450555_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	action = {
+		name = "EVT_450555_A"
+		command = { trigger = { exists = UCH } type = secedeprovince which = UCH value = 1328 } # Qingdao
+		command = { trigger = { NOT = { exists = UCH } exists = U36 } type = secedeprovince which = U36 value = 1328 } # Qingdao
+		command = { type = money value = 350 }
+		command = { type = metalpool value = 300 }
+		command = { type = relation which = UCH value = 20 }
+		command = { trigger = { exists = U36 } type = relation which = U36 value = 20 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450549] UCH/U36 | 1920-1922 | Imperial German Military Mission in Peking
+# Prussian advisors rearm and train the pro-monarchist Northern Divisions
+# ----------------------------------------------------------------------------
+event = {
+	id = 450549
+	random = no
+	persistent = yes
+	tag = { UCH U36 }
+	trigger = {
+		flag = cpvictory
+		flag = tsungtau_accord_signed
+		NOT = { flag = qing_german_mission_done }
+		NOT = { flag = puyi_dead }
+		control = { province = 1247 data = -1 } # Beijing
+	}
+	name = "EVT_450549_NAME"
+	desc = "EVT_450549_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_beiyangarmy"
+	date = { day = 1 month = may year = 1920 }
+	offset = 15
+	deathdate = { day = 29 month = december year = 1922 }
+
+	action = {
+		name = "EVT_450549_A"
+		command = { type = setflag which = qing_german_mission_done }
+		command = { type = supplies value = 600 }
+		command = { type = max_organization which = land value = 3 }
+		command = { type = morale which = land value = 3 }
+		command = { type = relation which = U08 value = 30 }
+		command = { type = dissent value = -3 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450550] UCH/U36 -> U74 | 1921-1923 | The Second Qing Restoration (Emperor Xuantong)
+# Restores the Great Qing Empire (U74_QING) under German patronage before Jul 24, 1923
+# ----------------------------------------------------------------------------
+event = {
+	id = 450550
+	random = no
+	persistent = yes
+	tag = { UCH U36 }
+	trigger = {
+		flag = cpvictory
+		flag = tsungtau_accord_signed
+		flag = qing_german_mission_done
+		NOT = { flag = qing_pax_restored }
+		NOT = { flag = puyi_dead }
+		NOT = { exists = U74 }
+		control = { province = 1247 data = -1 } # Beijing
+		OR = {
+			flag = force_cp_victory
+			flag = semi_cp_ww1
+			flag = mode_sandbox
+		}
+	}
+	name = "EVT_450550_NAME"
+	desc = "EVT_450550_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_restoration"
+	date = { day = 1 month = march year = 1921 }
+	offset = 15
+	deathdate = { day = 15 month = july year = 1923 }
+
+	action = {
+		name = "EVT_450550_A"
+		ai_chance = 67
+		command = { type = setflag which = qing_pax_restored }
+		command = { trigger = { country = UCH exists = U36 } type = inherit which = U36 value = 1 }
+		command = { trigger = { country = U36 exists = UCH } type = inherit which = UCH value = 1 }
+		command = { type = country which = U74 }
+		command = { type = name where = U74 which = U74_QING }
+		command = { type = flag_ext where = U74 which = "_QING" }
+		command = { type = capital which = 1247 } # Beijing
+		command = { type = domestic which = democratic value = -2 }
+		command = { type = domestic which = political_left value = -2 }
+		command = { type = domestic which = freedom value = -1 }
+		command = { type = wakeminister which = 1511531 }
+		command = { type = wakeminister which = 1511537 }
+		command = { type = wakeminister which = 1511542 }
+		command = { type = wakeminister which = 1511546 }
+		command = { type = wakeminister which = 1511547 }
+		command = { type = wakeminister which = 1511549 }
+		command = { type = wakeminister which = 1511551 }
+		command = { type = wakeminister which = 1511552 }
+		command = { type = wakeminister which = 1511555 }
+		command = { type = headofstate which = 1511531 }
+		command = { type = headofgovernment which = 1511537 }
+		command = { type = foreignminister which = 1511542 }
+		command = { type = armamentminister which = 1511546 }
+		command = { type = ministerofsecurity which = 1511547 }
+		command = { type = ministerofintelligence which = 1511549 }
+		command = { type = chiefofstaff which = 1511551 }
+		command = { type = chiefofarmy which = 1511552 }
+		command = { type = chiefofair which = 1511555 }
+		command = { type = addcore which = 1197 } # Hegang
+		command = { type = addcore which = 1198 } # Butehaqi
+		command = { type = addcore which = 1199 } # Harbin
+		command = { type = addcore which = 1200 } # Huma
+		command = { type = addcore which = 1201 } # Heihe
+		command = { type = addcore which = 1202 } # Jiamusi
+		command = { type = addcore which = 1203 } # Qiqihaer
+		command = { type = addcore which = 1204 } # Jixi
+		command = { type = addcore which = 1205 } # Mudanjiang
+		command = { type = addcore which = 1206 } # Haila'er
+		command = { type = addcore which = 1207 } # Jilin
+		command = { type = addcore which = 1208 } # Changchun
+		command = { type = addcore which = 1209 } # Wulanhaote
+		command = { type = addcore which = 1210 } # Tongliyao Hot
+		command = { type = addcore which = 1211 } # Hunjiang
+		command = { type = addcore which = 1212 } # Yanji
+		command = { type = addcore which = 1213 } # Baicheng
+		command = { type = addcore which = 1214 } # Shenyang
+		command = { type = addcore which = 1215 } # Fushun
+		command = { type = addcore which = 1216 } # Jinzhou
+		command = { type = addcore which = 1217 } # Anshan
+		command = { type = addcore which = 1218 } # Panjin
+		command = { type = addcore which = 1219 } # Port Arthur
+		command = { type = addcore which = 1220 } # Dandong
+		command = { type = addcore which = 1235 } # Fuxin
+		command = { type = addcore which = 1236 } # Chengde
+		command = { type = addcore which = 1237 } # Ulayanqada
+		command = { type = addcore which = 1238 } # Huhehaote
+		command = { type = addcore which = 1239 } # Jining
+		command = { type = addcore which = 1240 } # Sili-yin Qota
+		command = { type = addcore which = 1241 } # Tianjin
+		command = { type = addcore which = 1242 } # Shijazhuang
+		command = { type = addcore which = 1243 } # Baoding
+		command = { type = addcore which = 1244 } # Changzhou
+		command = { type = addcore which = 1245 } # Tangshan
+		command = { type = addcore which = 1246 } # Zhangyuan
+		command = { type = addcore which = 1247 } # Beijing
+		command = { type = addcore which = 1248 } # Changzhi
+		command = { type = addcore which = 1249 } # Yangquan
+		command = { type = addcore which = 1250 } # Lingqiu
+		command = { type = addcore which = 1251 } # Datong
+		command = { type = addcore which = 1252 } # Taiyuan
+		command = { type = addcore which = 1253 } # Linfen
+		command = { type = addcore which = 1254 } # Hequ
+		command = { type = addcore which = 1255 } # Pingliang
+		command = { type = addcore which = 1256 } # Baoji
+		command = { type = addcore which = 1257 } # Tongguan
+		command = { type = addcore which = 1258 } # Xi'an
+		command = { type = addcore which = 1259 } # Yan'an
+		command = { type = addcore which = 1260 } # Yulin
+		command = { type = addcore which = 1261 } # Longnan
+		command = { type = addcore which = 1262 } # Linxia
+		command = { type = addcore which = 1263 } # Tianshoui
+		command = { type = addcore which = 1264 } # Lanzhou
+		command = { type = addcore which = 1265 } # Zhangye
+		command = { type = addcore which = 1266 } # Yumen
+		command = { type = addcore which = 1267 } # Ankang
+		command = { type = addcore which = 1268 } # Yinchuan
+		command = { type = addcore which = 1269 } # Uqai
+		command = { type = addcore which = 1270 } # Linhe
+		command = { type = addcore which = 1271 } # Wuzhong
+		command = { type = addcore which = 1272 } # Bayan Hot
+		command = { type = addcore which = 1273 } # Aletai
+		command = { type = addcore which = 1274 } # Qarqan
+		command = { type = addcore which = 1275 } # Aqsu
+		command = { type = addcore which = 1276 } # Karamay
+		command = { type = addcore which = 1277 } # Qumul
+		command = { type = addcore which = 1278 } # Sumdo
+		command = { type = addcore which = 1279 } # Kashgar
+		command = { type = addcore which = 1280 } # Ghulja
+		command = { type = addcore which = 1281 } # Urumqi
+		command = { type = addcore which = 1282 } # Hotan
+		command = { type = addcore which = 1283 } # Ge'ermu
+		command = { type = addcore which = 1284 } # Xining
+		command = { type = addcore which = 1285 } # Yushu
+		command = { type = addcore which = 1290 } # Riwoche
+		command = { type = addcore which = 1291 } # Xichang
+		command = { type = addcore which = 1292 } # Ya'an
+		command = { type = addcore which = 1293 } # Panzhihua
+		command = { type = addcore which = 1294 } # Chamdo
+		command = { type = addcore which = 1295 } # Nyingchi
+		command = { type = addcore which = 1296 } # Guanxian
+		command = { type = addcore which = 1297 } # Chengdu
+		command = { type = addcore which = 1298 } # Luzhou
+		command = { type = addcore which = 1299 } # Chongqing
+		command = { type = addcore which = 1300 } # Yibin
+		command = { type = addcore which = 1301 } # Fuling
+		command = { type = addcore which = 1302 } # Wanxian
+		command = { type = addcore which = 1303 } # Anshun
+		command = { type = addcore which = 1304 } # Zunyi
+		command = { type = addcore which = 1305 } # Guiyang
+		command = { type = addcore which = 1306 } # Kaili
+		command = { type = addcore which = 1307 } # Huaihua
+		command = { type = addcore which = 1308 } # Changsha
+		command = { type = addcore which = 1309 } # Xiangtan
+		command = { type = addcore which = 1310 } # Changde
+		command = { type = addcore which = 1311 } # Chenzhou
+		command = { type = addcore which = 1312 } # Hengyang
+		command = { type = addcore which = 1313 } # Shashi
+		command = { type = addcore which = 1314 } # Shiyan
+		command = { type = addcore which = 1315 } # Yichang
+		command = { type = addcore which = 1316 } # Suizhou
+		command = { type = addcore which = 1317 } # Wuhan
+		command = { type = addcore which = 1318 } # Huangshi
+		command = { type = addcore which = 1319 } # Kaifeng
+		command = { type = addcore which = 1320 } # Xuchang
+		command = { type = addcore which = 1321 } # Xinxiang
+		command = { type = addcore which = 1322 } # Luoyang
+		command = { type = addcore which = 1323 } # Anyang
+		command = { type = addcore which = 1324 } # Zhengzhou
+		command = { type = addcore which = 1325 } # Nanyang
+		command = { type = addcore which = 1326 } # Xinyang
+		command = { type = addcore which = 1327 } # Heze
+		command = { type = addcore which = 1328 } # Qingdao
+		command = { type = addcore which = 1329 } # Weifang
+		command = { type = addcore which = 1330 } # Jinan
+		command = { type = addcore which = 1331 } # Yantai
+		command = { type = addcore which = 1332 } # Zaozhuang
+		command = { type = addcore which = 1333 } # Huaiyin
+		command = { type = addcore which = 1334 } # Nantong
+		command = { type = addcore which = 1335 } # Yancheng
+		command = { type = addcore which = 1336 } # Xuzhou
+		command = { type = addcore which = 1337 } # Nanjing
+		command = { type = addcore which = 1338 } # Shanghai
+		command = { type = addcore which = 1339 } # Suzhou
+		command = { type = addcore which = 1340 } # Hefei
+		command = { type = addcore which = 1341 } # Fuyang
+		command = { type = addcore which = 1342 } # Xuanzhou
+		command = { type = addcore which = 1343 } # Huainan
+		command = { type = addcore which = 1344 } # Anqing
+		command = { type = addcore which = 1345 } # Hangzhou
+		command = { type = addcore which = 1346 } # Ningbo
+		command = { type = addcore which = 1347 } # Wenzhou
+		command = { type = addcore which = 1348 } # Jinhua
+		command = { type = addcore which = 1349 } # Xingan
+		command = { type = addcore which = 1350 } # Jingdezhen
+		command = { type = addcore which = 1351 } # Shangrao
+		command = { type = addcore which = 1352 } # Nanchang
+		command = { type = addcore which = 1353 } # Jiujiang
+		command = { type = addcore which = 1354 } # Ganzhou
+		command = { type = addcore which = 1355 } # Ji'an
+		command = { type = addcore which = 1356 } # Zhangzhou
+		command = { type = addcore which = 1357 } # Nanping
+		command = { type = addcore which = 1358 } # Fuzhou
+		command = { type = addcore which = 1359 } # Sanming
+		command = { type = addcore which = 1360 } # Xiamen
+		command = { type = addcore which = 1365 } # Haikou
+		command = { type = addcore which = 1367 } # Maoming
+		command = { type = addcore which = 1368 } # Shaoguan
+		command = { type = addcore which = 1369 } # Guangzhou
+		command = { type = addcore which = 1370 } # Lufeng
+		command = { type = addcore which = 1371 } # Hong Kong
+		command = { type = addcore which = 1372 } # Macao
+		command = { type = addcore which = 1373 } # Jiangmen
+		command = { type = addcore which = 1374 } # Pingxiang
+		command = { type = addcore which = 1375 } # Shantou
+		command = { type = addcore which = 1376 } # Debao
+		command = { type = addcore which = 1377 } # Yulin
+		command = { type = addcore which = 1378 } # Guilin
+		command = { type = addcore which = 1379 } # Nanning
+		command = { type = addcore which = 1380 } # Liuzhou
+		command = { type = addcore which = 1381 } # Bose
+		command = { type = addcore which = 1382 } # Hechi
+		command = { type = addcore which = 1383 } # Wuzhou
+		command = { type = addcore which = 1384 } # Luxi
+		command = { type = addcore which = 1385 } # Dali
+		command = { type = addcore which = 1386 } # Pu'er
+		command = { type = addcore which = 1387 } # Jinghong
+		command = { type = addcore which = 1388 } # Gejiu
+		command = { type = addcore which = 1389 } # Baoshan
+		command = { type = addcore which = 1390 } # Kunming
+		command = { type = dissent value = -5 }
+		command = { type = relation which = U08 value = 60 }
+		command = { trigger = { exists = U08 } type = event which = 450551 where = U08 when = 3 }
+		command = { trigger = { exists = JAP } type = event which = 450552 where = JAP when = 5 }
+		command = { trigger = { exists = SOV } type = event which = 450553 where = SOV when = 7 }
+	}
+	action = {
+		trigger = {
+			NOT = { flag = force_cp_victory }
+		}
+		name = "EVT_450550_B"
+		ai_chance = 33
+		command = { type = dissent value = 3 }
+		command = { type = relation which = U08 value = -20 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450551] U08 | 1921-1923 | Sino-German Imperial Treaty of Peking
+# Triggered by 450550
+# ----------------------------------------------------------------------------
+event = {
+	id = 450551
+	random = no
+	country = U08
+	name = "EVT_450551_NAME"
+	desc = "EVT_450551_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+
+	action = {
+		name = "EVT_450551_A"
+		command = { type = non_aggression which = U74 where = U08 }
+		command = { type = guarantee which = U08 where = U74 }
+		command = { type = relation which = U74 value = 60 }
+		command = { type = money value = 300 }
+		command = { type = metalpool value = 500 }
+		command = { type = rarematerialspool value = 250 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450552] JAP | 1921-1923 | Tokyo Alarmed by the Qing Imperial Restoration
+# Triggered by 450550
+# ----------------------------------------------------------------------------
+event = {
+	id = 450552
+	random = no
+	country = JAP
+	name = "EVT_450552_NAME"
+	desc = "EVT_450552_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_21d"
+
+	action = {
+		name = "EVT_450552_A"
+		command = { type = relation which = U74 value = -75 }
+		command = { type = relation which = U08 value = -25 }
+		command = { type = dissent value = 2 }
+		command = { type = belligerence which = JAP value = 1 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450553] SOV | 1921-1923 | Moscow Backs Southern Chinese Republicans
+# Triggered by 450550
+# ----------------------------------------------------------------------------
+event = {
+	id = 450553
+	random = no
+	country = SOV
+	name = "EVT_450553_NAME"
+	desc = "EVT_450553_DESC"
+	style = 2
+	picture = "GLOBAL/ccip_ccpsov"
+
+	action = {
+		name = "EVT_450553_A"
+		command = { type = relation which = U74 value = -60 }
+		command = { trigger = { exists = CHI } type = relation which = CHI value = 40 }
+		command = { trigger = { exists = CGX } type = relation which = CGX value = 40 }
+		command = { type = supplies value = -200 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450554] CGX/CHI | 1921-1923 | The North-South Fracture: Canton Rejects the Throne
+# Leaves Northern Qing (U74) vs Southern Nationalist Republic (CHI) ready for Jul 25, 1923
+# ----------------------------------------------------------------------------
+event = {
+	id = 450554
+	random = no
+	persistent = yes
+	tag = { CGX CHI }
+	trigger = {
+		flag = qing_pax_restored
+		exists = U74
+		NOT = { flag = china_north_south_split }
+		OR = {
+			AND = {
+				country = CGX
+				NOT = { exists = CHI }
+			}
+			country = CHI
+		}
+	}
+	name = "EVT_450554_NAME"
+	desc = "EVT_450554_DESC"
+	style = 2
+	picture = "CHI/ccip_peace"
+	date = { day = 1 month = april year = 1921 }
+	offset = 10
+	deathdate = { day = 22 month = july year = 1923 }
+
+	action = {
+		name = "EVT_450554_A"
+		command = { type = setflag which = china_north_south_split }
+		command = { trigger = { ispuppet = yes } type = end_mastery which = U74 }
+		command = { trigger = { alliance = { country = U74 } } type = leave_alliance }
+		command = { trigger = { country = CGX NOT = { exists = CHI } } type = country which = CHI }
+		command = { trigger = { country = CGX } type = name where = CHI which = CHI_CPM }
+		command = { trigger = { country = CGX } type = flag_ext where = CHI which = "_REP" }
+		command = { type = relation which = U74 value = -150 }
+		command = { type = relation which = U08 value = -60 }
+		command = { trigger = { exists = SOV } type = relation which = SOV value = 50 }
+		command = { type = dissent value = -3 }
+	}
+}
