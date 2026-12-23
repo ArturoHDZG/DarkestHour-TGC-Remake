@@ -1049,7 +1049,7 @@ event = {
 \tpersistent = no
 
 \ttrigger = {
-\t\talways = yes
+\t\texists = U08
 \t}
 
 \tname = "EVT_450556_NAME"
