@@ -101,10 +101,13 @@ def build_1923_ownership(idx: dict, owner_1914: dict) -> dict:
     for pid, t in list(owner.items()):
         if t == "LBY":
             owner[pid] = "ITA"
-    # U57/U58/U59 (Mexican Revolution factions) -> MEX (Obregon republic)
+    # U57/U58/U59 (Mexican Revolution factions) + 1968 Veracruz (US occupation ended Nov 1914) -> MEX
     for pid, t in list(owner.items()):
         if t in ("U57", "U58", "U59"):
             owner[pid] = "MEX"
+    set_prov(1968, "MEX")  # Veracruz (returned by USA in Nov 1914)
+    # 360 Korce (Northern Epirus, confirmed Albanian by Ambassadors' Conference 1921) -> ALB
+    set_prov(360, "ALB")  # Korce
     # U52 (Jebel Shammar, annexed Nov 1921) -> SAU (Sultanate of Nejd)
     for pid, t in list(owner.items()):
         if t == "U52":
@@ -120,9 +123,9 @@ def build_1923_ownership(idx: dict, owner_1914: dict) -> dict:
     set_prov(110, "BEL")  # Eupen
     # Northern Schleswig (1920 plebiscite) -> DEN
     set_prov(216, "DEN")  # Abenra
-    # Polish Corridor, Posen, Upper Silesia + Danzig -> POL
+    # Polish Corridor, Posen, Upper Silesia -> POL; 181 Danzig -> U06 (Free City of Danzig, puppet of POL)
     set_region("Poland", "POL", only_from={"U08"})
-    set_prov(181, "POL")  # Danzig (Free City in Polish customs union; 1939 Danzig or War anchor)
+    set_prov(181, "U06")  # Danzig (Free City of Danzig under League of Nations / Polish customs union)
     # Memelland -> LIT (occupied Jan 1923)
     set_prov(261, "LIT")  # Klaipeda
 
@@ -392,6 +395,7 @@ def main():
             "U03": "FRA",
             "MON": "SOV",
             "TAN": "SOV",
+            "U06": "POL",
         },
         "by_tag": {t: sorted(v) for t, v in sorted(by_tag_1923.items())},
     }
@@ -400,11 +404,12 @@ def main():
         json.dump(spec, f, indent=2)
     print(f"\nSAVED SPEC: {SPEC_OUT_PATH}")
 
-    # 4. Generate scenario_1923.bmp
-    build_scenario_1923_bmp()
+    # 4. Keep unified scenario_1923.bmp managed by tools/render_scenario_selectors.py
+    if not os.path.exists(os.path.join(REPO_ROOT, "mod", "scenarios", "data", "scenario_1923.bmp")):
+        build_scenario_1923_bmp()
 
     # 5. Render 3 regional PNG previews via tools/render_treaty_preview.py
-    euro_tags = ["U08", "FRA", "BEL", "DEN", "POL", "CZE", "AUS", "HUN", "YUG", "ROM", "BUL", "GRE", "ITA", "EST", "LAT", "LIT", "FIN", "IRE", "TUR"]
+    euro_tags = ["U08", "FRA", "BEL", "DEN", "POL", "U06", "CZE", "AUS", "HUN", "YUG", "ROM", "BUL", "GRE", "ALB", "ITA", "EST", "LAT", "LIT", "FIN", "IRE", "TUR"]
     euro_sub = {
         t: [pid for pid in spec["by_tag"][t] if provs[str(pid)]["continent"] == "Europe" or t == "TUR"]
         for t in euro_tags if t in spec["by_tag"]

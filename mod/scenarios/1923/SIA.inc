@@ -4,6 +4,7 @@
 
 country = {
   tag                = SIA
+  name               = SIA36
   ai                 = "Minors/SIA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1423 # Bangkok

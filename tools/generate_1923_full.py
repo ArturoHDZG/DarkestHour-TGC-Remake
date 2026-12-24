@@ -36,17 +36,37 @@ NO_MINISTER_TAGS = {"U38", "U68", "U69", "UES", "U54", "U65", "UIC", "UPR", "URO
 
 # Exact historical capitals (validated inside each country's 1923 owned provinces)
 CAPITALS = {
-    "U08": 163, "AUS": 195, "HUN": 284, "CZE": 207, "POL": 232, "YUG": 338,
+    "U08": 163, "AUS": 195, "HUN": 284, "CZE": 207, "POL": 232, "U06": 181, "YUG": 338,
     "EST": 270, "LAT": 264, "LIT": 262, "FIN": 525, "SOV": 572, "TUR": 1075,
     "IRE": 34, "EGY": 787, "IRQ": 1034, "JOR": 1022, "PAL": 1172, "SYR": 1016,
     "LEB": 1019, "TAN": 1119, "CHI": 1369, "UCH": 1247, "U67": 1214,
-    "SAU": 1045, "U50": 1049, "MEX": 1978,
+    "SAU": 1045, "U50": 1049, "MEX": 1974,
+}
+
+# Historical July 1923 country name keys (in world_names.csv / darkest_hour.csv)
+COUNTRY_NAME_1923 = {
+    "SPA": "SPA14",       # Kingdom of Spain (Alfonso XIII, NOT Franco's Spanish State)
+    "ITA": "ITA_MON",     # Kingdom of Italy
+    "PER": "PER14",       # Persia (until 1935)
+    "SAU": "SAU14",       # Kingdom of Najd (until 1932)
+    "SIA": "SIA36",       # Siam (until 1939)
+    "U08": "U08_WEIMAR",  # Weimar Republic (until 1933 Hitler event mutates U08 -> GER)
+}
+
+# Historical July 1923 flag extensions (verified flag/shield/icon BMPs exist in mod/gfx/map/)
+FLAG_EXT_1923 = {
+    "U08": "_weimar",
+    "SPA": "_14",
+    "SAU": "_14",
+    "SAF": "_14",
 }
 
 # Exact historical July 25, 1923 Head of State & Head of Government overrides
 # (all IDs verified against tools/cache/ministers_index.json)
 HISTORICAL_LEADERS_1923 = {
     "U08": {"hos": 855202, "hog": 855209},  # Friedrich Ebert / Wilhelm Cuno (triggers 243166 -> Stresemann!)
+    "SPA": {"hos": 35204, "hog": 35208},    # King Alfonso XIII / Manuel Garcia-Prieto (July 1923)
+    "U06": {"hos": 845020, "hog": 845028, "fm": 845021},  # Heinrich Sahm / Bernardo Attolico
     "TUR": {"hos": 45001, "hog": 45002, "fm": 45003, "arm": 45027, "sec": 45088, "int": 45006, "cos": 45007, "coa": 45089, "con": 45009, "coair": 45010},
     "SOV": {"hos": 30096, "hog": 30097},    # Mikhail Kalinin / Vladimir Lenin
     "ENG": {"hos": 10211, "hog": 10216},    # George V / Stanley Baldwin
@@ -82,6 +102,8 @@ HISTORICAL_LEADERS_1923 = {
 # Policy sliders for July 1923: (democratic, political_left, freedom, free_market, professional_army, defense_lobby, interventionism)
 POLICIES_1923 = {
     "U08": (8, 6, 8, 6, 9, 3, 2),   # Weimar Republic (democratic, small professional Reichsheer)
+    "SPA": (7, 4, 7, 6, 6, 5, 3),   # Kingdom of Spain (Alfonso XIII constitutional monarchy, pre-Primo de Rivera)
+    "U06": (8, 4, 8, 8, 5, 2, 2),   # Free City of Danzig (League of Nations supervised)
     "ENG": (10, 3, 9, 9, 8, 5, 5),  # Conservative Baldwin ministry
     "FRA": (9, 4, 9, 7, 5, 7, 7),   # Poincare Bloc National (Ruhr occupation)
     "ITA": (2, 2, 3, 5, 6, 8, 8),   # Fascist Italy under Mussolini
@@ -211,6 +233,7 @@ OOB_1923 = {
     "LAT": {"land": [("infantry", 5, 3, None)], "naval": [], "air": [], "mp": 40, "ic_res": (900, 500, 260, 90, 250, 55)},
     "LIT": {"land": [("infantry", 5, 3, None)], "naval": [], "air": [], "mp": 42, "ic_res": (900, 500, 260, 90, 250, 55)},
     "IRE": {"land": [("infantry", 5, 2, None)], "naval": [], "air": [], "mp": 48, "ic_res": (1100, 600, 300, 100, 280, 65)},
+    "U06": {"land": [("garrison", 2, 1, None)], "naval": [], "air": [], "mp": 18, "ic_res": (500, 300, 180, 60, 180, 55)},
     # Warlord China
     "UCH": {"land": [("infantry", 4, 14, None), ("cavalry", 4, 2, None)], "naval": [("light_cruiser", 1, 2)], "air": [], "mp": 420, "ic_res": (2800, 1500, 700, 150, 600, 80)},
     "CHI": {"land": [("infantry", 4, 8, None)], "naval": [("destroyer", 1, 1)], "air": [], "mp": 220, "ic_res": (1800, 900, 450, 120, 450, 75)},
@@ -591,6 +614,8 @@ def build_bases_and_depots(spec: dict, ports_allowed: set, map_idx: dict) -> tup
         bases_out = merged_txt.rstrip() + "\n\n# Added 1923 Interwar Naval & Air Bases\n" + "\n\n".join(add_blocks) + "\n"
     else:
         bases_out = merged_txt.rstrip() + "\n"
+    # Strip 1914 Korce (360) Greek-occupation revoltrisk block (Korce is Albanian in 1923)
+    bases_out = re.sub(r"province\s*=\s*\{\s*id\s*=\s*360\b[^}]*province_revoltrisk\s*=\s*\d+\s*\}\s*", "", bases_out, flags=re.S)
     with open(os.path.join(SCEN_1923, "bases.inc"), "wb") as f:
         f.write(_to_crlf(bases_out))
 
@@ -608,7 +633,7 @@ def build_bases_and_depots(spec: dict, ports_allowed: set, map_idx: dict) -> tup
         (34, 2, "Dublin"), (525, 2, "Helsinki"), (270, 1, "Tallinn"),
         (264, 1, "Riga"), (262, 1, "Kaunas"), (787, 2, "Cairo"),
         (1034, 2, "Baghdad"), (1016, 1, "Damascus"), (1172, 1, "Jerusalem"),
-        (1369, 2, "Guangzhou"), (1214, 2, "Shenyang"),
+        (1369, 2, "Guangzhou"), (1214, 2, "Shenyang"), (181, 1, "Danzig"),
     ]
     vp_adds = []
     for pid, pts, nm in extra_vp:
@@ -621,9 +646,28 @@ def build_bases_and_depots(spec: dict, ports_allowed: set, map_idx: dict) -> tup
     with open(os.path.join(SCEN_1923, "vp.inc"), "wb") as f:
         f.write(_to_crlf(vp_out))
 
-    reb_txt = open(os.path.join(SCEN_1914, "rebels.inc"), "rb").read().decode("latin-1")
+    # Emit clean empty rebels.inc (strips 1914 Mexican Revolution & Libyan rebel landunits!)
+    reb_clean = """##############################
+# Country definition for REB #
+##############################
+
+country = {
+  tag                = REB
+  capital            = 1981 # Tijuana
+  manpower           = 0
+  energy             = 0
+  metal              = 0
+  rare_materials     = 0
+  oil                = 0
+  supplies           = 0
+  money              = 0
+  nationalprovinces      = { }
+  ownedprovinces         = { }
+  controlledprovinces    = { }
+}
+"""
     with open(os.path.join(SCEN_1923, "rebels.inc"), "wb") as f:
-        f.write(_to_crlf(reb_txt))
+        f.write(_to_crlf(reb_clean))
     return existing_naval & ports_allowed, existing_air
 
 
@@ -938,6 +982,81 @@ def update_scenario_text_csv(tags_1923: list):
     print(f"UPDATED scenario_text.csv: added 1923_SCENARIO + {len(tags_1923)} <TAG>_1923_DESC entries before #EOF (Windows-1252, 0 semicolons).")
 
 
+def compute_stale_pre1923_sleep_ids(tags_1923: list) -> list:
+    """Compute exact pre-1923 event IDs that would falsely fire on Day 1 of July 25, 1923."""
+    ev_idx_path = os.path.join(REPO_ROOT, "tools", "cache", "events_index.json")
+    if not os.path.exists(ev_idx_path):
+        return [231700, 231034, 324498, 324499, 324500, 324501]
+    evs = json.load(open(ev_idx_path, encoding="utf-8"))["events"]
+    active = set(tags_1923)
+
+    # Genuine post-1923 mechanics/anchors whose date= starts earlier than July 24, 1923 — MUST STAY ALIVE!
+    keep_ids = {
+        108072,  # AUS Creditanstalt collapse (1931 Depression)
+        124118, 124119,  # CHI Nanjing Decade (1928+)
+        143386, 143387, 147228, 147229, 166218, 166219, 167373, 167374, 316342, 316343, 324514, 324515,  # Naval Treaties
+        143392,  # ENG Empire unrest
+        147247, 152217, 166283, 166287,  # Corfu Crisis (Aug-Sep 1923)
+        159070, 159073, 159087,  # HUN communist / Bethlen Depression
+        163020,  # IRE Six Counties
+        166258,  # ITA 1924 Elections
+        174025,  # LAT annual Independence Day
+        223156,  # SOV Lenin withdraws from politics (1923)
+        231004, 231006,  # Rearming / Gearing restrictions lifted (1933+)
+        231010,  # Hyperinflation (1923)
+        231036,  # Era 3 Interwar/WWII Master Director
+        235046, 235047,  # TUR Sheikh Said Rebellion (1925) / Mosul Problem (1922-1926)
+        243060,  # U08 Beer Hall Putsch (Nov 1923)
+        243166,  # U08 Stresemann New Chancellor (Aug 1923)
+        316355, 316356,  # USA Philippine Autonomy / LatAm Hegemony (Depression)
+        316473,  # USA Robert Coontz left office (Jul 1923)
+        323041,  # YUG Croatian Opposition
+    }
+
+    def dtuple(s):
+        if not s:
+            return None
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})", s)
+        return tuple(int(x) for x in m.groups()) if m else None
+
+    sleep_ids = {231700, 231034, 324498, 324499, 324500, 324501}
+    for eid_s, ev in evs.items():
+        eid = int(eid_s)
+        if eid in keep_ids or ev.get("dec") or ev.get("pers"):
+            continue
+        fn = ev.get("f", "")
+        if "events/ai/" in fn.lower() or "how_do_you_turn_this_on" in fn.lower():
+            continue
+        c = ev.get("c", "GLOBAL")
+        if c not in active and c != "GLOBAL" and not c.startswith("TAG:"):
+            continue
+        d0 = dtuple(ev.get("d"))
+        d1 = dtuple(ev.get("dd"))
+        if not d0 or d0 >= (1923, 7, 24):
+            continue
+        if d1 is not None and d1 < (1923, 7, 24):
+            continue
+        tl = (ev.get("trig") or "").lower()
+        # Skip events already blocked by dead tags, other directors, depression, or future years
+        if any(b in tl for b in (
+            "flag = force_", "flag = mode_sandbox", "flag = semi_", "flag = cpvictory",
+            "flag = pax_", "flag = zimmermann", "flag = scenario_1923_historical",
+            "local_flag = depression", "flag = great_depression", "corfu",
+            "exists = u09", "exists = rus", "exists = ott", "exists = ser", "exists = mtn",
+            "exists = ger", "exists = u57", "exists = u58", "exists = u59", "exists = lby",
+            "exists = cgx", "exists = u52", "country = ott", "not = { exists = ire",
+        )):
+            continue
+        nm = re.search(r"not\s*=\s*\{\s*year\s*=\s*(\d{4})\s*\}", tl)
+        if nm and int(nm.group(1)) <= 1923:
+            continue
+        ym = re.search(r"(?<!not\s=\s\{\s)\byear\s*=\s*(\d{4})", tl)
+        if ym and int(ym.group(1)) >= 1924:
+            continue
+        sleep_ids.add(eid)
+    return sorted(sleep_ids)
+
+
 def write_1923_eug(spec: dict, tags_1923: list):
     selectable_str = " ".join(sorted(tags_1923))
     eug_lines = [
@@ -956,13 +1075,13 @@ def write_1923_eug(spec: dict, tags_1923: list):
         '  ENG = { desc = "ENG_1923_DESC" }',
         '  FRA = { desc = "FRA_1923_DESC" picture = "scenarios\\data\\propaganda_fra_WW1.bmp" }',
         '  U08 = { desc = "U08_1923_DESC" }',
-        '  SOV = { desc = "SOV_1923_DESC" }',
         '  ITA = { desc = "ITA_1923_DESC" picture = "scenarios\\data\\propaganda_ITA_WW1.bmp" }',
+        '  SOV = { desc = "SOV_1923_DESC" }',
         '  TUR = { desc = "TUR_1923_DESC" }',
         '  POL = { desc = "POL_1923_DESC" }',
         '  JAP = { desc = "JAP_1923_DESC" picture = "scenarios\\data\\propaganda_jap_WW1.bmp" }',
+        '  UCH = { desc = "UCH_1923_DESC" }',
         '  USA = { desc = "USA_1923_DESC" picture = "scenarios\\data\\propaganda_USA_WW1.bmp" }',
-        '  CHI = { desc = "CHI_1923_DESC" }',
         "}",
         "",
         "globaldata = {",
@@ -981,7 +1100,7 @@ def write_1923_eug(spec: dict, tags_1923: list):
         "  comintern = {",
         "    id          = { type = 15000 id = 3 }",
         "    participant = { SOV MON TAN }",
-        '    name        = "comintern"',
+        '    name        = "commies"',
         "  }",
         "  alliance = {",
         "    id          = { type = 15000 id = 4 }",
@@ -989,7 +1108,7 @@ def write_1923_eug(spec: dict, tags_1923: list):
         "  }",
         "  alliance = {",
         "    id          = { type = 15000 id = 5 }",
-        "    participant = { FRA POL SYR LEB U03 }",
+        "    participant = { FRA POL SYR LEB U03 U06 }",
         "  }",
         "  treaty = {",
         "    id         = { type = 15001 id = 1 }",
@@ -1012,19 +1131,20 @@ def write_1923_eug(spec: dict, tags_1923: list):
         "  }",
         "}",
         "",
-        "# Global events database + 1923 scenario bootstrap event",
-        'include = "db\\TGC-events.txt"',
+        "# 1923 scenario bootstrap event loaded FIRST so stale pre-1923 events sleep on Hour 0",
         'event = "scenarios\\1923\\init_1923_events.txt"',
+        'include = "db\\TGC-events.txt"',
         "",
         "# Victory points",
         'include = "scenarios\\1923\\vp.inc"',
         "",
-        "# Country definitions (88 playable nations + rebels; masters before puppets)",
+        f"# Country definitions ({len(tags_1923)} playable nations + rebels; BHU/NEP first for silent Hour-0 init, masters before puppets)",
     ]
     puppets_map = spec.get("puppets", {})
-    masters_first = sorted(t for t in tags_1923 if t not in puppets_map)
-    puppets_after = sorted(t for t in tags_1923 if t in puppets_map)
-    for tag in masters_first + puppets_after:
+    init_hosts = [t for t in ("BHU", "NEP") if t in tags_1923]
+    masters_first = sorted(t for t in tags_1923 if t not in puppets_map and t not in init_hosts)
+    puppets_after = sorted(t for t in tags_1923 if t in puppets_map and t not in init_hosts)
+    for tag in init_hosts + masters_first + puppets_after:
         eug_lines.append(f'include = "scenarios\\1923\\{tag}.inc"')
     eug_lines.extend([
         'include = "scenarios\\1923\\rebels.inc"',
@@ -1036,62 +1156,117 @@ def write_1923_eug(spec: dict, tags_1923: list):
     with open(out_p, "wb") as f:
         f.write(_to_crlf("\n".join(eug_lines)))
 
-    # Write scenario-exclusive bootstrap event file (avoids invalid globaldata.flags / country.flags in .eug/.inc)
-    init_ev = """##############################################################################
-# 1923 Interwar Scenario Bootstrap Event (Scenario-Exclusive)
-# Loaded ONLY by scenarios/1923.eug - sets Era 1-2 historical closure flags,
-# Weimar local loser flag on U08, and sleeps earlier Era 1-2 Master Directors.
+    # Write scenario-exclusive bootstrap event file (silent Hour-0 init on BHU AI or NEP AI + U08 loser flag)
+    stale_ids = compute_stale_pre1923_sleep_ids(tags_1923)
+    flag_cmds = [
+        "\t\tcommand = { type = setflag which = scenario_1923_historical }",
+        "\t\tcommand = { type = setflag which = march_on_rome }",
+        "\t\tcommand = { type = setflag which = lon }",
+        "\t\tcommand = { type = setflag which = LON }",
+        "\t\tcommand = { type = setflag which = Versailles_Executed }",
+        "\t\tcommand = { type = setflag which = Compiegne_Armistice_Done }",
+        "\t\tcommand = { type = setflag which = U09_Dissolution_Done }",
+        "\t\tcommand = { type = setflag which = OTT_Armistice_Done }",
+        "\t\tcommand = { type = setflag which = BUL_Armistice_Done }",
+        "\t\tcommand = { type = setflag which = RCW_Finished }",
+        "\t\tcommand = { type = setflag which = SOV_Brest_Litovsk_Done }",
+        "\t\tcommand = { type = setflag which = Balkan_Wars_Settled }",
+        "\t\tcommand = { type = setflag which = Boxer_Protocol_Signed }",
+        "\t\tcommand = { type = setflag which = Portsmouth_Peace_Done }",
+        "\t\tcommand = { type = setflag which = BoerWar_Historical_End }",
+        "\t\tcommand = { type = setflag which = korea_annexed_1910 }",
+        "\t\tcommand = { type = setflag which = 21demands }",
+        "\t\tcommand = { type = setflag which = sykes_picot_signed }",
+        "\t\tcommand = { type = setflag which = balfour_declaration_1917 }",
+    ]
+    sleep_cmds = [f"\t\tcommand = {{ type = sleepevent which = {eid} }}" for eid in stale_ids]
+    all_init_cmds = "\n".join(flag_cmds + sleep_cmds)
+
+    init_ev = f"""##############################################################################
+# 1923 Interwar Scenario Bootstrap Events (Scenario-Exclusive)
+# Loaded FIRST ONLY by scenarios/1923.eug - silently sets Era 1-2 historical
+# closure flags on Hour 0, sleeps {len(stale_ids)} stale pre-1923 events so Day 1 stays
+# clean, and applies Weimar local loser flag on U08.
 ##############################################################################
 
-event = {
+event = {{
 \tid = 450556
+\trandom = no
+\tcountry = BHU
+\tpersistent = no
+
+\ttrigger = {{
+\t\tai = yes
+\t\tNOT = {{ flag = scenario_1923_historical }}
+\t}}
+
+\tname = "AI_EVENT"
+\tstyle = 2
+
+\tdate = {{ day = 24 month = july year = 1923 }}
+\toffset = 1
+\tdeathdate = {{ day = 29 month = december year = 1999 }}
+
+\taction = {{
+\t\tname = "OK"
+{all_init_cmds}
+\t}}
+}}
+
+event = {{
+\tid = 450557
+\trandom = no
+\tcountry = NEP
+\tpersistent = no
+
+\ttrigger = {{
+\t\tai = yes
+\t\tNOT = {{ flag = scenario_1923_historical }}
+\t}}
+
+\tname = "AI_EVENT"
+\tstyle = 2
+
+\tdate = {{ day = 24 month = july year = 1923 }}
+\toffset = 1
+\tdeathdate = {{ day = 29 month = december year = 1999 }}
+
+\taction = {{
+\t\tname = "OK"
+{all_init_cmds}
+\t}}
+}}
+
+event = {{
+\tid = 450558
 \trandom = no
 \tcountry = U08
 \tpersistent = no
 
-\ttrigger = {
+\ttrigger = {{
 \t\texists = U08
-\t}
+\t\tNOT = {{ local_flag = loser }}
+\t}}
 
 \tname = "EVT_450556_NAME"
 \tdesc = "EVT_450556_DESC"
 \tstyle = 2
 \tpicture = "GLOBAL/wargames"
 
-\tdate = { day = 24 month = july year = 1923 }
+\tdate = {{ day = 24 month = july year = 1923 }}
 \toffset = 1
-\tdeathdate = { day = 29 month = december year = 1999 }
+\tdeathdate = {{ day = 29 month = december year = 1999 }}
 
-\taction = {
+\taction = {{
 \t\tname = "EVT_450556_A"
-\t\tcommand = { type = setflag which = scenario_1923_historical }
-\t\tcommand = { type = setflag which = march_on_rome }
-\t\tcommand = { type = setflag which = lon }
-\t\tcommand = { type = setflag which = Versailles_Executed }
-\t\tcommand = { type = setflag which = Compiegne_Armistice_Done }
-\t\tcommand = { type = setflag which = U09_Dissolution_Done }
-\t\tcommand = { type = setflag which = OTT_Armistice_Done }
-\t\tcommand = { type = setflag which = BUL_Armistice_Done }
-\t\tcommand = { type = setflag which = RCW_Finished }
-\t\tcommand = { type = setflag which = SOV_Brest_Litovsk_Done }
-\t\tcommand = { type = setflag which = Balkan_Wars_Settled }
-\t\tcommand = { type = setflag which = Boxer_Protocol_Signed }
-\t\tcommand = { type = setflag which = Portsmouth_Peace_Done }
-\t\tcommand = { type = setflag which = BoerWar_Historical_End }
-\t\tcommand = { type = setflag which = korea_annexed_1910 }
-\t\tcommand = { type = setflag which = 21demands }
-\t\tcommand = { type = setflag which = sykes_picot_signed }
-\t\tcommand = { type = setflag which = balfour_declaration_1917 }
-\t\tcommand = { type = local_setflag which = loser }
-\t\tcommand = { type = sleepevent which = 231700 }
-\t\tcommand = { type = sleepevent which = 231034 }
-\t}
-}
+\t\tcommand = {{ type = local_setflag which = loser }}
+\t}}
+}}
 """
     init_p = os.path.join(SCEN_1923, "init_1923_events.txt")
     with open(init_p, "wb") as f:
         f.write(_to_crlf(init_ev))
-    print(f"WRITTEN: {out_p} ({len(tags_1923)} countries) + {init_p}")
+    print(f"WRITTEN: {out_p} ({len(tags_1923)} countries) + {init_p} ({len(stale_ids)} stale pre-1923 events slept)")
 
 
 def main():
@@ -1213,12 +1388,14 @@ def main():
             "",
             "country = {",
             f"  tag                = {tag}",
-            f'  ai                 = "{ai_path}"',
         ]
+        if tag in COUNTRY_NAME_1923:
+            lines.append(f"  name               = {COUNTRY_NAME_1923[tag]}")
+        if tag in FLAG_EXT_1923:
+            lines.append(f"  flag_ext           = {FLAG_EXT_1923[tag]}")
+        lines.append(f'  ai                 = "{ai_path}"')
         if tag in puppets:
             lines.append(f"  puppet             = {puppets[tag]}")
-        if tag == "U08":
-            lines.append("  flag_ext           = _weimar")
         lines.extend([
             "  ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }",
             f"  capital            = {cap} # {provs[str(cap)]['name']}",

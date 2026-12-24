@@ -47,18 +47,18 @@ country = {
   chiefofair             = { type = 9 id = 1065024 } # Thomas Edward Lawrence
 
   landunit = {
-    id       = { type = 23077 id = 1 }
+    id       = { type = 23078 id = 1 }
     name     = "U50 Corps 1"
     location = 1049
     division = {
-      id       = { type = 23077 id = 2 }
+      id       = { type = 23078 id = 2 }
       name     = "1-1 Cavalry Div."
       type     = cavalry
       model    = 3
       strength = 85
     }
     division = {
-      id       = { type = 23077 id = 3 }
+      id       = { type = 23078 id = 3 }
       name     = "1-2 Cavalry Div."
       type     = cavalry
       model    = 3

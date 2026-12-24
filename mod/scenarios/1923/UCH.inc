@@ -46,25 +46,25 @@ country = {
   chiefofair             = { type = 9 id = 1325010 } # Zhao Buli
 
   landunit = {
-    id       = { type = 23083 id = 1 }
+    id       = { type = 23084 id = 1 }
     name     = "UCH Corps 1"
     location = 1247
     division = {
-      id       = { type = 23083 id = 2 }
+      id       = { type = 23084 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 3 }
+      id       = { type = 23084 id = 3 }
       name     = "1-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 4 }
+      id       = { type = 23084 id = 4 }
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -73,25 +73,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23083 id = 5 }
+    id       = { type = 23084 id = 5 }
     name     = "UCH Corps 2"
     location = 1338
     division = {
-      id       = { type = 23083 id = 6 }
+      id       = { type = 23084 id = 6 }
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 7 }
+      id       = { type = 23084 id = 7 }
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 8 }
+      id       = { type = 23084 id = 8 }
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -100,25 +100,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23083 id = 9 }
+    id       = { type = 23084 id = 9 }
     name     = "UCH Corps 3"
     location = 1259
     division = {
-      id       = { type = 23083 id = 10 }
+      id       = { type = 23084 id = 10 }
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 11 }
+      id       = { type = 23084 id = 11 }
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 12 }
+      id       = { type = 23084 id = 12 }
       name     = "3-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -127,25 +127,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23083 id = 13 }
+    id       = { type = 23084 id = 13 }
     name     = "UCH Corps 4"
     location = 1317
     division = {
-      id       = { type = 23083 id = 14 }
+      id       = { type = 23084 id = 14 }
       name     = "4-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 15 }
+      id       = { type = 23084 id = 15 }
       name     = "4-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 16 }
+      id       = { type = 23084 id = 16 }
       name     = "4-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -154,25 +154,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23083 id = 17 }
+    id       = { type = 23084 id = 17 }
     name     = "UCH Corps 5"
     location = 1337
     division = {
-      id       = { type = 23083 id = 18 }
+      id       = { type = 23084 id = 18 }
       name     = "5-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 19 }
+      id       = { type = 23084 id = 19 }
       name     = "5-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23083 id = 20 }
+      id       = { type = 23084 id = 20 }
       name     = "5-3 Cavalry Div."
       type     = cavalry
       model    = 4
@@ -181,11 +181,11 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23083 id = 21 }
+    id       = { type = 23084 id = 21 }
     name     = "UCH Corps 6"
     location = 1299
     division = {
-      id       = { type = 23083 id = 22 }
+      id       = { type = 23084 id = 22 }
       name     = "6-1 Cavalry Div."
       type     = cavalry
       model    = 4
@@ -194,18 +194,18 @@ country = {
   }
 
   navalunit = {
-    id       = { type = 23083 id = 23 }
+    id       = { type = 23084 id = 23 }
     name     = "UCH Fleet 1"
     location = 1328
     base     = 1328
     division = {
-      id       = { type = 23083 id = 24 }
+      id       = { type = 23084 id = 24 }
       name     = "UCH Light Cruiser 1-1"
       type     = light_cruiser
       model    = 1
     }
     division = {
-      id       = { type = 23083 id = 25 }
+      id       = { type = 23084 id = 25 }
       name     = "UCH Light Cruiser 1-2"
       type     = light_cruiser
       model    = 1

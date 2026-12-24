@@ -8,18 +8,18 @@ panel      = "scenarios/data/scenario_1923.bmp"
 header = {
   name       = "1923_SCENARIO"
   startdate  = { year = 1923 }
-  selectable = { AFG ALB ARG AST AUS BEL BHU BOL BRA BUL CAN CHI CHL COL COS CUB CXB CYN CZE DEN DOM ECU EGY ENG EST ETH FIN FRA GRE GUA HAI HOL HON HUN IRE IRQ ITA JAP JOR LAT LEB LIB LIT LUX MEX MON NEP NIC NOR NZL OMN PAL PAN PAR PER POL POR PRU ROM SAF SAL SAU SCH SIA SIK SOV SPA SWE SYR TAN TIB TUR U02 U03 U05 U08 U50 U51 U53 U60 U67 U91 UCH URU USA VEN YEM YUG }
+  selectable = { AFG ALB ARG AST AUS BEL BHU BOL BRA BUL CAN CHI CHL COL COS CUB CXB CYN CZE DEN DOM ECU EGY ENG EST ETH FIN FRA GRE GUA HAI HOL HON HUN IRE IRQ ITA JAP JOR LAT LEB LIB LIT LUX MEX MON NEP NIC NOR NZL OMN PAL PAN PAR PER POL POR PRU ROM SAF SAL SAU SCH SIA SIK SOV SPA SWE SYR TAN TIB TUR U02 U03 U05 U06 U08 U50 U51 U53 U60 U67 U91 UCH URU USA VEN YEM YUG }
 
   ENG = { desc = "ENG_1923_DESC" }
   FRA = { desc = "FRA_1923_DESC" picture = "scenarios\data\propaganda_fra_WW1.bmp" }
   U08 = { desc = "U08_1923_DESC" }
-  SOV = { desc = "SOV_1923_DESC" }
   ITA = { desc = "ITA_1923_DESC" picture = "scenarios\data\propaganda_ITA_WW1.bmp" }
+  SOV = { desc = "SOV_1923_DESC" }
   TUR = { desc = "TUR_1923_DESC" }
   POL = { desc = "POL_1923_DESC" }
   JAP = { desc = "JAP_1923_DESC" picture = "scenarios\data\propaganda_jap_WW1.bmp" }
+  UCH = { desc = "UCH_1923_DESC" }
   USA = { desc = "USA_1923_DESC" picture = "scenarios\data\propaganda_USA_WW1.bmp" }
-  CHI = { desc = "CHI_1923_DESC" }
 }
 
 globaldata = {
@@ -38,7 +38,7 @@ globaldata = {
   comintern = {
     id          = { type = 15000 id = 3 }
     participant = { SOV MON TAN }
-    name        = "comintern"
+    name        = "commies"
   }
   alliance = {
     id          = { type = 15000 id = 4 }
@@ -46,7 +46,7 @@ globaldata = {
   }
   alliance = {
     id          = { type = 15000 id = 5 }
-    participant = { FRA POL SYR LEB U03 }
+    participant = { FRA POL SYR LEB U03 U06 }
   }
   treaty = {
     id         = { type = 15001 id = 1 }
@@ -69,21 +69,22 @@ globaldata = {
   }
 }
 
-# Global events database + 1923 scenario bootstrap event
-include = "db\TGC-events.txt"
+# 1923 scenario bootstrap event loaded FIRST so stale pre-1923 events sleep on Hour 0
 event = "scenarios\1923\init_1923_events.txt"
+include = "db\TGC-events.txt"
 
 # Victory points
 include = "scenarios\1923\vp.inc"
 
-# Country definitions (88 playable nations + rebels; masters before puppets)
+# Country definitions (89 playable nations + rebels; BHU/NEP first for silent Hour-0 init, masters before puppets)
+include = "scenarios\1923\BHU.inc"
+include = "scenarios\1923\NEP.inc"
 include = "scenarios\1923\AFG.inc"
 include = "scenarios\1923\ALB.inc"
 include = "scenarios\1923\ARG.inc"
 include = "scenarios\1923\AST.inc"
 include = "scenarios\1923\AUS.inc"
 include = "scenarios\1923\BEL.inc"
-include = "scenarios\1923\BHU.inc"
 include = "scenarios\1923\BOL.inc"
 include = "scenarios\1923\BRA.inc"
 include = "scenarios\1923\BUL.inc"
@@ -118,7 +119,6 @@ include = "scenarios\1923\LIB.inc"
 include = "scenarios\1923\LIT.inc"
 include = "scenarios\1923\LUX.inc"
 include = "scenarios\1923\MEX.inc"
-include = "scenarios\1923\NEP.inc"
 include = "scenarios\1923\NIC.inc"
 include = "scenarios\1923\NOR.inc"
 include = "scenarios\1923\NZL.inc"
@@ -162,6 +162,7 @@ include = "scenarios\1923\SYR.inc"
 include = "scenarios\1923\TAN.inc"
 include = "scenarios\1923\U02.inc"
 include = "scenarios\1923\U03.inc"
+include = "scenarios\1923\U06.inc"
 include = "scenarios\1923\U51.inc"
 include = "scenarios\1923\U53.inc"
 include = "scenarios\1923\U91.inc"

@@ -838,11 +838,6 @@ province = {
 }
 
 province = {
-  id = 360 # Korce
-  province_revoltrisk = 30
-}
-
-province = {
   id = 362 # Vlore
   naval_base = { size = 4 current_size = 4 }
 }

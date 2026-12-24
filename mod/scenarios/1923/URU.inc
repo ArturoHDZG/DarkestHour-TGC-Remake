@@ -46,11 +46,11 @@ country = {
   chiefofair             = { type = 9 id = 195010 } # Cosme Alvaréz Berisso
 
   landunit = {
-    id       = { type = 23084 id = 1 }
+    id       = { type = 23085 id = 1 }
     name     = "URU Corps 1"
     location = 2052
     division = {
-      id       = { type = 23084 id = 2 }
+      id       = { type = 23085 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4

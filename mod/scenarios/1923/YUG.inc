@@ -46,25 +46,25 @@ country = {
   chiefofair             = { type = 9 id = 100010 } # Dusan Simovic
 
   landunit = {
-    id       = { type = 23088 id = 1 }
+    id       = { type = 23089 id = 1 }
     name     = "YUG Corps 1"
     location = 338
     division = {
-      id       = { type = 23088 id = 2 }
+      id       = { type = 23089 id = 2 }
       name     = "1-1 Hq Div."
       type     = hq
       model    = 1
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 3 }
+      id       = { type = 23089 id = 3 }
       name     = "1-2 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 4 }
+      id       = { type = 23089 id = 4 }
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 5
@@ -73,25 +73,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23088 id = 5 }
+    id       = { type = 23089 id = 5 }
     name     = "YUG Corps 2"
     location = 327
     division = {
-      id       = { type = 23088 id = 6 }
+      id       = { type = 23089 id = 6 }
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 7 }
+      id       = { type = 23089 id = 7 }
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 8 }
+      id       = { type = 23089 id = 8 }
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 5
@@ -100,25 +100,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23088 id = 9 }
+    id       = { type = 23089 id = 9 }
     name     = "YUG Corps 3"
     location = 330
     division = {
-      id       = { type = 23088 id = 10 }
+      id       = { type = 23089 id = 10 }
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 11 }
+      id       = { type = 23089 id = 11 }
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 12 }
+      id       = { type = 23089 id = 12 }
       name     = "3-3 Infantry Div."
       type     = infantry
       model    = 5
@@ -127,25 +127,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23088 id = 13 }
+    id       = { type = 23089 id = 13 }
     name     = "YUG Corps 4"
     location = 333
     division = {
-      id       = { type = 23088 id = 14 }
+      id       = { type = 23089 id = 14 }
       name     = "4-1 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 15 }
+      id       = { type = 23089 id = 15 }
       name     = "4-2 Infantry Div."
       type     = infantry
       model    = 5
       strength = 85
     }
     division = {
-      id       = { type = 23088 id = 16 }
+      id       = { type = 23089 id = 16 }
       name     = "4-3 Cavalry Div."
       type     = cavalry
       model    = 5
@@ -154,11 +154,11 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23088 id = 17 }
+    id       = { type = 23089 id = 17 }
     name     = "YUG Corps 5"
     location = 346
     division = {
-      id       = { type = 23088 id = 18 }
+      id       = { type = 23089 id = 18 }
       name     = "5-1 Cavalry Div."
       type     = cavalry
       model    = 5
@@ -167,24 +167,24 @@ country = {
   }
 
   navalunit = {
-    id       = { type = 23088 id = 19 }
+    id       = { type = 23089 id = 19 }
     name     = "YUG Fleet 1"
     location = 332
     base     = 332
     division = {
-      id       = { type = 23088 id = 20 }
+      id       = { type = 23089 id = 20 }
       name     = "YUG Light Cruiser 1-1"
       type     = light_cruiser
       model    = 1
     }
     division = {
-      id       = { type = 23088 id = 21 }
+      id       = { type = 23089 id = 21 }
       name     = "YUG Destroyer 1-2"
       type     = destroyer
       model    = 2
     }
     division = {
-      id       = { type = 23088 id = 22 }
+      id       = { type = 23089 id = 22 }
       name     = "YUG Destroyer 1-3"
       type     = destroyer
       model    = 2

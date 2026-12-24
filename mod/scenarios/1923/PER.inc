@@ -4,6 +4,7 @@
 
 country = {
   tag                = PER
+  name               = PER14
   ai                 = "Minors/PER_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1085 # Teheran

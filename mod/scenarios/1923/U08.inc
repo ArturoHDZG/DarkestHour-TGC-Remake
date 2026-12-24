@@ -4,8 +4,9 @@
 
 country = {
   tag                = U08
-  ai                 = "Minors/U08_1914.ai"
+  name               = U08_WEIMAR
   flag_ext           = _weimar
+  ai                 = "Minors/U08_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 163 # Berlin
   manpower           = 180
@@ -48,25 +49,25 @@ country = {
   chiefofair             = { type = 9 id = 855100 } # Walter von Eberhardt
 
   landunit = {
-    id       = { type = 23076 id = 1 }
+    id       = { type = 23077 id = 1 }
     name     = "U08 Corps 1"
     location = 163
     division = {
-      id       = { type = 23076 id = 2 }
+      id       = { type = 23077 id = 2 }
       name     = "1-1 Hq Div."
       type     = hq
       model    = 1
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 3 }
+      id       = { type = 23077 id = 3 }
       name     = "1-2 Infantry Div."
       type     = infantry
       model    = 6
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 4 }
+      id       = { type = 23077 id = 4 }
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 6
@@ -75,25 +76,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23076 id = 5 }
+    id       = { type = 23077 id = 5 }
     name     = "U08 Corps 2"
     location = 145
     division = {
-      id       = { type = 23076 id = 6 }
+      id       = { type = 23077 id = 6 }
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 6
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 7 }
+      id       = { type = 23077 id = 7 }
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 6
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 8 }
+      id       = { type = 23077 id = 8 }
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 6
@@ -102,25 +103,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23076 id = 9 }
+    id       = { type = 23077 id = 9 }
     name     = "U08 Corps 3"
     location = 142
     division = {
-      id       = { type = 23076 id = 10 }
+      id       = { type = 23077 id = 10 }
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 6
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 11 }
+      id       = { type = 23077 id = 11 }
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 6
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 12 }
+      id       = { type = 23077 id = 12 }
       name     = "3-3 Cavalry Div."
       type     = cavalry
       model    = 6
@@ -129,18 +130,18 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23076 id = 13 }
+    id       = { type = 23077 id = 13 }
     name     = "U08 Corps 4"
     location = 131
     division = {
-      id       = { type = 23076 id = 14 }
+      id       = { type = 23077 id = 14 }
       name     = "4-1 Cavalry Div."
       type     = cavalry
       model    = 6
       strength = 85
     }
     division = {
-      id       = { type = 23076 id = 15 }
+      id       = { type = 23077 id = 15 }
       name     = "4-2 Cavalry Div."
       type     = cavalry
       model    = 6
@@ -149,54 +150,54 @@ country = {
   }
 
   navalunit = {
-    id       = { type = 23076 id = 16 }
+    id       = { type = 23077 id = 16 }
     name     = "U08 Fleet 1"
     location = 147
     base     = 147
     division = {
-      id       = { type = 23076 id = 17 }
+      id       = { type = 23077 id = 17 }
       name     = "U08 Battleship 1-1"
       type     = battleship
       model    = 1
     }
     division = {
-      id       = { type = 23076 id = 18 }
+      id       = { type = 23077 id = 18 }
       name     = "U08 Battleship 1-2"
       type     = battleship
       model    = 1
     }
     division = {
-      id       = { type = 23076 id = 19 }
+      id       = { type = 23077 id = 19 }
       name     = "U08 Light Cruiser 1-3"
       type     = light_cruiser
       model    = 2
     }
     division = {
-      id       = { type = 23076 id = 20 }
+      id       = { type = 23077 id = 20 }
       name     = "U08 Light Cruiser 1-4"
       type     = light_cruiser
       model    = 2
     }
     division = {
-      id       = { type = 23076 id = 21 }
+      id       = { type = 23077 id = 21 }
       name     = "U08 Light Cruiser 1-5"
       type     = light_cruiser
       model    = 2
     }
     division = {
-      id       = { type = 23076 id = 22 }
+      id       = { type = 23077 id = 22 }
       name     = "U08 Destroyer 1-6"
       type     = destroyer
       model    = 3
     }
     division = {
-      id       = { type = 23076 id = 23 }
+      id       = { type = 23077 id = 23 }
       name     = "U08 Destroyer 1-7"
       type     = destroyer
       model    = 3
     }
     division = {
-      id       = { type = 23076 id = 24 }
+      id       = { type = 23077 id = 24 }
       name     = "U08 Destroyer 1-8"
       type     = destroyer
       model    = 3

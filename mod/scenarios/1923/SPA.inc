@@ -4,6 +4,8 @@
 
 country = {
   tag                = SPA
+  name               = SPA14
+  flag_ext           = _14
   ai                 = "Minors/SPA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 460 # Madrid
@@ -26,24 +28,24 @@ country = {
 
   policy = {
     date              = { year = 0 month = january day = 0 }
-    democratic        = 9
-    political_left    = 1
+    democratic        = 7
+    political_left    = 4
     freedom           = 7
-    free_market       = 4
-    professional_army = 5
-    defense_lobby     = 4
-    interventionism   = 5
+    free_market       = 6
+    professional_army = 6
+    defense_lobby     = 5
+    interventionism   = 3
   }
-  headofstate            = { type = 9 id = 35001 } # Miguel Cabanellas Ferrer
-  headofgovernment       = { type = 9 id = 35002 } # Fidel Dávila Arrondo
-  foreignminister        = { type = 9 id = 35003 } # Francisco de Asís Serrat y Bonastre
-  armamentminister       = { type = 9 id = 35004 } # Gérman Gil y Yuste
-  ministerofsecurity     = { type = 9 id = 35005 } # Miguel Ponte Mansó de Zúñiga
-  ministerofintelligence = { type = 9 id = 35006 } # Angel Salas Larrázabal
-  chiefofstaff           = { type = 9 id = 35007 } # Fidel Dávila Arrondo
-  chiefofarmy            = { type = 9 id = 35008 } # Emilio Mola Vidal
-  chiefofnavy            = { type = 9 id = 35009 } # Francisco Moreno Fernández
-  chiefofair             = { type = 9 id = 35010 } # Alfredo Kindelán Duany
+  headofstate            = { type = 9 id = 35204 } # Alfonso XIII
+  headofgovernment       = { type = 9 id = 35208 } # Manuel García-Prieto
+  foreignminister        = { type = 9 id = 35037 } # Ramiro de Maeztu
+  armamentminister       = { type = 9 id = 35065 } # José Enrique Varela Iglesias
+  ministerofsecurity     = { type = 9 id = 35092 } # Jacobo Fitz-James Stuart
+  ministerofintelligence = { type = 9 id = 35110 } # Enrique Plá y Deniel
+  chiefofstaff           = { type = 9 id = 35129 } # Gonzalo Queipo de Llano
+  chiefofarmy            = { type = 9 id = 35143 } # Antonio Aranda Mata
+  chiefofnavy            = { type = 9 id = 35154 } # José Millán Astray
+  chiefofair             = { type = 9 id = 35170 } # Juan I.L. de Tena García
 
   landunit = {
     id       = { type = 23067 id = 1 }

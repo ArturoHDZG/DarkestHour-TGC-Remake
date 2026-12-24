@@ -4,6 +4,7 @@
 
 country = {
   tag                = SAF
+  flag_ext           = _14
   ai                 = "Minors/SAF_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 873 # Pretoria

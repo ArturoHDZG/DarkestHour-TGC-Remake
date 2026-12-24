@@ -4,6 +4,7 @@
 
 country = {
   tag                = ITA
+  name               = ITA_MON
   ai                 = "Majors/ITA/ITA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 419 # Rome

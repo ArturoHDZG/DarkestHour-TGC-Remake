@@ -46,11 +46,11 @@ country = {
   chiefofair             = { type = 9 id = 445010 } # Mansur al Badr
 
   landunit = {
-    id       = { type = 23087 id = 1 }
+    id       = { type = 23088 id = 1 }
     name     = "YEM Corps 1"
     location = 1050
     division = {
-      id       = { type = 23087 id = 2 }
+      id       = { type = 23088 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4

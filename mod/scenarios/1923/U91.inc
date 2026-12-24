@@ -47,11 +47,11 @@ country = {
   chiefofair             = { type = 9 id = 1270010 } # John More
 
   landunit = {
-    id       = { type = 23082 id = 1 }
+    id       = { type = 23083 id = 1 }
     name     = "U91 Corps 1"
     location = 1041
     division = {
-      id       = { type = 23082 id = 2 }
+      id       = { type = 23083 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4

@@ -47,11 +47,11 @@ country = {
   chiefofair             = { type = 9 id = 1070010 } # Percy Zachariah Cox
 
   landunit = {
-    id       = { type = 23078 id = 1 }
+    id       = { type = 23079 id = 1 }
     name     = "U51 Corps 1"
     location = 1038
     division = {
-      id       = { type = 23078 id = 2 }
+      id       = { type = 23079 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4

@@ -4,6 +4,8 @@
 
 country = {
   tag                = SAU
+  name               = SAU14
+  flag_ext           = _14
   ai                 = "Minors/SAU_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1045 # Riyadh

@@ -46,25 +46,25 @@ country = {
   chiefofair             = { type = 9 id = 1150010 } # Zhang Xueliang
 
   landunit = {
-    id       = { type = 23081 id = 1 }
+    id       = { type = 23082 id = 1 }
     name     = "U67 Corps 1"
     location = 1214
     division = {
-      id       = { type = 23081 id = 2 }
+      id       = { type = 23082 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 3 }
+      id       = { type = 23082 id = 3 }
       name     = "1-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 4 }
+      id       = { type = 23082 id = 4 }
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -73,25 +73,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23081 id = 5 }
+    id       = { type = 23082 id = 5 }
     name     = "U67 Corps 2"
     location = 1217
     division = {
-      id       = { type = 23081 id = 6 }
+      id       = { type = 23082 id = 6 }
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 7 }
+      id       = { type = 23082 id = 7 }
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 8 }
+      id       = { type = 23082 id = 8 }
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -100,25 +100,25 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23081 id = 9 }
+    id       = { type = 23082 id = 9 }
     name     = "U67 Corps 3"
     location = 1199
     division = {
-      id       = { type = 23081 id = 10 }
+      id       = { type = 23082 id = 10 }
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 11 }
+      id       = { type = 23082 id = 11 }
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 12 }
+      id       = { type = 23082 id = 12 }
       name     = "3-3 Infantry Div."
       type     = infantry
       model    = 4
@@ -127,18 +127,18 @@ country = {
   }
 
   landunit = {
-    id       = { type = 23081 id = 13 }
+    id       = { type = 23082 id = 13 }
     name     = "U67 Corps 4"
     location = 1215
     division = {
-      id       = { type = 23081 id = 14 }
+      id       = { type = 23082 id = 14 }
       name     = "4-1 Cavalry Div."
       type     = cavalry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23081 id = 15 }
+      id       = { type = 23082 id = 15 }
       name     = "4-2 Cavalry Div."
       type     = cavalry
       model    = 4

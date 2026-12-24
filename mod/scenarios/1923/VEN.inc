@@ -46,18 +46,18 @@ country = {
   chiefofair             = { type = 9 id = 180010 } # David Lopez Henriques
 
   landunit = {
-    id       = { type = 23086 id = 1 }
+    id       = { type = 23087 id = 1 }
     name     = "VEN Corps 1"
     location = 1993
     division = {
-      id       = { type = 23086 id = 2 }
+      id       = { type = 23087 id = 2 }
       name     = "1-1 Infantry Div."
       type     = infantry
       model    = 4
       strength = 85
     }
     division = {
-      id       = { type = 23086 id = 3 }
+      id       = { type = 23087 id = 3 }
       name     = "1-2 Infantry Div."
       type     = infantry
       model    = 4

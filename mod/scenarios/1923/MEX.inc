@@ -6,7 +6,7 @@ country = {
   tag                = MEX
   ai                 = "Minors/MEX_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
-  capital            = 1978 # Aguascalientes
+  capital            = 1974 # Mexico City
   manpower           = 120
   research_mod       = 0.55
   energy             = 1800
@@ -15,12 +15,12 @@ country = {
   oil                = 900
   supplies           = 420
   money              = 80
-  transports         = 34
+  transports         = 36
   escorts            = 4
 
-  nationalprovinces      = { 1965 1966 1967 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 }
-  ownedprovinces         = { 1965 1966 1967 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 }
-  controlledprovinces    = { 1965 1966 1967 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 }
+  nationalprovinces      = { 1965 1966 1967 1968 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 }
+  ownedprovinces         = { 1965 1966 1967 1968 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 }
+  controlledprovinces    = { 1965 1966 1967 1968 1969 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979 1980 1981 1982 }
 
   techapps               = { 1010 1020 1030 1040 1050 1060 1160 1170 1180 1190 1200 1310 1320 1830 1840 1910 1920 2290 2300 2310 2860 3010 3020 3110 3210 3810 5080 5310 5600 5610 5700 5710 5800 6500 6510 6530 6590 6600 6610 6680 8010 13060 13070 13080 }
 
@@ -48,7 +48,7 @@ country = {
   landunit = {
     id       = { type = 23045 id = 1 }
     name     = "MEX Corps 1"
-    location = 1978
+    location = 1974
     division = {
       id       = { type = 23045 id = 2 }
       name     = "1-1 Infantry Div."
@@ -75,7 +75,7 @@ country = {
   landunit = {
     id       = { type = 23045 id = 5 }
     name     = "MEX Corps 2"
-    location = 1974
+    location = 1968
     division = {
       id       = { type = 23045 id = 6 }
       name     = "2-1 Infantry Div."
