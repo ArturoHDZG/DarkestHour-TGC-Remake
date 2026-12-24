@@ -45,7 +45,8 @@ CAPITALS = {
 
 # Historical July 1923 country name keys (in world_names.csv / darkest_hour.csv)
 COUNTRY_NAME_1923 = {
-    "SPA": "SPA14",       # Kingdom of Spain (Alfonso XIII, NOT Franco's Spanish State)
+    "SPA": "SPA_MON",     # Kingdom of Spain (Alfonso XIII, matching 1900/1914)
+    "ETH": "ETH_EMP",     # Ethiopian Empire (until fall of Haile Selassie in 1974)
     "ITA": "ITA_MON",     # Kingdom of Italy
     "PER": "PER14",       # Persia (until 1935)
     "SAU": "SAU14",       # Kingdom of Najd (until 1932)
@@ -57,6 +58,7 @@ COUNTRY_NAME_1923 = {
 FLAG_EXT_1923 = {
     "U08": "_weimar",
     "SPA": "_14",
+    "ETH": "_14",
     "SAU": "_14",
     "SAF": "_14",
 }

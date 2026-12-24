@@ -4,6 +4,8 @@
 
 country = {
   tag                = ETH
+  name               = ETH_EMP
+  flag_ext           = _14
   ai                 = "Minors/ETH_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 825 # Addis Adeba
