@@ -73,7 +73,8 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 - **Perdedores y neutrales clave:**
   - **`FRA`:** conserva Marruecos, Túnez, islas menores, América y **`U03` (Unión Indochina como títere francés)**.
   - **`ENG`:** pierde África, Egipto, Sudán e **Irlanda unificada (`IRE`)**, pero **conserva Raj Británico (`U02`), ANZAC (`AST`/`NZL`), Canadá (`CAN`) y Sudáfrica (`SAF`)** como baluartes para la SGM alterna.
-  - **`ITA`:** derrotada en Grenoble (`166290` / `450562`); pierde norte y Mediterráneo; deriva hacia el bando revanchista.
+  - **`ITA`:** derrotada en Grenoble (`166290` / `450562`); pierde norte (incl. Venecia) y Mediterráneo. Arranca en 1923 con gabinete constitucional no fascista (`Luigi Facta` / `Carlo Sforza`); deriva hacia el bando revanchista.
+  - **`U08` (sin Hitler / Putsch de Múnich):** `243060` (*Beer Hall Putsch*) queda bloqueado explícitamente (`NOT = { flag = cpvictory }`, `local_flag = loser` y dormido en `init_1923_pg_events.txt`). Una Alemania imperial victoriosa es incompatible con el mito de la *puñalada en la espalda* y el ascenso nazi.
   - **`SOV`:** consolidada y silenciosa (`sov_silent_pax_consolidation`); se acerca pragmáticamente a `ENG`, `FRA`, `ITA` y `USA` como contrapeso a Berlín.
   - **`USA`:** estrictamente aislada al inicio; prosperidad industrial en alerta ante el auge monárquico.
 
@@ -90,6 +91,16 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
   2. **Intervención Diplomática/Financiera de las Potencias Centrales (`U08`/`U09`):** Berlín y Viena respaldan a los restauracionistas frente a una posible aproximación de la República a Londres.
   3. **Restauración del Reino de Portugal (`1926–1928`):** evento determinista en `force_cp_victory` (opción única) y `67/33` en modos abiertos: restaura **`POR_MON`**, `flag_ext = _MON`, **`20104 Emanuel II`** (HoS) y **`20020 H.M. Paiva Couceiro`** (jefe/ministro restauracionista), alineando a Lisboa con la esfera monárquica europea y evitando el *Estado Novo* salazarista. *(Incluir evento espejo si Portugal resiste como república en modos abiertos.)*
   4. **Coordinación Ibérica (`1936–1939`):** apoyo logístico/diplomático del Reino de Portugal al bando **Monárquico/Carlista** español durante la Guerra Civil Española espejo.
+
+#### A2. **Italia (`ITA`) — Benito Mussolini Socialista / Revolucionario (Arco Paralelo)**
+- **Tesis:** En *Pax Germanica*, sin la *victoria mutilada* ni el miedo inmediato a una Italia triunfante en crisis de posguerra fascista, **Benito Mussolini no funda el fascismo**, sino que retoma y radicaliza su **pasión socialista/sindicalista de juventud** (heredero del *Avanti!*).
+- **Arco paralelo a construir en `v2.1`:**
+  1. Tras la derrota de Grenoble (`166290` / `450562`) y la pérdida de Venecia, Libia y Eritrea, la monarquía constitucional italiana (`Facta` / `Sforza`) entra en crisis de legitimidad.
+  2. Mussolini lidera un **movimiento socialista-revolucionario antiimperialista** (opuesto tanto a la oligarquía liberal como a Berlín–Viena), acercándose tácticamente a **`SOV`** y a la **`FRA`** revanchista/comunal.
+  3. En la **bifurcación de Entreguerras (`1925–1932`)**: rama determinista/abierta hacia una **República Socialista/Soberanista Italiana** que sustituye a la Marcha sobre Roma histórica (`march_on_rome` queda exclusiva de la rama histórica).
+
+#### A3. **Auditoría de Gabinetes y Retratos (`v2.1` — Reporte Verificado)**
+- **`SOV` — Lenin (`30097` HoG y `30311` HoS):** confirmado que **NO usan su rostro real**: `M4049.bmp` corresponde a *Igor I. Ilichev* y `3202.bmp` a *Nikolai G. Kuznetsov* (reciclados en el mod original). No existe `lenin.bmp` en el repositorio; incorporar retrato real de Lenin y auditar gabinetes completos (`1923` y `1923 PG`) en `v2.1`.
 
 #### B. **España (`SPA` / `SPR`) — Guerra Civil Española Espejo**
 - **Tesis:** Sin franquismo en *Pax Germanica*. Un bando **republicano/socialista** apoyado por `SOV`, `FRA` y `ENG` intenta derribar la monarquía de Alfonso XIII.

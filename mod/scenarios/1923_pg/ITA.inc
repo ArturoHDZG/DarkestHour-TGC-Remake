@@ -37,10 +37,10 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
     interventionism   = 6
   }
   headofstate            = { type = 9 id = 25001 } # Vittorio Emanuele III
-  headofgovernment       = { type = 9 id = 25002 } # Benito Mussolini
-  foreignminister        = { type = 9 id = 25003 } # Gian Galeazzo Ciano
-  armamentminister       = { type = 9 id = 25004 } # Benito Mussolini
-  ministerofsecurity     = { type = 9 id = 25005 } # Benito Mussolini
+  headofgovernment       = { type = 9 id = 25517 } # Luigi Facta
+  foreignminister        = { type = 9 id = 25037 } # Carlo Sforza
+  armamentminister       = { type = 9 id = 25054 } # Alessandro Casati
+  ministerofsecurity     = { type = 9 id = 25085 } # Vito Reale
   ministerofintelligence = { type = 9 id = 25006 } # Mario Roatta
   chiefofstaff           = { type = 9 id = 25131 } # Ugo Cavallero
   chiefofarmy            = { type = 9 id = 25008 } # Alberto Pariani

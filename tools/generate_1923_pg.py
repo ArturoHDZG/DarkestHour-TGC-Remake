@@ -91,6 +91,7 @@ LEADERS_PG = {
     "BUL": {"hos": 95001, "hog": 95200},     # Boris III / Aleksandar Tsankov
     "SWE": {"hos": 40156, "hog": 40144},     # Gustav V / Ernst Trygger
     "IRE": {"hos": 125145, "hog": 125024},   # Timothy Healy / W.T. Cosgrave
+    "ITA": {"hos": 25001, "hog": 25517, "fm": 25037, "arm": 25054, "sec": 25085},  # Vittorio Emanuele III / Luigi Facta (non-fascist PG Italy)
 }
 
 # Policy sliders: (democratic, political_left, freedom, free_market, professional_army, defense_lobby, interventionism)
@@ -660,10 +661,21 @@ def write_init_pg_events() -> int:
     with open(os.path.join(SCEN_1923, "init_1923_events.txt"), "r", encoding="latin-1") as f:
         hist_txt = f.read()
     sleep_ids = {int(x) for x in re.findall(r"sleepevent\s+which\s*=\s*(\d+)", hist_txt)}
-    # Also sleep all pre-July-25-1923 Pax Germanica settlement, WWI closure, Grenoble, Qing pre-1923 & exit events
+    # Also sleep all pre-July-25-1923 Pax Germanica settlement, WWI closure, Grenoble, Qing pre-1923,
+    # Beer Hall Putsch (243060 - impossible in victorious Germany), and all Day-1 leaked events
     pg_sleep = {
+        108501, 108502, 108503, 108504, 108505, 108506, 108507, 108508, 108509, 108510, 108511, 108512, 108513, 108514,
+        108741, 108742, 108743, 108744, 108745, 108746, 108747, 108748,
+        147466, 147467,
+        215012, 217012, 217013, 217015, 217016, 217019, 217020, 217028, 217029,
+        223156, 227049, 232114, 232184, 243060, 243155,
         231850, 231851, 231852, 231853, 231854, 231855,
-        450407, 450408, 450409,
+        244009, 244012, 244035, 244040,
+        316473, 325041, 325042, 325043, 325044, 325045,
+        326041, 326042, 326043, 326044,
+        340015, 340051, 350035, 350071, 360007, 360023, 360045, 380009, 390009,
+        400018, 400073, 410027, 410071, 420012, 420069, 430048, 430053,
+        450407, 450408, 450409, 450455,
         450521, 450522, 450523, 450524, 450525, 450526, 450527, 450528, 450529, 450530,
         450531, 450532, 450533, 450534, 450535, 450536,
         450545, 450546, 450547, 450548, 450549, 450550, 450551, 450552, 450553, 450554, 450555,
@@ -678,10 +690,10 @@ def write_init_pg_events() -> int:
     mid = len(all_sleep) // 2
     part1, part2 = all_sleep[:mid], all_sleep[mid:]
 
+    # NOTE: force_cp_victory is intentionally NOT set (450531 clears it on July 24, 1923!)
     flags_p1 = [
         "scenario_1923_pg",
         "cpvictory",
-        "force_cp_victory",
         "Treaty_Of_Paris_Done",
         "Mittelafrika_Formed",
         "Mitteleuropa_Hegemony",
