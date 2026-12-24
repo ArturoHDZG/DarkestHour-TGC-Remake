@@ -99,8 +99,9 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
   2. Mussolini lidera un **movimiento socialista-revolucionario antiimperialista** (opuesto tanto a la oligarquía liberal como a Berlín–Viena), acercándose tácticamente a **`SOV`** y a la **`FRA`** revanchista/comunal.
   3. En la **bifurcación de Entreguerras (`1925–1932`)**: rama determinista/abierta hacia una **República Socialista/Soberanista Italiana** que sustituye a la Marcha sobre Roma histórica (`march_on_rome` queda exclusiva de la rama histórica).
 
-#### A3. **Auditoría de Gabinetes y Retratos (`v2.1` — Reporte Verificado)**
-- **`SOV` — Lenin (`30097` HoG y `30311` HoS):** confirmado que **NO usan su rostro real**: `M4049.bmp` corresponde a *Igor I. Ilichev* y `3202.bmp` a *Nikolai G. Kuznetsov* (reciclados en el mod original). No existe `lenin.bmp` en el repositorio; incorporar retrato real de Lenin y auditar gabinetes completos (`1923` y `1923 PG`) en `v2.1`.
+#### A3. **Auditoría de Gabinetes y Retratos (Principales Resueltos en `v2.0.0`)**
+- **✅ Resueltos con retratos históricos auténticos (`TGC_*.bmp`, `36×50` grayscale):** **Lenin** (`30097`/`30311`), **Trotsky** (`30099`/`30108`/`30145`/`30146`/`30295`/`30299`), **Brezhnev** (`30084`/`30339`), **Ottokar Czernin** (`860007`/`860013`), **Mehmed V** (`720051`), **Mindaugas II** (`140119`), **Ludendorff**, **Mackensen**, **Falkenhayn**, **Tirpitz**, **Scheer**, **Boroević**, **Joffre**, **Nivelle**, **Tukhachevsky**, **Budyonny**, **Voroshilov** y **Tōgō Heihachirō** — más redirección local de **Alfonso XIII** (`35014` → `3281`), **Kerensky** (`515002`/`1500036` → `3051`), **Hindenburg** (`855294` → `1467`) y **Pétain** (`24239` → `2564`).
+- **Pendiente `v2.1`:** auditoría secundaria de ministros menores con retratos reciclados.
 
 #### B. **España (`SPA` / `SPR`) — Guerra Civil Española Espejo**
 - **Tesis:** Sin franquismo en *Pax Germanica*. Un bando **republicano/socialista** apoyado por `SOV`, `FRA` y `ENG` intenta derribar la monarquía de Alfonso XIII.
