@@ -120,7 +120,9 @@ event = {
 		name = ACTION_NAME_OK
 		command = { type = dissent value = -10 }
 		command = { type = addcore which = 394 } # Belluno
+		command = { type = addcore which = 400 } # Venice
 		command = { type = addcore which = 405 } # Udine
+		command = { trigger = { NOT = { event = 166290 } exists = ITA } type = trigger which = 450562 }
 		command = { trigger = { exists = SER } type = make_puppet which = SER }
 		command = { trigger = { exists = MTN } type = make_puppet which = MTN }
 		command = { trigger = { exists = ROM } type = relation which = ROM value = 45 }
@@ -144,10 +146,12 @@ event = {
 	action = {
 		name = ACTION_NAME_OK
 		command = { type = dissent value = -15 }
-		# Reintegrate rebellious Hejaz (U50) and Kuwait (U91)
+		# Reintegrate rebellious Hejaz (U50), Kuwait (U91) and Senussi Order (LBY)
 		command = { trigger = { exists = U50 } type = inherit which = U50 }
 		command = { trigger = { exists = U91 } type = inherit which = U91 }
+		command = { trigger = { exists = LBY } type = inherit which = LBY }
 		command = { type = addcore which = 386 } # Kars
+		command = { type = addcore which = 387 } # Famagusta
 		command = { type = addcore which = 388 } # Nicosia
 		command = { type = addcore which = 1041 } # Kuwait
 		command = { type = addcore which = 1048 } # Medina
@@ -186,6 +190,7 @@ event = {
 		command = { type = addcore which = 313 } # Sulina
 		command = { type = addcore which = 314 } # Calarasi
 		command = { type = addcore which = 328 } # Kumanovo
+		command = { type = addcore which = 333 } # Skopje
 		command = { type = addcore which = 334 } # Tetovo
 		command = { type = addcore which = 363 } # Xanthi
 		command = { type = addcore which = 370 } # Alexandroupoli
@@ -1060,6 +1065,7 @@ event = {
 		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 1006 } # Al Qantarah
 		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 1007 } # Bur Tawfiq
 		command = { trigger = { exists = OTT } type = secederegion which = OTT value = "Sudan" }
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 387 } # Famagusta
 		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 388 } # Nicosia
 		# Full Unified Irish Sovereignty (IRE: 30-36)
 		command = { trigger = { NOT = { exists = IRE } } type = independence which = IRE value = 1 when = 0 }
@@ -1245,6 +1251,7 @@ event = {
 	action = {
 		name = "EVT_450529_A"
 		command = { type = secedeprovince which = BUL value = 328 } # Kumanovo
+		command = { type = secedeprovince which = BUL value = 333 } # Skopje
 		command = { type = secedeprovince which = BUL value = 334 } # Tetovo
 		command = { type = dissent value = 4 }
 	}
@@ -1354,7 +1361,6 @@ event = {
 		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1002 } # Tamatave
 		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 1003 } # Fort Dauphin
 		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 833 } # Djibouti
-		command = { type = end_mastery which = IDC }
 	}
 }
 
@@ -1418,5 +1424,96 @@ event = {
 		command = { type = dissent value = 3 }
 		command = { type = supplies value = 1500 }
 		command = { type = manpowerpool value = 30 }
+	}
+}
+
+# =============================================================================
+# POST-WAR SPHERE REORGANIZATION (1923) & TREATY OF GRENOBLE SAFEGUARD
+# [450559-450562]
+# =============================================================================
+
+# [450559] OTT | 1923 | Ottoman Departure from the Central Powers
+event = {
+	id = 450559
+	random = no
+	country = OTT
+	name = "EVT_450559_NAME"
+	desc = "EVT_450559_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = "EVT_450559_A"
+		command = { type = leave_alliance }
+		command = { type = setflag which = OTT_left_cp_sphere }
+		command = { trigger = { exists = U08 } type = relation which = U08 value = 25 }
+		command = { trigger = { exists = U09 } type = relation which = U09 value = 20 }
+		command = { trigger = { exists = PER } type = relation which = PER value = 30 }
+		command = { trigger = { exists = AFG } type = relation which = AFG value = 30 }
+		command = { type = dissent value = -3 }
+	}
+}
+
+# [450560] BUL | 1923 | Bulgarian Departure from the Central Powers
+event = {
+	id = 450560
+	random = no
+	country = BUL
+	name = "EVT_450560_NAME"
+	desc = "EVT_450560_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = "EVT_450560_A"
+		command = { type = leave_alliance }
+		command = { type = setflag which = BUL_left_cp_sphere }
+		command = { trigger = { exists = U08 } type = relation which = U08 value = 25 }
+		command = { trigger = { exists = U09 } type = relation which = U09 value = 20 }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# [450561] SWE | 1923 | Swedish Departure from the Central Powers
+event = {
+	id = 450561
+	random = no
+	country = SWE
+	name = "EVT_450561_NAME"
+	desc = "EVT_450561_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	action = {
+		name = "EVT_450561_A"
+		command = { type = leave_alliance }
+		command = { type = setflag which = SWE_left_cp_sphere }
+		command = { trigger = { exists = U08 } type = relation which = U08 value = 25 }
+		command = { type = dissent value = -2 }
+	}
+}
+
+# [450562] ITA | 1919 | Treaty of Grenoble Safeguard (Pax Germanica)
+event = {
+	id = 450562
+	random = no
+	country = ITA
+	name = "EVT_450562_NAME"
+	desc = "EVT_450562_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	action = {
+		name = "EVT_450562_A"
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 394 } # Belluno
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 400 } # Venice
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 405 } # Udine
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 834 } # Gardo
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 835 } # Galkacyo
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 836 } # Mogadishu
+		command = { trigger = { exists = U09 } type = secedeprovince which = U09 value = 837 } # Baidoa
+		command = { trigger = { exists = OTT } type = secederegion which = OTT value = "Libya" }
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 815 } # Massawa
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 816 } # Assab
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 817 } # Asmara
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 378 } # Kalymnos
+		command = { trigger = { exists = OTT } type = secedeprovince which = OTT value = 379 } # Rodos
+		command = { type = dissent value = 6 }
 	}
 }
