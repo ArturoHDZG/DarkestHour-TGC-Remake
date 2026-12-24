@@ -669,7 +669,8 @@ def render_units(tag: str, unit_type_id: int, owned: list, capital: int, valid_n
             lines.append(f"      type     = {utype}")
             lines.append(f"      model    = {model}")
             if brig:
-                lines.append(f"      extra    = {brig}")
+                lines.append(f"      extra         = {brig}")
+                lines.append("      brigade_model = 0")
             lines.append("      strength = 85")
             lines.append("    }")
             uid += 1
@@ -1059,7 +1060,7 @@ event = {
 
 \tdate = { day = 24 month = july year = 1923 }
 \toffset = 1
-\tdeathdate = { day = 30 month = december year = 1999 }
+\tdeathdate = { day = 29 month = december year = 1999 }
 
 \taction = {
 \t\tname = "EVT_450556_A"
@@ -1236,6 +1237,7 @@ def main():
             f"  ownedprovinces         = {{ {' '.join(str(x) for x in owned)} }}",
             f"  controlledprovinces    = {{ {' '.join(str(x) for x in owned)} }}",
         ])
+        clm = [p for p in clm if provs.get(str(p), {}).get("is_land")]
         if clm:
             lines.append(f"  claimedprovinces       = {{ {' '.join(str(x) for x in clm)} }}")
         lines.extend([
