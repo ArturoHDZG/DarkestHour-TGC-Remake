@@ -6,6 +6,8 @@ Read this file completely before modifying events, localization CSVs, ministers,
 ---
 
 ## 1. Timeline Architecture (4 Branches)
+> **MANDATORY NARRATIVE ORCHESTRATOR:** Before designing, editing, or generating ANY event chain, Master Director, scenario, or alternate-history arc, you MUST read and keep synchronized **[docs/MASTER_STORY_ORCHESTRATOR.md](docs/MASTER_STORY_ORCHESTRATOR.md)** (governing plot continuity, prose/style parity across Directors, mirror arcs, pending backlogs such as Portugal's monarchical restoration & Switzerland's WWII Pax Germanica arc, and status matrices across all 4 branches × 6 eras).
+
 Every major power and regional geopolitical block is designed around 4 distinct timeline paths from **1900 to 2000+**:
 1. **Tronco Histórico (Historical Path)**: 1900–2000+ (Belle Époque, WWI, Interwar, WWII, Cold War, 1990s).
 2. **Rama 1 — Pax Germanica (`U08` / Central Powers Victory)**: Imperial Germany + Austria-Hungary (`U09`) + Ottoman Empire (`OTT`) reshape Europe, Africa, Asia, and Middle East after winning WWI.
