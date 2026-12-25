@@ -257,8 +257,10 @@ def main():
     overrides = build_version_overrides(mod_folder_name, ver)
     empty_dirs = [f"{mod_folder_name}/scenarios/save games/"]
 
+    zip_prefix = mod_folder_name.replace(" ", "_")
+
     if mode == "full":
-        full_name = f"TCG_Remake_{ver}_Full.zip"
+        full_name = f"{zip_prefix}_{ver}_Full.zip"
         full_path = os.path.join("dist", full_name)
         print(f"[1/3] Collecting ALL playable mod files for FULL release {ver} (folder: {mod_folder_name}/)...")
         all_items = collect_full_files(mod_folder_name)
@@ -273,8 +275,8 @@ def main():
         else:
             print("      [INFO] Exceeds 1.95 GiB -> splitting into Core + MusicPack for GitHub Releases...")
             os.remove(full_path)
-            core_path = os.path.join("dist", f"TCG_Remake_{ver}_Core.zip")
-            music_path = os.path.join("dist", f"TCG_Remake_{ver}_MusicPack.zip")
+            core_path = os.path.join("dist", f"{zip_prefix}_{ver}_Core.zip")
+            music_path = os.path.join("dist", f"{zip_prefix}_{ver}_MusicPack.zip")
             core_bytes = write_zip(collect_full_files(mod_folder_name, skip_music=True), core_path, binary_overrides=overrides, extra_empty_dirs=empty_dirs)
             music_bytes = write_zip(collect_full_files(mod_folder_name, only_music=True), music_path)
             print(f"      Core zip     : {core_bytes:,} bytes ({core_bytes / (1024**3):.2f} GiB)")
@@ -282,7 +284,7 @@ def main():
             artifacts.extend([core_path, music_path])
     else:
         suffix = "Hotfix" if mode == "hotfix" else "Patch"
-        out_name = f"TCG_Remake_{ver}_{suffix}.zip"
+        out_name = f"{zip_prefix}_{ver}_{suffix}.zip"
         out_path = os.path.join("dist", out_name)
         print(f"[1/3] Collecting CUMULATIVE {suffix.upper()} files ({base_tag} -> {ver}, folder: {mod_folder_name}/)...")
         changed_items, deleted_files = collect_cumulative_diff(mod_folder_name, base_tag, "HEAD")
