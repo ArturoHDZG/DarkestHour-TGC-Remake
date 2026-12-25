@@ -313,7 +313,12 @@ event = {
 		command = { type = dissent value = 4 }
 		command = { type = relation which = ENG value = 30 }
 		command = { type = relation which = RUS value = 30 }
+		command = { type = relation which = JAP value = 30 }
+		command = { type = relation which = FRA value = 30 }
 		command = { type = relation which = USA value = 30 }
+		command = { type = relation which = ITA value = 30 }
+		command = { type = relation which = U08 value = 30 }
+		command = { type = relation which = U09 value = 30 }
 		command = { type = clrflag which = Boxer_Rebellion_Active }
 		command = { type = clrflag which = Boxer_War_Active }
 		command = { type = setflag which = Boxer_Protocol_Signed }
@@ -650,7 +655,7 @@ event = {
 	desc = "EVT_450354_DESC"
 	style = 2
 	picture = "GLOBAL/additionaltreaty"
-	date = { day = 30 month = may year = 1913 }
+	date = { day = 29 month = may year = 1913 }
 	offset = 5
 	deathdate = { day = 29 month = december year = 1913 }
 	action = {
@@ -1100,3 +1105,34 @@ event = {
 	}
 }
 
+# ----------------------------------------------------------------------------
+# [450543] Eight-Nation Alliance | Boxer Protocol Notification & Indemnity (FIX-130-03)
+# Fires once per signatory power after Boxer_Protocol_Signed (Director or Sandbox)
+# ----------------------------------------------------------------------------
+event = {
+	id = 450543
+	random = no
+	persistent = yes
+	tag = { ENG RUS JAP FRA USA ITA U08 U09 }
+	trigger = {
+		flag = Boxer_Protocol_Signed
+		NOT = { local_flag = boxer_protocol_notified }
+	}
+	name = "EVT_450543_NAME"
+	desc = "EVT_450543_DESC"
+	style = 2
+	picture = "GLOBAL/additionaltreaty"
+	date = { day = 1 month = july year = 1900 }
+	offset = 4
+	deathdate = { day = 29 month = december year = 1903 }
+
+	action = {
+		name = "EVT_450543_A"
+		command = { type = local_setflag which = boxer_protocol_notified }
+		command = { type = money value = 100 }
+		command = { trigger = { OR = { country = JAP country = RUS } } type = money value = 100 }
+		command = { type = supplies value = 100 }
+		command = { type = dissent value = -2 }
+		command = { trigger = { exists = UCH } type = relation which = UCH value = 20 }
+	}
+}

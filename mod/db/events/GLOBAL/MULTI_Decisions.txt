@@ -1829,48 +1829,6 @@ event = {
 }
 
 # ----------------------------------------------------------------------------
-# [324518] MULTI (235 countries) | 1900 | Music (Música)
-# ----------------------------------------------------------------------------
-event = {
-	id = 324518
-	random = no
-	persistent = yes
-	TAG =  { AFG ALB ALG ANG ARA ARG ARM AST AUS AZB BEL BEN BLR BOL BOS BRA BRU BUL BUR CAL CAM CAN CGX CHC CHI CHL CMB COL CON COS CRO CSA CSX CUB CXB CYN CYP CZE DDR DEN DFR EAF ECU EGY ENG EQA EST ETH EUS FIN FLA FRA GAB GEO GER GLD GRE GUA GUI GUY HOL HON HUN ICL IDC IND INO IRE IRQ ISR ITA JAP JOR KAZ KOR KUR KYG LAO LAT LBY LEB LIT LUX MAD MAL MAN MEN MEX MLY MON MOR MOZ MTN NAM NIC NIG NOR NZL OMN OTT PAK PAL PAN PAR PER PHI POL POR PRI PRK PRU QUE RHO ROM RSI RUS SAF SAL SAR SAU SCA SCH SCO SER SIA SIB SIE SIK SLO SLV SOM SOV SPA SPR SUD SWE SYR TAJ TAN TEX TRA TRK TUN TUR UKR URU USA UZB VEN VIE WLL YEM YUG U01 U02 U03 U04 U08 U09 U10 U11 U12 U13 U14 U15 U16 U17 U18 U19 U20 U21 U22 U26 U27 U28 U29 U30 U31 U32 U33 U34 U35 U40 U41 U42 U43 U44 U45 U46 U47 U48 U49 U50 U51 U52 U53 U54 U55 U56 U57 U58 U59 U67 UTC UER UPE U70 U71 U72 U73 U75 U76 U77 U78 U79 U80 U81 U82 U83 U84 U85 U86 U87 U88 U89 U90 U91 U92 U93 U94 U95 U96 U97 U98 U99 }
-	decision = { ai = no }
-	decision_trigger = { ai = no }
-	date = { day = 1 month = january year = 1900 }
-	offset = 100000
-	deathdate = { day = 29 month = december year = 2020 }
-	name = "EVT_SHARED_01081_NAME"
-	desc = "EVT_SHARED_01081_DESC"
-	picture = "GLOBAL/music"
-	action = {
-		name = "EVT_SHARED_01082_A"
-		command = { type = songs which = europe_russia.txt }
-	}
-	action = {
-		name = "EVT_SHARED_01082_B"
-		command = { type = songs which = asia_japan.txt }
-	}
-	action = {
-		name = "EVT_SHARED_01082_C"
-		command = { type = songs which = europe_entente.txt }
-	}
-	action = {
-		name = "EVT_SHARED_01082_D"
-		command = { type = songs which = europe_central.txt }
-	}
-	action = {
-		name = "EVT_SHARED_01082_E"
-		command = { type = songs which = asia_china.txt }
-	}
-	action = {
-		name = "EVT_SHARED_01082_F"
-		command = { type = songs which = full.txt }
-	}
-}
-
-# ----------------------------------------------------------------------------
 # [324003] MULTI (235 countries) | 1914 | Call General Elections (Convocar elecciones generales)
 # Trigger event 324004 in events/GLOBAL/MULTI_00-14.txt
 # ----------------------------------------------------------------------------
@@ -2974,6 +2932,7 @@ event = {
 	id = 324048
 	random = no
 	persistent = yes
+	save_date = yes
 	TAG =  { AFG ALB ALG ALI ALS ANG ARA ARG ARM AST AUS AXI AZB BEL BEN BHU BLR BOL BOS BRA BRU BUL BUR CAL CAM CAN CGX CHC CHI CHL CMB COL CON COS CRO CSA CSX CUB CXB CYN CYP CZE DDR DEN DFR DOM EAF ECU EGY ENG EQA EST ETH EUS FIN FLA FRA GAB GEO GER GLD GRE GUA GUI GUY HAI HOL HON HUN ICL IDC IND INO IRE IRQ ISR ITA JAP JOR KAZ KOR KUR KYG LAO LAT LBY LEB LIB LIT LUX MAD MAL MAN MEN MEX MIN MLY MON MOR MOZ MTN NAM NEP NIC NIG NOR NZL OMN OTT PAK PAL PAN PAR PER PHI POL POR PRI PRK PRU QUE RHO ROM RSI RUS SAF SAL SAR SAU SCA SCH SCO SER SIA SIB SIE SIK SLO SLV SOM SOV SPA SPR SUD SWE SYR TAJ TAN TEX TIB TRA TRK TUN TUR UKR URU USA UZB VEN VIC VIE WLL YEM YUG U00 U01 U02 U03 U04 U05 U06 U08 U09 U10 U11 U12 U13 U14 U15 U16 U17 U18 U19 U20 U21 U22 U23 U24 U25 U26 U27 U28 U29 U30 U31 U32 U33 U34 U35 U39 U40 U41 U42 U43 U44 U45 U46 U47 U48 U49 U50 U51 U52 U53 U54 U55 U56 U57 U58 U59 U60 U66 U67 UCH UTC UGS UER UPE U70 U71 U72 U73 U75 U76 U77 U78 U79 U80 U81 U82 U83 U84 U85 U86 U87 U88 U89 U90 U91 U92 U93 U94 U95 U96 U97 U98 U99 }
 	decision = {
 		OR = {
@@ -2995,6 +2954,11 @@ event = {
 		NOT = { local_flag = research_investment_1 }
 		NOT = { local_flag = research_investment_2 }
 		NOT = { local_flag = research_investment_3 }
+		NOT = { research_mod = 60 }
+		OR = {
+			NOT = { event = 324048 }
+			event = { id = 324048 days = 730 }
+		}
 	}
 	decision_trigger = {
 		OR = {
@@ -3014,11 +2978,16 @@ event = {
 			}
 	}
 	trigger = {
-		random = 60
-		money = 1000
+		random = 25
+		money = 2500
 		NOT = { local_flag = research_investment_1 }
 		NOT = { local_flag = research_investment_2 }
 		NOT = { local_flag = research_investment_3 }
+		NOT = { research_mod = 60 }
+		OR = {
+			NOT = { event = 324048 }
+			event = { id = 324048 days = 730 }
+		}
 	}
 	name = "EVT_SHARED_00552_NAME"
 	desc = "EVT_SHARED_00552_DESC"
@@ -3026,11 +2995,11 @@ event = {
 	picture = "GLOBAL/invest_research"
 	decision_picture = "GLOBAL/decision_invest_research"
 	date = { day = 1 month = january year = 1900 }
-	offset = 120
+	offset = 180
 	deathdate = { day = 29 month = december year = 1999 }
 	action = {
 		trigger = { OR = { AND = { IC = 80 money = 1000 } AND = { IC = 50 NOT = { IC = 80 } money = 800 } AND = { IC = 15 NOT = { IC = 50 } money = 600 } AND = { NOT = { IC = 15 } money = 300 } } }
-		ai_chance = 30
+		ai_chance = 55
 		name = "EVT_SHARED_00552_A"
 		command = { type = dissent value = -0.5 }
 		command = { trigger = { IC = 80 money = 1000 } type = money value = -1000 }
@@ -3054,7 +3023,7 @@ event = {
 	}
 	action = {
 		trigger = { OR = { AND = { IC = 80 money = 4000 } AND = { IC = 50 NOT = { IC = 80 } money = 3200 } AND = { IC = 15 NOT = { IC = 50 } money = 2400 } AND = { NOT = { IC = 15 } money = 1200 } } }
-		ai_chance = 40
+		ai_chance = 15
 		name = "EVT_SHARED_00552_C"
 		command = { type = dissent value = -2 }
 		command = { trigger = { IC = 80 money = 4000 } type = money value = -4000 }
@@ -5929,6 +5898,8 @@ event = {
 	tag = { U08 U09 ITA BUL OTT }
 	random = no
 	decision = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		or = {
 			event = 316147
 			and = {

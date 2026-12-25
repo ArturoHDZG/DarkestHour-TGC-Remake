@@ -1,0 +1,67 @@
+##############################
+# Country definition for VEN (July 25, 1923)
+##############################
+
+country = {
+  tag                = VEN
+  ai                 = "Minors/VEN_1914.ai"
+  ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
+  capital            = 1993 # Caracas
+  manpower           = 48
+  research_mod       = 0.55
+  energy             = 1080
+  metal              = 570
+  rare_materials     = 300
+  oil                = 120
+  supplies           = 270
+  money              = 48
+  transports         = 12
+  escorts            = 2
+
+  nationalprovinces      = { 1988 1989 1992 1993 1995 1996 }
+  ownedprovinces         = { 1988 1989 1992 1993 1995 1996 }
+  controlledprovinces    = { 1988 1989 1992 1993 1995 1996 }
+
+  techapps               = { 1010 1020 1030 1040 1050 1060 1160 1170 1180 1190 1200 1310 1320 1830 1840 1910 1920 2290 2300 2310 2860 3010 3020 3110 3210 3810 5080 5310 5600 5610 5700 5710 5800 6500 6510 6530 6590 6600 6610 6680 8010 13060 13070 13080 }
+
+  policy = {
+    date              = { year = 0 month = january day = 0 }
+    democratic        = 6
+    political_left    = 1
+    freedom           = 5
+    free_market       = 7
+    professional_army = 2
+    defense_lobby     = 5
+    interventionism   = 3
+  }
+  headofstate            = { type = 9 id = 180001 } # Eleazar Contreras
+  headofgovernment       = { type = 9 id = 180002 } # Eleazar Contreras
+  foreignminister        = { type = 9 id = 180003 } # Esteban Gíl Borges
+  armamentminister       = { type = 9 id = 180004 } # Pedro Beauperthuy Urich
+  ministerofsecurity     = { type = 9 id = 180005 } # Santiago Key Ayala
+  ministerofintelligence = { type = 9 id = 180006 } # Floriavaldo de Vasquez Linhares
+  chiefofstaff           = { type = 9 id = 180007 } # Isaias Medina Angarita
+  chiefofarmy            = { type = 9 id = 180008 } # Isaias Medina Angarita
+  chiefofnavy            = { type = 9 id = 180009 } # Humberto Santabria Villa
+  chiefofair             = { type = 9 id = 180010 } # David Lopez Henriques
+
+  landunit = {
+    id       = { type = 23087 id = 1 }
+    name     = "VEN Corps 1"
+    location = 1993
+    division = {
+      id       = { type = 23087 id = 2 }
+      name     = "1-1 Infantry Div."
+      type     = infantry
+      model    = 4
+      strength = 85
+    }
+    division = {
+      id       = { type = 23087 id = 3 }
+      name     = "1-2 Infantry Div."
+      type     = infantry
+      model    = 4
+      strength = 85
+    }
+  }
+}

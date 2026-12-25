@@ -1,78 +1,65 @@
 # Release History & Changelog — TGC Remake
 
-> **Cumulative Release Policy:** By standard policy, Patches (`vX.Y.0`) are cumulative over `vX.0.0`, while Hotfixes (`vX.Y.Z`) are cumulative over `vX.Y.0`. **One-time exception for `v1.1.1`:** packaged directly over **`v1.0.0`** (also absorbing `v1.1.0`, `v1.0.2`, and `v1.0.1`) so players upgrading from any earlier version only need one single download. Future hotfixes (`v1.1.2+`) will resume the standard `vX.Y.0` baseline. Releases marked **Deprecated / Absorbed** are kept below for reference only.
+> **Cumulative Release Policy:** Major releases (`vX.0.0`) ship as standalone Full archives (`_Full.zip`). Normal updates (`vX.Y.0`) are cumulative Patches over `vX.0.0`, while Hotfixes (`vX.Y.Z`) are cumulative over `vX.Y.0`. **Starting with `v2.0.0`, the mod folder transitions from `TCG Remake\` to `TGC Remake\`** — players upgrading from `v1.x` must back up `scenarios\save games\`, move their saves into the new folder, and delete the old `TCG Remake\` folder. Releases marked **Deprecated / Absorbed** are kept below for reference only.
 
 ---
 
-## Latest: `v1.2.2` — Cumulative Hotfix *(Over `v1.2.0`, absorbs `v1.2.1`)*
-- **Download:** [`TCG_Remake_v1.2.2_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.2) *(Cumulative hotfix over **`v1.2.0`**: absorbs `v1.2.1`. Install `v1.0.0` + `v1.2.0` first, then extract `v1.2.2` into `<Darkest Hour>\Mods\` overwriting `TCG Remake\`.)*
+## Latest: `v2.0.0` — Full Standalone Release *(New `TGC Remake\` Folder)*
+- **Download:** [`TGC_Remake_v2.0.0_Full.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.0) *(Complete standalone package absorbing all `v1.x` releases and patches — **no prior version required**!)*
 - **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
+- **Migration Warning (`v1.x` → `v2.0.0`):** Before deleting your old `Mods\TCG Remake\` folder, **back up `scenarios\save games\`**, extract `v2.0.0` into `<Darkest Hour>\Mods\`, move your saves into `Mods\TGC Remake\scenarios\save games\`, and then **delete the old `Mods\TCG Remake\` folder**.
 
 ### English Highlights
-* **Complete Historical WWI Closure (`1916 – July 24, 1923`):**
-  * Fixed **3 critical legacy map/revolter bugs** (`IRE` Ireland previously pointed at Hungary/Romania — now properly set to Dublin/Ireland so the Irish Free State forms cleanly; plus `SCO` Scotland and `RSI`).
-  * Added full historical milestones (Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour Declaration, Fourteen Points, Hundred Days) and locked all Paris/Riga/Lausanne/Ireland peace treaties to clean deterministic resolution under the Historical Director, including the Treaty of Lausanne (`TUR`), post-war `allies`/`commies` alliance transitions, and an exact **July 25, 1923** handoff into the Interwar Director.
-* **Complete *Pax Germanica* WWI Path & Alternate World Order (`1914 – July 24, 1923`):**
-  * Standardized the July 1914 outbreak chain across both deterministic Directors and added **Mirror Events** (*Channel U-Boat Campaign* keeping the USA strictly isolated, *Defense of Kamerun & Togo*, *Skagerrak*, *Verdun Resolve*, *French Nivelle Mutinies*, *Siamese Tilt*, and deterministic *Easter Rising*).
-  * Enacted the full *Pax Germanica* postwar map: **German *Mittelafrika*** & *Mitteleuropa* (incl. **United Baltic Duchy** & Luxembourg annexation), **Austro-Hungarian colonial empire** (Algeria, French West Africa, Madagascar & the entire Horn of Africa), **Ottoman Renaissance** (Libya, Egypt/Sinai, Sudan, Eritrea, Cyprus, Dodecanese & Socotra, fixing bogus American cores), **France** keeping Morocco/Tunisia/minor islands, **Britain** retaining the **British Raj** and freeing unified Ireland, **Sweden annexing Finland** (sparking Denmark–Norway alarm), **Greater Bulgaria**, and a **quiet Soviet Union** pivoting diplomatically toward the Western revanchists and USA.
-* **Geopolitical Decision Isolation, Sandbox & Semi-Open Audit:**
-  * Isolated **`69` geopolitical decisions** (`1914–1923`) exclusively to Sandbox and Open Outcome modes (including the **4-mode Sweden alignment**: neutral in Historical, joins Central Powers in *Pax Germanica*, `67/33` in Semi-Open).
-  * Eliminated branch leaks (blocking Weimar/Sèvres collapses in *Pax Germanica*, British collapse in Historical, and legacy Era 1 flags when switching to Sandbox in 1914).
-  * Added **`Peace with Honor?`** (`67/33` for Britain in Sandbox/Semi-Open modes after Continental collapse) and standardized balanced staggered AI odds (`67/33`, `55/30/15`, `50/25/15/10`) across Open Modes.
+* **Two New Playable July 25, 1923 Scenarios:**
+  * **Historical Interwar (`1923.eug`):** Full post-Great War world snapshot with League mandates, Free City of Danzig (`U06`), Kingdom of Spain (`SPA_MON`), Ethiopian Empire (`ETH_EMP`), accurate 1923 borders (incl. Mexico cleared of 1914 US occupation), historical OOBs, and 1923 nation descriptions.
+  * ***TGC: Pax Germanica (1923-1999)* (`1923_pax_germanica.eug`):** Dedicated alternate-history Interwar start with an **Imperial Crimson** selector banner, **78 active nations**, Central Powers reduced to **`U08` + `U09`** (with `OTT`, `BUL`, and `SWE` transitioning to independent spheres), French-puppet Indochina (`U03`), Venice to `U09`, Skopje to `BUL`, Cyprus to `OTT`, non-fascist constitutional Italy (`Luigi Facta`), no Hitler/Beer Hall Putsch (`243060` suppressed), and **`0` Day-1 leaked events**.
+  * **Sealed `1914 – Jul 25, 1923` Cutoff:** Audited and sealed both Historical and *Pax Germanica* branches (`528` slept events in `1923_pg`, `22` additional pre-cutoff sleeps in `1923`, `6` remaining geopolitical decisions isolated to Open Modes, and `231034` aligned to `1914-1923`).
+* **Complete Visual, UI & Portrait Overhaul:**
+  * **Sober Banner-Inspired Screens:** Redesigned main menu (`bg_start.bmp` header layout), loading screen, scenario selectors (`1900`, `1914`, `1923`, and `1923 PAX GERMANICA` with uniform imperial typography), and **16 clean, box-free DH-aligned endgame/victory/defeat/credits screens**.
+  * **Unified Skins & `174` Waving Topbars:** Standardized country skins to a calm, cohesive style and rebuilt **`174` topbars** matching the `MEX_14` waving-flag template.
+  * **84 Fixed Province City Icons:** Remapped all mismatched `city_*.bmp` icons onto the global master palette so urban hubs render crisply without neon distortion.
+  * **18 Authentic Historical Portraits + 5 Local Redirects:** Replaced inaccurate/recycled images for **Lenin, Trotsky, Brezhnev, Ottokar Czernin, Mehmed V, Mindaugas II, Ludendorff, Mackensen, Falkenhayn, Tirpitz, Scheer, Boroević, Joffre, Nivelle, Tukhachevsky, Budyonny, Voroshilov, and Tōgō Heihachirō** with genuine public-domain photographs, plus verified local portraits for **Alfonso XIII, Kerensky, Hindenburg, and Pétain**.
+* **Rebalance, Cleanup & Narrative Architecture:**
+  * **4-Era Military & Unit Rebalance (`1900–2000+`):** Rebuilt infantry/cavalry/doctrine scaling so foot units respect human marching limits, cavalry retains reconnaissance mobility, and special/elite units (`b_06`/`b_09`, spawn costs) follow balanced rules.
+  * **Leader, Country Name & Localization Fixes:** Balanced **`25,949` `Skill=0` military leaders** (incl. USA), fixed **`45` truncated/duplicate Spanish country names** (e.g. `Camarilla de Fengtian`, `Alemania Oriental`, `RK Ostland`–`RK Turquestán`), and resolved startup `event_text.csv` formatting errors.
+  * **Leaner Clean Package & Narrative Continuity:** Quarantined **`584.5 MB` (`404` unused legacy & music files)** outside `mod/` (using vanilla DH music for a cleaner core install), laid **Imperial China** Phase 1–3 groundwork for *Pax Germanica*, and introduced **`docs/MASTER_STORY_ORCHESTRATOR.md`** to govern continuity across all 4 timelines × 6 eras.
 
 ### Resumen en Español
-* **Cierre Histórico Integral de la Gran Guerra (`1916 – 24 jul. 1923`):**
-  * Corregidos **3 bugs críticos heredados de mapa** (`IRE` Irlanda apuntaba a Hungría/Rumanía — ahora en Dublín/Irlanda para liberar limpiamente el Estado Libre Irlandés; además de `SCO` Escocia y `RSI`).
-  * Añadidos todos los hitos históricos (Verdún/Somme, Jutlandia, Brusílov, Sykes-Picot, Declaración Balfour, 14 Puntos, Cien Días) y cerrados de forma determinista los tratados de Versalles, Saint-Germain/Trianón, Neuilly, Sèvres, Riga y Lausana (`TUR`), la transición de alianzas (`allies`/`commies`) y el empalme exacto al **25 de julio de 1923** con el Director de Entreguerras.
-* **Ruta Completa *Pax Germanica* y Nuevo Orden Mundial (`1914 – 24 jul. 1923`):**
-  * Estandarizado el estallido de julio de 1914 en ambos Directores deterministas y añadidos **Eventos Espejo** (*Campaña Submarina en el Canal* manteniendo aislado a EE. UU., *Defensa de Camerún y Togo*, *Skagerrak*, *Verdún*, *Motines de Nivelle*, *Giro de Siam* y *Levantamiento de Pascua* determinista).
-  * Implementado el mapa real de posguerra *Pax Germanica*: ***Mittelafrika* y *Mitteleuropa* alemanas** (con el **Ducado Báltico Unido** y anexión de Luxemburgo), **imperio colonial austrohúngaro** (Argelia, África Occidental Francesa, Madagascar y Cuerno de África completo), **Renacimiento Otomano** (Libia, Egipto/Sinaí, Sudán, Eritrea, Chipre, Dodecaneso y Socotra, corrigiendo cores erróneos en EE. UU.), **Francia** conservando Marruecos/Túnez/islas menores, **Gran Bretaña** conservando el **Raj Británico** y liberando Irlanda unificada, **Suecia anexando Finlandia** (detonando alarma en Dinamarca y Noruega), **Gran Bulgaria** y una **URSS silenciosa** acercándose diplomáticamente a Occidente y EE. UU.
-* **Blindaje de Decisiones, Sandbox y Modos Semi-Abiertos:**
-  * Aisladas **`69` decisiones geopolíticas** (`1914–1923`) exclusivamente a Sandbox y Guerra Abierta (incluyendo el **alineamiento de Suecia en 4 modos**: neutral en Histórica, se une a Centrales en *Pax Germanica*, `67/33` en Guerra Abierta).
-  * Eliminadas fugas entre ramas (bloqueando Weimar/Sèvres en *Pax Germanica*, colapso británico en Histórica y flags heredados al cambiar a Sandbox en 1914).
-  * Añadido ***¿Paz con Honor?*** (`67/33` para Gran Bretaña en Sandbox/Guerra Abierta tras el colapso continental) y estandarizadas probabilidades escalonadas IA (`67/33`, `55/30/15`, `50/25/15/10`) en modos abiertos.
-
----
-
-## Absorbed Hotfix: `v1.2.1` — *(Absorbed in `v1.2.2`)*
-- **Tag:** [`v1.2.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) | **Status:** **Deprecated / Absorbed in `v1.2.2`**
-- **2-Layer Deterministic Continuity Engine & Anti-Annexation Shields (`1900–1999`):** Bounded emergency reserves (`1x/war` at `30%` loss), progressive home-front war weariness, post-war demobilization, **`80%`** winner cushions, and **`70%` temporary truce shields** for secondary allies.
-- **AI Profile Guard (`SOV` & 8 Nations):** Prevented late-era fallbacks from overwriting early WWI/Interwar AI profiles (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`).
-- **UI & Director Clarity:** Renamed `231034` open-outcome options to **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** and shortened **`14` overlapping English tech category headlines**.
-
----
-
-## Baseline Minor Patch: `v1.2.0` — Cumulative Patch (Great War Overhaul 1914–1919, Pax Germanica, Semi-Deterministic & Global Theaters)
-- **Download:** [`TCG_Remake_v1.2.0_Patch.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) *(Cumulative over `v1.0.0`: absorbs `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.1.1`, and `v1.1.2`. Required base before `v1.2.1`!)*
-- **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
-
-### English Highlights
-* **1914 World Snapshot & Day-1 Bugfix (`1900 → 1914`):**
-  * Added historical chains for the **Mexican Revolution (1908–1914)** (Madero, *Decena Trágica*, Huerta, Constitutionalists/Villistas/Zapatistas), **Union of South Africa (1910)** with its historical Red Ensign, **Ottoman Hejaz & Yemen (1908/1911)**, and **China Dudu Autonomy (1913)**.
-  * Eliminated the **1914 Scenario Day-1 Event Spam** (`142` pre-1914 events that previously fired on Day 1 with heavy dissent and cash penalties), cleaned stale `v1.0.2` scenario headers, and aligned both **1900** and **1914** scenarios to end on **December 28, 1999**.
-* **Rebuilt 2nd Master Director (`1914–1919`) — 5 Clean Paths:**
-  * Choose between **Historical Rail (Entente Victory)**, **Deterministic *Pax Germanica* (Central Powers Victory)**, **Semi-Deterministic (Entente Advantage)**, **Semi-Deterministic (Central Powers Edge)**, or **Exit to Sandbox Mode**.
-  * Added **anti-annexation cushions** to every WWI armistice and a dedicated **Era 2 Sandbox Dynamic Engine** (`1914–1919`) with active wartime decisions and `67/33` AI catalysts.
-* **Zimmermann Telegram, African Colonial War & 16 Minor/Neutral Nations:**
-  * Reformed the **Zimmermann Telegram** with a clandestine **Zimmermann–Carranza Accord** in *Pax Germanica* & Semi-Deterministic CP runs, linking directly to a **1922 Berlin–Veracruz Oil & Trade Axis**.
-  * Brought **Africa** to life with the **Maritz Rebellion**, **Lettow-Vorbeck's East African *Schutztruppe***, and persistent Askari guerrilla logistics (turning Africa into a genuine challenge in Semi-Deterministic modes).
-  * Added **20 historical domestic/regional events** for **16 previously quiet minor & neutral nations** (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`), plus **South America** (`BRA` 1917, `ARG`, `CHL`, ABC Pact), **West Asia** (Afghanistan 1915/1919, Persia 1915–1919), and **Neutral Europe** (Spain, Netherlands, Ireland 1918) — achieving **78/78 active playable countries** in 1914–1919.
-
-### Resumen en Español
-* **Fotografía Histórica de 1914 y Fin del Spam del Día 1 (`1900 → 1914`):**
-  * Añadidas cadenas históricas para la **Revolución Mexicana (1908–1914)** (Madero, Decena Trágica, Huerta, facciones revolucionarias), **Unión Sudafricana (1910)** con su pabellón rojo histórico, **Hiyaz y Yemen otomanos (1908/1911)** y **Autonomía Dudu en China (1913)**.
-  * Eliminado el **spam de eventos del Día 1 en el escenario de 1914** (`142` eventos de 1900–1913 que saltaban juntos al empezar con disensión y pérdidas de dinero), limpiada la cabecera residual `v1.0.2` y unificado el final de **1900** y **1914** al **28 de diciembre de 1999**.
-* **2.º Director Maestro Reestructurado (`1914–1919`) — 5 Rutas Claras:**
-  * Elige entre **Ruta Histórica (Victoria Entente)**, ***Pax Germanica* Determinista (Victoria Potencias Centrales)**, **Semideterminista (Ventaja Entente)**, **Semideterminista (Ventaja Potencias Centrales)** o **Salir a Modo Sandbox**.
-  * Añadidos **colchones anti-anexión** en todos los armisticios de la Gran Guerra y un nuevo **Motor Sandbox Era 2 (`1914–1919`)** con decisiones de guerra y catalizadores `67/33`.
-* **Telegrama Zimmermann, Guerra Colonial en África y 16 Países Menores/Neutrales:**
-  * Reformado el **Telegrama Zimmermann** con el **Acuerdo Secreto Zimmermann–Carranza** en *Pax Germanica* y Semideterminista de Potencias Centrales, enlazando en **1922** con el **Eje Petrolero Berlín–Veracruz**.
-  * Campaña africana viva con la **Rebelión de Maritz**, las ***Schutztruppe* de Lettow-Vorbeck** y logística de guerrilla *Askari* (convirtiendo África en un reto real en modos Semideterministas).
-  * Añadidos **20 eventos históricos** para los **16 países menores y neutrales** (`DEN`, `NOR`, `MTN`, `CUB`, `VEN`, `GUA`, `HON`, `U60`, `U52`, `OMN`, `U53`, `LIB`, `NEP`, `SIK`, `CXB`, `U03`), además de **Sudamérica** (Brasil 1917, Argentina, Chile, Pacto ABC), **Oeste Asiático** (Afganistán 1915/1919, Persia 1915–1919) y **Europa Neutral** (España, Países Bajos, Irlanda 1918) — logrando **78/78 países activos** en 1914–1919.
+* **Dos Nuevos Escenarios Jugables del 25 de Julio de 1923:**
+  * **Entreguerras Histórico (`1923.eug`):** Fotografía fiel de posguerra con mandatos coloniales, Ciudad Libre de Danzig (`U06`), Reino de España (`SPA_MON`), Imperio Etíope (`ETH_EMP`), fronteras corregidas (incl. México sin la ocupación estadounidense de 1914), OOB históricos y descripciones de 1923.
+  * ***TGC: Pax Germanica (1923-1999)* (`1923_pax_germanica.eug`):** Inicio ucrónico de entreguerras con banner en **Carmesí Imperial**, **78 naciones activas**, Potencias Centrales compuestas solo por **`U08` y `U09`** (`OTT`, `BUL` y `SWE` pasan a esferas independientes), Indochina (`U03`) como títere francés, Venecia en `U09`, Skopie en `BUL`, Chipre en `OTT`, Italia constitucional no fascista (`Luigi Facta`), sin Putsch de Múnich (`243060` bloqueado) y **`0` eventos fugados el Día 1**.
+  * **Corte Sellado `1914 – 25 jul. 1923`:** Selladas ambas ramas (`528` eventos dormidos en `1923_pg`, `22` adicionales previos al corte en `1923`, `6` decisiones geopolíticas aisladas a modos abiertos y `231034` actualizado a `1914-1923`).
+* **Renovación Visual, de Interfaz y Retratos Históricos:**
+  * **Pantallas Sobrias Inspiradas en el Banner:** Nuevo menú principal (`bg_start.bmp` con encabezado limpio), pantalla de carga, selectores uniformes (`1900`, `1914`, `1923` y `1923 PAX GERMANICA`) y **16 pantallas limpias de fin de partida, victoria, derrota y créditos** alineadas con DH.
+  * **Skins Unificados y `174` Topbars con Bandera Ondulante:** Estética sobria uniforme en todos los skins y **`174` topbars** reconstruidos con el formato `MEX_14`.
+  * **84 Iconos Urbanos Corregidos:** Todos los `city_*.bmp` remapeados a la paleta maestra global para eliminar distorsiones neón y glitches de color.
+  * **18 Retratos Históricos Auténticos + 5 Redirecciones Locales:** Corregidas las imágenes erróneas/recicladas de **Lenin, Trotski, Brézhnev, Ottokar Czernin, Mehmed V, Mindaugas II, Ludendorff, Mackensen, Falkenhayn, Tirpitz, Scheer, Boroević, Joffre, Nivelle, Tujachevski, Budionni, Voroshílov y Tōgō Heihachirō** con fotos reales de dominio público, además de **Alfonso XIII, Kérenski, Hindenburg y Pétain**.
+* **Rebalanceo, Limpieza y Arquitectura Narrativa:**
+  * **Rebalanceo Militar de 4 Eras (`1900–2000+`):** Escala realista de infantería/caballería/doctrinas respetando límites físicos de marcha y ajuste de brigadas/costes de unidades especiales (`b_06`/`b_09`).
+  * **Líderes, Nombres y Localización:** Balanceados **`25,949` líderes militares con `Skill=0`** (incl. EE. UU.), corregidos **`45` nombres de países truncados/duplicados** en español (como `Camarilla de Fengtian`, `Alemania Oriental`, `RK Ostland`–`RK Turquestán`) y reparados errores de formato en `event_text.csv`.
+  * **Paquete Limpio y Orquestador Narrativo:** Retirados **`584.5 MB` (`404` archivos legacy/música sin uso)** fuera de `mod/`, añadidas las bases Fases 1–3 de **China Imperial** en *Pax Germanica*, y creado **`docs/MASTER_STORY_ORCHESTRATOR.md`** para coordinar las 4 ramas × 6 eras.
 
 ---
 
 ## Deprecated / Absorbed Releases
+
+### `v1.2.2` — Cumulative Hotfix *(Absorbed in `v2.0.0`)*
+- **Tag:** [`v1.2.2`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.2) | **Status:** **Deprecated / Absorbed in `v2.0.0`**
+- **Complete Historical WWI Closure (`1916 – July 24, 1923`):** Fixed `IRE`, `SCO`, and `RSI` revolter map bugs; added Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour, Fourteen Points, and Hundred Days; locked Paris/Riga/Lausanne/Ireland treaties, transitioned `allies`/`commies`, and aligned Interwar handoff to July 25, 1923.
+- **Complete *Pax Germanica* WWI Path & Alternate World Order:** Standardized July 1914 outbreak, added symmetric Mirror Events (*Channel U-Boat Campaign*, *Kamerun/Togo Defense*, *Skagerrak*, *Verdun*, *Nivelle Mutinies*, *Siamese Tilt*, *Easter Rising*), and enacted *Mittelafrika*/*Mitteleuropa*, Austro-Hungarian colonies, Ottoman Renaissance, preserved Raj + unified Ireland, Swedish Finland annexation, Greater Bulgaria, and quiet USSR.
+- **Decision Isolation & AI Odds:** Isolated `69` geopolitical decisions (`1914–1923`) to Open Modes (incl. 4-mode Sweden alignment), added *Peace with Honor?* (`67/33`), and standardized staggered AI odds (`67/33`, `55/30/15`, `50/25/15/10`).
+
+### `v1.2.1` — Cumulative Hotfix *(Absorbed in `v2.0.0`)*
+- **Tag:** [`v1.2.1`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.1) | **Status:** **Deprecated / Absorbed in `v2.0.0`**
+- **2-Layer Deterministic Continuity Engine & Anti-Annexation Shields (`1900–1999`):** Bounded emergency reserves (`1x/war` at `30%` loss), progressive home-front war weariness, post-war demobilization, **`80%`** winner cushions, and **`70%` temporary truce shields** for secondary allies.
+- **AI Profile Guard (`SOV` & 8 Nations):** Prevented late-era fallbacks from overwriting early WWI/Interwar AI profiles (`SOV_1914.ai`, `AUS`, `CHC`, `CHI`, `GER`, `HUN`, `POL`, `SPR`, `TUR`).
+- **UI & Director Clarity:** Renamed `231034` open-outcome options to **`Open Outcome: Slight Entente Edge`** / **`Open Outcome: Slight Central Powers Edge`** and shortened **`14` overlapping English tech category headlines**.
+
+### `v1.2.0` — Cumulative Patch *(Absorbed in `v2.0.0`)*
+- **Tag:** [`v1.2.0`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.2.0) | **Status:** **Deprecated / Absorbed in `v2.0.0`**
+- **1914 Snapshot & Day-1 Fix (`1900 → 1914`):** Mexican Revolution (`1908–1914`), Union of South Africa (`1910`), Ottoman Hejaz & Yemen (`1908/1911`), China Dudu Autonomy (`1913`), removed `142` Day-1 spam events in 1914, and aligned `1900`/`1914` end date to Dec 28, 1999.
+- **Rebuilt 2nd Master Director (`1914–1919`):** 5 paths (Historical, *Pax Germanica*, Semi-Deterministic Entente/CP, Sandbox), anti-annexation cushions, and Era 2 Sandbox Dynamic Engine.
+- **Zimmermann Telegram, African Colonial War & 16 Minor/Neutral Nations:** *Zimmermann–Carranza Accord*, *Schutztruppe* Askari logistics, South America, West Asia, Neutral Europe, and 20 events for 16 minor/neutral nations (`78/78` active nations in 1914–1919).
 
 ### `v1.1.2` — Cumulative Hotfix *(Absorbed in `v1.2.0`)*
 - **Tag:** [`v1.1.2`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v1.1.2) | **Status:** **Deprecated (included in `v1.2.0`)**

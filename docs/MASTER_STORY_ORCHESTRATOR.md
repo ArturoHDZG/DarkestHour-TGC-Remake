@@ -1,0 +1,165 @@
+# MASTER_STORY_ORCHESTRATOR.md — Orquestador Maestro de Historia y Ramas Alternas
+
+> **ESTADO:** Documento Rector Obligatorio (`v1.0` — creado en cierre de `v2.0.0` / base para `v2.1+`)  
+> **FUNCIÓN:** Fuente única de verdad narrativa y estructural para **todas las eras (`1900–2000+`), las 4 ramas, todos los Directores Maestros y las expansiones regionales** de **The Grand Campaign (TGC Remake)**.  
+> **REGLA:** Antes de diseñar, corregir o generar **cualquier** evento narrativo, cadena diplomática, director de era o escenario nuevo, consulta y actualiza este documento primero (junto con las reglas técnicas de [AGENTS.md](../AGENTS.md)).
+
+---
+
+## 1. Leyes de Orquestación Narrativa y Prosa
+
+### 1.1 Regla de Modo Determinista vs. Abierto / Sandbox
+- **Director Determinista activo** (`force_historical_*`, `force_cp_victory`, `force_axis_victory_*`, `force_cold_war_soviet_victory`):
+  - 100% guionizado, **1 sola opción** informativa para el jugador (aunque esté ganando o perdiendo).
+  - Ninguna `decision` geopolítica queda abierta (solo decisiones económicas/tácticas internas).
+  - Toda guerra determinista entra en la **Arquitectura de Continuidad de 2 capas** (`db/events/GLOBAL/Director_Continuity_Engine.txt`): `80%` colchón para el vencedor designado, `70%` escudo temporal para aliados secundarios.
+- **Modos Abiertos / Semi-Deterministas / Sandbox** (`mode_sandbox`, `semi_entente_ww1`, `semi_cp_ww1`, equivalentes futuros):
+  - Decisiones geopolíticas habilitadas con regla **2/3** (`67 / 33`) reflejando el bando favorecido.
+  - Pesos escalonados estándar de `ai_chance`: **2 opciones:** `67/33` · **3 opciones:** `55/30/15` · **4 opciones:** `50/25/15/10`.
+- **Regla Espejo (*Mirror Event Rule*):** Todo evento relevante que otorgue ventaja/desventaja a un bando o cambie un régimen (ej. *Estado Novo* en Portugal, Guerra Civil Española, Jutlandia, África Occidental, Siam) debe tener su **evento espejo** para la rama contraria.
+
+### 1.2 Estándar de Prosa y Estilo de los Directores
+- **Tono:** Crónica histórica / despacho de cancillería sobrio, conciso y evocador — sin tecnicismos del motor, sin romper inmersión con nombres de flags ni IDs en el texto visible.
+- **Coherencia de Directores:** Todos los Directores de Era (Belle Époque `231700`, Gran Guerra `231034`, Entreguerras, SGM, Guerra Fría, Era Moderna) deben mantener la **misma estructura de prosa, título y ritmo editorial** en inglés y español (col `1` EN, col `4` ES, codificación `cp1252`, **cero `;`** dentro del texto, botones ≤ `50` caracteres).
+- **📌 Pendiente `v2.1`:** Revisar y unificar el nombre y prosa del **Director de Entreguerras** para igualar el estilo exacto de los directores anteriores (`231700` y `231034`).
+
+### 1.3 Transmutación Estricta de Alianzas y Pantallas Finales (`endgame_*.bmp`)
+Cada cierre de era debe actualizar explícitamente los nombres de alianza (`alliance_name`) y sus gráficos `gfx/interface/frontend/endgame_*.bmp`:
+- **1900–1923 (Tronco Histórico):** `Entente` / `P. Centrales` → se disuelven al cierre (24 jul 1923) para dar paso a **`Aliados`**, **`Eje`** y **`Komintern`**.
+- **1945–1999 (Tronco Histórico):** se desactiva el `Eje` → `Aliados` y `Komintern` transmutan a **`OTAN` (`WESTERNBLOC_1949`)** y **`Pacto de Varsovia` (`EASTERNBLOC_1955`)**.
+- **Rama 1 — Pax Germanica:** al 25 jul 1923 quedan en **`P. Centrales` (`central`)** únicamente **`U08` y `U09`** (+ títeres europeos directos); **`OTT`, `BUL` y `SWE`** salen de la alianza para sus propias esferas (`450559`–`450561`). En los años 30 nace la **Coalición Revanchista** (`FRA` + `ENG` + `ITA`).
+
+---
+
+## 2. Matriz Maestra de Ramas × Bloques Temporales (`1900–2000+`)
+
+Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente de guion o expansión`
+
+| Bloque Temporal | Tronco Histórico | Rama 1: Pax Germanica (`U08` / `cpvictory`) | Rama 2: Pax Fascista (`GER`) | Rama 3: Pax Soviética (`SOV`) |
+|---|---|---|---|---|
+| **Era 1: `1900–1914`** *(Belle Époque)* | ✅ Cerrado (`1900.eug`, `231700`) | *(comparte arranque hasta jun 1914)* | — | — |
+| **Era 2: `1914–24 jul 1923`** *(Gran Guerra)* | ✅ Cerrado (`1914.eug`, `1923.eug`, `231034`) | ✅ Cerrado (`1923_pax_germanica.eug`, `450515–450566`) | — | — |
+| **Era 3: `1923–1936`** *(Entreguerras)* | 🟡 **Próximo (`v2.1`)** — auditar prosa director + mapa/eventos | 🟡 **Próximo (`v2.1`)** — Portugal, España, China `U74`, Nórdicos, Otomanos | — | — |
+| **Era 4: `1936–1945`** *(SGM / Guerra Global)* | 🟡 Base legacy — auditar tras `v2.1` | 🔴 **SGM Alt** — Revanchistas + `SOV` + `USA` vs. `U08`/`U09` (**¡activar Suiza!**) | 🟡 Base legacy (`U40–U48`) | — |
+| **Era 5: `1945–1980`** *(Guerra Fría)* | 🟡 Base legacy (`ColdWar_Historical_Director.txt`) | 🔴 Guerra Fría Imperial (`231970–231978` base) | 🔴 Guerra Fría del Eje | 🟡 Base legacy (`U10–U35`) |
+| **Era 6: `1980–2000+`** *(Era Moderna)* | 🔴 Por auditar y cerrar | 🔴 Desenlace Imperial (`231979–231988` base) | 🔴 Por diseñar | 🔴 Por diseñar |
+
+---
+
+## 3. Guion Maestro — Tronco Histórico (`1900–2000+`)
+
+- **Escenarios activos:** `1900.eug` · `1914.eug` · `1923.eug` (25 jul 1923, post-Lausana).
+- **Cierre PGM ya garantizado:** Tratados de Versalles, Saint-Germain/Trianon, Riga, Lausana (`OTT` → `TUR`), `U06` Ciudad Libre de Danzig, `SPA_MON` hasta muerte de Franco (`360011` → `SPA78`), `ETH_EMP` hasta caída de Haile Selassie (`145008` → `ETH74`).
+- **Backlog inmediato para `v2.1` (Entreguerras Histórico):**
+  - [ ] Reescribir/alinear nombre y prosa del **Director de Entreguerras** al estándar de `231700` y `231034`.
+  - [ ] Auditar todas las `decision` de `1923–1936` bajo la regla de aislamiento (solo modos abiertos).
+  - [ ] Revisar mapa/eventos de entreguerras hasta la transición al Director de SGM (`1936` / `1939`).
+  - [ ] Revisar integración del reporte comunitario de la Rebelión Bóxer (eventos de resultado para `JAP` en 1900) y mods sugeridos (*Peace without Victory*, *1897*) si aportan sabor útil.
+
+---
+
+## 4. Guion Maestro — Rama 1: Pax Germanica (`U08` / `cpvictory`)
+
+> **Tesis ideológica central:** Mientras la PGM histórica marcó el ocaso de las monarquías, **Pax Germanica reivindica y fortalece los sistemas monárquicos/imperiales** frente a las democracias liberales y el socialismo revolucionario (cumpliendo el rol geopolítico análogo al Eje histórico para encauzar las siguientes eras).
+
+### 4.1 Estado base al 25 de julio de 1923 (`1923_pax_germanica.eug` — ✅ Cerrado)
+- **`U08` (Imperio Alemán, Wilhelm II / Cuno):** anexa `LUX` (`109`), Longwy (`96`), Nancy (`106`), Arlon (`108`), Lieja (`111`), Congo Belga, África Ecuatorial Francesa, colonias africanas británicas (*Mittelafrika*), Qingdao y Pacífico alemán.
+- **`U09` (Austria-Hungría, Karl I / Czernin):** recibe Belluno (`394`), **Venecia (`400`)**, Udine (`405`), Argelia, África Occidental Francesa, Madagascar, Yibuti y Somalia británica/italiana.
+- **Alianza `P. Centrales` (`central`):** únicamente **`U08` y `U09`** + títeres directos: **`POL`**, **`LIT`**, **`U37` (Ducado Báltico Unido)**, **`BLR`**, **`UKR`** (de `U08`) y **`SER`**, **`MTN`** (de `U09`).
+- **Esferas independientes (`leave_alliance` vía `450559`–`450561`):**
+  - **`OTT` (Imperio Otomano, Abdülmecid II / Talaat):** recupera Egipto, Sudán, Libia (incl. `LBY`), Eritrea (`815–817`), Dodecaneso (`378–379`), Chipre completo (`387–388`), Socotra (`840`), Hiyaz (`U50`), Kuwait (`U91`) y Kars (`386`).
+  - **`BUL` (Zarato de Bulgaria, Boris III):** recibe Dobruja (`307,310,313,314`), Macedonia completa (`328,333,334`) y Tracia Occidental (`363,370`).
+  - **`SWE` (Reino de Suecia):** anexa **Finlandia completa** (`FIN` no existe). `DEN` y `NOR` reciben `local_flag = den_nor_anti_swe_seed`.
+- **Perdedores y neutrales clave:**
+  - **`FRA`:** conserva Marruecos, Túnez, islas menores, América y **`U03` (Unión Indochina como títere francés)**.
+  - **`ENG`:** pierde África, Egipto, Sudán e **Irlanda unificada (`IRE`)**, pero **conserva Raj Británico (`U02`), ANZAC (`AST`/`NZL`), Canadá (`CAN`) y Sudáfrica (`SAF`)** como baluartes para la SGM alterna.
+  - **`ITA`:** derrotada en Grenoble (`166290` / `450562`); pierde norte (incl. Venecia) y Mediterráneo. Arranca en 1923 con gabinete constitucional no fascista (`Luigi Facta` / `Carlo Sforza`); deriva hacia el bando revanchista.
+  - **`U08` (sin Hitler / Putsch de Múnich):** `243060` (*Beer Hall Putsch*) queda bloqueado explícitamente (`NOT = { flag = cpvictory }`, `local_flag = loser` y dormido en `init_1923_pg_events.txt`). Una Alemania imperial victoriosa es incompatible con el mito de la *puñalada en la espalda* y el ascenso nazi.
+  - **`SOV`:** consolidada y silenciosa (`sov_silent_pax_consolidation`); se acerca pragmáticamente a `ENG`, `FRA`, `ITA` y `USA` como contrapeso a Berlín.
+  - **`USA`:** estrictamente aislada al inicio; prosperidad industrial en alerta ante el auge monárquico.
+
+### 4.2 Backlog Obligatorio de Entreguerras y SGM (`v2.1+` — en orden de prioridad)
+
+#### A. **Portugal (`POR`) — Crisis y Restauración Monárquica [PRIORIDAD INMEDIATA `v2.1`]**
+- **Estado actual auditado:**
+  - `360001` (5 oct 1910): caída de la monarquía y Primera República.
+  - `360002` (28 may 1926, Revolución Nacional / Salazar) y `360003` (11 abr 1933, *Estado Novo*): **ya bloqueados** con `NOT = { flag = cpvictory }`.
+  - `360007` (1923–1935, *Portugal ante la hegemonía alemana en África Austral*): hoy solo otorga relaciones/dinero/suministros, **sin crisis monárquica**.
+  - **Activos ya existentes listos para reutilizar:** nombre `POR_MON` (*Reino de Portugal*), bandera **`flag_POR_MON.bmp`** (`flag_ext = _MON`), ministros **`20104` (Emanuel II)** y **`20020` (H.M. Paiva Couceiro)**.
+- **Arco narrativo espejo a construir (reemplazo de *Estado Novo* bajo `cpvictory`):**
+  1. **Crispación y Crisis Constitucional (`1925–1926`):** inestabilidad económica y presión colonial de *Mittelafrika* sobre Angola/Mozambique desatan agitación monárquica inspirada en la *Monarquia do Norte* de Paiva Couceiro.
+  2. **Intervención Diplomática/Financiera de las Potencias Centrales (`U08`/`U09`):** Berlín y Viena respaldan a los restauracionistas frente a una posible aproximación de la República a Londres.
+  3. **Restauración del Reino de Portugal (`1926–1928`):** evento determinista en `force_cp_victory` (opción única) y `67/33` en modos abiertos: restaura **`POR_MON`**, `flag_ext = _MON`, **`20104 Emanuel II`** (HoS) y **`20020 H.M. Paiva Couceiro`** (jefe/ministro restauracionista), alineando a Lisboa con la esfera monárquica europea y evitando el *Estado Novo* salazarista. *(Incluir evento espejo si Portugal resiste como república en modos abiertos.)*
+  4. **Coordinación Ibérica (`1936–1939`):** apoyo logístico/diplomático del Reino de Portugal al bando **Monárquico/Carlista** español durante la Guerra Civil Española espejo.
+
+#### A2. **Italia (`ITA`) — Benito Mussolini Socialista / Revolucionario (Arco Paralelo)**
+- **Tesis:** En *Pax Germanica*, sin la *victoria mutilada* ni el miedo inmediato a una Italia triunfante en crisis de posguerra fascista, **Benito Mussolini no funda el fascismo**, sino que retoma y radicaliza su **pasión socialista/sindicalista de juventud** (heredero del *Avanti!*).
+- **Arco paralelo a construir en `v2.1`:**
+  1. Tras la derrota de Grenoble (`166290` / `450562`) y la pérdida de Venecia, Libia y Eritrea, la monarquía constitucional italiana (`Facta` / `Sforza`) entra en crisis de legitimidad.
+  2. Mussolini lidera un **movimiento socialista-revolucionario antiimperialista** (opuesto tanto a la oligarquía liberal como a Berlín–Viena), acercándose tácticamente a **`SOV`** y a la **`FRA`** revanchista/comunal.
+  3. En la **bifurcación de Entreguerras (`1925–1932`)**: rama determinista/abierta hacia una **República Socialista/Soberanista Italiana** que sustituye a la Marcha sobre Roma histórica (`march_on_rome` queda exclusiva de la rama histórica).
+
+#### A3. **Auditoría de Gabinetes y Retratos (Principales Resueltos en `v2.0.0`)**
+- **✅ Resueltos con retratos históricos auténticos (`TGC_*.bmp`, `36×50` grayscale):** **Lenin** (`30097`/`30311`), **Trotsky** (`30099`/`30108`/`30145`/`30146`/`30295`/`30299`), **Brezhnev** (`30084`/`30339`), **Ottokar Czernin** (`860007`/`860013`), **Mehmed V** (`720051`), **Mindaugas II** (`140119`), **Ludendorff**, **Mackensen**, **Falkenhayn**, **Tirpitz**, **Scheer**, **Boroević**, **Joffre**, **Nivelle**, **Tukhachevsky**, **Budyonny**, **Voroshilov** y **Tōgō Heihachirō** — más redirección local de **Alfonso XIII** (`35014` → `3281`), **Kerensky** (`515002`/`1500036` → `3051`), **Hindenburg** (`855294` → `1467`) y **Pétain** (`24239` → `2564`).
+- **Pendiente `v2.1`:** auditoría secundaria de ministros menores con retratos reciclados.
+
+#### B. **España (`SPA` / `SPR`) — Guerra Civil Española Espejo**
+- **Tesis:** Sin franquismo en *Pax Germanica*. Un bando **republicano/socialista** apoyado por `SOV`, `FRA` y `ENG` intenta derribar la monarquía de Alfonso XIII.
+- **Contraparte:** Las Potencias Centrales (`U08`/`U09`) —y opcionalmente `POR_MON`— sostienen a la **Monarquía Española / facción Carlista** tradicionalista.
+
+#### C. **China Imperial (`U74_QING` / `UCH`) — Fases 4–6**
+- `U74` ya cuenta con infraestructura base y eventos `450545–450555` (1917–1923) en `db/events/CHI/U74_Qing_Pax_Germanica.txt`.
+- **Pendiente `v2.1+`:** Constitución Imperial de 1924, Pacto HAPRO Imperial, reintegración de señores de la guerra (`CSX`, `CXB`, `CYN`), Campaña de Pacificación del Sur (`U74` vs. `CHI`/`CHC`) y Guerra Imperial Sino-Japonesa (sin Manchukuo de Puyi).
+- **Nota de compatibilidad:** El escenario `1923_pax_germanica.eug` arranca actualmente con **`UCH`** (Beiyang) en cabecera según diseño; en `v2.1` definiremos el disparador limpio de transición `UCH → U74_QING` post-1923.
+
+#### D. **Escandinavia — Alianza Secreta Anti-Sueca**
+- `DEN` y `NOR` (ya marcados con `local_flag = den_nor_anti_swe_seed`) tejen una **alianza secreta contra `SWE`** con respaldo encubierto de `ENG` y `FRA` ante la anexión sueca de Finlandia.
+
+#### E. **Esfera Otomana (`OTT`) — Consolidación Oriental**
+- `PER` (Irán) y `AFG` (Afganistán) entran gradualmente en la esfera de influencia económica/militar de Constantinopla.
+- **Apunte guardado de Era 2:** Revisar/desarrollar la **evacuación/restatus de Doha (Catar)** y el Golfo Pérsico (`U51`/`U53`) en entreguerras de *Pax Germanica*.
+
+#### F. **América Monárquica y Despertar de `USA`**
+- Resurgimiento de bloques monárquicos/conservadores apoyados por Europa Imperial:
+  - **Imperio del Brasil (`BRA`)**
+  - **Monarquía de la Gran Colombia**
+  - **Monarquía Centroamericana**
+  - **Unión Andina** (Perú hasta la Patagonia)
+  - **México (`MEX`)** reivindicando las **fronteras de 1848** (semilla de guerra futura contra `USA`).
+- **Despertar de `USA`:** Washington abandona el aislacionismo cuando ve caer las democracias americanas ante la ola monárquica, alineándose como contrapeso junto a `ENG`/`FRA`/`ITA` y una `SOV` pragmática.
+
+#### G. **Suiza (`SCH`) — ¡RECORDATORIO ESTRICTO PARA SGM DE PAX GERMANICA!**
+- Neutral durante 1923 y todo Entreguerras.
+- **NO activar antes:** El usuario tiene un guion específico para **Suiza** reservado **estrictamente para el inicio/desarrollo de la SGM de *Pax Germanica***. Recordarlo antes de escribir el Director de SGM Alt.
+
+---
+
+## 5. Guion Maestro — Rama 2: Pax Fascista (`GER` / Victoria del Eje)
+- **Estado:** 🟡 Base heredada (`WWII_Historical_Director.txt`, `Reichskommissariats` `U40–U48`, exilio aliado `CAN`/`USA`).
+- **Pendiente tras cerrar `v2.1` / `v2.2`:**
+  - [ ] Escenario de arranque post-victoria del Eje (con tipografía `render_scenario_selectors.py --subtitle "PAX FASCISTA"`).
+  - [ ] Auditoría de `U40–U48` (*RK Ostland*, *RK Ucrania*, *RK Cáucaso*, *RK Moscovia*, *Gobierno General*, *RK Noruega*, *RK Países Bajos*, *RK Bélgica-Norte*, *RK Turquestán*), resistencia clandestina global y Guerra Fría Alemania–Japón–USA.
+  - [ ] Regla Espejo para España, Portugal, América Latina y Medio Oriente bajo dominio del Eje.
+
+---
+
+## 6. Guion Maestro — Rama 3: Pax Soviética (`SOV` / Eurasia Socialista)
+- **Estado:** 🟡 Base heredada (`ColdWar_Historical_Director.txt`, Repúblicas Populares `U10–U35`).
+- **Pendiente tras Rama 2:**
+  - [ ] Escenario de arranque post-victoria soviética continental (con tipografía `render_scenario_selectors.py --subtitle "PAX SOVIETICA" --theme emerald`).
+  - [ ] Auditoría de `U10–U35`, ruptura sino-soviética / multipolaridad, y desenlace hacia `1990–2000+`.
+
+---
+
+## 7. Módulos y Expansiones Regionales Transversales
+Las expansiones de nicho se detallan en el tracker técnico de módulos (`UES` Unión Europea, `U74`/`UCH` China Imperial, Gigantes de Iberoamérica `MEX`/`ARG`/`BRA`, *¡Una, Grande y Libre!* `SPA`/`SPR`, Renacimiento de los Califatos `ARA`/`OTT`/`EGY`/`SAU`, y auditoría visual de retratos/tech teams/sprites). Al integrar cualquiera de ellos, **registrar primero sus hitos y banderas espejo en las secciones 3–6 de este orquestador**.
+
+---
+
+## 8. Checklist Obligatorio Antes de Codificar un Nuevo Bloque / Cadena
+1. ¿Consulté la sección correspondiente de `docs/MASTER_STORY_ORCHESTRATOR.md`?
+2. ¿El evento cumple **1 opción en Director determinista** y **`67/33`, `55/30/15`, `50/25/15/10`** en modos abiertos/sandbox?
+3. ¿Las `decision` geopolíticas quedaron **bloqueadas** fuera de modos abiertos/sandbox?
+4. ¿Existe el **evento espejo** para la rama opuesta?
+5. ¿Los IDs de evento, provincias (`# NombreReal`), tags, ministros e imágenes fueron verificados con `tools/query_index.py` y `tools/validate_treaties.py`?
+6. ¿Actualicé la tabla de estado y los flags de este orquestador al terminar?
