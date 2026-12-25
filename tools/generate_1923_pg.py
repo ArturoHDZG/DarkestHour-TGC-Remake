@@ -115,8 +115,8 @@ POLICIES_PG = {
     "ENG": (9, 3, 9, 8, 7, 6, 5),  # Wounded British Empire (Raj & ANZAC intact)
 }
 
-# Featured 10 nations on scenario header (per user: UCH replaces BUL)
-HEADER_TOP10 = ["U08", "U09", "OTT", "ENG", "FRA", "ITA", "SOV", "UCH", "JAP", "USA"]
+# Featured 10 nations on scenario header (ordered to prevent label overlap in UI)
+HEADER_TOP10 = ["U08", "USA", "OTT", "FRA", "ENG", "U09", "ITA", "UCH", "JAP", "SOV"]
 PROPAGANDA_PICS = {
     "FRA": r"scenarios\data\propaganda_fra_WW1.bmp",
     "ITA": r"scenarios\data\propaganda_ITA_WW1.bmp",
