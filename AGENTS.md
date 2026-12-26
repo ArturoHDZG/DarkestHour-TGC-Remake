@@ -155,4 +155,17 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
    - Before creating/pushing ANY release tag (`vX.Y.Z` — major, patch, or hotfix), ALWAYS run `tools/build_release.py --version vX.Y.Z`, place the resulting preview ZIP inside `playtest/` on the **working branch** (pushed to GitHub), and share the direct GitHub download link so the user can test it in-game first.
    - **Purge Before Merge:** Once playtest is approved, ALWAYS delete/purge `playtest/` (and all preview ZIPs) from the branch BEFORE merging into `main` and tagging the release so `main` stays 100% free of test archives. **Never** tag or publish a release without user playtest confirmation.
 
+---
 
+## 6. Model Selection & Complexity Advisory (Proactive Check)
+Because the user normally works on a fast/standard model, **before** making edits on a new task, check it against these concrete triggers. If **any** apply, open your response with a brief **1–2 line advisory** recommending a **higher-tier reasoning model** (and/or `/plan` first) and ask whether to proceed directly or pause while they switch:
+
+- **Recommend a higher-tier model (flag before editing):**
+  1. Designing, restructuring, or auditing a **Master Director**, **full era block**, or **alternate-history branch** (Interwar, WWII, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*).
+  2. Multi-province **peace treaties, border partitions, or new scenarios** (`.eug` + `.inc` + revolter topology).
+  3. **Game crashes (CTDs)**, `savedebug.txt` root-cause debugging, or **cross-branch event/flag leaks**.
+  4. **Unit/doctrine/economy rebalances** or coupled refactors touching **>5 files** with interdependent logic.
+  5. **2-strike escalation:** If a fix fails verification or reproduces the same in-game bug **twice in a row**, pause and recommend escalating to a higher-tier model instead of looping.
+- **Stay on the fast/standard model (proceed directly without nagging):**
+  - Scoped single-issue tasks (flags/shields/icons/portraits with clear specs, CSV text/translation fixes, button shortening, `query_index.py` lookups, GitHub issues, release docs/BBCode, or running `verify_all.py`).
+- **Fresh-chat reminder:** After shipping a major/minor release (`vX.Y.0` / `vX.0.0`), remind the user that starting a **new chat** for the next milestone keeps context lean and accurate (all rules, state, and story continuity live in the repository).
