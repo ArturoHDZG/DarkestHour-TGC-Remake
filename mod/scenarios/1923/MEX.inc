@@ -4,6 +4,7 @@
 
 country = {
   tag                = MEX
+  flag_ext           = _14
   ai                 = "Minors/MEX_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1974 # Mexico City
