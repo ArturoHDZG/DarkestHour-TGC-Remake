@@ -61,7 +61,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "1-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -70,7 +70,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -85,7 +85,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -94,7 +94,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -103,7 +103,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -118,7 +118,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -127,7 +127,7 @@ controlledprovinces    = { 889 1565 1566 1567 1568 1569 1570 1571 1572 1573 1574
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
