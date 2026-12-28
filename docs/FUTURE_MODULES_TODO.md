@@ -29,6 +29,18 @@ Este documento registra los módulos pendientes detectados tras completar la aud
 
 ---
 
+## 0.2 [PRIORITARIO #3] Director y Registro Maestro de Banderas y Nombres Históricos (`1900–2000+`)
+- **Índice maestro de referencia:** [docs/HISTORICAL_FLAGS_NAMES_INDEX.md](HISTORICAL_FLAGS_NAMES_INDEX.md) *(cronología completa por era de todos los cambios de bandera y nombre oficial, con causa histórica lista para eventos informativos `OK`)*.
+- **Objetivo:** Evitar que nuevos escenarios caigan en banderas default (como ocurrió con México, Etiopía, Canadá, etc.) y documentar cada cambio histórico de bandera/nombre mediante un evento informativo `OK` explicando la causa exacta, respetando siempre la rama activa.
+- **Arquitectura objetivo:**
+  - [ ] **Tabla maestra única (`tools/data/historical_flags_names.json`):** definir por TAG el `flag_ext` y `name` por rango de años y rama (`historical`, `cpvictory`, `pax_fascista`, `pax_sovietica`).
+  - [ ] **Eventos informativos `OK` por bloque temporal (`db/events/GLOBAL/Historical_Flags_And_Names.txt`):** implementados progresivamente al revisar cada era (empezando por **`1900–1923`** en `2.0.x` y **`1923–1936`** en `v2.1`).
+  - [ ] **Validador automático de `.inc`:** comprobar en `verify_all.py` (y en generadores de escenarios) que todo escenario (`1900`, `1914`, `1923`, `1923_pg` y futuros) use el `flag_ext` y `name` correctos de esa fecha.
+- **Bugs inmediatos ya detectados (ver §0 del índice):**
+  - [ ] Crear `shield_CMB_1975.bmp` faltante, corregir `DFR` (`RFA (RFA)` en español), arreglar `U08_14-14.txt:2291` (`U08_WEIMAR`), añadir `GER_REICH` (1933/1935) y `DFR90` (reunificación 1990), corregir `CAN`/`AFG`/`ALB`/`FRA`/`MON` en `1923`/`1923_pg` y `RUS_EMP` en `1914`, y revisar las `13` variantes `flag_ext` sin cablear (`USA_14`, `GRE_1970`, `IRQ_1958`, `PER_1980`, `SUD_1970`, `CRO_1991`, etc.).
+
+---
+
 ## 1. Módulo / Expansión: Unión Europea (`UES`)
 - **Estado actual:**
   - Gráficos (`flag_UES.bmp`, `icon_UES.bmp`, `shield_UES.bmp`, `counter_UES.bmp`), `country.csv`, líderes (`200/200/200`), equipos tecnológicos (`81`) y unidades listos.

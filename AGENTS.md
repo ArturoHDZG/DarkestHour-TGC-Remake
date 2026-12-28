@@ -205,6 +205,7 @@ Every new chat receives this file automatically. **Do NOT load all docs up front
 | When your task touches... | MUST read first |
 | :--- | :--- |
 | Events, Master Directors, eras, scenarios, alt-history branches, or mirror arcs | [docs/MASTER_STORY_ORCHESTRATOR.md](docs/MASTER_STORY_ORCHESTRATOR.md) |
+| Historical flag/shield/name transitions (`flag_ext`, `world_names.csv`, scenario `.inc` checks, era `OK` events) | [docs/HISTORICAL_FLAGS_NAMES_INDEX.md](docs/HISTORICAL_FLAGS_NAMES_INDEX.md) |
 | Planning/updating future expansions or modules (incl. `ALI` Zombie mode, `U74`, `UES`, `ARA`, `CSA`, etc.) | [docs/FUTURE_MODULES_TODO.md](docs/FUTURE_MODULES_TODO.md) |
 | Units, brigades, doctrines, combat modifiers, or new division slots (`d_11+`, incl. `hoi_counter_strip.bmp` rule) | [docs/UNIT_REBALANCE_4_ERAS.md](docs/UNIT_REBALANCE_4_ERAS.md) |
 | Main menu, scenario selectors, or endgame/victory/defeat/credits artwork | `docs/templates/bg_start_header_template.jpg`, `docs/templates/scenario_selector_sepia_template.png`, `tools/assets/clean_map_base.jpg` |
