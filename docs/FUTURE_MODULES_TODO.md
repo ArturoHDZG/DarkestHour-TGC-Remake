@@ -10,7 +10,22 @@ Este documento registra los módulos pendientes detectados tras completar la aud
   - [ ] **Auditoría futura de unidades y tecnologías heredadas (`db/units/`, `db/tech/`):** Revisar más adelante las unidades heredadas del mod original y comprobar la validez del reporte sobre *1916 Mnt. Infantry* (modelo redundante frente a 1914) y la diferencia de velocidad entre tropas de montaña (`6`) e infantería regular (`1`) bajo las doctrinas terrestres de la PGM.
   - [ ] **Provincias Urbanas y Skins (`gfx/skins/`):** Mejorar legibilidad (ej. contraste del fondo claro en la pantalla de producción naval/terrestre reportado por la comunidad) y homogeneizar estilo visual por era/país.
   - [ ] **Modelos de Unidades (`gfx/interface/models/`) y Fichas (`gfx/palette/`):** Generar/refinar miniaturas únicas por potencia y asegurar cobertura completa de `counter_*.bmp`.
-  - [ ] **Sprites Terrestres Diferenciados (`gfx/map/units/`):** Hoy solo existen `T-INFANTRY`, `T-PANZER` y `T-PARATROOPER` para tierra, por lo que caballería, motorizada, mecanizada, montaña, marines y milicias usan los mismos 3 soldados. Crear sets propios (`T-CAVALRY`, `T-MOTORIZED`, `T-MECHANIZED`, `T-BERGSJAEGER`, `T-MARINE`, `T-MILITIA`) para las grandes potencias (`GER`/`U08`, `ENG`, `FRA`, `SOV`/`RUS`, `USA`, `JAP`, `ITA`) y enlazar a los menores por esfera vía `Army Nationality Sprite` en `db/country.csv`.
+  - [ ] **Sprites Terrestres Diferenciados (`gfx/map/units/`):** Hoy solo existen `T-INFANTRY`, `T-PANZER` y `T-PARATROOPER` para tierra, por lo que caballería, motorizada, mecanizada, montaña, marines y milicias usan los mismos 3 soldados. Ver plan priorizado en **§0.1**.
+
+---
+
+## 0.1 [PRIORITARIO #2] Nuevos Sprites Terrestres Diferenciados (`gfx/map/units/` — Prototipo Paracaidistas → Set Completo)
+- **Estado técnico verificado en el mod:**
+  - Formato nativo: archivos `.spr` + tiras **BMP indexadas de 8 bits** (`P`, `96×96` px por cuadro, fondo transparente magenta y paleta asociada en `gfx/palette/`).
+  - **`T-PARATROOPER C-MIN A-FIRE.bmp`** (`5376×96`, **56 cuadros**) es hoy el único archivo de paracaidistas: **faltan `A-STAND` y `A-WALK` propios**, por lo que en mapa terminan viéndose como los 3 soldaditos vanilla.
+  - **Referencia bonus detectada:** ya existen archivos `T-INFANTRY A-FIRE C-ALI*.bmp`, útiles como base/referencia cuando se construya la expansión Zombie (`ALI`, §11).
+- **Enfoques viables (no usar IA generativa pura para los 56 cuadros):**
+  1. **Base limpia + ensamblado por script Python (recomendado para arte propio):** diseñar una silueta/figura distintiva de `96×96` y ensamblar por script los `.spr` + tiras de **8 direcciones** (`STAND`, `WALK`, `FIRE` con animación limpia de marcha/sombra/fogonazo), paleta exacta de 8 bits y fondo transparente, sin parpadeo ni cambios de proporción.
+  2. **Adaptación / recoloreo de packs libres de la comunidad DH/HoI2:** re-paletear a 8 bits, corregir dimensiones/`Origin` en `.spr` y cablear por potencia/esfera vía `Army Nationality Sprite` en `db/country.csv`.
+- **Plan incremental:**
+  - [ ] **Fase 1 — Prototipo `T-PARATROOPER`:** crear/adaptar `A-STAND`, `A-WALK` y `A-FIRE` diferenciados (casco/boina/mochila o cúpula) y validarlos in-game antes de producir el resto del set.
+  - [ ] **Fase 2 — Set completo por tipo:** `T-CAVALRY`, `T-MOTORIZED`, `T-MECHANIZED`, `T-BERGSJAEGER`, `T-MARINE`, `T-MILITIA`.
+  - [ ] **Fase 3 — Cobertura por potencia/esfera:** variantes para grandes potencias (`GER`/`U08`, `ENG`, `FRA`, `SOV`/`RUS`, `USA`, `JAP`, `ITA`) y enlace de menores vía `Army Nationality Sprite` en `db/country.csv`.
 
 ---
 
