@@ -161,6 +161,11 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
      - `[LIST]` with `[*]` items (`[/LIST]`)
    - Keep tone **player-facing and non-technical** (avoid internal event IDs, file names, or engine jargon; highlight headline gameplay improvements prominently and summarize minor fixes briefly).
    - Always include: GitHub Release `[URL]`, bilingual `[QUOTE]` noting cumulative scope (`vX.Y.Z` over its baseline), and exact extraction path `[ICODE]<Darkest Hour>\Mods\[/ICODE]`.
+   - **Mandatory ModDB Plain-Text Fields (Generated Alongside Every Release Post):** On every release, also output these strict **plain-text** blocks ready to paste into ModDB:
+     1. **`Tags`:** Comma-separated tags (e.g., `Hotfix, Official, Update` / `Patch, Official, Update` / `Full Release, Official, Mod`).
+     2. **`Name*`:** Strictly follow `TGC Remake vX.Y.Z (<Release Nature>)` where `<Release Nature>` is `Full Release`, `Patch`, or `Hotfix` (e.g., `TGC Remake v2 (Full Release)`, `TGC Remake v2.0.1 (Hotfix)`).
+     3. **`Summary*`:** Strict **plain text only** — **NO HTML, NO links, NO `/` AND NO `\`** (ModDB blocks summaries containing slashes thinking they are URLs!). Keep length strictly between **50 and 1000 characters**.
+   - **Mandatory Main Thread Downloads Update Block:** Also output a clean **Downloads** block listing the active **Major Full Release (`vX.0.0`)** first and then the latest cumulative **Patch / Hotfix (`vX.Y.Z`)**, so new players know to download Full first and the hotfix/patch second. **Leave ModDB mirror URLs blank** (e.g., ` `) so the user can fill in the exact ModDB link after uploading the archive.
 6. **`README.md` & `CHANGELOG.md` Maintenance (Mandatory on Every Release):**
    - Keep [README.md](README.md) clean: display **only the latest version** badges, installation instructions, audit counts, and highlights, with a direct link to [CHANGELOG.md](CHANGELOG.md).
    - Move superseded version summaries into [CHANGELOG.md](CHANGELOG.md) under **Deprecated / Absorbed Releases** on every new major, minor patch, or hotfix release.
