@@ -132,7 +132,8 @@ python tools/verify_all.py --reindex
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
 
 - **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**
-  - Use `python tools/query_index.py --next-id`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`, `--prov ID|NAME`, `--area AREA`, `--region REGION`, `--revolt TAG`.
+  - Use `python tools/query_index.py --next-id`, `--country-ids TAG`, `--check-id ID...`, `--event ID [--raw]`, `--flag FLAG`, `--era YYYY-YYYY [--country TAG] [--decisions] [--unguarded]`, `--minister TAG [--year YYYY]`, `--team TAG`, `--tech KEYWORD`, `--leader TAG [--search NAME]`, `--prov ID|NAME`, `--area AREA`, `--region REGION`, `--revolt TAG`.
+  - If scripting directly against `tools/cache/events_index.json`, its compact keys per event ID are: `f` (file), `l` (line), `c` (country), `d` (date `YYYY-MM-DD`), `dd` (deathdate), `t` (title), `a` (actions), `dec` (bool decision), `pers` (bool persistent), `trig` (trigger), `f_set`/`f_clr`/`f_req`, `e_trig`/`e_req`.
   - Rebuild caches anytime via `python tools/build_mod_index.py` (or `--events-only`) and `python tools/build_map_index.py`. All `.json` maps live in gitignored `tools/cache/`.
 
 ---

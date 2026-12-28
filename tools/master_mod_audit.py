@@ -52,7 +52,15 @@ def run_master_audit():
     unbalanced_events = []
     total_events = 0
     
-    for fp in inc_files:
+    scen_events = sorted(
+        os.path.join(r, f).replace('\\', '/')
+        for r, d, fs in os.walk('scenarios')
+        for f in fs
+        if f.endswith('.txt') and 'events' in f.lower()
+    )
+    all_scan_files = list(inc_files) + [f for f in scen_events if f not in set(inc_files)]
+
+    for fp in all_scan_files:
         if not os.path.exists(fp): continue
         with open(fp, 'r', encoding='latin-1') as f:
             c = f.read()
@@ -102,6 +110,7 @@ def run_master_audit():
                     
     results['Events'] = {
         'total_files': len(inc_files),
+        'scenario_event_files': len(scen_events),
         'missing_files': len(missing_inc),
         'unreferenced_files': len(unref),
         'total_events': total_events,
@@ -110,7 +119,10 @@ def run_master_audit():
         'unbalanced_files': len(unbalanced_events),
         'passed': len(missing_inc) == 0 and len(unref) == 0 and len(dup_ids) == 0 and len(unbalanced_events) == 0
     }
-    print(f"  -> Total files: {len(inc_files)} | Total events: {total_events} | Duplicate IDs: {len(dup_ids)} | Status: {'PASSED' if results['Events']['passed'] else 'FAILED'}")
+    print(f"  -> Total files: {len(inc_files)} (+{len(scen_events)} scenario) | Total events: {total_events} | Duplicate IDs: {len(dup_ids)} | Status: {'PASSED' if results['Events']['passed'] else 'FAILED'}")
+    if dup_ids:
+        for eid, fp in dup_ids[:20]:
+            print(f"     [DUPLICATE ID] {eid} in {fp}")
 
     # ----------------------------------------------------
     # Domain 3: Ministers

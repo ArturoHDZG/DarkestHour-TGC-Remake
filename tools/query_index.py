@@ -61,7 +61,8 @@ def main():
     p.add_argument("--flag", help="List all events setting or requiring a flag")
     p.add_argument("--era", help="Filter events by YYYY-YYYY (e.g. 1919-1936)")
     p.add_argument("--country", help="Filter --era/--minister/--team/--leader by TAG")
-    p.add_argument("--unguarded", action="store_true", help="With --era: only events with empty/trivial trigger")
+    p.add_argument("--decisions", action="store_true", help="With --era: only decision events (combine with --unguarded to find decisions lacking mode/director flags)")
+    p.add_argument("--unguarded", action="store_true", help="With --era: only events with empty/trivial trigger (or decisions lacking mode_sandbox/semi_/force_ flags)")
     p.add_argument("--search", help="Keyword filter on title/name")
     p.add_argument("--minister", help="List ministers for TAG (optionally --year YYYY or --search NAME)")
     p.add_argument("--year", type=int, help="Filter ministers active in YYYY")
@@ -173,8 +174,15 @@ def main():
                 yr = int(d[:4])
                 if not (y0 <= yr <= y1):
                     continue
+            if args.decisions and not ev["dec"]:
+                continue
             if args.unguarded:
-                if ev["dec"] or re.search(r"\b(war|atwar|event|flag|local_flag|control|owned|participant|alliance)\b", ev["trig"], re.I):
+                if args.decisions or ev["dec"]:
+                    if any(fl in ev["trig"].lower() for fl in ("mode_sandbox", "semi_", "force_")) or any(
+                        fr.lower().startswith(("mode_sandbox", "semi_", "force_")) for fr in ev.get("f_req", [])
+                    ):
+                        continue
+                elif re.search(r"\b(war|atwar|event|flag|local_flag|control|owned|participant|alliance)\b", ev["trig"], re.I):
                     continue
             if args.search and args.search.lower() not in (ev["t"] + " " + ev["f"]).lower():
                 continue

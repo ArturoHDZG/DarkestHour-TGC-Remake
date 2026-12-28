@@ -51,10 +51,11 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 - **Escenarios activos:** `1900.eug` · `1914.eug` · `1923.eug` (25 jul 1923, post-Lausana).
 - **Cierre PGM ya garantizado:** Tratados de Versalles, Saint-Germain/Trianon, Riga, Lausana (`OTT` → `TUR`), `U06` Ciudad Libre de Danzig, `SPA_MON` hasta muerte de Franco (`360011` → `SPA78`), `ETH_EMP` hasta caída de Haile Selassie (`145008` → `ETH74`).
 - **Backlog inmediato para `v2.1` (Entreguerras Histórico):**
-  - [ ] Reescribir/alinear nombre y prosa del **Director de Entreguerras** al estándar de `231700` y `231034`.
-  - [ ] Auditar todas las `decision` de `1923–1936` bajo la regla de aislamiento (solo modos abiertos).
+  - [ ] Reescribir/alinear nombre y prosa del **Director de Entreguerras (`231036`, `ALL_14-26.txt`)** al estándar de `231700` y `231034`.
+  - [ ] Corregir textos rotos/cruzados en `WWII_Historical_Director.txt`: **`231830`** (*March on Rome* apunta a `EVT_SHARED_00832_*` = *"Major Power Military Demobilization"*) y **`231831`** (*Second Spanish Republic* usa el botón `EVT_SPA_224039_A` = *"Fascism didn't really work for us"*).
+  - [ ] Auditar las **`242` `decision` de `1923–1936`** (`240` sin guardia de modo/Director: `GER_Decisions` 96, `USA` 31, `ENG` 23, `JAP` 18, `SOV` 16, `ITA` 12, etc.) bajo la regla de aislamiento (solo modos abiertos; reemplazo determinista de 1 opción si es geopolítica) y revisar el cableado de `force_interwar_geopolitics` (hoy solo `7` eventos leen esa flag).
   - [ ] Revisar mapa/eventos de entreguerras hasta la transición al Director de SGM (`1936` / `1939`).
-  - [ ] Revisar integración del reporte comunitario de la Rebelión Bóxer (eventos de resultado para `JAP` en 1900) y mods sugeridos (*Peace without Victory*, *1897*) si aportan sabor útil.
+  - [ ] Ajustar el **ritmo de investigación tecnológica** (reporte comunitario: países IA/jugador desbloquean tecnologías demasiado adelantadas) y evaluar el resultado Bóxer para `JAP` (1900) y mods sugeridos (*Peace without Victory*, *1897*).
 
 ---
 
@@ -79,6 +80,12 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
   - **`USA`:** estrictamente aislada al inicio; prosperidad industrial en alerta ante el auge monárquico.
 
 ### 4.2 Backlog Obligatorio de Entreguerras y SGM (`v2.1+` — en orden de prioridad)
+
+#### 0. **Director y Saneamiento Base de *Pax Germanica* (`1923–1936`) [Hacer Primero]**
+- [ ] **Crear Director de Entreguerras *Pax Germanica*:** hoy **no existe** (`231036` excluye explícitamente `cpvictory` y `force_cp_victory`).
+- [ ] **Blindar fuga de Weimar en `U08_18-36.txt`:** `243072` (*Weimar golden years*, 1925) solo pide `atwar = no` — añadir `NOT = { flag = cpvictory }` y `government = democratic` (y revisar el resto de `U08_18-36.txt`).
+- [ ] **Resolver contradicción Rusia Blanca vs. `SOV`:** `108516` (`U08_Pax_Germanica.txt`, *Restoration of Order in Russia as a Tributary State*) y los 13 eventos de `RUS_Pax_Germanica.txt` (`108228`–`108240`) contradicen el canon de `1923_pax_germanica.eug` (`SOV` consolidada y silenciosa). Dormirlos o adaptarlos.
+- [ ] **De-solapar `U08_Pax_Germanica.txt` (`108514`–`108519`, 3 opciones) vs. `Pax_Germanica_AltHistory.txt` (`231860`/`231861`):** evitar duplicidad y añadir versión de 1 opción bajo `force_cp_victory`.
 
 #### A. **Portugal (`POR`) — Crisis y Restauración Monárquica [PRIORIDAD INMEDIATA `v2.1`]**
 - **Estado actual auditado:**
@@ -110,6 +117,7 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 #### C. **China Imperial (`U74_QING` / `UCH`) — Fases 4–6**
 - `U74` ya cuenta con infraestructura base y eventos `450545–450555` (1917–1923) en `db/events/CHI/U74_Qing_Pax_Germanica.txt`.
 - **Pendiente `v2.1+`:** Constitución Imperial de 1924, Pacto HAPRO Imperial, reintegración de señores de la guerra (`CSX`, `CXB`, `CYN`), Campaña de Pacificación del Sur (`U74` vs. `CHI`/`CHC`) y Guerra Imperial Sino-Japonesa (sin Manchukuo de Puyi).
+- **⚠️ Conflicto a reconciliar:** `db/events/CHI/CHI_Pax_Germanica.txt` (14 eventos en `1923–1936`) aún mantiene la cronología republicana/KMT heredada (Expedición del Norte, Década de Nanjing, Mukden, Larga Marcha, Xi'an); alinear o condicionar frente a `U74_QING`.
 - **Nota de compatibilidad:** El escenario `1923_pax_germanica.eug` arranca actualmente con **`UCH`** (Beiyang) en cabecera según diseño; en `v2.1` definiremos el disparador limpio de transición `UCH → U74_QING` post-1923.
 
 #### D. **Escandinavia — Alianza Secreta Anti-Sueca**
