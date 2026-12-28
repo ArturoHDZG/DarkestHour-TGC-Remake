@@ -152,7 +152,22 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 ---
 
 ## 7. Módulos y Expansiones Regionales Transversales
-Las expansiones de nicho se detallan en el tracker técnico de módulos (`UES` Unión Europea, `U74`/`UCH` China Imperial, Gigantes de Iberoamérica `MEX`/`ARG`/`BRA`, *¡Una, Grande y Libre!* `SPA`/`SPR`, Renacimiento de los Califatos `ARA`/`OTT`/`EGY`/`SAU`, y auditoría visual de retratos/tech teams/sprites). Al integrar cualquiera de ellos, **registrar primero sus hitos y banderas espejo en las secciones 3–6 de este orquestador**.
+El desglose completo de alcance y tareas pendientes vive ahora versionado en el repositorio en **[docs/FUTURE_MODULES_TODO.md](FUTURE_MODULES_TODO.md)**. Al iniciar cualquiera de estos módulos, **actualizar primero su estado y sus eventos espejo en las secciones 3–6 de este orquestador**:
+
+| Módulo | Tags clave | Resumen narrativo / gancho | Estado |
+|---|---|---|---|
+| **0. Visuales, Tech Teams y Sprites** | Global / `U08` | Retratos/ministros menores restantes, nombres de tech teams `U08`, sprites terrestres diferenciados (`T-CAVALRY`, `T-MOTORIZED`, etc.). *(4-era rebalance, skins, topbars, `beach.bmp` y 18 retratos clave ya hechos en `v2.0.0`/`v2.0.1`.)* | 🟡 Parcial |
+| **1. Unión Europea** | `UES` | Consolidación post-1955 (`147176`/`147177`), ampliaciones progresivas y diplomacia `USA`/`SOV`/`RUS`. | 🔴 Pendiente |
+| **2. China Imperial y Beiyang** | `U74`, `UCH` | Fases 4–6 de `U74_QING` (`1923–2000+`, sin Manchukuo de Puyi) + ruta Beiyang alternativa si `UCH` derrota al KMT. | 🟡 Fases 1–3 listas |
+| **3. Gigantes de Iberoamérica** | `MEX`, `ARG`, `BRA` + LATAM | Desarrollo profundo `1900–2000+` de México, Argentina y Brasil + Pacto ABC e integración regional. | 🔴 Pendiente |
+| **4. *¡Una, Grande y Libre!*** | `SPA`, `SPR` | Reconstrucción, Gibraltar, eje Madrid–Washington y proyecto de Mancomunidad/Unidad Iberoamericana. | 🔴 Pendiente |
+| **5. Renacimiento de los Califatos** | `ARA`, `OTT`, `EGY`, `SAU` | Unificación panarábiga por etapas (`ARA`), choque por Suez/petróleo y cisma teocrático vs. secular. | 🔴 Pendiente |
+| **6. *Diamantes de Sangre* (África)** | `EGY`/`ETH`/`EAF`, `SAF`/`NIG`/`CON` | Descolonización violenta y choque entre dos polos africanos rivales + guerras proxy. | 🔴 Pendiente |
+| **7. Australasia** | `AST`, `NZL` | Golpe ultranacionalista en los 30, fusión `AST`+`NZL`, ruptura con `ENG` y guerra en dos frentes vs. `ENG`/`JAP`. | 🔴 Pendiente |
+| **8. Segunda Guerra Civil Americana** | `USA`, `CSA`, `TEX`, `CAL` | Infiltración alemana en los 30, asesinato detonante, secesión equilibrada y parálisis de la Doctrina Monroe. | 🔴 Pendiente |
+| **9. Mundo Moderno (`2000–2010+`)** | Global (`USA`/`CHI`/`CHC`/`RUS`) | Extender `enddate`, años de retiro de ministros/líderes/equipos, tecnologías y 6.º Director (Nueva Multipolaridad). | 🔴 Pendiente |
+| **10. *Pax Germanica* Entreguerras/SGM** | `U08`, `U09`, `OTT`, `BUL`, `SWE`, `POR`, `SPA`, `ITA`, `SCH` | Detallado en la **Sección 4** de este documento. | 🟡 En curso (`v2.1+`) |
+| **11. Apocalipsis Zombie (*Operation Dawnbreak*)** | `ALI` (`d_11`–`d_14`) | Escenario oculto / easter egg Sandbox (`1939–1941`). Ver **§7.1** y GitHub **Issue #4**. | 🔴 Pendiente |
 
 ### 7.1 Expansión Especial / Modo Oculto (ToDo): Apocalipsis Zombie (`ALI` — *Operation Dawnbreak*)
 - **Estado:** 🔴 Backlog de expansión futura *(no afecta a las campañas históricas ni a las ramas alternas mientras no se active)*.
@@ -161,6 +176,11 @@ Las expansiones de nicho se detallan en el tracker técnico de módulos (`UES` U
 - **Tag y facción (`ALI`):**
   - Reutilizar el tag libre `ALI` (actualmente `Alien Invaders` / `Alienigenas` en `world_names.csv` y `country.csv`, sin eventos ni IA propia).
   - Renombrar a *Zombie Horde* / *Horda Zombie*, con bandera/shield/icon/topbar propios, retrato de paciente cero / mente colmena, e IA ultra agresiva en guerra total sin diplomacia contra todas las naciones humanas.
+- **Guion inicial (4 actos):**
+  1. **Acto I — Paciente Cero y el Silencio Oficial (`1939–1941`):** brote remoto, cuarentena fallida, caída de la primera provincia en manos de `ALI`.
+  2. **Acto II — La Marea Urbana y la Paradoja del Clima:** subestimación inicial de las potencias, propagación por grandes metrópolis e impacto decisivo de invierno/desiertos.
+  3. **Acto III — *Tregua de la Humanidad / Operation Dawnbreak*:** cadena de paz inmediata (`peace`) entre URSS, EE. UU., Reino Unido, Alemania, Japón y demás potencias; coalición temporal contra `ALI`, cooperación científica (cura, armas incendiarias/criogénicas) y suministros de emergencia.
+  4. **Acto IV — Epílogo de los Supervivientes:** bifurcación final entre mantener la paz mundial o desencadenar la Guerra Fría en un mundo devastado.
 - **Unidades exclusivas (`division_types.txt`, slots contiguos `d_11`–`d_14`, opcional `d_15`–`d_16`):**
   - Bloqueadas con `production = no` y desbloqueadas exclusivamente para `ALI` (cero impacto en campañas normales).
   - `d_11` **Horda Infectada (*Shamblers*):** baratísima, moral altísima, gran fuerza numérica, lenta.
@@ -172,10 +192,6 @@ Las expansiones de nicho se detallan en el tracker técnico de módulos (`UES` U
   - **Congelamiento:** fuertes penalizaciones en `ATT/DEF/MOV_BLIZZARD`, `SNOW` y `FROZEN` (`-85%` a `-95%` combate, `-90%` movimiento — se frenan en Siberia, Canadá e invierno ruso).
   - **Desecación:** penalización severa en `ATT/DEF/MOV_DESERT` (ej. `-75%` en Sáhara, Arabia, Gobi, Outback).
   - **Combate e infección urbana:** bonificadores positivos en `ATT_URBAN` / `DEF_URBAN` + eventos `persistent` que generan nuevas hordas al capturar grandes ciudades, con desgaste/sin refuerzos en zonas áridas o polares.
-- **Alianza Mundial (*Tregua de la Humanidad* / *Operation Dawnbreak*):**
-  - Cadena de paz inmediata (`peace`) entre URSS, EE. UU., Reino Unido, Alemania, Japón y demás potencias para formar una coalición global temporal contra `ALI`.
-  - Cooperación científica/industrial y rama secreta de investigación (cura, armamento incendiario/criogénico) + suministros de emergencia.
-  - **Epílogo:** tras derrotar a `ALI`, bifurcación final entre mantener la paz mundial o desencadenar la Guerra Fría entre los supervivientes.
 
 ---
 

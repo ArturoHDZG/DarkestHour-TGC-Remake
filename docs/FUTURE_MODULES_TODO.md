@@ -1,0 +1,148 @@
+# ToDo — Módulos y Expansiones Futuras (TGC Remake)
+
+Este documento registra los módulos pendientes detectados tras completar la auditoría y estandarización de ministros, líderes y `db/revolt.txt`.
+
+---
+
+## 0. [PRIORITARIO #1] Re-visita Integral de Gráficos, Retratos, Tech Teams, Skins y Sprites
+- **Objetivo:** Elevar la calidad visual e histórica del mod a nivel de lanzamiento definitivo:
+  - [ ] **Ministros, Líderes y Tech Teams:** Re-visita de retratos erróneos/reciclados (ej. almirantes de `U08` con fotos aliadas/SGM, depuración de ministros duplicados por cobertura ideológica `1506xxx` en `ministers_U08.csv` y typo heredado `Hermman von Stein` → `Hermann von Stein`, nombres genéricos o duplicados de *tech teams* como `855070–855078`, renombre/ajuste estético de `U08` como *Pionier-Lehrkommando / Henkel* → *Jäger Kampfschule*, *Technische Hochschule* → *IG Farben*, *Panzerbau-Anstalt* → *Porsche*, *Marineakademie* → *Rheinmetall/Borsig* y *Erprobungsstelle Luftwaffe* → *Messerschmitt*, además de limpieza de activos sobrantes como `.jpg` sueltos en `gfx/interface/models/`).
+  - [ ] **Auditoría futura de unidades y tecnologías heredadas (`db/units/`, `db/tech/`):** Revisar más adelante las unidades heredadas del mod original y comprobar la validez del reporte sobre *1916 Mnt. Infantry* (modelo redundante frente a 1914) y la diferencia de velocidad entre tropas de montaña (`6`) e infantería regular (`1`) bajo las doctrinas terrestres de la PGM.
+  - [ ] **Provincias Urbanas y Skins (`gfx/skins/`):** Mejorar legibilidad (ej. contraste del fondo claro en la pantalla de producción naval/terrestre reportado por la comunidad) y homogeneizar estilo visual por era/país.
+  - [ ] **Modelos de Unidades (`gfx/interface/models/`) y Fichas (`gfx/palette/`):** Generar/refinar miniaturas únicas por potencia y asegurar cobertura completa de `counter_*.bmp`.
+  - [ ] **Sprites Terrestres Diferenciados (`gfx/map/units/`):** Hoy solo existen `T-INFANTRY`, `T-PANZER` y `T-PARATROOPER` para tierra, por lo que caballería, motorizada, mecanizada, montaña, marines y milicias usan los mismos 3 soldados. Crear sets propios (`T-CAVALRY`, `T-MOTORIZED`, `T-MECHANIZED`, `T-BERGSJAEGER`, `T-MARINE`, `T-MILITIA`) para las grandes potencias (`GER`/`U08`, `ENG`, `FRA`, `SOV`/`RUS`, `USA`, `JAP`, `ITA`) y enlazar a los menores por esfera vía `Army Nationality Sprite` en `db/country.csv`.
+
+---
+
+## 1. Módulo / Expansión: Unión Europea (`UES`)
+- **Estado actual:**
+  - Gráficos (`flag_UES.bmp`, `icon_UES.bmp`, `shield_UES.bmp`, `counter_UES.bmp`), `country.csv`, líderes (`200/200/200`), equipos tecnológicos (`81`) y unidades listos.
+  - Cartera de ministros creada en `db/ministers/ministers_UES.csv` exclusivamente dentro del abanico democrático (`SC`, `ML`, `SL`, `SD`; 40 ministros).
+  - Evento de formación ya existente en `db/events/FRA/FRA_48-59.txt` (`147176` + `147177`, *The United States of Europe*, 1955: hereda `DFR`, `ITA`, `BEL`, `HOL` y `LUX` si son parte del bloque).
+- **Pendiente para futuro módulo:**
+  - [ ] Cadena de eventos propios de `UES` post-1955 (consolidación federal, capital en Bruselas/Estrasburgo, mercado común, política de defensa europea).
+  - [ ] Eventos/decisiones de ampliación progresiva (Reino Unido, España, Portugal, países nórdicos, Europa del Este tras la Guerra Fría).
+  - [ ] Eventos diplomáticos específicos con `USA` (OTAN vs autonomía estratégica) y `SOV` / `RUS`.
+
+---
+
+## 2. Módulo / Expansión: China Imperial (`U74`) y República de China / Beiyang (`UCH`)
+- **Estado actual:**
+  - `U74` (Gran Imperio Qing, `U74_QING`): **Fases 1–3 implementadas en `patch/v1.3.0` (`FIX-130-07`)**: `85` ministros (incl. gabinete Qing `1511531–1511555`: Puyi, Zaifeng, Pujie, Kang Youwei, Zhang Xun, Zheng Xiaoxu, Wu Peifu, Zhang Zuolin, Wellington Koo, Seeckt, Falkenhausen), `revolt.txt` (`171` provs.), `4` gráficos `_QING`, `Minors/U74_Imperial.ai`, `200/200/200` líderes, `81` equipos tecnológicos y cadena completa de restauración **`1917–24 jul. 1923`** en `U74_Qing_Pax_Germanica.txt` (`450545–450555`), dejando `U74` en el Norte frente a `CHI` (Cantón) al arrancar Entreguerras.
+  - `UCH` (República de China / Beiyang): 284 ministros, `288/200/200` líderes, 81 equipos tecnológicos. Sus eventos propios cubren principalmente **1900–1928**; si sobrevive a la Expedición del Norte sin dar paso a `CHI` ni restaurar `U74`, queda prácticamente inerte en WWII y Guerra Fría.
+- **Pendiente para próximas versiones menores (Fases 4–6):**
+  - [x] **Rama 1 — Pax Germanica (`U08`, Era 2 `1917–1923`):** infraestructura `U74_QING`, blindajes y cadena determinista/abierta de Restauración Qing (Asilo en Pekín → Pacto de Tsingtao → Misión Prusiana → Entronización de Xuantong → Fractura Norte-Sur).
+  - [ ] **Rama 1 — Fase 4 Entreguerras (`1923–1936`):** Constitución Imperial de 1924, Pacto HAPRO Imperial, reintegración de señores de la guerra (`CSX`, `CXB`, `CYN`) y Campaña de Pacificación del Sur (`U74` vs `CHI`/`CHC`).
+  - [ ] **Rama 1 — Fases 5 y 6 (`1937–2000+`):** Guerra Imperial Sino-Japonesa (sin Manchukuo de Puyi), SGM y Guerra Fría de `U74` (sucesión Puyi → Pujie, multipolaridad asiática).
+  - [ ] **Ruta ahistórica Beiyang (`UCH`):** eventos para el caso en que `UCH` derrote al KMT (`CHI`) en los años 20 y continúe como república federalista/conservadora durante la WWII (1936–1945) y Guerra Fría (1946–2000).
+
+---
+
+## 3. Módulo / Expansión: Gigantes de Iberoamérica (`MEX`, `ARG`, `BRA` + LATAM)
+- **Objetivo:** Enriquecer en profundidad a México (`MEX`), Argentina (`ARG`) y Brasil (`BRA`) de 1900 a 2000+, más mejoras menores de sabor, economía y diplomacia para el resto de LATAM (`CHL`, `COL`, `VEN`, `PRU`, `CUB`, `URU`, `BOL`, `PAR`, `ECU`, Centroamérica).
+- **Pendiente para futuro módulo:**
+  - [ ] **`MEX`:** Revolución Mexicana más dinámica (impacto con `U57`/`U58`/`U59`), expropiación petrolera, *Milagro Mexicano*, crisis/modernización de los 80–90 y rol en las 4 ramas (neutralidad armada, eje latino o bloque norteamericano).
+  - [ ] **`ARG`:** Edad de Oro agroexportadora (1900–1929), Década Infame, ascenso del peronismo y rivalidad regional con `BRA`, proyecto nuclear/industrial (Pulqui II / Cóndor), Malvinas y transiciones hasta 2000+.
+  - [ ] **`BRA`:** República Velha, Era Vargas, industrialización pesada (CSN / Petrobras), FEB en la SGM o ruta no alineada, régimen militar y potencia sudamericana hacia el 2000.
+  - [ ] **LATAM menor:** decisiones de integración energética/ferroviaria, Pacto ABC (`ARG`-`BRA`-`CHL`) y reacciones diplomáticas a las 4 ramas.
+
+---
+
+## 4. Módulo / Expansión: ¡Una, Grande y Libre! (`SPA` / `SPR`)
+- **Objetivo:** Resurgimiento imperial de España tras la Guerra Civil (o ruta monárquica/falangista alternativa), nueva rivalidad estratégica con el Imperio Británico (`ENG`) apoyada por un acercamiento pragmático con `USA`, y proyecto de Unidad / Mancomunidad Iberoamericana con LATAM.
+- **Pendiente para futuro módulo:**
+  - [ ] Reconstrucción acelerada de España (1939–1955) y recuperación de Gibraltar (`348` / evento diplomático o militar vs `ENG`) y norte de África.
+  - [ ] Eje Madrid–Washington: ruptura del aislamiento mediante bases aeronavales, comercio anticomunista y rivalidad comercial/marítima con la Commonwealth.
+  - [ ] **Proyecto de Unidad Iberoamericana:** decisiones progresivas de unión aduanera, pacto de defensa hispano-americano (`MEX`, `ARG`, `COL`, `PRU`, `CHL`, `VEN`, etc.) y posible confederación/esfera propia frente a `SOV`, `GER` o `ENG`.
+
+---
+
+## 5. Módulo / Expansión: Renacimiento de los Grandes Califatos (`ARA` / `OTT` / `EGY` / `SAU`)
+- **Objetivo:** Unión Panarábiga total de Oriente Medio y resurrección del Califato (`ARA` — ya existente en `country.csv` y `revolt.txt` con `169+` provincias core desde Marruecos hasta Irak).
+- **Pendiente para futuro módulo:**
+  - [ ] Cadena de unificación por etapas (Nilo–Levante–Península Arábiga–Magreb) liderada por `EGY`, `SAU`, `SYR`, `IRQ` o `OTT` (ruta califal) con transición de TAG a `ARA`.
+  - [ ] Choque directo por el petróleo y el Canal de Suez contra `ENG`, `FRA`, `ITA` o `U08` (*Pax Germanica*), y cisma interno entre Califato teocrático-tradicional vs República Panarábiga secular.
+  - [ ] Habilitar `revolt = yes` / eventos de formación controlada para `ARA` y actualizar su `.ai` a perfil de Gran Potencia naval/terrestre.
+
+---
+
+## 6. Módulo / Expansión: "Diamantes de Sangre" — Guerras Intestinas de África
+- **Objetivo:** Descolonización violenta y conflictos poscoloniales en África, haciendo emerger **dos grandes potencias africanas rivales** capaces de proyectar geopolítica desde el continente hacia el mundo.
+- **Pendiente para futuro módulo:**
+  - [ ] **Polo Norte-Oriental / Cuerno-Nilo (`EGY` o `ETH` / Unión Africana Oriental `EAF`):** consolidación industrial-militar en África Oriental y el Valle del Nilo.
+  - [ ] **Polo Centro-Austral / Atlántico (`SAF` reformada o `NIG` / `CON` Federación Centro-Africana):** control de minerales estratégicos (Katanga, diamantes, uranio, petróleo del Golfo de Guinea).
+  - [ ] Guerras proxy durante la Guerra Fría (y en *Pax Germanica* / *Pax Fascista* contra los imperios coloniales europeos), embargo/control de recursos raros globales y disputa de influencia en el Índico y Atlántico Sur.
+
+---
+
+## 7. Módulo / Expansión: Australasia (`AST` + `NZL`)
+- **Objetivo:** En pleno auge del fascismo de los años 30, los movimientos ultranacionalistas de Australia (`AST`) y Nueva Zelanda (`NZL`) (inspirados en la *New Guard* / *Australia First*) se unen, toman el poder, rompen con la Commonwealth (`ENG`) y reclaman su *Lebensraum* en el Pacífico Sur y el Sudeste Asiático.
+- **Pendiente para futuro módulo:**
+  - [ ] Crisis de los años 30 (Gran Depresión + *Bodyline* / quiebra financiera): golpe o victoria ultranacionalista en `AST` y fusión con `NZL` (ej. herencia de `NZL` + cores en Nueva Zelanda y Papúa).
+  - [ ] Ruptura formal con `ENG` (salida de los Aliados), pacto de no agresión o choque inevitable con `JAP` por las Indias Orientales Neerlandesas (`INO`), Malaya (`MLY`), Filipinas (`PHI`) y Oceanía.
+  - [ ] Guerra en dos frentes (`ENG` tratando de recuperar los dominios rebeldes + `JAP` disputando la hegemonía del Pacífico Sur) y eventos de posguerra si Australasia triunfa.
+
+---
+
+## 8. Módulo / Expansión: La Segunda Guerra Civil Americana (`USA` / `CSA` / `TEX` / `CAL`)
+- **Objetivo:** *Alt-history* doméstico en EE. UU. (años 30) donde la Gran Depresión, redes de influencia/financiamiento de la Alemania Nazi (`GER`) y el resentimiento latente en los antiguos estados confederados alimentan un movimiento reaccionario/supremacista contrario a la Unión.
+- **Base ya existente en el mod:** `CSA` (Estados Confederados), `TEX` (Texas) y `CAL` (California) ya existen completos en `country.csv`, `revolt.txt`, ministros, líderes, equipos tecnológicos e IA (`CSA_1945.ai`, `TEX_1945.ai`, `CAL_1945.ai`).
+- **Pendiente para futuro módulo:**
+  - [ ] **Incubación (1933–1937):** Eventos secretos de financiamiento/espionaje desde `GER` (Bund germano-estadounidense + oligarcas/políticos sureños) que suben `dissent` y polarizan la política interna de `USA`.
+  - [ ] **El Detonante:** Ascenso de un líder carismático radical que es **"misteriosamente asesinado"** (¿operación de falsa bandera alemana, extremistas propios o contrainteligencia federal?), volviendo insostenible la crisis constitucional.
+  - [ ] **Estallido (`civil_war` / secesión):** Secesión de `CSA` (con opción de `TEX` o `CAL` declarando autonomía/neutralidad o alineándose) y reparto equilibrado de divisiones, flota y CI para que `USA` no aplaste al Sur en 2 semanas ni colapse al instante.
+  - [ ] **Impacto Global:** Con `USA` paralizada internamente, se suspende de facto la Doctrina Monroe en LATAM (conectando perfecto con el Módulo 3 y 4) y cambia por completo el tablero de la SGM en Europa y el Pacífico (`GER` y `JAP` sin intervención estadounidense temprana).
+
+---
+
+## 9. Módulo / Expansión: Mundo Moderno y la Nueva Multipolaridad (`2000–2010+`)
+- **Objetivo:** Expandir la fecha límite de todos los escenarios más allá del año 2000 (ej. hasta **`2010`–`2020`**) para cubrir el orden unipolar/multipolar del siglo XXI, la Guerra contra el Terror, el ascenso de China (`CHI`/`CHC`) y su confrontación estratégica con Estados Unidos (`USA`), además de sus variantes paralelas en *Pax Germanica*, *Pax Fascista* y *Pax Soviética*.
+- **Viabilidad técnica en Darkest Hour (Europa Engine):** **100% posible.** El motor admite `enddate` y fechas de eventos posteriores a `2000` (hasta `2099`) sin modificar el ejecutable.
+- **Requisitos técnicos previos en el mod:**
+  - [ ] Actualizar `enddate` de los escenarios (`.eug`) y sus títulos de `...-1999` a `...-2010` (o superior).
+  - [ ] Ampliar `End Year` / `Retirement Year` en `db/ministers/*.csv`, `db/leaders/*.csv` y `db/tech/teams/*.csv` (hoy muchos terminan en `2000`/`2001`) para evitar que los gabinetes, generales y equipos tecnológicos queden vacíos al cruzar el año 2000, además de incorporar figuras reales `2000–2010`.
+  - [ ] Extender tecnologías tardías (`db/tech/*.txt`) y eventos del **6.º Director: La Nueva Multipolaridad (`2000–2010+`)** (ascenso económico/militar chino, crisis del estrecho de Taiwán, expansión de la OTAN/UE, resurgimiento ruso, 11-S y choques multipolares en Asia-Pacífico y Medio Oriente).
+
+---
+
+## 10. Guion Maestro *Pax Germanica* — Entreguerras y SGM Alternativa (`1923–1945+`)
+- **Principio Rector:** Las Potencias Centrales triunfantes (`U08`, `U09`, `OTT`, `BUL`, `SWE`) reivindican y sostienen los **sistemas monárquicos e imperiales** frente a las democracias derrotadas y el bloque socialista (reemplazando al Eje histórico en el ciclo de Entreguerras y SGM alternativa).
+- **Mapa Global Post-PGM & Focos de Tensión (1923–1939):**
+  - [ ] **África:** *Mittelafrika* (`U08`) cubre el cinturón central (Congo belga, África Ecuatorial/Oriental/Sudoeste Alemana, Nigeria, Costa de Oro, Rodesias, Kenia, Sierra Leona/Gambia); **Austria-Hungría (`U09`) inaugura su propio imperio colonial** despojando a Francia de **Madagascar, Argelia y África Occidental Francesa**, más el **Cuerno de África** (Yibuti + Somalia Británica + Somalia Italiana); **Marruecos, las islas menores y territorios americanos** permanecen con sus dueños franceses/británicos; el **Imperio Otomano (`OTT`)** recibe **Egipto, Sudán, Eritrea, Socotra**, Libia y el Dodecaneso.
+  - [ ] **Escandinavia:** **`SWE` se anexiona toda Finlandia** como botín de guerra (`FIN` desaparece). Eso detona que **`DEN` y `NOR` formen una alianza secreta** contra Suecia en Entreguerras respaldada por `ENG` y `FRA`.
+  - [ ] **Benelux y Suiza:** **`LUX`** queda anexado a `U08` y desaparece del mapa; `BEL` cede Valonia (`Liege`/`Arlon`) + Congo (`110064`) y queda como Estado tapón/títere (`Flandes`/`Bruselas` bajo tutela de `U08`); `HOL` permanece neutral con sus Indias; **`SCH` (Suiza)** permanece **estrictamente neutral** hasta la **SGM de *Pax Germanica*** (recordatorio obligatorio: el usuario tiene un guion propio estricto para Suiza que se activa recién al llegar a la SGM de esta rama).
+  - [ ] **URSS (`SOV`) Silenciosa y Contrapeso Revanchista:** Tras Brest-Litovsk, la **URSS** se mantiene quieta y silenciosa en 1918–1923, y al contrario que en el tronco histórico se acerca diplomáticamente a **`ENG`, `FRA`, `ITA` (alianza revanchista)** y a **`USA`** como contrapeso a las Potencias Centrales.
+  - [ ] **Iberia (Eventos Espejo de Guerra Civil):** En lugar de la Guerra Civil Española histórica, estalla una **Guerra Civil Española Alterna** entre la **Monarquía Española sostenida por los Carlistas y las Potencias Centrales** (`U08`/`U09`) contra un bando republicano-revolucionario apoyado por la `URSS`/`FRA`/`ENG` (sin franquismo). **Portugal (`POR`)** replica un conflicto espejo paralelo para sostener su monarquía.
+  - [ ] **Oriente Medio y Asia Interior:** `PER` (Irán) y `AFG` (Afganistán) caen bajo la **esfera de influencia otomana (`OTT`)**, junto con los emiratos del Golfo (`U51` Catar, `U53`, `OMN`, `U52`).
+  - [ ] **Raj Británico, ANZAC e Indochina:** El **Raj Británico (`ENG`/`IND`)** permanece en manos británicas (justificado por evento: Alemania/Austria priorizan sus conquistas africanas y los Otomanos reorganizan el mundo musulmán), sirviendo de baluarte imperial británico en la SGM alternativa junto con la expansión de **ANZAC (`AST`/`NZL`)**. En Asia Oriental, `JAP` sale debilitado (devuelve Qingdao) y se enfrenta en los años 30 a una **China (`UCH` / futura restauración Qing)** apoyada por las Potencias Centrales.
+  - [ ] **América (Detonante del Despertar de `USA`):** `USA` permanece aislado tras 1918 hasta ver caer las democracias americanas ante el auge de los **Bloques Monárquicos Americanos** respaldados por *Pax Germanica*:
+    1. **Resurgimiento de la Monarquía Brasileña (`BRA` Imperio del Brasil).**
+    2. **Gran Colombia Monárquica (`COL` + `VEN` + `ECU`).**
+    3. **Monarquía Centroamericana (`GUA`/`HON`/`NIC`/`COS`/`SAL`).**
+    4. **Unión Andina Monárquica** desde **Perú (`PRU`/`BOL`/`CHL`) hasta la Patagonia (`ARG`)**.
+    5. **Imperio Mexicano (`MEX`) con sus fronteras de 1848** (recuperación territorial frente a `USA` conectada al Pacto Zimmermann / eje Berlín–Veracruz, lista para detonar la guerra en Norteamérica).
+
+---
+
+## 11. Módulo / Expansión Especial (Modo Oculto): Apocalipsis Zombie (`ALI` — *Operation Dawnbreak*)
+- **Estado:** Backlog de expansión especial *(totalmente aislada: cero impacto en campañas históricas ni ramas alternas mientras no se active)*.
+- **Base verificada en el repositorio:**
+  - Tag libre **`ALI`** (`Alien Invaders` / `Alienigenas` en `mod/config/world_names.csv` y `mod/db/country.csv`, sin eventos ni IA propia).
+  - Slots de unidad libres contiguos desde **`d_11`** en `mod/db/units/division_types.txt` (actualmente termina en `d_10`).
+- **Incipiente guion inicial (4 actos):**
+  1. **Acto I — Paciente Cero y el Silencio Oficial (`1939–1941`, activación secreta):**
+     - Desbloqueable como escenario `.eug` independiente **y/o** easter egg secreto en `mode_sandbox`.
+     - Rumores de una fiebre anómala en un puerto/ciudad remota → intentos locales de cuarentena fallan → primera provincia cae en manos de **`ALI` (*Horda Zombie / Zombie Horde*)** con bandera/shield/icon/topbar propios, retrato de paciente cero / mente colmena e IA en guerra total sin diplomacia.
+  2. **Acto II — La Marea Urbana y la Paradoja del Clima:**
+     - Las grandes potencias inicialmente subestiman la plaga (o intentan usarla como arma) hasta perder grandes capitales.
+     - Cada gran metrópoli capturada por `ALI` dispara eventos `persistent` que engendran nuevas hordas, mientras el **invierno extremo** (Siberia, Canadá, invierno ruso) y los **desiertos** (Sáhara, Arabia, Gobi, Outback) las paralizan y desgastan.
+  3. **Acto III — *Tregua de la Humanidad / Operation Dawnbreak*:**
+     - Ante el riesgo de extinción, una cadena diplomática fuerza el cese de hostilidades (`peace`) entre URSS, EE. UU., Reino Unido, Alemania, Japón y los supervivientes, creando una coalición global temporal contra `ALI`.
+     - Se activan programas conjuntos de suministros de emergencia, fortificación de zonas frías/áridas y armas secretas (investigación de **cura**, armamento **incendiario** o **criogénico**).
+  4. **Acto IV — Epílogo de los Supervivientes:**
+     - Al erradicar a `ALI`, el jugador y las potencias supervivientes eligen entre consolidar una **Paz de Reconstrucción Mundial** o reanudar las viejas rivalidades hacia una **Guerra Fría en un mundo devastado**.
+- **Requisitos técnicos y de diseño pendientes:**
+  - [ ] Definir unidades exclusivas en slots contiguos `d_11`–`d_14` (opcional `d_15`–`d_16`) con `production = no` para humanos: `d_11` **Horda Infectada (*Shamblers*)**, `d_12` **Corredores / Mutantes (*Runners*)**, `d_13` **Juggernaut / Abominación**, `d_14` **Enjambre Costero / Vector Aéreo** *(opcional)*.
+  - [ ] **⚠️ Obligatorio:** actualizar el ancho de **`mod/gfx/map/hoi_counter_strip.bmp`** (formato 8-bit `BITMAPINFOHEADER` de 40 bytes) para coincidir exactamente con el nuevo total de tipos de unidad.
+  - [ ] Configurar `modifiers.csv` con fuertes castigos de congelamiento (`ATT/DEF/MOV_BLIZZARD`, `SNOW`, `FROZEN`: `-85%` a `-95%`, movimiento `-90%`), desecación (`DESERT`: `-75%`) y bonificación urbana (`ATT/DEF_URBAN`).
+  - [ ] Arte propio (bandera, shield, icon, topbar, retrato, sprites/iconos de unidad) + eventos en `db/events/` (rango libre `>= 450569`) + tracked en **GitHub Issue #4**.
