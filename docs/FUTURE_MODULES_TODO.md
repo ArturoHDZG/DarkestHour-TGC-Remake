@@ -178,6 +178,12 @@ Este documento registra los módulos pendientes detectados tras completar la aud
   1. **Evento secreto por consola `F12` (100% invisible en partidas normales):** evento sin fecha automática (`event <ID>`, pistas crípticas repartidas en releases/changelogs/imágenes o textos de Sebastopol) que detona la cadena desde 1942.
   2. **Cadena secreta opcional en Sandbox (`mode_sandbox`):** jugando `GER` o `SOV` en junio de 1942, decisión discreta sobre el *«informe anómalo en Sebastopol»* que solo activa la plaga si el jugador decide seguir excavando (IA nunca la dispara).
   3. **Escenario `.eug` independiente oculto:** archivo aparte (ej. activable/renombrable o presentado en un futuro release tras soltar pistas a la comunidad).
+- **Cómo sembrar pistas sin regalar la sorpresa:**
+  - *Archivo de trucos (`.txt`):* línea censurada al estilo *«Sebastopol, June 1942. 800mm penetrated too deep. F12 -> event [REDACTADO]»* (o pequeño acertijo histórico para obtener el ID).
+  - *Evento de flavor inofensivo (junio 1942):* noticia de 1 opción sobre el disparo del *Schwerer Gustav* en Sebastopol citando un *«Expediente #XXXXXX»* sellado.
+  - *Nota al pie en el changelog:* frase suelta tipo *«P.D.: Se selló un informe anómalo cerca de Sebastopol (1942). No recomendamos investigar.»*
+  - *Freno de seguridad en el evento detonante:* 2 opciones (*Romper el sello* vs. *Volver a sellar el expediente*) para no arruinar partidas serias por curiosidad.
+  - *Camuflaje de archivo:* nombrar el `.txt` como **`Operation_Dawnbreak.txt`** o **`Case_800.txt`** (no `Zombies.txt`) para prolongar el misterio ante curiosos que abren `db/events/`.
 - **Requisitos técnicos y de diseño pendientes:**
   - [ ] Definir unidades exclusivas en slots contiguos `d_11`–`d_14` (opcional `d_15`–`d_16`) con `production = no` para humanos: `d_11` **Horda Infectada (*Shamblers*)**, `d_12` **Corredores / Mutantes (*Runners*)**, `d_13` **Juggernaut / Abominación**, `d_14` **Enjambre Costero / Vector Anfibio** *(desembarco por fuga SS/NKVD)*.
   - [ ] **⚠️ Obligatorio:** actualizar el ancho de **`mod/gfx/map/hoi_counter_strip.bmp`** (formato 8-bit `BITMAPINFOHEADER` de 40 bytes) para coincidir exactamente con el nuevo total de tipos de unidad.

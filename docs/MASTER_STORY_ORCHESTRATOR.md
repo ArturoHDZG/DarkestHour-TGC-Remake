@@ -197,7 +197,7 @@ El desglose completo de alcance y tareas pendientes vive ahora versionado en el 
   - **Flota Unida del Pacífico (*Yamato* + *USS Pennsylvania*):** paz `USA`–`JAP` y bombardeo costero conjunto sobre la costa china infectada para frenar la marea.
   - **Pacto de Supervivencia Occidental:** **Churchill, De Gaulle, Mussolini y Hitler** abandonan la guerra europea ante la amenaza existencial; alertas de *«buque fantasma / cuarentena rota»* (`d_14`) mientras caen **París, Ámsterdam, Venecia** y grandes urbes.
   - **Compatibilidad:** derivado de la SGM histórica de 1942 (no choca con *Pax Germanica*).
-  - **Activación secreta (*Hidden Scenario*, estilo *`how do you turn this on`*):** consola `F12` (`event <ID>` invisible con pistas comunitarias), cadena secreta opcional en `mode_sandbox` (`GER`/`SOV` jun 1942) o `.eug` independiente oculto.
+  - **Activación secreta (*Hidden Scenario*, estilo *`how do you turn this on`*):** consola `F12` (`event <ID>` invisible con pistas comunitarias), cadena secreta opcional en `mode_sandbox` (`GER`/`SOV` jun 1942) o `.eug` independiente oculto. *(Pistas: línea censurada en `.txt`, flavor *Expediente #XXXXXX* en jun 1942, P.D. en changelog, opción de cancelar, y nombre clave `Operation_Dawnbreak.txt` / `Case_800.txt`.)*
 - **Unidades exclusivas (`division_types.txt`, slots contiguos `d_11`–`d_14`, opcional `d_15`–`d_16`):**
   - Bloqueadas con `production = no` y desbloqueadas exclusivamente para `ALI` (cero impacto en campañas normales).
   - `d_11` **Horda Infectada (*Shamblers*):** baratísima, moral altísima, gran fuerza numérica, lenta.
