@@ -175,7 +175,7 @@ El desglose completo de alcance y tareas pendientes vive ahora versionado en el 
 | **8. Segunda Guerra Civil Americana** | `USA`, `CSA`, `TEX`, `CAL` | Infiltración alemana en los 30, asesinato detonante, secesión equilibrada y parálisis de la Doctrina Monroe. | 🔴 Pendiente |
 | **9. Mundo Moderno (`2000–2010+`)** | Global (`USA`/`CHI`/`CHC`/`RUS`) | Extender `enddate`, años de retiro de ministros/líderes/equipos, tecnologías y 6.º Director (Nueva Multipolaridad). | 🔴 Pendiente |
 | **10. *Pax Germanica* Entreguerras/SGM** | `U08`, `U09`, `OTT`, `BUL`, `SWE`, `POR`, `SPA`, `ITA`, `SCH` | Detallado en la **Sección 4** de este documento. | 🟡 En curso (`v2.1+`) |
-| **11. Apocalipsis Zombie (*Operation Dawnbreak*)** | `ALI` (`d_11`–`d_14`) | Escenario oculto / easter egg Sandbox (`1939–1941`). Ver **§7.1** y GitHub **Issue #4**. | 🔴 Pendiente |
+| **11. Apocalipsis Zombie (*Operation Dawnbreak*)** | `ALI` (`d_11`–`d_14`) | Escenario oculto / easter egg Sandbox (`1942–1943+`). Ver **§7.1** y GitHub **Issue #4**. | 🔴 Pendiente |
 
 ### 7.1 Expansión Especial / Modo Oculto (ToDo): Apocalipsis Zombie (`ALI` — *Operation Dawnbreak*)
 - **Estado:** 🔴 Backlog de expansión futura *(no afecta a las campañas históricas ni a las ramas alternas mientras no se active)*.
@@ -190,18 +190,23 @@ El desglose completo de alcance y tareas pendientes vive ahora versionado en el 
   2. **Sep–oct 1942 — *Ruinas de Stalingrado y Fuga Asintomática*:** brote en pleno cerco; evacuaciones de heridos/prisioneros generan **focos secundarios** en Europa y Asia.
   3. **Nov 1942 — *La Tregua del Volga*:** restos del 6.º Ejército alemán y la 62.ª División soviética forman el primer frente común espontáneo en Stalingrado.
   4. **Dic 1942 – feb 1943 — *El Invierno como Escudo*:** las heladas congelan a las hordas y abren la ventana para pactar la ***Tregua de la Humanidad / Operation Dawnbreak*** (`peace` global, cooperación científica —cura, incendiarias/criogénicas— y epílogo Paz vs. Guerra Fría).
-  5. *(Segunda parte / salto a América pendiente de definición.)*
+- **Guion aprobado — Segunda Parte (`1943+`, Fuga Transoceánica y Bastiones Naturales):**
+  - **Ley de diseño innegociable:** **NO hay mutaciones resistentes al frío, desiertos ni montañas.** *«El bastión final de los hombres no son muros, son los desiertos, las montañas frías y el invierno.»* Todo lo demás (llanuras templadas, bosques húmedos, selvas y ciudades) es tierra fértil del hongo.
+  - **SS (Himmler / *Ahnenerbe*) → América:** submarinos (`U-boats`) con portadores/esporas destinados a sabotaje atlántico pierden el control e infectan los puertos y costas de América.
+  - **NKVD (Beria) → Asia y Oceanía:** experimentos soviéticos de militarización biológica escapan en transportes/submarinos hacia el Pacífico, infectando Asia Oriental, Sudeste Asiático y Oceanía.
+  - **Tensión política:** descubrir estos programas secretos en plena tregua sacude la confianza de la coalición humana (*buque fantasma / cuarentena rota* → `d_14` costeros).
 - **Unidades exclusivas (`division_types.txt`, slots contiguos `d_11`–`d_14`, opcional `d_15`–`d_16`):**
   - Bloqueadas con `production = no` y desbloqueadas exclusivamente para `ALI` (cero impacto en campañas normales).
   - `d_11` **Horda Infectada (*Shamblers*):** baratísima, moral altísima, gran fuerza numérica, lenta.
   - `d_12` **Corredores / Mutantes (*Runners*):** rápida y letal en llanura y combate urbano.
   - `d_13` **Juggernaut / Abominación:** blindaje biológico pesado para romper frentes fortificados.
-  - `d_14` **Enjambre Costero / Vector Aéreo *(opcional)*:** capacidad de cruce marítimo o propagación por puertos/aire.
+  - `d_14` **Enjambre Costero / Vector Anfibio *(desembarco por fuga SS/NKVD)*:** propagación hacia puertos/costas.
   - **⚠️ Requisito técnico obligatorio del motor:** `division_types.txt` **no admite huecos** entre slots y exige actualizar el ancho de **`gfx/map/hoi_counter_strip.bmp`** (formato 8-bit `BITMAPINFOHEADER` de 40 bytes) para coincidir exactamente con el nuevo total de tipos de unidad.
 - **Debilidad climática y propagación urbana (`modifiers.csv` + eventos):**
-  - **Congelamiento:** fuertes penalizaciones en `ATT/DEF/MOV_BLIZZARD`, `SNOW` y `FROZEN` (`-85%` a `-95%` combate, `-90%` movimiento — se frenan en Siberia, Canadá e invierno ruso).
-  - **Desecación:** penalización severa en `ATT/DEF/MOV_DESERT` (ej. `-75%` en Sáhara, Arabia, Gobi, Outback).
-  - **Combate e infección urbana:** bonificadores positivos en `ATT_URBAN` / `DEF_URBAN` + eventos `persistent` que generan nuevas hordas al capturar grandes ciudades, con desgaste/sin refuerzos en zonas áridas o polares.
+  - **Congelamiento (inalterable):** `ATT/DEF/MOV_BLIZZARD`, `SNOW` y `FROZEN` (`-85%` a `-95%` combate, `-90%` movimiento — Siberia, Canadá e invierno ruso).
+  - **Desecación (inalterable):** `ATT/DEF/MOV_DESERT` (`-75%` a `-85%` — Sáhara, Arabia, Gobi, Outback).
+  - **Montañas frías (inalterable):** `ATT/DEF/MOV_MOUNTAIN` (`-65%` a `-80%` — Alpes, Andes, Rocosas, Ural, Himalaya).
+  - **Tierra fértil / combate urbano:** bonificadores positivos en `ATT_URBAN` / `DEF_URBAN` (llanura/selva) + eventos `persistent` que generan nuevas hordas al capturar grandes ciudades, con desgaste/sin refuerzos en zonas áridas, montañosas o polares.
 
 ---
 
