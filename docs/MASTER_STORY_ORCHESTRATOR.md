@@ -49,6 +49,25 @@ Cada cierre de era debe actualizar explícitamente los nombres de alianza (`alli
 - **1945–1999 (Tronco Histórico):** se desactiva el `Eje` → `Aliados` y `Komintern` transmutan a **`OTAN` (`WESTERNBLOC_1949`)** y **`Pacto de Varsovia` (`EASTERNBLOC_1955`)**.
 - **Rama 1 — Pax Germanica:** al 25 jul 1923 quedan en **`P. Centrales` (`central`)** únicamente **`U08` y `U09`** (+ títeres europeos directos); **`OTT`, `BUL` y `SWE`** salen de la alianza para sus propias esferas (`450559`–`450561`). En los años 30 nace la **Coalición Revanchista** (`FRA` + `ENG` + `ITA`).
 
+### 1.4 Taxonomía y Mapa Oficial de Directores Maestros (Tipo A vs. Tipo B)
+- **Tipo A — Director de Era / Paz (sin conflicto mundial):** carriles deterministas graduales por sub-bloque (sin alterar el curso global) + **1 salida a Sandbox**.
+- **Tipo B — Director de Conflicto Mundial (guerra global o bifurcación bipolar crítica):** **5 opciones fijas** → **2 deterministas** (histórica vs. alt-history principal) + **2 abiertas / semideterministas** (`67/33` ligera ventaja para cada bando) + **1 salida a Sandbox**.
+- **Guardias obligatorios:** todo Director debe bloquear `mode_sandbox` y las flags de las ramas opuestas (`cpvictory`, `force_axis_victory_highcastle`, `force_cold_war_soviet_victory`, etc.) para no dispararse en otra línea temporal.
+
+| # | Tronco Histórico (`1900–2000+`) | ID | Tipo | Estado y pendientes clave |
+|---|---|---|---|---|
+| **1.º** | *Belle Époque* (`1900–1914`) | `231700` | **A** | ✅ Listo (`4` opciones: Sandbox + 3 carriles escalonados). |
+| **2.º** | *La Gran Guerra* (`1914–24 jul 1923`) | `231034` | **B** | ✅ Listo (`5` opciones: Entente / *Pax Germanica* / 2 abiertas `67/33` / Sandbox). |
+| **3.º** | *Entreguerras* (`25 jul 1923–1939`) | `231036` | **A** | 🟡 Reestructurar como **Tipo A puro** (desacoplar SGM/Guerra Fría y alinear prosa a `231700`/`231034`). |
+| **4.º** | *Segunda Guerra Mundial* (`1939–1945`) | `231870` | **B** | 🟡 Solo `3` opciones hoy: añadir **2 abiertas `67/33`** y **blindar `trigger`** (hoy solo tiene `ai = no`). |
+| **5.º** | *Guerra Fría Temprana* (`1945–oct 1962`) | `231880` | **A** | 🟡 Convertir de `4` opciones actuales a **Tipo A puro** (mudar *Pax Soviética* y WW3 al 6.º Director) y **blindar `trigger`** (hoy solo tiene `ai = no`). |
+| **6.º** | *Crisis de los Misiles / Guerra Fría Tardía* (`oct 1962–1991/2000+`) | *(nuevo)* | **B** | 🔴 **Por crear** justo antes de oct 1962: (1) Determinista Histórica · (2) Determinista *Pax Soviética* · (3) Abierta ventaja OTAN/EE. UU. (`67/33`, posible escalada WW3) · (4) Abierta ventaja URSS/Pacto (`67/33`, posible escalada WW3) · (5) Sandbox. *(Era `2000–2010+` futura = Tipo A.)* |
+
+- **Regla de Directores Espejo en Ramas Alternas:**
+  - **Rama 1 — *Pax Germanica* (`U08` / `cpvictory`):** **SÍ** lleva Directores espejo paralelos (Entreguerras **[A]**, SGM Alterna **[B]**, Guerra Fría Imperial **[A/B]**).
+  - **Rama 2 — *Pax Fascista* (`GER` / `force_axis_victory_highcastle`):** **SÍ** lleva Directores espejo paralelos (Posguerra / *Reichskommissariats* **[A]**, Crisis Global del Eje **[B]**).
+  - **Rama 3 — *Pax Soviética* (`SOV` / `force_cold_war_soviet_victory`):** **NO** lleva Directores espejo adicionales por ahora — al nacer en **octubre de 1962** (cerca del final actual en `1999`), basta con su cadena de consolidación/desenlace hasta `2000`. *(Solo se reconsidera si el mod se extiende a `2010+`.)*
+
 ---
 
 ## 2. Matriz Maestra de Ramas × Bloques Temporales (`1900–2000+`)
@@ -57,12 +76,12 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 
 | Bloque Temporal | Tronco Histórico | Rama 1: Pax Germanica (`U08` / `cpvictory`) | Rama 2: Pax Fascista (`GER`) | Rama 3: Pax Soviética (`SOV`) |
 |---|---|---|---|---|
-| **Era 1: `1900–1914`** *(Belle Époque)* | ✅ Cerrado (`1900.eug`, `231700`) | *(comparte arranque hasta jun 1914)* | — | — |
-| **Era 2: `1914–24 jul 1923`** *(Gran Guerra)* | ✅ Cerrado (`1914.eug`, `1923.eug`, `231034`) | ✅ Cerrado (`1923_pax_germanica.eug`, `450515–450566`) | — | — |
-| **Era 3: `1923–1936`** *(Entreguerras)* | 🟡 **Próximo (`v2.1`)** — auditar prosa director + mapa/eventos | 🟡 **Próximo (`v2.1`)** — Portugal, España, China `U74`, Nórdicos, Otomanos | — | — |
-| **Era 4: `1936–1945`** *(SGM / Guerra Global)* | 🟡 Base legacy — auditar tras `v2.1` | 🔴 **SGM Alt** — Revanchistas + `SOV` + `USA` vs. `U08`/`U09` (**¡activar Suiza!**) | 🟡 Base legacy (`U40–U48`) | — |
-| **Era 5: `1945–1980`** *(Guerra Fría)* | 🟡 Base legacy (`ColdWar_Historical_Director.txt`) | 🔴 Guerra Fría Imperial (`231970–231978` base) | 🔴 Guerra Fría del Eje | 🟡 Base legacy (`U10–U35`) |
-| **Era 6: `1980–2000+`** *(Era Moderna)* | 🔴 Por auditar y cerrar | 🔴 Desenlace Imperial (`231979–231988` base) | 🔴 Por diseñar | 🔴 Por diseñar |
+| **Era 1: `1900–1914`** *(Belle Époque)* | ✅ Cerrado (`1900.eug`, `231700` **[A]**) | *(comparte arranque hasta jun 1914)* | — | — |
+| **Era 2: `1914–24 jul 1923`** *(Gran Guerra)* | ✅ Cerrado (`1914.eug`, `1923.eug`, `231034` **[B]**) | ✅ Cerrado (`1923_pax_germanica.eug`, `450515–450566`) | — | — |
+| **Era 3: `1923–1939`** *(Entreguerras)* | 🟡 **Próximo (`v2.1`)** — `231036` **[A]** + auditoría | 🟡 **Próximo (`v2.1`)** — Director PG **[A]**, `POR`, `ITA`, `SPA`, `U74`, Nórdicos, Otomanos | — | — |
+| **Era 4: `1939–1945`** *(SGM / Guerra Global)* | 🟡 `231870` **[B]** (añadir 2 abiertas + guards) | 🔴 **SGM Alt** — Director PG **[B]** (**¡activar Suiza!**) | 🟡 Base legacy (`U40–U48`) | — |
+| **Era 5: `1945–oct 1962`** *(Guerra Fría Temprana)* | 🟡 `231880` **[A]** (convertir a Tipo A + guards) | 🔴 Guerra Fría Imperial espejo **[A]** (`231970–231978` base) | 🔴 Posguerra / *RK* espejo **[A]** | — |
+| **Era 6: `oct 1962–2000+`** *(Crisis de Cuba → Era Moderna)* | 🔴 Nuevo 6.º Director **[B]** (Cuba / *Pax Soviética* / WW3 abierta) | 🔴 Desenlace Imperial espejo (`231979–231988` base) | 🔴 Crisis Global del Eje espejo **[B]** | 🟡 Sin Director extra (consolidación `U10–U35` hasta `1999`) |
 
 ---
 
@@ -173,6 +192,7 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 
 ## 6. Guion Maestro — Rama 3: Pax Soviética (`SOV` / Eurasia Socialista)
 - **Estado:** 🟡 Base heredada (`ColdWar_Historical_Director.txt`, Repúblicas Populares `U10–U35`).
+- **Directores espejo:** **NO requiere Directores adicionales** por ahora — al bifurcarse en **octubre de 1962** (6.º Director, Crisis de los Misiles) cerca del límite actual del mod (`1999`), basta con su cadena de consolidación/eventos hasta el 2000. *(Revisar solo si se extiende a `2010+`.)*
 - **Pendiente tras Rama 2:**
   - [ ] Escenario de arranque post-victoria soviética continental (con tipografía `render_scenario_selectors.py --subtitle "PAX SOVIETICA" --theme emerald`).
   - [ ] Auditoría de `U10–U35`, ruptura sino-soviética / multipolaridad, y desenlace hacia `1990–2000+`.

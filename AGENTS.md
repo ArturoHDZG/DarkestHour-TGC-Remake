@@ -36,6 +36,11 @@ Every future bugfix, war chain, diplomatic event, or expansion MUST strictly obe
      - **2 options:** **`67 / 33`** (2/3 historical vs. 1/3 ahistorical)
      - **3 options:** **`55 / 30 / 15`** (historical majority / tactical variant / strong divergence)
      - **4 options:** **`50 / 25 / 15 / 10`** (descending from most historical to boldest divergence)
+3. **Mandatory 2-Type Master Director Taxonomy (Every Era & Mirror Branch):**
+   - **Type A — Era / Peace Director (no world war):** Gradual deterministic rails by sub-block (without altering the global outcome) + **1 Sandbox exit**.
+   - **Type B — World Conflict Director (precedes/governs a global war or bipolar flashpoint):** Strictly **5 options**: **2 deterministic** (historical vs. primary alt-history) + **2 open / semi-deterministic (`67/33` edge for each side)** + **1 Sandbox exit**.
+   - **Historical 6-Director Sequence:** (1) `231700` *Belle Époque* `1900–1914` **[A]** · (2) `231034` *Great War* `1914–Jul 24, 1923` **[B]** · (3) `231036` *Interwar* `Jul 25, 1923–1939` **[A]** *(decouple WWII/CW)* · (4) `231870` *WWII* `1939–1945` **[B]** *(needs 2 open options + branch guards)* · (5) `231880` *Early Cold War* `1945–Oct 1962` **[A]** *(move Pax Soviética/WW3 out + add branch guards)* · (6) *Cuban Missile Crisis / Late Cold War* `Oct 1962–1991/2000+` **[B, NEW]** *(Historical / Pax Soviética / 2 open `67/33` with possible WW3 escalation / Sandbox)*. *(Future `2000–2010+` era = Type A.)*
+   - **Mirror Directors:** **Pax Germanica** and **Pax Fascista** get parallel mirror Directors (matching Types A/B). **Pax Soviética** does **NOT** get additional mirror Directors for now (starts Oct 1962, near the 1999 enddate — consolidation events only). Every Director MUST guard against `mode_sandbox` and opposing branch flags (`cpvictory`, `force_axis_victory_highcastle`, `force_cold_war_soviet_victory`).
 
 ---
 
