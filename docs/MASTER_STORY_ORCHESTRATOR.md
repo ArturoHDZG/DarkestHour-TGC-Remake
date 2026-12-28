@@ -180,15 +180,17 @@ El desglose completo de alcance y tareas pendientes vive ahora versionado en el 
 ### 7.1 Expansión Especial / Modo Oculto (ToDo): Apocalipsis Zombie (`ALI` — *Operation Dawnbreak*)
 - **Estado:** 🔴 Backlog de expansión futura *(no afecta a las campañas históricas ni a las ramas alternas mientras no se active)*.
 - **Activación aislada (Escenario oculto / Easter Egg):**
-  - Escenario `.eug` independiente desbloqueable **y/o** decisión/evento secreto de activación (`1939–1941`, solo `mode_sandbox`).
+  - Escenario `.eug` independiente desbloqueable **y/o** decisión/evento secreto de activación (`1942`, solo `mode_sandbox`).
 - **Tag y facción (`ALI`):**
   - Reutilizar el tag libre `ALI` (actualmente `Alien Invaders` / `Alienigenas` en `world_names.csv` y `country.csv`, sin eventos ni IA propia).
   - Renombrar a *Zombie Horde* / *Horda Zombie*, con bandera/shield/icon/topbar propios, retrato de paciente cero / mente colmena, e IA ultra agresiva en guerra total sin diplomacia contra todas las naciones humanas.
-- **Guion inicial (4 actos):**
-  1. **Acto I — Paciente Cero y el Silencio Oficial (`1939–1941`):** brote remoto, cuarentena fallida, caída de la primera provincia en manos de `ALI`.
-  2. **Acto II — La Marea Urbana y la Paradoja del Clima:** subestimación inicial de las potencias, propagación por grandes metrópolis e impacto decisivo de invierno/desiertos.
-  3. **Acto III — *Tregua de la Humanidad / Operation Dawnbreak*:** cadena de paz inmediata (`peace`) entre URSS, EE. UU., Reino Unido, Alemania, Japón y demás potencias; coalición temporal contra `ALI`, cooperación científica (cura, armas incendiarias/criogénicas) y suministros de emergencia.
-  4. **Acto IV — Epílogo de los Supervivientes:** bifurcación final entre mantener la paz mundial o desencadenar la Guerra Fría en un mundo devastado.
+- **Patógeno:** **Hongo / espora prehistórica** liberado de un meteorito antiguo bajo roca (explica de forma orgánica el letargo invernal, la desecación desértica, el auge urbano y la fase latente asintomática).
+- **Guion aprobado — Primera Parte (`1942–1943`):**
+  1. **Junio 1942 — *El Disparo de Sebastopol*:** `Schwerer Gustav` (800 mm) perfora ~30 m de roca en Crimea y fractura el meteorito; soldados soviéticos infectados asintomáticos retroceden hacia el Don y Stalingrado.
+  2. **Sep–oct 1942 — *Ruinas de Stalingrado y Fuga Asintomática*:** brote en pleno cerco; evacuaciones de heridos/prisioneros generan **focos secundarios** en Europa y Asia.
+  3. **Nov 1942 — *La Tregua del Volga*:** restos del 6.º Ejército alemán y la 62.ª División soviética forman el primer frente común espontáneo en Stalingrado.
+  4. **Dic 1942 – feb 1943 — *El Invierno como Escudo*:** las heladas congelan a las hordas y abren la ventana para pactar la ***Tregua de la Humanidad / Operation Dawnbreak*** (`peace` global, cooperación científica —cura, incendiarias/criogénicas— y epílogo Paz vs. Guerra Fría).
+  5. *(Segunda parte / salto a América pendiente de definición.)*
 - **Unidades exclusivas (`division_types.txt`, slots contiguos `d_11`–`d_14`, opcional `d_15`–`d_16`):**
   - Bloqueadas con `production = no` y desbloqueadas exclusivamente para `ALI` (cero impacto en campañas normales).
   - `d_11` **Horda Infectada (*Shamblers*):** baratísima, moral altísima, gran fuerza numérica, lenta.

@@ -154,20 +154,16 @@ Este documento registra los módulos pendientes detectados tras completar la aud
 ## 11. Módulo / Expansión Especial (Modo Oculto): Apocalipsis Zombie (`ALI` — *Operation Dawnbreak*)
 - **Estado:** Backlog de expansión especial *(totalmente aislada: cero impacto en campañas históricas ni ramas alternas mientras no se active)*.
 - **Base verificada en el repositorio:**
-  - Tag libre **`ALI`** (`Alien Invaders` / `Alienigenas` en `mod/config/world_names.csv` y `mod/db/country.csv`, sin eventos ni IA propia).
+  - Tag libre **`ALI`** (`Alien Invaders` / `Alienigenas` en `mod/config/world_names.csv` y `mod/db/country.csv`, sin eventos ni IA propia; además existen sprites base `T-INFANTRY A-FIRE C-ALI*.bmp`).
   - Slots de unidad libres contiguos desde **`d_11`** en `mod/db/units/division_types.txt` (actualmente termina en `d_10`).
-- **Incipiente guion inicial (4 actos):**
-  1. **Acto I — Paciente Cero y el Silencio Oficial (`1939–1941`, activación secreta):**
-     - Desbloqueable como escenario `.eug` independiente **y/o** easter egg secreto en `mode_sandbox`.
-     - Rumores de una fiebre anómala en un puerto/ciudad remota → intentos locales de cuarentena fallan → primera provincia cae en manos de **`ALI` (*Horda Zombie / Zombie Horde*)** con bandera/shield/icon/topbar propios, retrato de paciente cero / mente colmena e IA en guerra total sin diplomacia.
-  2. **Acto II — La Marea Urbana y la Paradoja del Clima:**
-     - Las grandes potencias inicialmente subestiman la plaga (o intentan usarla como arma) hasta perder grandes capitales.
-     - Cada gran metrópoli capturada por `ALI` dispara eventos `persistent` que engendran nuevas hordas, mientras el **invierno extremo** (Siberia, Canadá, invierno ruso) y los **desiertos** (Sáhara, Arabia, Gobi, Outback) las paralizan y desgastan.
-  3. **Acto III — *Tregua de la Humanidad / Operation Dawnbreak*:**
-     - Ante el riesgo de extinción, una cadena diplomática fuerza el cese de hostilidades (`peace`) entre URSS, EE. UU., Reino Unido, Alemania, Japón y los supervivientes, creando una coalición global temporal contra `ALI`.
-     - Se activan programas conjuntos de suministros de emergencia, fortificación de zonas frías/áridas y armas secretas (investigación de **cura**, armamento **incendiario** o **criogénico**).
-  4. **Acto IV — Epílogo de los Supervivientes:**
-     - Al erradicar a `ALI`, el jugador y las potencias supervivientes eligen entre consolidar una **Paz de Reconstrucción Mundial** o reanudar las viejas rivalidades hacia una **Guerra Fría en un mundo devastado**.
+- **Naturaleza del patógeno:** **Hongo / espora prehistórica** (origen extraterrestre, fracturado de un meteorito antiguo enterrado bajo roca). Biológicamente justifica el **aletargamiento por frío extremo**, la **desecación en desiertos**, el **auge en ciudades húmedas en ruinas** y una **fase latente asintomática** en pulmones/heridas.
+- **Guion aprobado — Primera Parte (`1942–1943`):**
+  1. **Junio 1942 — *El Disparo de Sebastopol*:** durante el sitio de Crimea, el cañón ferroviario alemán **`Schwerer Gustav` (800 mm)** perfora ~30 m de roca sólida (*Bahía Severnaya*) y fractura accidentalmente un fragmento de meteorito enterrado hace eones. El parte alemán menciona una cavidad vitrificada anómala; zapadores y soldados soviéticos que recuperan la zona se infectan de forma asintomática y son evacuados hacia el Don y Stalingrado (ambos mandos lo atribuyen a gases o tifus).
+  2. **Septiembre–octubre 1942 — *Las Ruinas de Stalingrado y la Fuga Asintomática*:** la incubación madura en pleno cerco. Los caídos de ambos bandos se levantan en los sótanos y alcantarillas del Volga. Al principio, tanto la `Wehrmacht` como el `NKVD` evacuan heridos, prisioneros y muestras por tren/barco hacia la retaguardia, provocando **focos secundarios** en Europa y Asia *(clave para que la IA no aplaste a `ALI` en 2 días)*.
+  3. **Noviembre 1942 — *La Tregua del Volga*:** acorralados entre las mismas ruinas, restos del **6.º Ejército alemán** y la **62.ª División soviética** forman de manera espontánea el primer frente común de supervivencia — disparando hombro con hombro contra las hordas, escandalizando inicialmente a Berlín y Moscú.
+  4. **Diciembre 1942 – febrero 1943 — *El Invierno como Escudo*:** al caer las heladas rusas, **las esporas y hordas se congelan en el frente**, regalando a la humanidad una única ventana desesperada hasta el deshielo de primavera para negociar la ***Tregua de la Humanidad / Operation Dawnbreak*** (cese de hostilidades `peace` + coalición temporal + investigación conjunta de cura/armamento incendiario y criogénico).
+  5. **Epílogo de los Supervivientes:** al erradicar a `ALI`, bifurcación final entre **Paz de Reconstrucción Mundial** o una **Guerra Fría en un mundo devastado**.
+- **Segunda parte / arco transoceánico:** *(pendiente de aprobación final — no integrada aún en guion).*
 - **Requisitos técnicos y de diseño pendientes:**
   - [ ] Definir unidades exclusivas en slots contiguos `d_11`–`d_14` (opcional `d_15`–`d_16`) con `production = no` para humanos: `d_11` **Horda Infectada (*Shamblers*)**, `d_12` **Corredores / Mutantes (*Runners*)**, `d_13` **Juggernaut / Abominación**, `d_14` **Enjambre Costero / Vector Aéreo** *(opcional)*.
   - [ ] **⚠️ Obligatorio:** actualizar el ancho de **`mod/gfx/map/hoi_counter_strip.bmp`** (formato 8-bit `BITMAPINFOHEADER` de 40 bytes) para coincidir exactamente con el nuevo total de tipos de unidad.
