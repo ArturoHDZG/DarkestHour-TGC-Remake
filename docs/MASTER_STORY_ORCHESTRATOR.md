@@ -154,6 +154,29 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
 ## 7. Módulos y Expansiones Regionales Transversales
 Las expansiones de nicho se detallan en el tracker técnico de módulos (`UES` Unión Europea, `U74`/`UCH` China Imperial, Gigantes de Iberoamérica `MEX`/`ARG`/`BRA`, *¡Una, Grande y Libre!* `SPA`/`SPR`, Renacimiento de los Califatos `ARA`/`OTT`/`EGY`/`SAU`, y auditoría visual de retratos/tech teams/sprites). Al integrar cualquiera de ellos, **registrar primero sus hitos y banderas espejo en las secciones 3–6 de este orquestador**.
 
+### 7.1 Expansión Especial / Modo Oculto (ToDo): Apocalipsis Zombie (`ALI` — *Operation Dawnbreak*)
+- **Estado:** 🔴 Backlog de expansión futura *(no afecta a las campañas históricas ni a las ramas alternas mientras no se active)*.
+- **Activación aislada (Escenario oculto / Easter Egg):**
+  - Escenario `.eug` independiente desbloqueable **y/o** decisión/evento secreto de activación (`1939–1941`, solo `mode_sandbox`).
+- **Tag y facción (`ALI`):**
+  - Reutilizar el tag libre `ALI` (actualmente `Alien Invaders` / `Alienigenas` en `world_names.csv` y `country.csv`, sin eventos ni IA propia).
+  - Renombrar a *Zombie Horde* / *Horda Zombie*, con bandera/shield/icon/topbar propios, retrato de paciente cero / mente colmena, e IA ultra agresiva en guerra total sin diplomacia contra todas las naciones humanas.
+- **Unidades exclusivas (`division_types.txt`, slots contiguos `d_11`–`d_14`, opcional `d_15`–`d_16`):**
+  - Bloqueadas con `production = no` y desbloqueadas exclusivamente para `ALI` (cero impacto en campañas normales).
+  - `d_11` **Horda Infectada (*Shamblers*):** baratísima, moral altísima, gran fuerza numérica, lenta.
+  - `d_12` **Corredores / Mutantes (*Runners*):** rápida y letal en llanura y combate urbano.
+  - `d_13` **Juggernaut / Abominación:** blindaje biológico pesado para romper frentes fortificados.
+  - `d_14` **Enjambre Costero / Vector Aéreo *(opcional)*:** capacidad de cruce marítimo o propagación por puertos/aire.
+  - **⚠️ Requisito técnico obligatorio del motor:** `division_types.txt` **no admite huecos** entre slots y exige actualizar el ancho de **`gfx/map/hoi_counter_strip.bmp`** (formato 8-bit `BITMAPINFOHEADER` de 40 bytes) para coincidir exactamente con el nuevo total de tipos de unidad.
+- **Debilidad climática y propagación urbana (`modifiers.csv` + eventos):**
+  - **Congelamiento:** fuertes penalizaciones en `ATT/DEF/MOV_BLIZZARD`, `SNOW` y `FROZEN` (`-85%` a `-95%` combate, `-90%` movimiento — se frenan en Siberia, Canadá e invierno ruso).
+  - **Desecación:** penalización severa en `ATT/DEF/MOV_DESERT` (ej. `-75%` en Sáhara, Arabia, Gobi, Outback).
+  - **Combate e infección urbana:** bonificadores positivos en `ATT_URBAN` / `DEF_URBAN` + eventos `persistent` que generan nuevas hordas al capturar grandes ciudades, con desgaste/sin refuerzos en zonas áridas o polares.
+- **Alianza Mundial (*Tregua de la Humanidad* / *Operation Dawnbreak*):**
+  - Cadena de paz inmediata (`peace`) entre URSS, EE. UU., Reino Unido, Alemania, Japón y demás potencias para formar una coalición global temporal contra `ALI`.
+  - Cooperación científica/industrial y rama secreta de investigación (cura, armamento incendiario/criogénico) + suministros de emergencia.
+  - **Epílogo:** tras derrotar a `ALI`, bifurcación final entre mantener la paz mundial o desencadenar la Guerra Fría entre los supervivientes.
+
 ---
 
 ## 8. Checklist Obligatorio Antes de Codificar un Nuevo Bloque / Cadena
