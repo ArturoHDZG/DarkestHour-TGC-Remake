@@ -183,3 +183,11 @@ Because the user normally works on a fast/standard model, **before** making edit
 - **Stay on the fast/standard model (proceed directly without nagging):**
   - Scoped single-issue tasks (flags/shields/icons/portraits with clear specs, CSV text/translation fixes, button shortening, `query_index.py` lookups, GitHub issues, release docs/BBCode, or running `verify_all.py`).
 - **Fresh-chat reminder:** After shipping a major/minor release (`vX.Y.0` / `vX.0.0`), remind the user that starting a **new chat** for the next milestone keeps context lean and accurate (all rules, state, and story continuity live in the repository).
+
+---
+
+## 7. Community Feedback & Standard FAQ Policy (`docs/COMMUNITY_REPLY_TEMPLATES.md`)
+Whenever the user pastes community questions or feedback (Paradox Plaza, ModDB, GitHub), ALWAYS check [docs/COMMUNITY_REPLY_TEMPLATES.md](docs/COMMUNITY_REPLY_TEMPLATES.md) first:
+- If a message touches a recurring topic (**generic/duplicated leaders, ministers, or tech teams**, **marking placeholders**, **continuous naval upgrades**, **low-infra IC requirements**, or **manpower mechanics**), flag the match and supply the appropriate ready-to-paste EN/ES response from that file.
+- **Exception (DO NOT filter):** Never brush off or auto-dismiss gross historical errors involving **major famous historical figures** (e.g., Stalin, Hitler, Pétain, de Gaulle, Churchill, Roosevelt). Flag those as real fixes to evaluate.
+
