@@ -401,7 +401,7 @@ claimedprovinces       = { 1044 1046 1050 }
       name           = "28. Piyade Tümeni"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 0
       strength       = 40
     }
@@ -436,7 +436,7 @@ claimedprovinces       = { 1044 1046 1050 }
       name           = "30. Piyade Tümeni"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 0
       strength       = 40
     }
@@ -445,7 +445,7 @@ claimedprovinces       = { 1044 1046 1050 }
       name           = "31. Piyade Tümeni"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 0
       strength       = 40
     }
@@ -473,7 +473,7 @@ claimedprovinces       = { 1044 1046 1050 }
       name           = "33. Piyade Tümeni"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 2
       strength       = 40
     }
@@ -493,7 +493,7 @@ claimedprovinces       = { 1044 1046 1050 }
       name           = "44. Piyade Tümeni"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 2
       strength       = 15
     }

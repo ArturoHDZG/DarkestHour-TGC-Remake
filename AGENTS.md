@@ -68,7 +68,21 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450497` – `450509`: Era 2 (`1916–Jul 24, 1923`) Historical WWI Milestones (Verdun/Somme, Jutland, Brusilov, Sykes-Picot, Balfour, 14 Points Speech, Hundred Days) & Full Historical Closure (Saint-Germain/Trianon Safeguard, Treaty of Riga, Treaty of Lausanne/`TUR`, `allies`/`commies` Alliance Transmutation & July 25, 1923 Handoff) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
 - `450510` – `450514`: Era 2 (`Jul–Aug 1914`) Shared Deterministic War Outbreak Chain (`force_historical_ww1` & `force_cp_victory`: Ultimatum to Serbia, War on Serbia, War on Russia, Schlieffen Plan, British Entry) (`db/events/GLOBAL/WWI_Historical_Director.txt`)
 - `450515` – `450536`: Era 2 (`1915–Jul 24, 1923`) *Pax Germanica* Mirror/Inflection Events (`U08` Channel U-Boat Campaign, Kamerun/Togo Defense, Skagerrak, Verdun Resolve, `FRA` Nivelle Mutinies, `SIA` CP Tilt), Full *Pax Germanica* Territorial Settlement (Potsdam British Africa Partition, Raj Justification, `AST`/`JAP`/`SAF`/`U02`/`FRA` Restitutions, `SWE` Finland Annexation + `DEN`/`NOR` Alarm, Balkan Dobruja/Macedonia/Thrace, Silent `SOV` Consolidation, July 24, 1923 Era Closure) & Open-Mode `ENG` *Peace with Honor?* (`450536`, `67/33`) (`db/events/GLOBAL/WWI_Historical_Director.txt`, `WWI_Global_Theaters_And_Diplomacy.txt`, `Pax_Germanica_AltHistory.txt`)
-- **`450537` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450537` – `450544`: Continuity Engine Extensions, Pre-WWI Director & Releasable AI Init (`Director_Continuity_Engine.txt`, `Pre_WWI_Historical_Director.txt`, `Releasable_AI_Init.txt`)
+- `450545` – `450555`: Qing *Pax Germanica* Restoration Arc (`db/events/CHI/U74_Qing_Pax_Germanica.txt`)
+- `450556` – `450558`: 1923 Historical Scenario Hour-0 Bootstrap (`scenarios/1923/init_1923_events.txt`)
+- `450559` – `450562`: *Pax Germanica* Post-1923 Extensions (`db/events/GLOBAL/Pax_Germanica_AltHistory.txt`)
+- `450563` – `450566`: 1923 *Pax Germanica* Scenario Hour-0 Bootstrap (`scenarios/1923_pg/init_1923_pg_events.txt`)
+- `450567` – `450568`: Mexico 1934 & 1968 Historical National Flag Transitions (`db/events/Minors/MEX.txt`)
+- **`450569` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+
+> **MANDATORY EVENT ID INDEX RULE (ZERO COLLISIONS):** Before creating ANY new event (in `db/events/` OR `scenarios/`), you MUST ALWAYS query the live index (`tools/cache/events_index.json`, covering both `mod/db/events/**/*.txt` and `mod/scenarios/**/*events*.txt`) via:
+> ```bash
+> python tools/query_index.py --next-id
+> python tools/query_index.py --country-ids <TAG>   # view used ranges & free local/global IDs for TAG
+> python tools/query_index.py --check-id <ID1> <ID2>
+> ```
+> After adding new events, ALWAYS run `python tools/verify_all.py --reindex` so the index is immediately refreshed and `collisions=0` is enforced automatically.
 
 ---
 
@@ -169,3 +183,11 @@ Because the user normally works on a fast/standard model, **before** making edit
 - **Stay on the fast/standard model (proceed directly without nagging):**
   - Scoped single-issue tasks (flags/shields/icons/portraits with clear specs, CSV text/translation fixes, button shortening, `query_index.py` lookups, GitHub issues, release docs/BBCode, or running `verify_all.py`).
 - **Fresh-chat reminder:** After shipping a major/minor release (`vX.Y.0` / `vX.0.0`), remind the user that starting a **new chat** for the next milestone keeps context lean and accurate (all rules, state, and story continuity live in the repository).
+
+---
+
+## 7. Community Feedback & Standard FAQ Policy (`docs/COMMUNITY_REPLY_TEMPLATES.md`)
+Whenever the user pastes community questions or feedback (Paradox Plaza, ModDB, GitHub), ALWAYS check [docs/COMMUNITY_REPLY_TEMPLATES.md](docs/COMMUNITY_REPLY_TEMPLATES.md) first:
+- If a message touches a recurring topic (**generic/duplicated leaders, ministers, or tech teams**, **marking placeholders**, **continuous naval upgrades**, **low-infra IC requirements**, or **manpower mechanics**), flag the match and supply the appropriate ready-to-paste EN/ES response from that file.
+- **Exception (DO NOT filter):** Never brush off or auto-dismiss gross historical errors involving **major famous historical figures** (e.g., Stalin, Hitler, Pétain, de Gaulle, Churchill, Roosevelt). Flag those as real fixes to evaluate.
+

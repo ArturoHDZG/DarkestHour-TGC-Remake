@@ -4,8 +4,32 @@
 
 ---
 
-## Latest: `v2.0.0` — Full Standalone Release *(New `TGC Remake\` Folder)*
-- **Download:** [`TGC_Remake_v2.0.0_Full.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.0) *(Complete standalone package absorbing all `v1.x` releases and patches — **no prior version required**!)*
+## Latest: `v2.0.1` — Cumulative Hotfix *(Requires `v2.0.0`)*
+- **Download:** [`TGC_Remake_v2.0.1_Hotfix.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.1) *(Cumulative hotfix over **`v2.0.0`** — extract directly into `<Darkest Hour>\Mods\` and overwrite files inside `TGC Remake\`!)*
+- **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
+
+### English Highlights
+* **1923 Historical Scenario Crash Fixed:** Removed 22 misplaced `sleepevent` commands from the trigger block of `450557` in `scenarios/1923/init_1923_events.txt` and moved them cleanly into both `450556`/`450557` action blocks.
+* **1923 *Pax Germanica* Day-1 NSDAP Leak Fixed:** Renumbered Mexico's new 1934/1968 flag events from colliding IDs `450563`/`450564` to `450567`/`450568` (eliminating the overwrite of `init_1923_pg_events.txt`) and added `cpvictory`/`scenario_1923_pg` guards on `243067`.
+* **16 Secret Weapon Event Titles Fixed:** Replaced the duplicated `"Secret Weapon: Rocket Interceptor"` title on events `329457`–`329471` and `329474` (including Experimental Tanks) with accurate bilingual titles in `config/event_text.csv`.
+* **Imperial Germany (`U08`) 1923 *Pax Germanica* OOB Names Restored:** Restored all **367 historical unit names** (corps, divisions, fleets, ships, squadrons) matching the 1914 scenario and removed **136 duplicate `brigade_model` lines** across `1923_pg/*.inc`.
+* **New Circular Landing-Beach Map Icon (8-bit BMP):** Replaced the legacy unsupported 4-bit `gfx/map/beach.bmp` (`Unsupported image bit count (4)`) and flat yellow `beach_palette.bmp` with a crisp **8-bit circular amphibious landing badge** matching the metallic style of `harbour.bmp` and `airfield.bmp`.
+* **Mexico 1934 & 1968 Flags (Issue #2) & Ethiopia Lion of Judah Flag (Issue #3):** Added `flag_ext = _14` to `1923/MEX.inc` and `1923_pg/MEX.inc`, added Wikimedia-sourced `_1934` and `_1968` flag/shield/icon sets (using exact DH cloth-fold shading and 90° banner rotation) with events `450567`/`450568`, removed erroneous `flag_ext = _14` from Ethiopia in `1914`, `1923`, and `1923_pg`, and updated `ETH_14` fallback assets to the Lion of Judah.
+* **Event ID Collision Guard & Community FAQ Templates:** Upgraded `tools/build_mod_index.py` and `tools/query_index.py` (`--country-ids`, `--check-id`) to index both `db/events/` and `scenarios/*events*.txt` with automatic collision failure (`0` collisions across `15,049` events), added the mandatory rule in `AGENTS.md`, and expanded `docs/COMMUNITY_REPLY_TEMPLATES.md`.
+
+### Resumen en Español
+* **Crash del Escenario 1923 Histórico Corregido:** Movidos los 22 comandos `sleepevent` que estaban por error dentro del `trigger` de `450557` en `scenarios/1923/init_1923_events.txt` hacia los bloques `action` de `450556` y `450557`.
+* **Fuga del Evento DAP/NSDAP en 1923 *Pax Germanica* Corregida:** Renumerados los nuevos eventos de bandera de México de `450563`/`450564` a `450567`/`450568` para eliminar la colisión con `init_1923_pg_events.txt`, y blindado `243067` con `cpvictory`/`scenario_1923_pg`.
+* **16 Títulos de Armas Secretas Corregidos:** Sustituido el título duplicado `"Secret Weapon: Rocket Interceptor"` en `329457`–`329471` y `329474` (incluyendo Tanques Experimentales) por títulos bilingües correctos en `config/event_text.csv`.
+* **Nombres Históricos de `U08` Restaurados en 1923 *Pax Germanica*:** Recuperados los **367 nombres históricos** de cuerpos, divisiones, flotas, buques y escuadrones desde el escenario de 1914 y limpiadas **136 líneas `brigade_model` duplicadas** en `1923_pg/*.inc`.
+* **Nuevo Icono Circular de Playa (8-bit BMP):** Reemplazado el antiguo `gfx/map/beach.bmp` de 4 bits (que provocaba `Unsupported image bit count (4)`) y `beach_palette.bmp` por un **icono circular de desembarco en 8 bits** con el mismo estilo metálico de puertos y aeródromos.
+* **Banderas de México 1934/1968 (Issue #2) y Etiopía León de Judá (Issue #3):** Añadido `flag_ext = _14` a `1923/MEX.inc` y `1923_pg/MEX.inc`, creados los sets `_1934` y `_1968` (con plantilla exacta de pliegues de DH y rotación de 90°) junto con los eventos `450567`/`450568`, eliminado el `flag_ext = _14` erróneo de Etiopía en `1914`, `1923` y `1923_pg`, y actualizado el respaldo `ETH_14` al León de Judá.
+* **Control Automático de Colisiones de IDs y FAQ Comunitario:** Actualizados `tools/build_mod_index.py` y `tools/query_index.py` (`--country-ids`, `--check-id`) para indexar `db/events/` y `scenarios/*events*.txt` (`0` colisiones en `15,049` eventos), añadida la regla obligatoria en `AGENTS.md` y ampliado `docs/COMMUNITY_REPLY_TEMPLATES.md`.
+
+---
+
+## Baseline: `v2.0.0` — Full Standalone Release *(Required Base — New `TGC Remake\` Folder)*
+- **Download:** [`TGC_Remake_v2.0.0_Full.zip`](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.0) *(Complete standalone package absorbing all `v1.x` releases and patches — **required base before `v2.0.1`**!)*
 - **Checksums:** Verify against `SHA256SUMS.txt` attached to the GitHub Release.
 - **Migration Warning (`v1.x` → `v2.0.0`):** Before deleting your old `Mods\TCG Remake\` folder, **back up `scenarios\save games\`**, extract `v2.0.0` into `<Darkest Hour>\Mods\`, move your saves into `Mods\TGC Remake\scenarios\save games\`, and then **delete the old `Mods\TCG Remake\` folder**.
 

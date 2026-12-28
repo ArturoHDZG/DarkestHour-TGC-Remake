@@ -70,7 +70,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -85,7 +85,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -94,7 +94,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -103,7 +103,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -118,7 +118,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -127,7 +127,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -136,7 +136,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "3-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -151,7 +151,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "4-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -160,7 +160,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "4-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -169,7 +169,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "4-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -184,7 +184,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "5-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -193,7 +193,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "5-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -202,7 +202,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "5-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -217,7 +217,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "6-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -226,7 +226,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "6-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -235,7 +235,7 @@ claimedprovinces       = { 91 94 371 429 740 741 742 744 745 746 747 748 749 818
       name     = "6-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }

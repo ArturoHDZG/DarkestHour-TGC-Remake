@@ -79,9 +79,15 @@ def build_events_index():
     by_flag_req = defaultdict(list)
     by_country = defaultdict(list)
     triggered_by = defaultdict(list)
+    collisions = defaultdict(list)
     max_band_id = 450000
 
-    for p in sorted(glob.glob("mod/db/events/**/*.txt", recursive=True)):
+    event_files = sorted(
+        set(glob.glob("mod/db/events/**/*.txt", recursive=True))
+        | set(glob.glob("mod/scenarios/**/*events*.txt", recursive=True))
+    )
+
+    for p in event_files:
         rel = os.path.relpath(p, "mod").replace("\\", "/")
         with open(p, "r", encoding="latin-1", errors="replace") as f:
             raw = f.read()
@@ -143,6 +149,12 @@ def build_events_index():
                         evs_trig = sorted({int(x) for x in re.findall(r"\btype\s*=\s*trigger\s+which\s*=\s*(\d+)", ev, re.I)})
                         evs_req = sorted({int(x) for x in re.findall(r"\bevent\s*=\s*(\d+)", trig, re.I)})
 
+                        if str(eid) in events:
+                            prev = events[str(eid)]
+                            if not collisions[str(eid)]:
+                                collisions[str(eid)].append(f"{prev['f']}:{prev['l']} ({prev['c']})")
+                            collisions[str(eid)].append(f"{rel}:{line_no} ({country})")
+
                         for fl in flags_set:
                             by_flag_set[fl].append(eid)
                         for fl in flags_req:
@@ -172,10 +184,50 @@ def build_events_index():
             else:
                 break
 
+    all_used_ids = {int(k) for k in events}
+
+    def compact_ranges(ids_list):
+        s = sorted(set(ids_list))
+        if not s:
+            return []
+        ranges = []
+        start = prev = s[0]
+        for x in s[1:]:
+            if x == prev + 1:
+                prev = x
+            else:
+                ranges.append([start, prev])
+                start = prev = x
+        ranges.append([start, prev])
+        return ranges
+
+    country_id_ledger = {}
+    for ctry, id_list in sorted(by_country.items()):
+        s = sorted(set(id_list))
+        ranges = compact_ranges(s)
+        # Find up to 15 globally-free IDs adjacent to this country's used ranges (for country-local additions)
+        free_near = []
+        for lo, hi in ranges:
+            if hi < 450000:
+                for cand in range(hi + 1, hi + 10):
+                    if cand not in all_used_ids and cand not in free_near:
+                        free_near.append(cand)
+                        if len(free_near) >= 15:
+                            break
+            if len(free_near) >= 15:
+                break
+        country_id_ledger[ctry] = {
+            "count": len(s),
+            "ranges": ranges,
+            "free_local_sample": free_near,
+        }
+
     payload = {
         "meta": {
             "total_events": len(events),
             "next_free_450k_id": max_band_id + 1,
+            "collision_count": len(collisions),
+            "collisions": dict(collisions),
             "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         },
         "events": events,
@@ -183,10 +235,15 @@ def build_events_index():
         "by_flag_req": dict(sorted(by_flag_req.items())),
         "triggered_by": dict(triggered_by),
         "by_country_counts": {k: len(v) for k, v in sorted(by_country.items())},
+        "country_id_ledger": country_id_ledger,
     }
     with open(os.path.join(CACHE_DIR, "events_index.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, separators=(",", ":"), ensure_ascii=False)
-    return len(events), max_band_id + 1
+    if collisions:
+        print(f"[ERROR] {len(collisions)} EVENT ID COLLISION(S) DETECTED:")
+        for cid, locs in sorted(collisions.items()):
+            print(f"  ID {cid}: {' vs '.join(locs)}")
+    return len(events), max_band_id + 1, len(collisions)
 
 
 def build_ministers_index():
@@ -324,18 +381,22 @@ def main():
 
     os.makedirs(CACHE_DIR, exist_ok=True)
     t0 = time.time()
-    ev_cnt, next_id = build_events_index()
+    ev_cnt, next_id, col_cnt = build_events_index()
     if args.events_only:
-        print(f"[INDEX] events={ev_cnt} next_free_450k_id={next_id} ({time.time() - t0:.2f}s)")
+        print(f"[INDEX] events={ev_cnt} next_free_450k_id={next_id} collisions={col_cnt} ({time.time() - t0:.2f}s)")
+        if col_cnt:
+            raise SystemExit(1)
         return
     min_cnt = build_ministers_index()
     team_cnt = build_teams_index()
     tech_cnt = build_techs_index()
     ldr_cnt = build_leaders_index()
     print(
-        f"[INDEX] events={ev_cnt} (next_id={next_id}) | ministers={min_cnt} | "
+        f"[INDEX] events={ev_cnt} (next_id={next_id}, collisions={col_cnt}) | ministers={min_cnt} | "
         f"teams={team_cnt} | techs={tech_cnt} | leaders={ldr_cnt} ({time.time() - t0:.2f}s)"
     )
+    if col_cnt:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

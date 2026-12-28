@@ -53,7 +53,9 @@ def show_raw_event(rel_path, eid):
 
 def main():
     p = argparse.ArgumentParser(description="Query compact JSON mod index maps.")
-    p.add_argument("--next-id", action="store_true", help="Print next free 450k event ID")
+    p.add_argument("--next-id", action="store_true", help="Print next free 450k event IDs and collision status")
+    p.add_argument("--country-ids", help="Show used ID ranges & free local/global IDs for a country TAG (e.g. MEX, U08)")
+    p.add_argument("--check-id", type=int, nargs="+", help="Check whether one or more candidate event IDs are FREE or TAKEN")
     p.add_argument("--event", type=int, help="Inspect an event by ID (use --raw for source block)")
     p.add_argument("--raw", action="store_true", help="Include raw source block with --event")
     p.add_argument("--flag", help="List all events setting or requiring a flag")
@@ -75,7 +77,50 @@ def main():
 
     if args.next_id:
         data = load_json("events_index.json")
-        print(f"total_events={data['meta']['total_events']} next_free_450k_id={data['meta']['next_free_450k_id']}")
+        meta = data["meta"]
+        nxt = meta["next_free_450k_id"]
+        used = data["events"]
+        free_list = []
+        cand = nxt
+        while len(free_list) < 10:
+            if str(cand) not in used:
+                free_list.append(cand)
+            cand += 1
+        print(
+            f"total_events={meta['total_events']} collisions={meta.get('collision_count', 0)} "
+            f"next_free_450k_id={nxt} next_10_free={free_list}"
+        )
+        if meta.get("collisions"):
+            for cid, locs in sorted(meta["collisions"].items()):
+                print(f"  [COLLISION] ID {cid}: {' vs '.join(locs)}")
+        return
+
+    if args.check_id:
+        data = load_json("events_index.json")
+        used = data["events"]
+        for cid in args.check_id:
+            ev = used.get(str(cid))
+            if ev:
+                print(f"ID {cid}: TAKEN -> {ev['f']}:{ev['l']} ({ev['c']}) | {ev['t']}")
+            else:
+                print(f"ID {cid}: FREE")
+        return
+
+    if args.country_ids:
+        data = load_json("events_index.json")
+        tag = args.country_ids.upper()
+        ledger = data.get("country_id_ledger", {}).get(tag)
+        nxt = data["meta"]["next_free_450k_id"]
+        if not ledger:
+            print(f"TAG {tag}: 0 events indexed | next_free_global_id={nxt}")
+            return
+        rng_str = ", ".join(f"{lo}-{hi}" if lo != hi else str(lo) for lo, hi in ledger["ranges"][:25])
+        if len(ledger["ranges"]) > 25:
+            rng_str += f", ... (+{len(ledger['ranges']) - 25} more ranges)"
+        print(f"TAG {tag}: {ledger['count']} events")
+        print(f"  Used ranges      : {rng_str}")
+        print(f"  Free local sample: {ledger['free_local_sample']}")
+        print(f"  Next global 450k : {nxt} (recommended for all new events)")
         return
 
     if args.event is not None:

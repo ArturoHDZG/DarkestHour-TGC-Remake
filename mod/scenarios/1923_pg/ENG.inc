@@ -68,7 +68,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "1-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -83,7 +83,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "2-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -92,7 +92,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "2-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -101,7 +101,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "2-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -116,7 +116,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "3-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -125,7 +125,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "3-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -134,7 +134,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "3-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -149,7 +149,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "4-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -158,7 +158,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "4-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -167,7 +167,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "4-3 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -182,7 +182,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "5-1 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }
@@ -191,7 +191,7 @@ controlledprovinces    = { 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
       name     = "5-2 Infantry Div."
       type     = infantry
       model    = 6
-      extra         = artillery brigade_model = 0
+      extra         = artillery
       brigade_model = 0
       strength = 85
     }

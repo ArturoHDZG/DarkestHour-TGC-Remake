@@ -68,7 +68,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "5. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -91,7 +91,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "46. Landwehr Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 2
       strength       = 50
       max_strength   = 100
@@ -107,7 +107,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "4. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -158,7 +158,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "6. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -196,7 +196,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "31. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -264,7 +264,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "14. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -301,7 +301,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "15. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -339,7 +339,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "17. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -383,7 +383,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "9. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -420,7 +420,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "10. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -464,7 +464,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "2. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -508,7 +508,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "11. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -545,7 +545,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "43. Landwehr Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 2
       strength       = 50
       max_strength   = 100
@@ -561,7 +561,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "16. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 2
       strength       = 50
     }
@@ -570,7 +570,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "35. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -593,7 +593,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "7. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -623,7 +623,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "3. Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = artillery brigade_model = 0
+      extra          = artillery
       brigade_model  = 1
       strength       = 50
     }
@@ -646,7 +646,7 @@ controlledprovinces    = { 186 187 188 189 190 191 192 193 194 195 196 197 198 1
       name           = "44. Landwehr Infanterietruppendivision"
       type           = infantry
       model          = 2
-      extra          = cavalry_brigade brigade_model = 0
+      extra          = cavalry_brigade
       brigade_model  = 2
       strength       = 50
       max_strength   = 100
