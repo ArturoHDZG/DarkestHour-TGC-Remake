@@ -196,3 +196,17 @@ Whenever the user pastes community questions or feedback (Paradox Plaza, ModDB, 
 - If a message touches a recurring topic (**generic/duplicated leaders, ministers, or tech teams**, **marking placeholders**, **continuous naval upgrades**, **low-infra IC requirements**, or **manpower mechanics**), flag the match and supply the appropriate ready-to-paste EN/ES response from that file.
 - **Exception (DO NOT filter):** Never brush off or auto-dismiss gross historical errors involving **major famous historical figures** (e.g., Stalin, Hitler, Pétain, de Gaulle, Churchill, Roosevelt). Flag those as real fixes to evaluate.
 
+---
+
+## 8. Mandatory Repository Resource Map (Read On Demand)
+Every new chat receives this file automatically. **Do NOT load all docs up front** — open the relevant reference **before** editing that domain:
+
+| When your task touches... | MUST read first |
+| :--- | :--- |
+| Events, Master Directors, eras, scenarios, alt-history branches, or mirror arcs | [docs/MASTER_STORY_ORCHESTRATOR.md](docs/MASTER_STORY_ORCHESTRATOR.md) |
+| Planning/updating future expansions or modules (incl. `ALI` Zombie mode, `U74`, `UES`, `ARA`, `CSA`, etc.) | [docs/FUTURE_MODULES_TODO.md](docs/FUTURE_MODULES_TODO.md) |
+| Units, brigades, doctrines, combat modifiers, or new division slots (`d_11+`, incl. `hoi_counter_strip.bmp` rule) | [docs/UNIT_REBALANCE_4_ERAS.md](docs/UNIT_REBALANCE_4_ERAS.md) |
+| Main menu, scenario selectors, or endgame/victory/defeat/credits artwork | `docs/templates/bg_start_header_template.jpg`, `docs/templates/scenario_selector_sepia_template.png`, `tools/assets/clean_map_base.jpg` |
+| Past bugfix history, design rationale, or earlier event script prose examples | [docs/FIX_TRACKER.md](docs/FIX_TRACKER.md) & `docs/legacy_notes/guiones_eventos_v110.md` |
+| Community questions, forum comments, or bug feedback (Paradox Plaza / ModDB / GitHub) | [docs/COMMUNITY_REPLY_TEMPLATES.md](docs/COMMUNITY_REPLY_TEMPLATES.md) |
+| Release docs, version history, or fast mod/map lookups | [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), `tools/query_index.py` |
