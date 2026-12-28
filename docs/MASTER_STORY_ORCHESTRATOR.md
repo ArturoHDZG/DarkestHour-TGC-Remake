@@ -20,8 +20,28 @@
 
 ### 1.2 Estándar de Prosa y Estilo de los Directores
 - **Tono:** Crónica histórica / despacho de cancillería sobrio, conciso y evocador — sin tecnicismos del motor, sin romper inmersión con nombres de flags ni IDs en el texto visible.
-- **Coherencia de Directores:** Todos los Directores de Era (Belle Époque `231700`, Gran Guerra `231034`, Entreguerras, SGM, Guerra Fría, Era Moderna) deben mantener la **misma estructura de prosa, título y ritmo editorial** en inglés y español (col `1` EN, col `4` ES, codificación `cp1252`, **cero `;`** dentro del texto, botones ≤ `50` caracteres).
-- **📌 Pendiente `v2.1`:** Revisar y unificar el nombre y prosa del **Director de Entreguerras** para igualar el estilo exacto de los directores anteriores (`231700` y `231034`).
+- **Coherencia de Directores:** Todos los Directores de Era (Belle Époque `231700`, Gran Guerra `231034`, Entreguerras `231036`, Director *Pax Germanica*, SGM, Guerra Fría, Era Moderna) deben mantener la **misma estructura de prosa, título y ritmo editorial** en inglés y español (col `1` EN, col `4` ES, codificación `cp1252`, **cero `;`** dentro del texto, botones ≤ `50` caracteres).
+- **Plantilla obligatoria de Director:**
+  1. **Título:** `<Época o conflicto>: <Subtítulo evocador> (YYYY-YYYY)` (evitar preguntas técnicas tipo *"¿Forzar...?"*).
+  2. **Descripción (2 frases):**
+     - *Frase 1:* Escena histórica/geopolítica en presente.
+     - *Frase 2:* Resumen directo de las rutas disponibles (carriles deterministas, guerra abierta si aplica, o libertad total en Sandbox).
+  3. **Botones (≤ `50` caracteres):** `<Modo o ruta>: <Resultado o alcance>`.
+- **Ejemplos modelo (referencia literal de `mod/config/event_text.csv`):**
+  - **`231700` — Belle Époque:**
+    - *EN Name:* `The Belle Epoque: The Road to Sarajevo (1900-1914)`
+    - *ES Name:* `La Belle Epoque: El Camino a Sarajevo (1900-1914)`
+    - *EN Desc:* `As the twentieth century dawns, humanity witnesses unprecedented technological expansion and imperial rivalry. You may choose to steer global destiny through historical rails or leave the world in total sandbox freedom.`
+    - *ES Desc:* `Al despuntar el siglo XX, la humanidad asiste a una expansion tecnologica sin precedentes y a crecientes rivalidades imperiales. Puedes elegir guiar el destino global por carriles historicos o dejar el mundo en total libertad sandbox.`
+    - *Botones modelo:* `Sandbox Mode: Total Historical Freedom` / `Force Early Regional Conflicts (1900-1905)` / `Force Alliances and Colonial Crises (1905-1913)` / `Full Historical Rail: Sarajevo and Outbreak of WWI` (`Guia historica total: Sarajevo y la Gran Guerra`).
+  - **`231034` — Gran Guerra:**
+    - *EN Name:* `The Great War: Fate of Europe (1914-1923)`
+    - *ES Name:* `La Gran Guerra: El Destino de Europa (1914-1923)`
+    - *EN Desc:* `Europe stands on the brink of total war as rival alliances mobilize from the Rhine to the Danube. Choose strict Historical or Pax Germanica rails with scripted peace, an Open Outcome war where one side gets a slight edge without forced surrender, or total Sandbox freedom.`
+    - *ES Desc:* `Europa se encuentra al borde de la guerra total mientras las alianzas rivales se movilizan del Rin al Danubio. Elige rutas estrictas Historica o Pax Germanica con paz guionizada, Guerra Abierta con ligera ventaja para un bando sin rendicion forzada, o libertad total en Modo Sandbox.`
+    - *Botones modelo:* `Ruta historica: Victoria de la Entente` / `Pax Germanica: Victoria de Potencias Centrales` / `Guerra Abierta: Ligera Ventaja Entente` / `Guerra Abierta: Ligera Ventaja Centrales` / `Salir a Modo Sandbox: Libertad total`.
+- **Estilo antiguo a evitar (`231036` actual — 📌 Pendiente `v2.1`):**
+  - *No usar* títulos en pregunta ni frases meta como `Force historical Interwar and World War II?` / `This decision allows you to enforce...`. Reescribir `231036` (y crear el nuevo Director *Pax Germanica*) siguiendo la plantilla anterior.
 
 ### 1.3 Transmutación Estricta de Alianzas y Pantallas Finales (`endgame_*.bmp`)
 Cada cierre de era debe actualizar explícitamente los nombres de alianza (`alliance_name`) y sus gráficos `gfx/interface/frontend/endgame_*.bmp`:
