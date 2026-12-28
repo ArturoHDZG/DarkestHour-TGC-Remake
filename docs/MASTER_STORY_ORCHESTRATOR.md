@@ -192,9 +192,12 @@ El desglose completo de alcance y tareas pendientes vive ahora versionado en el 
   4. **Dic 1942 – feb 1943 — *El Invierno como Escudo*:** las heladas congelan a las hordas y abren la ventana para pactar la ***Tregua de la Humanidad / Operation Dawnbreak*** (`peace` global, cooperación científica —cura, incendiarias/criogénicas— y epílogo Paz vs. Guerra Fría).
 - **Guion aprobado — Segunda Parte (`1943+`, Fuga Transoceánica y Bastiones Naturales):**
   - **Ley de diseño innegociable:** **NO hay mutaciones resistentes al frío, desiertos ni montañas.** *«El bastión final de los hombres no son muros, son los desiertos, las montañas frías y el invierno.»* Todo lo demás (llanuras templadas, bosques húmedos, selvas y ciudades) es tierra fértil del hongo.
-  - **SS (Himmler / *Ahnenerbe*) → América:** submarinos (`U-boats`) con portadores/esporas destinados a sabotaje atlántico pierden el control e infectan los puertos y costas de América.
-  - **NKVD (Beria) → Asia y Oceanía:** experimentos soviéticos de militarización biológica escapan en transportes/submarinos hacia el Pacífico, infectando Asia Oriental, Sudeste Asiático y Oceanía.
-  - **Tensión política:** descubrir estos programas secretos en plena tregua sacude la confianza de la coalición humana (*buque fantasma / cuarentena rota* → `d_14` costeros).
+  - **La Llamada del Kremlin (`SOV`–`GER`):** Stalin telefonea directamente a Hitler tras Stalingrado; firman una tregua indefinida (`peace`) ante el mundo atónito.
+  - **Traición en la sombra:** **SS (Himmler / *Ahnenerbe*) → América** (submarinos con portadores/esporas que pierden el control en puertos atlánticos) y **NKVD (Beria) → Asia y Oceanía** (fuga biológica en transportes/submarinos del Pacífico).
+  - **Flota Unida del Pacífico (*Yamato* + *USS Pennsylvania*):** paz `USA`–`JAP` y bombardeo costero conjunto sobre la costa china infectada para frenar la marea.
+  - **Pacto de Supervivencia Occidental:** **Churchill, De Gaulle, Mussolini y Hitler** abandonan la guerra europea ante la amenaza existencial; alertas de *«buque fantasma / cuarentena rota»* (`d_14`) mientras caen **París, Ámsterdam, Venecia** y grandes urbes.
+  - **Compatibilidad:** derivado de la SGM histórica de 1942 (no choca con *Pax Germanica*).
+  - **Activación secreta (*Hidden Scenario*, estilo *`how do you turn this on`*):** consola `F12` (`event <ID>` invisible con pistas comunitarias), cadena secreta opcional en `mode_sandbox` (`GER`/`SOV` jun 1942) o `.eug` independiente oculto.
 - **Unidades exclusivas (`division_types.txt`, slots contiguos `d_11`–`d_14`, opcional `d_15`–`d_16`):**
   - Bloqueadas con `production = no` y desbloqueadas exclusivamente para `ALI` (cero impacto en campañas normales).
   - `d_11` **Horda Infectada (*Shamblers*):** baratísima, moral altísima, gran fuerza numérica, lenta.
