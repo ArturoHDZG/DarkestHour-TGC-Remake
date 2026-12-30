@@ -118,6 +118,10 @@ Never reuse IDs already assigned. Always check before creating new events:
   - **Column 1 (`English`)** = English text ONLY.
   - **Column 4 (`Spanish`)** = Spanish text ONLY.
   - **Supported languages**: Only **English** and **Spanish** are officially maintained. Leave columns `2, 3, 5, 6, 7, 8, 9, 10` blank unless intentionally translated by a native speaker.
+- **STRICT BILINGUAL SEPARATION & ZERO SENSELESS ABBREVIATIONS (Enforced by `tools/syntax_check.py`):**
+  - **Never mix languages across columns:** Every entry MUST provide clean, idiomatic **English** in Column `1` and clean, idiomatic **Spanish** in Column `4` — never copy Spanish unit/ship names into English or vice versa.
+  - **Correct naval class order by language:** English MUST use `<Name> Class <Year>` (e.g., `Victoria Class 1870`, `Minotaur Class 1873`); Spanish MUST use `Clase <Name> <Year>` (e.g., `Clase Victoria 1870`).
+  - **No ugly/senseless truncated abbreviations:** Never write cryptic cut-offs such as `Brig. Cab.`, `Inf. Mot.`, `Cab. Bli.`, `Ing. Blind.`, `Zap. Asalto`, `Cavalry Brig`, `Bas. Modern`, `Queen Eliz.`, or `King Geo. V`. Write full, clear unit/class names in both English and Spanish (standard military acronyms like `HQ`, `SP`, `AA`, `AT`, `SS`, `Mk.` are fine).
 - **FORBIDDEN SEMICOLON RULE**: NEVER use `;` inside ANY English or Spanish sentence, title, description, or button text! Even when grammatically valid in prose, `;` acts as the Paradox CSV delimiter and shifts columns, breaking the game UI. Replace `;` with `,`, `.`, `:`, `-`, or rephrase the sentence.
 
 ### C. Geographic Intelligence, Historical Research & Territorial Treaties Protocol (`Map_1`)
