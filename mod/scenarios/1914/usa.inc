@@ -13,16 +13,14 @@ country = {
   capital            = 1809 # Washington
   manpower           = 75
   research_mod           = 0.65
-  peacetime_ic_mod       = 0.2
-  wartime_ic_mod         = 0.5
-  industrial_modifier    = 0.5
+  peacetime_ic_mod       = 0.85
   # Resource Reserves
   energy         = 30780
   metal          = 15390
   rare_materials = 7695
   oil            = 500
-  supplies       = 500
-  money          = 100
+  supplies       = 3000
+  money          = 1000
   transports     = 260
   escorts        = 53
 

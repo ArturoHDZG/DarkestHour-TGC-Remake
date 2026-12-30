@@ -79,7 +79,8 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450559` – `450562`: *Pax Germanica* Post-1923 Extensions (`db/events/GLOBAL/Pax_Germanica_AltHistory.txt`)
 - `450563` – `450566`: 1923 *Pax Germanica* Scenario Hour-0 Bootstrap (`scenarios/1923_pg/init_1923_pg_events.txt`)
 - `450567` – `450568`: Mexico 1934 & 1968 Historical National Flag Transitions (`db/events/Minors/MEX.txt`)
-- **`450569` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450569` – `450646`: Full `revolt.txt` Releasable AI Coverage (`1900-01-01`, 78 remaining tags) (`db/events/AI/Releasable_AI_Init.txt`)
+- **`450647` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 > **MANDATORY EVENT ID INDEX RULE (ZERO COLLISIONS):** Before creating ANY new event (in `db/events/` OR `scenarios/`), you MUST ALWAYS query the live index (`tools/cache/events_index.json`, covering both `mod/db/events/**/*.txt` and `mod/scenarios/**/*events*.txt`) via:
 > ```bash
@@ -129,11 +130,12 @@ When designing, auditing, or modifying peace treaties, partitions, border transf
 ---
 
 ## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
-Run all four checks compactly from the repository root (`verify_all.py --reindex` also refreshes the gitignored JSON lookup cache in `tools/cache/`):
+Run all five checks compactly from the repository root (`verify_all.py --reindex` also refreshes the gitignored JSON lookup cache in `tools/cache/`):
 ```bash
 python tools/verify_all.py --reindex
 ```
-(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`, plus `tools/validate_treaties.py <file>` for territorial events).
+(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`, **`tools/audit_directors.py`**, plus `tools/validate_treaties.py <file>` for territorial events).
+- **`tools/audit_directors.py` (Mandatory Closed-Era Gate — Enforced in CI):** Automatically fails (`exit 1`) on: (1) unguarded geopolitical commands (`war`/`alliance`/`peace`/`make_puppet`/`country`/`independence`) outside official Director files in closed eras (`1900–1914`, `1914–1923`; extensible for Era 3/4/5), (2) geopolitical `decision` events not isolated from deterministic Directors, (3) multi-option events in closed eras violating strict staggered `ai_chance` (`67/33`, `55/30/15`, `50/25/15/10`), and (4) any `db/revolt.txt` tag lacking `1900-01-01` coverage with an existing specialized `.ai` in `Releasable_AI_Init.txt` or any `type = country` event missing explicit specialized `type = ai` (forbidden generic `default.ai`).
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
 
 - **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**

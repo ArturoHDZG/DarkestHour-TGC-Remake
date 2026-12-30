@@ -59,6 +59,8 @@ event = {
 	deathdate = { day = 1 month = january year = 1933 }
 	offset = 30
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		atwar = no
 		event = 159066
 		event = 136060
@@ -129,6 +131,8 @@ event = {
 	deathdate = { day = 1 month = january year = 1933 }
 	offset = 1
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		OR = {
 			war = { country = CZE }
 			war = { country = ROM }
@@ -185,6 +189,8 @@ event = {
 	deathdate = { day = 1 month = january year = 1933 }
 	offset = 14
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		government = communist
 		war = { country = HUN country = CZE }
 		control = { province = 208 data = HUN }
@@ -296,14 +302,14 @@ event = {
 	style = 2
 	action = {
 		name = "EVT_HUN_159088_A"
-		ai_chance = 99
+		ai_chance = 67
 		command = { type = domestic which = democratic value = -2 }
 		command = { type = domestic which = freedom value = -2 }
 		command = { type = dissent value = -1 }
 	}
 	action = {
 		name = "EVT_HUN_159088_B"
-		ai_chance = 1
+		ai_chance = 33
 		command = { type = dissent value = 3 }
 	}
 }
@@ -347,6 +353,8 @@ event = {
 	deathdate = { day = 1 month = january year = 1933 }
 	offset = 3
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		war = { country = HUN country = ROM }
 		NOT = { war = { country = HUN country = CZE } }
 		ai = no
@@ -376,7 +384,8 @@ event = {
 event = {
 	id = 159093
 	country = HUN
-	trigger = { event = 108081
+	trigger = {
+		NOT = { flag = force_cp_victory } event = 108081
 		OR= {
 			event = 324519
 			event = 244018
@@ -881,6 +890,7 @@ event = {
 		command = { type = set_domestic which = political_left value = 8 }
 		command = { type = dissent value = -5 }
 		command = { type = country which = U13 }
+		command = { type = ai which = "Minors/U13_1945.ai" }
 		command = { type = set_relation which = DDR value = 200 }
 		command = { type = set_relation which = SOV value = 200 }
 		command = { type = alliance which = SOV when = 1 }
@@ -1219,6 +1229,7 @@ event = {
       ai_chance = 100
       trigger = { NOT = { exists = U13 } }
       command = { type = country which = U13 }
+      command = { type = ai which = "Minors/U13_1945.ai" }
    }
    action = {
       name = EVT_SHARED_00918_B

@@ -2275,6 +2275,11 @@ province = {
 }
 
 province = {
+  id = 1565 # Manila
+  naval_base = { size = 6 current_size = 6 }
+}
+
+province = {
   id = 1586 # Nouvelle-Caledonie
   naval_base = { size = 3 current_size = 3 }
 }
@@ -2361,7 +2366,6 @@ province = {
 
 province = {
   id = 1683 # Guam
-  ic = -1
   naval_base = { size = 4 current_size = 4 }
 }
 
