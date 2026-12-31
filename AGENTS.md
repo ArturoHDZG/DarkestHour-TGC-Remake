@@ -146,6 +146,8 @@ Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` 
 6. **Global 3-Year Soft Era Tech Gate & Tiered `research_mod` (All Future Scenarios):**
    - `db/events/GLOBAL/Era_Tech_Pacing_Gate.txt` (`450647–450660`, registered in `db/TGC-events.txt`) is **scenario-agnostic** (`all = yes`, `persistent = yes`, Day-1 init `1900–1986`). Any future scenario added for a Master Director (`1936`, `1939`, `1945`, `1962`, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*, etc.) **automatically activates** the 3-year soft pioneer gate simply by including `db\TGC-events.txt`.
    - Every new scenario `.inc` MUST also set tiered `research_mod` (`0.70` Tier 1, `0.62` Tier 2, `0.54` Tier 3, `0.45` Tier 4) to match `misc.txt` (`5` slots max, `35 IC`/slot, `Pre-Historical = -0.0032`).
+7. **Zero Pre-Queued Production (`division_development`) in All Scenarios (Enforced by `tools/syntax_check.py`):**
+   - No country `.inc` in any scenario (`1900`, `1914`, `1923`, `1923_pg`, or any future scenario) may contain pre-queued `division_development = { ... }` unit construction blocks. Every country MUST start with an empty production queue so players and AI build era-appropriate units cleanly.
 
 ---
 

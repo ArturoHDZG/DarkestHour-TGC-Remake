@@ -389,20 +389,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 28111 id = 512 }
-    name           = "Alfonso XIII"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1915 month = august day = 16 }
-  }
-  division_development = {
-    id             = { type = 28111 id = 513 }
-    name           = "Jaime I"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1922 month = may day = 12 }
-  }
 }

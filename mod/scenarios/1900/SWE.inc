@@ -292,14 +292,6 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 12111 id = 521 }
-    name           = "Sverige"
-    type           = battleship
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1903 month = may day = 10 }
-  }
 
   landunit = {
     id       = { type = 12600 id = 1 }

@@ -1309,44 +1309,4 @@ country = {
   }
 
       
-  division_development = {
-    id             = { type = 10000 id = 590 }
-    name           = "Paris"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1900 month = august day = 1 }
-  }
-  division_development = {
-    id             = { type = 10000 id = 591 }
-    name           = "France"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1900 month = july day = 15 }
-  }
-  division_development = {
-    id             = { type = 10000 id = 592 }
-    name           = "Bretagne"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = september day = 1 }
-  }
-  division_development = {
-    id             = { type = 10000 id = 593 }
-    name           = "Provence"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = june day = 1 }
-  }
-  division_development = {
-    id             = { type = 10000 id = 594 }
-    name           = "Lorraine"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1902 month = july day = 27 }
-  }
 }

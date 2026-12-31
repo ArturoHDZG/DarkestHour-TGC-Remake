@@ -177,12 +177,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 27111 id = 953 }
-    name           = "HMAS Brisbane"
-    type           = light_cruiser
-    model          = 2
-    cost           = 0.2
-    date           = { year = 1916 month = october day = 29 }
-  }
 }

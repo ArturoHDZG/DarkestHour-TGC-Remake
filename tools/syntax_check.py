@@ -189,6 +189,8 @@ def check_scenario_nesting():
                 nesting_errs.append((f, ln, "UNBALANCED_QUOTE", cl.strip()))
             m_key = re.match(r"^\s*([A-Za-z0-9_]+)\s*=\s*\{", cl)
             lhs = m_key.group(1).lower() if m_key else None
+            if lhs == "division_development":
+                nesting_errs.append((f, ln, "FORBIDDEN_DIVISION_DEVELOPMENT", "Scenario .inc must not have pre-queued construction"))
             if lhs in minister_slots:
                 parent = stack[-1].lower() if stack else "ROOT"
                 if parent != "country":

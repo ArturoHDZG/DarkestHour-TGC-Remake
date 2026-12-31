@@ -216,20 +216,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 12000 id = 513 }
-    name           = "Rivadavia"
-    type           = battleship
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1900 month = december day = 15 }
-  }
-  division_development = {
-    id             = { type = 12000 id = 514 }
-    name           = "Moreno"
-    type           = battleship
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1901 month = march day = 15 }
-  }
 }

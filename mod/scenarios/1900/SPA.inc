@@ -377,20 +377,4 @@ country = {
   }
 
   
-  division_development = {
-    id             = { type = 28111 id = 512 }
-    name           = "Numancia"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = august day = 16 }
-  }
-  division_development = {
-    id             = { type = 28111 id = 513 }
-    name           = "Jaime I"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1903 month = may day = 12 }
-  }
 }
