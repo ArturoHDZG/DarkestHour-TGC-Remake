@@ -143,6 +143,9 @@ Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` 
      - **Land Mobility / Mission-Command (*Auftragstaktik / Schwerpunkt* → `6550`):** `U08`/`GER`, `U09`, `AUS`, `HUN`, `BUL`, `SWE`, `FIN`, `POL`, `U37`, `UKR`, `BLR`, `LIT`, `OTT`/`TUR`, `JAP`, `ARG`, `CHL`.
      - **Land Grand Battle Plan / Centralized Firepower (`6540`):** `ENG`, `FRA`, `USA`, `ITA`, `SOV`, `CAN`, `AST`, `NZL`, `SAF`, `BEL`, `HOL`, `CZE`, `ROM`, `YUG`, `SER`, `GRE`, `POR`, `SPA`, `BRA`, `MEX`, `UCH`, `CHI`.
      - **Naval:** `Fleet-in-Being + ASW` (`8900` + `8200`: `ENG`, `USA`, `FRA`, `ITA`, `JAP`, `CAN`, `AST`, `NZL`, `HOL`, `SPA`, `BRA`) vs `Indirect Approach + Submarine Interdiction` (`81300` + `8600`: `U08`/`GER`, `SOV`, `OTT`/`TUR`, `SWE`, `NOR`, `DEN`, `FIN`, `GRE`, `POR`) vs `Fleet-in-Being + Submarine` (`U09`, `ARG`, `CHL`).
+6. **Global 3-Year Soft Era Tech Gate & Tiered `research_mod` (All Future Scenarios):**
+   - `db/events/GLOBAL/Era_Tech_Pacing_Gate.txt` (`450647–450660`, registered in `db/TGC-events.txt`) is **scenario-agnostic** (`all = yes`, `persistent = yes`, Day-1 init `1900–1986`). Any future scenario added for a Master Director (`1936`, `1939`, `1945`, `1962`, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*, etc.) **automatically activates** the 3-year soft pioneer gate simply by including `db\TGC-events.txt`.
+   - Every new scenario `.inc` MUST also set tiered `research_mod` (`0.70` Tier 1, `0.62` Tier 2, `0.54` Tier 3, `0.45` Tier 4) to match `misc.txt` (`5` slots max, `35 IC`/slot, `Pre-Historical = -0.0032`).
 
 ---
 
