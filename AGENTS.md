@@ -131,6 +131,18 @@ When designing, auditing, or modifying peace treaties, partitions, border transf
 3. **Inline Code Traceability:** On every new or edited `secedeprovince`, `addcore`, `removecore`, `control`, `owned`, or `capital` command, append an inline `# <RealProvinceName>` comment (e.g., `command = { type = secedeprovince which = POL value = 224 } # Danzig`).
 4. **Topological Audit & Visual Preview:** Always run `python tools/validate_treaties.py <modified_file> --strict-comments` to validate province IDs, area/region names, comments, and BFS border continuity (flagging accidental enclaves). For complex treaties or new scenario borders, generate a visual PNG preview with `python tools/render_treaty_preview.py --event <ID>` (or `--json`/`--revolt-tags`, saved to gitignored `tools/cache/` or artifacts) for visual inspection.
 
+### D. Scenario Technology & Doctrine Tier Law (MANDATORY FOR ALL NEW & EXISTING SCENARIOS)
+Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` techs into `1923`). Every scenario MUST assign verified `techapps` (checked against `tools/cache/techs_index.json`) following 4 development tiers and each nation's historical war philosophy:
+1. **Tier 1 — Great Powers (Major Powers of the scenario's branch):** Must start with **all unlockable non-doctrine techs up to the scenario year (or immediately prior year `Y` / `Y-1`)**, e.g., in `1923`: `1921` Infantry (`1070`), `1922` Naval Infantry (`1560`), `1923` Industry/Decrypt/Pharmacology, plus era-appropriate Naval/Air/Armor techs (allowing justified historical exceptions such as `SOV` naval lag post-RCW).
+2. **Tier 2 — Medium / Regional Powers & Major Dominions:** Start one step behind Great Powers (`Y-2` to `Y-4` in land/industry, `Y-4` to `Y-5` in armor/air/navy).
+3. **Tier 3 — Minor / Developing Nations:** Start two steps behind (`Y-5` to `Y-8` in land/industry, earlier armor/air/navy).
+4. **Tier 4 — Lagging / Peripheral Nations:** Basic historical infantry/industry baseline and early land doctrine (`1907`/era-appropriate), without modern air forces or heavy fleets.
+5. **Doctrines by Year & War Philosophy (Zero Mutually Exclusive Mixing):**
+   - Land, Naval, and Air doctrines MUST match both the scenario year (by tier) AND each nation's historical military school — **NEVER** mix mutually exclusive `deactivate` branches in the same `.inc` (e.g., `6580` vs `6590`, `6630` vs `6690`, `6640` vs `6700`, `6660` vs `6710`, `6540` vs `6550`, `8900` vs `81300`, `8200` vs `8600`):
+     - **Land Mobility / Mission-Command (*Auftragstaktik / Schwerpunkt* → `6550`):** `U08`/`GER`, `U09`, `AUS`, `HUN`, `BUL`, `SWE`, `FIN`, `POL`, `U37`, `UKR`, `BLR`, `LIT`, `OTT`/`TUR`, `JAP`, `ARG`, `CHL`.
+     - **Land Grand Battle Plan / Centralized Firepower (`6540`):** `ENG`, `FRA`, `USA`, `ITA`, `SOV`, `CAN`, `AST`, `NZL`, `SAF`, `BEL`, `HOL`, `CZE`, `ROM`, `YUG`, `SER`, `GRE`, `POR`, `SPA`, `BRA`, `MEX`, `UCH`, `CHI`.
+     - **Naval:** `Fleet-in-Being + ASW` (`8900` + `8200`: `ENG`, `USA`, `FRA`, `ITA`, `JAP`, `CAN`, `AST`, `NZL`, `HOL`, `SPA`, `BRA`) vs `Indirect Approach + Submarine Interdiction` (`81300` + `8600`: `U08`/`GER`, `SOV`, `OTT`/`TUR`, `SWE`, `NOR`, `DEN`, `FIN`, `GRE`, `POR`) vs `Fleet-in-Being + Submarine` (`U09`, `ARG`, `CHL`).
+
 ---
 
 ## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
