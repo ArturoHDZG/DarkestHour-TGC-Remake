@@ -151,6 +151,18 @@ Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` 
 8. **Historical Province Names per Director Start (`docs/HISTORICAL_PROVINCE_NAMES_INDEX.md`):**
    - Because Europa Engine reads province renames (`name = PROV_*` in `bases.inc`, localized EN/ES via `config/darkest_hour.csv`) only at scenario load and cannot rename provinces mid-game via events, every current and future scenario MUST apply the exact `name = PROV_*` overrides matching its start date and timeline branch from [docs/HISTORICAL_PROVINCE_NAMES_INDEX.md](docs/HISTORICAL_PROVINCE_NAMES_INDEX.md).
 
+### E. Canonical 8-Alliance & Ledger Graphics Law (MANDATORY FOR ALL SCENARIOS & BRANCHES)
+Every current and future scenario (`.eug`) and every `alliance_name` transition across all branches (*Historical*, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*) MUST use **only** the **8 canonical alliances** (no legacy aliases such as `com1914`, `WESTERNBLOC_1945`, `whites`, `bolsheviks`, `comun`, or `alied`):
+1. **`central`** — Central Powers / Potencias Centrales (*Historical, Pax Germanica*) — `U08 · U09 · OTT` + Iron Cross.
+2. **`axis`** — Axis / Eje (*Historical, Pax Fascista*) — historical `GER` (never censored/fake flag) · `ITA · JAP` + Balkenkreuz.
+3. **`entente`** — Triple Entente (*Historical*) — `RUS (1914) · FRA · ENG` + Tricolor Roundel.
+4. **`allies`** — Allies / Aliados (*Historical, Pax Germanica*) — `ENG · USA · FRA` + flat Allied Star roundel.
+5. **`WESTERNBLOC_1949`** — NATO / OTAN (*Historical, Pax Soviética, Pax Fascista*) — `ENG · USA · FRA` + flat NATO compass rose.
+6. **`commies`** — Comintern / Komintern (*Historical, Pax Germanica*) — solitary **`SOV`** + official Wikimedia `Comintern_Logo.svg`.
+7. **`EASTERNBLOC_1945`** — Cominform / Kominform (*Historical, Pax Soviética*) — `SOV · POL · CZE` + flat meridian globe/star.
+8. **`EASTERNBLOC_1955`** — Warsaw Pact / Pacto de Varsovia (*Historical, Pax Soviética*) — `SOV · DDR · POL` + official Wikimedia `Warsaw_Pact_Logo.svg`.
+- **Mandatory BMP Specification (`mod/gfx/interface/<key>_ledg.bmp`):** `180×90` 24-bit uncompressed RGB (`48,654` bytes), pure chroma green `(0,255,0)` background, `1px` gray `(192,192,192)` frame/dividers (`x=[1,130,178]`, `y=[1,52,88]`), `1px` black outer/inner shadow, flat `2D` emblem mathematically centered in the right cell (`cx=154.0, cy=44.5`, error `≤ 0.5 px`), and uniform `25×17` horizontal wavy flags (`y=62..78`). Every canonical key must have a matching `gfx/interface/frontend/endgame_<key>.bmp`.
+
 ---
 
 ## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)

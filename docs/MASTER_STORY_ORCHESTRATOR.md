@@ -43,10 +43,22 @@
 - **Estilo antiguo a evitar (`231036` actual — 📌 Pendiente `v2.1`):**
   - *No usar* títulos en pregunta ni frases meta como `Force historical Interwar and World War II?` / `This decision allows you to enforce...`. Reescribir `231036` (y crear el nuevo Director *Pax Germanica*) siguiendo la plantilla anterior.
 
-### 1.3 Transmutación Estricta de Alianzas y Pantallas Finales (`endgame_*.bmp`)
-Cada cierre de era debe actualizar explícitamente los nombres de alianza (`alliance_name`) y sus gráficos `gfx/interface/frontend/endgame_*.bmp`:
-- **1900–1923 (Tronco Histórico):** `Entente` / `P. Centrales` → se disuelven al cierre (24 jul 1923) para dar paso a **`Aliados`**, **`Eje`** y **`Komintern`**.
-- **1945–1999 (Tronco Histórico):** se desactiva el `Eje` → `Aliados` y `Komintern` transmutan a **`OTAN` (`WESTERNBLOC_1949`)** y **`Pacto de Varsovia` (`EASTERNBLOC_1955`)**.
+### 1.3 Transmutación Estricta de las 8 Alianzas Canónicas y Pantallas Finales (`endgame_*.bmp`)
+Todo escenario actual o futuro (`.eug`), transición `alliance_name`, ledger (`gfx/interface/<clave>_ledg.bmp`, `180×90` plano con chroma verde `(0,255,0)`, emblema centrado en `cx=154.0, cy=44.5`) y pantalla final (`gfx/interface/frontend/endgame_<clave>.bmp`) debe usar **exclusivamente** las **8 alianzas canónicas** (claves heredadas `com1914`, `WESTERNBLOC_1945`, `alied`, `bolsheviks`, `comun`, `whites` purgadas en `v2.0.2`):
+
+| Clave interna | Nombre (ES / EN) | Ramas | Banderas en ledger (`25×17`) | Emblema plano |
+|---|---|---|---|---|
+| `central` | **Potencias Centrales** / Central Powers | Histórica, *Pax Germanica* | `U08 · U09 · OTT` | Cruz de Hierro |
+| `axis` | **El Eje** / Axis | Histórica, *Pax Fascista* | `GER` (histórica) · `ITA · JAP` | *Balkenkreuz* |
+| `entente` | **Triple Entente** / T. Entente | Histórica | `RUS (1914) · FRA · ENG` | Escarapela tricolor |
+| `allies` | **Aliados** / Allies | Histórica, *Pax Germanica* | `ENG · USA · FRA` | Estrella Aliada plana |
+| `WESTERNBLOC_1949` | **OTAN** / NATO | Histórica, *Pax Soviética*, *Pax Fascista* | `ENG · USA · FRA` | Rosa de los vientos OTAN |
+| `commies` | **Komintern** / Comintern | Histórica, *Pax Germanica* | `SOV` *(solitaria)* | Logo oficial `Comintern_Logo.svg` |
+| `EASTERNBLOC_1945` | **Kominform** / Cominform | Histórica, *Pax Soviética* | `SOV · POL · CZE` | Globo con meridianos + estrella |
+| `EASTERNBLOC_1955` | **Pacto de Varsovia** / Warsaw Pact | Histórica, *Pax Soviética* | `SOV · DDR · POL` | Logo oficial `Warsaw_Pact_Logo.svg` |
+
+- **1900–1923 (Tronco Histórico):** `entente` / `central` / `commies` (vacía pre-1917) → al cierre (24 jul 1923) dan paso a **`allies`**, **`axis`** y **`commies`**.
+- **1943–1999 (Tronco Histórico):** la Gran Coalición conserva **`allies`** hasta la creación de **`OTAN` (`WESTERNBLOC_1949`, 1949)**; el bloque oriental pasa de `commies` → **`Kominform` (`EASTERNBLOC_1945`, 1943/47)** → **`Pacto de Varsovia` (`EASTERNBLOC_1955`, 1955)**.
 - **Rama 1 — Pax Germanica:** al 25 jul 1923 quedan en **`P. Centrales` (`central`)** únicamente **`U08` y `U09`** (+ títeres europeos directos); **`OTT`, `BUL` y `SWE`** salen de la alianza para sus propias esferas (`450559`–`450561`). En los años 30 nace la **Coalición Revanchista** (`FRA` + `ENG` + `ITA`).
 
 ### 1.4 Taxonomía y Mapa Oficial de Directores Maestros (Tipo A vs. Tipo B)
