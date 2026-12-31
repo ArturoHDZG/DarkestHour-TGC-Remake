@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/GRE_1914.ai"
   ai_settings        = { }
   capital            = 377 # Athens
+  research_mod           = 0.62
   manpower           = 0
   # Resource Reserves
   energy         = 900

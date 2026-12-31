@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/HON_1914.ai"
   ai_settings        = { }
   capital            = 2085 # Tegucigalpa
+  research_mod           = 0.54
   manpower           = 0
   # Resource Reserves
   energy         = 240

@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/OMN_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 1052 # Masqat
+  research_mod           = 0.45
   dissent            = 10
   manpower           = 8
   # Resource Reserves

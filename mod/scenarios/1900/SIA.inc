@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/SIA_1914.ai"
   ai_settings        = { }
   capital            = 1423 # Bangkok
+  research_mod           = 0.54
   manpower           = 25
   # Resource Reserves
   energy         = 1380

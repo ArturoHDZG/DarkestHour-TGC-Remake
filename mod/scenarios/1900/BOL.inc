@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/BOL_1914.ai"
   ai_settings        = { }
   capital            = 2020 # Nuestra Senora de La Paz
+  research_mod           = 0.54
   manpower           = 0
   # Resource Reserves
   energy         = 360

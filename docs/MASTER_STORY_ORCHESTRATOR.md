@@ -94,7 +94,8 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
   - [ ] Corregir textos rotos/cruzados en `WWII_Historical_Director.txt`: **`231830`** (*March on Rome* apunta a `EVT_SHARED_00832_*` = *"Major Power Military Demobilization"*) y **`231831`** (*Second Spanish Republic* usa el botón `EVT_SPA_224039_A` = *"Fascism didn't really work for us"*).
   - [ ] Auditar las **`242` `decision` de `1923–1936`** (`240` sin guardia de modo/Director: `GER_Decisions` 96, `USA` 31, `ENG` 23, `JAP` 18, `SOV` 16, `ITA` 12, etc.) bajo la regla de aislamiento (solo modos abiertos; reemplazo determinista de 1 opción si es geopolítica) y revisar el cableado de `force_interwar_geopolitics` (hoy solo `7` eventos leen esa flag).
   - [ ] Revisar mapa/eventos de entreguerras hasta la transición al Director de SGM (`1936` / `1939`).
-  - [ ] Ajustar el **ritmo de investigación tecnológica** (reporte comunitario: países IA/jugador desbloquean tecnologías demasiado adelantadas) y evaluar el resultado Bóxer para `JAP` (1900) y mods sugeridos (*Peace without Victory*, *1897*).
+  - [x] *(Resuelto en `v2.0.2`)* Ajustar el **ritmo de investigación tecnológica** (`misc.txt`: máx. `5` slots, `35 IC`/slot, `Pre-Historical = -0.0032`, coste `0.15`; `industry_tech.txt` `+38%` → `+18%`; `research_mod` por tier en `1900`/`1914`; candado suave de `3` años máximos `450647–450660` en `Era_Tech_Pacing_Gate.txt`).
+  - [ ] Evaluar el resultado Bóxer para `JAP` (1900) y mods sugeridos (*Peace without Victory*, *1897*).
 
 ---
 

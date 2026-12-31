@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/NEP_1914.ai"
   ai_settings        = { }
   capital            = 1457 # Kathmandu
+  research_mod           = 0.45
   manpower           = 7
   # Resource Reserves
   energy         = 240

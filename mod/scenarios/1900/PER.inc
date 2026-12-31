@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/PER_1914.ai"
   ai_settings        = { }
   capital            = 1085 # Teheran
+  research_mod           = 0.54
   manpower           = 29
   # Resource Reserves
   energy         = 540

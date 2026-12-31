@@ -12,6 +12,7 @@ country = {
   ai                 = "Majors/FRA/FRA_1914.ai"
   ai_settings        = { }
   capital            = 55 # Paris
+  research_mod           = 0.70
   manpower           = 13
   # Resource Reserves
   energy         = 7140

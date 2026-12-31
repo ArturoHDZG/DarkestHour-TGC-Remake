@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/ROM_1914.ai"
   ai_settings        = { }
   capital            = 316 # Bucharest
+  research_mod           = 0.62
   manpower           = 4
   # Resource Reserves
   energy         = 1020

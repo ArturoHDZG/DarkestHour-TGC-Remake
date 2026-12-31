@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/ROM_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes } }
   capital            = 316 # Bucharest
+  research_mod           = 0.62
   manpower           = 4
   # Resource Reserves
   energy         = 1020

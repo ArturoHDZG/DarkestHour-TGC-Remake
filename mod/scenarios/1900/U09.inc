@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/U09_1914.ai"
   ai_settings        = { }
   capital            = 195 # Vienna
+  research_mod           = 0.70
   dissent            = 10
   manpower           = 200
   # Resource Reserves

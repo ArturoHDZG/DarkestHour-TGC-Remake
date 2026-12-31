@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/POR_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 476 # Lisbon
+  research_mod           = 0.62
   manpower           = 19
   # Resource Reserves
   energy         = 1020

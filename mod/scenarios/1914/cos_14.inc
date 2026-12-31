@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/COS_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 2081 # San Jose
+  research_mod           = 0.54
   manpower           = 1
   # Resource Reserves
   energy         = 240

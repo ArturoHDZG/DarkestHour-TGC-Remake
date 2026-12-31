@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/POR_1914.ai"
   ai_settings        = { }
   capital            = 476 # Lisbon
+  research_mod           = 0.62
   manpower           = 19
   # Resource Reserves
   energy         = 1020

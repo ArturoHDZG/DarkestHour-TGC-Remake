@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/SER_1914.ai"
   ai_settings        = { }
   capital            = 338 # Belgrade
+  research_mod           = 0.62
   manpower           = 30
   # Resource Reserves
   energy         = 720

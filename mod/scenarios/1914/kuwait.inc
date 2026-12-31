@@ -12,6 +12,7 @@ country = {
   puppet             = ENG
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes revolter_set = yes } }
   capital            = 1041 # Kuwait
+  research_mod           = 0.45
   manpower           = 7
   # Resource Reserves
   energy         = 180

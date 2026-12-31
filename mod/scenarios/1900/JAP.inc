@@ -12,6 +12,7 @@ country = {
   ai_settings        = { }
   belligerence       = 10
   capital            = 1552 # Tokyo
+  research_mod           = 0.70
   manpower           = 62
   # Resource Reserves
   energy         = 5520

@@ -12,7 +12,7 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1809 # Washington
   manpower           = 75
-  research_mod           = 0.65
+  research_mod           = 0.70
   peacetime_ic_mod       = 0.85
   # Resource Reserves
   energy         = 30780

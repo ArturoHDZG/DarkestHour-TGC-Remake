@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/U57_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 1976 # Saltillo
+  research_mod           = 0.54
   manpower           = 185
   # Resource Reserves
   energy         = 1000

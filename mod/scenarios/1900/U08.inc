@@ -13,7 +13,7 @@ country = {
   ai_settings        = { }
   capital            = 163 # Berlin
   manpower           = 308
-  research_mod           = 0.65
+  research_mod           = 0.70
   # Resource Reserves
   energy         = 9780
   metal          = 4890

@@ -12,6 +12,7 @@ country = {
   puppet             = FRA
   ai_settings        = { }
   capital            = 1395 # Hanoi
+  research_mod           = 0.54
   manpower           = 32
   # Resource Reserves
   energy         = 420

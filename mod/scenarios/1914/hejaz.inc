@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/U50_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 1048 # Medina
+  research_mod           = 0.45
   manpower           = 5
   # Resource Reserves
   energy         = 180

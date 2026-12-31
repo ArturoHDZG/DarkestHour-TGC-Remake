@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/AST_1914.ai"
   ai_settings        = { }
   capital            = 1708 # Melbourne
+  research_mod           = 0.62
   manpower           = 7
   # Resource Reserves
   energy         = 1620

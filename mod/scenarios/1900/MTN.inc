@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/MTN_1914.ai"
   ai_settings        = { }
   capital            = 332 # Cetinje
+  research_mod           = 0.54
   manpower           = 3
   # Resource Reserves
   energy         = 60

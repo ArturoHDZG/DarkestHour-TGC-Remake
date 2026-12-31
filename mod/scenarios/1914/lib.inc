@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/LIB_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 969 # Monrovia
+  research_mod           = 0.45
   dissent            = 3
   manpower           = 1
   # Resource Reserves

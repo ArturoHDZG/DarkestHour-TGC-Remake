@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/NEP_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 1457 # Kathmandu
+  research_mod           = 0.45
   manpower           = 7
   # Resource Reserves
   energy         = 240

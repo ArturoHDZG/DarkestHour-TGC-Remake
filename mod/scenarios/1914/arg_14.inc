@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/ARG_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 2050 # Buenos Aires
+  research_mod           = 0.62
   manpower           = 15
   # Resource Reserves
   energy         = 1620

@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/LUX_1914.ai"
   ai_settings        = { }
   capital            = 109 # Luxembourg
+  research_mod           = 0.62
   manpower           = 2
   # Resource Reserves
   energy         = 300

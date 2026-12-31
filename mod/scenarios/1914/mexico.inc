@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/MEX_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 1974 # Mexico City
+  research_mod           = 0.62
   dissent            = 5
   manpower           = 112
   # Resource Reserves

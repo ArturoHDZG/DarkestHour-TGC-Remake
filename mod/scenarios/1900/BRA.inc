@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/BRA_1914.ai"
   ai_settings        = { }
   capital            = 2075 # Rio de Janeiro
+  research_mod           = 0.62
   manpower           = 27
   # Resource Reserves
   energy         = 2040

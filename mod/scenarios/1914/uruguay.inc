@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/URU_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 2052 # Montevideo
+  research_mod           = 0.54
   manpower           = 0
   # Resource Reserves
   energy         = 480

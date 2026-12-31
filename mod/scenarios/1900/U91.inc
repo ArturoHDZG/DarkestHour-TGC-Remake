@@ -12,6 +12,7 @@ country = {
   puppet             = ENG
   ai_settings        = { }
   capital            = 1041 # Kuwait
+  research_mod           = 0.45
   manpower           = 7
   # Resource Reserves
   energy         = 180

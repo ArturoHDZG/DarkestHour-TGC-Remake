@@ -11,6 +11,7 @@ country = {
   ai                 = "Majors/ENG/ENG_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 29 # London
+  research_mod           = 0.70
   manpower           = 0
   # Resource Reserves
   energy         = 9060

@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/OTT_1914.ai"
   ai_settings        = { }
   capital            = 409 # Istanbul
+  research_mod           = 0.62
   dissent            = 10
   manpower           = 38
   # Resource Reserves

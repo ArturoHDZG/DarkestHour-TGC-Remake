@@ -12,7 +12,7 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes MOB6 = yes } }
   capital            = 163 # Berlin
   manpower           = 308
-  research_mod           = 0.65
+  research_mod           = 0.70
   # Resource Reserves
   energy         = 9780
   metal          = 4890

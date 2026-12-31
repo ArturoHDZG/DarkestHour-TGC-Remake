@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/U05_1914.ai"
   ai_settings        = { }
   capital            = 1647 # Batavia
+  research_mod           = 0.62
   manpower           = 67
   # Resource Reserves
   energy         = 1000

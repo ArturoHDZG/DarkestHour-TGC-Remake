@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/SWE_1914.ai"
   ai_settings        = { }
   capital            = 2159 # Stockholm
+  research_mod           = 0.62
   manpower           = 15
   # Resource Reserves
   energy         = 1320

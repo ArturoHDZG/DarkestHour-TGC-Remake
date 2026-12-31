@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/U60_1914.ai"
   ai_settings        = { }
   capital            = 2137 # St. John's
+  research_mod           = 0.45
   manpower           = 2
   # Resource Reserves
   energy         = 405

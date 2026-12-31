@@ -12,6 +12,7 @@ country = {
   ai                 = "Majors/ITA/ITA_1914.ai"
   ai_settings        = { }
   capital            = 419 # Rome
+  research_mod           = 0.70
   dissent            = 3
   manpower           = 13
   # Resource Reserves

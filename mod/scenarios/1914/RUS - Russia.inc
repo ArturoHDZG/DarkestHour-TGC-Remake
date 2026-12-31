@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/RUS_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 553 # Petrograd
+  research_mod           = 0.70
   dissent            = 15
   manpower           = 20
   # Resource Reserves

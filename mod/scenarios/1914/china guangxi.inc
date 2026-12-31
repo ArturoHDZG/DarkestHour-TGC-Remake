@@ -14,6 +14,7 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   intrinsic_gov_type = paternal_autocrat
   capital            = 1378 # Guilin
+  research_mod           = 0.54
   dissent            = 5
   extra_tc           = 15
   manpower           = 32

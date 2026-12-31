@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/SPA_1914.ai"
   ai_settings        = { }
   capital            = 460 # Madrid
+  research_mod           = 0.62
   dissent            = 30
   manpower           = 84
   # Resource Reserves

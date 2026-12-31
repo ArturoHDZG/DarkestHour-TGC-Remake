@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/PAR_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 2047 # Nuestra Senora de la Asuncion
+  research_mod           = 0.54
   manpower           = 2
   # Resource Reserves
   energy         = 360

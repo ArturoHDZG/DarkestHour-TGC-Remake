@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/ECU_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 2042 # San Francisco de Quito
+  research_mod           = 0.54
   manpower           = 4
   # Resource Reserves
   energy         = 360

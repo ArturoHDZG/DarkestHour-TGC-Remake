@@ -8,6 +8,7 @@ country = {
   ai                 = "Minors/PHI_1936.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1566 # Cabanatuan
+  research_mod           = 0.54
   manpower           = 30
   # Resource Reserves
   energy         = 400
