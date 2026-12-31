@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/MTN_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes revolter_set = yes } }
   capital            = 332 # Cetinje
+  research_mod           = 0.54
   manpower           = 3
   # Resource Reserves
   energy         = 60

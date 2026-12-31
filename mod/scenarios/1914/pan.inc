@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/PAN_1914.ai"
   ai_settings        = { flags = { MOB1 = yes } }
   capital            = 2078 # Ciudad de Panama
+  research_mod           = 0.54
   manpower           = 0
   # Resource Reserves
   energy         = 240

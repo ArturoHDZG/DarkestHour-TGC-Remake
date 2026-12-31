@@ -567,6 +567,7 @@ event = {
 	deathdate = { day = 1 month = january year = 1936 }
 	offset = 30
 	trigger = {
+		NOT = { flag = force_cp_victory }
 		event = 196005
 		event = 147311
 		atwar = no
@@ -689,10 +690,9 @@ event = {
 	country = OTT
 	trigger = {
 		event = 217003
-		OR = {
-			war = { country = U09 country = RUS }
-			puppet = { country = SER country = U09 }
-		}
+		war = { country = U09 country = RUS }
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		NOT = { alliance = { country = U08 country = OTT } }
 		NOT = { alliance = { country = U09 country = OTT } }
 		NOT = { alliance = { country = RUS country = OTT } }
@@ -711,13 +711,13 @@ event = {
 	deathdate = { day = 29 month = august year = 1914 }
 	action_a = {
 		name = "ACTION_NAME_YES"
-		ai_chance = 99
+		ai_chance = 67
 		command = { type = trigger which = 196019 }
 		command = { type = relation which = U08 value = 15 }
 	}
-	action_a = {
+	action_b = {
 		name = "ACTION_NAME_NEUTRAL"
-		ai_chance = 1
+		ai_chance = 33
 		command = { type = relation which = U08 value = -15 }
 		command = { type = domestic which = interventionism value = -1 }
 		command = { type = domestic which = defense_lobby value = -1 }
@@ -744,6 +744,8 @@ event = {
 	id = 196029
 	country = OTT
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		random = 50
 		event = 196028
 		event = 196025
@@ -773,13 +775,13 @@ event = {
 	deathdate = { day = 29 month = december year = 1917 }
 	action = {
 		name = "ACTION_NAME_OFFER_PEACE"
-		ai_chance = 85
+		ai_chance = 67
 		command = { type = relation which = U08 value = -20 }
 		command = { type = trigger which = 211003 }
 	}
 	action = {
 		name = "ACTION_NAME_WAR"
-		ai_chance = 15
+		ai_chance = 33
 		command = { type = alliance which = U08 when = 1 }
 		command = { trigger = { NOT = { policy = { type = professional_army value = 8 } } } type = trigger which = 236016 }
 		command = { type = sleepevent which = 196030 }
@@ -804,6 +806,8 @@ event = {
 	id = 196030
 	country = OTT
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 		random = 50
 		event = 196028
 		event = 196025
@@ -833,13 +837,13 @@ event = {
 	deathdate = { day = 29 month = december year = 1917 }
 	action = {
 		name = "ACTION_NAME_OFFER_PEACE"
-		ai_chance = 85
+		ai_chance = 67
 		command = { type = relation which = U08 value = -20 }
 		command = { type = trigger which = 143233 }
 	}
 	action = {
 		name = "ACTION_NAME_WAR"
-		ai_chance = 15
+		ai_chance = 33
 		command = { type = sleepevent which = 196029 }
 		command = { type = alliance which = U08 when = 1 }
 		command = { trigger = { NOT = { policy = { type = professional_army value = 8 } } } type = trigger which = 236016 }
@@ -1342,6 +1346,7 @@ event = {
 		name = ACTION_NAME_OK
 		command = { type = leave_alliance }
 		command = { type = country which = TUR }
+		command = { type = ai which = "Minors/TUR_1936.ai" }
 		command = { type = dissent value = -10 }
 		command = { type = set_domestic which = democratic value = 4 }
 		command = { type = set_domestic which = political_left value = 5 }

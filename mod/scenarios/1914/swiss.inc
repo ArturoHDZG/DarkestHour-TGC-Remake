@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/SCH_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 392 # Bern
+  research_mod           = 0.62
   manpower           = 9
   # Resource Reserves
   energy         = 840

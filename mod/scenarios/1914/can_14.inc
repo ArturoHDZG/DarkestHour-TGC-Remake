@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/CAN_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 2108 # Ottawa
+  research_mod           = 0.62
   manpower           = 13
   # Resource Reserves
   energy         = 2460

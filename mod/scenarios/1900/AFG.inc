@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/AFG_1914.ai"
   ai_settings        = { }
   capital            = 2171 # Kabul
+  research_mod           = 0.45
   manpower           = 20
   # Resource Reserves
   energy         = 360

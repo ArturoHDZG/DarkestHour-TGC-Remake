@@ -12,7 +12,7 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes MOB6 = yes } }
   capital            = 163 # Berlin
   manpower           = 308
-  research_mod           = 0.65
+  research_mod           = 0.70
   # Resource Reserves
   energy         = 9780
   metal          = 4890
@@ -2557,102 +2557,6 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 10100 id = 644 }
-    name           = "SMS Großer Kurfürst"
-    type           = battleship
-    model          = 3
-    cost           = 0.4
-    date           = { year = 1914 month = july day = 29 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 645 }
-    name           = "SMS König"
-    type           = battleship
-    model          = 3
-    cost           = 0.4
-    date           = { year = 1914 month = august day = 10 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 646 }
-    name           = "SMS Markgraf"
-    type           = battleship
-    model          = 3
-    cost           = 0.4
-    date           = { year = 1914 month = october day = 1 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 647 }
-    name           = "SMS Kronprinz"
-    type           = battleship
-    model          = 3
-    cost           = 0.4
-    date           = { year = 1914 month = november day = 8 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 648 }
-    name           = "SMS Derfflinger"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1914 month = september day = 1 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 649 }
-    name           = "SMS Lützow"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1916 month = march day = 1 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 1649 }
-    name           = "SMS Hindenburg"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1917 month = may day = 10 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 6147 }
-    name           = "SMS Bayern"
-    type           = battleship
-    model          = 4
-    cost           = 0.4
-    date           = { year = 1916 month = july day = 15 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 6148 }
-    name           = "SMS Baden"
-    type           = battleship
-    model          = 4
-    cost           = 0.4
-    date           = { year = 1917 month = march day = 14 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 6149 }
-    name           = "SMS Sachsen"
-    type           = battleship
-    model          = 4
-    cost           = 0.4
-    date           = { year = 1917 month = april day = 14 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 654 }
-    name           = "SMS Pillau"
-    type           = light_cruiser
-    model          = 2
-    cost           = 0.2
-    date           = { year = 1914 month = december day = 1 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 655 }
-    name           = "SMS Graudenz"
-    type           = light_cruiser
-    model          = 2
-    cost           = 0.2
-    date           = { year = 1914 month = august day = 1 }
-  }
 
   landdivision = { dormant = yes id = { type = 14500 id = 1001 } name = "61. Infanterie-Division"  type = infantry model = 7 strength = 10 } 
   landdivision = { dormant = yes id = { type = 14500 id = 1002 } name = "206. Infanterie-Division"  type = infantry model = 6 strength = 5 } 

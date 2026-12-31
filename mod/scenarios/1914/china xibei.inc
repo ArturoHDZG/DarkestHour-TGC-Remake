@@ -14,6 +14,7 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   intrinsic_gov_type = paternal_autocrat
   capital            = 1283 # Ge'ermu
+  research_mod           = 0.54
   dissent            = 25
   extra_tc           = 2
   manpower           = 31

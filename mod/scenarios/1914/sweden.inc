@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/SWE_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 2159 # Stockholm
+  research_mod           = 0.62
   manpower           = 15
   # Resource Reserves
   energy         = 1320
@@ -288,12 +289,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 12111 id = 521 }
-    name           = "Sverige"
-    type           = battleship
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1917 month = may day = 10 }
-  }
 }

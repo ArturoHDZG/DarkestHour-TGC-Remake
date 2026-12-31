@@ -13,6 +13,7 @@ country = {
   puppet             = UCH
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1281 # Urumqi
+  research_mod           = 0.54
   dissent            = 25
   manpower           = 0
   # Resource Reserves

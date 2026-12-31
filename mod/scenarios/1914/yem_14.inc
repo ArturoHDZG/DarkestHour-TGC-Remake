@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/YEM_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1050 # Sanaa
+  research_mod           = 0.45
   manpower           = 5
   # Resource Reserves
   energy         = 180

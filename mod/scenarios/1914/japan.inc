@@ -12,6 +12,7 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   belligerence       = 10
   capital            = 1552 # Tokyo
+  research_mod           = 0.70
   manpower           = 62
   # Resource Reserves
   energy         = 5520
@@ -765,52 +766,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 30111 id = 555 }
-    name           = "Hiei"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1914 month = august day = 4 }
-  }
-  division_development = {
-    id             = { type = 30111 id = 556 }
-    name           = "Haruna"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1915 month = april day = 19 }
-  }
-  division_development = {
-    id             = { type = 30111 id = 557 }
-    name           = "Kirishima"
-    type           = battlecruiser
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1915 month = april day = 19 }
-  }
-  division_development = {
-    id             = { type = 30111 id = 558 }
-    name           = "Fuso"
-    type           = battleship
-    model          = 3
-    cost           = 0.4
-    date           = { year = 1915 month = november day = 18 }
-  }
-  division_development = {
-    id             = { type = 30111 id = 559 }
-    name           = "Yamashiro"
-    type           = battleship
-    model          = 3
-    cost           = 0.4
-    date           = { year = 1917 month = march day = 29 }
-  }
-  division_development = {
-    id             = { type = 30111 id = 560 }
-    name           = "Wakamiya"
-    type           = escort_carrier
-    model          = 0
-    cost           = 0.2
-    date           = { year = 1914 month = august day = 17 }
-  }
 }

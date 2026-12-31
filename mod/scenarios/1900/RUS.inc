@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/RUS_1914.ai"
   ai_settings        = { }
   capital            = 553 # Petrograd
+  research_mod           = 0.70
   dissent            = 15
   manpower           = 20
   # Resource Reserves
@@ -1573,62 +1574,6 @@ country = {
   }
 
     
-  division_development = {
-    id             = { type = 10848 id = 543 }
-    name           = "Sevastopol"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1900 month = november day = 29 }
-  }
-  division_development = {
-    id             = { type = 10848 id = 544 }
-    name           = "Knyaz Suvorov"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = january day = 5 }
-  }
-  division_development = {
-    id             = { type = 10848 id = 545 }
-    name           = "Poltava"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1900 month = december day = 29 }
-  }
-  division_development = {
-    id             = { type = 10848 id = 546 }
-    name           = "Gangut"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = january day = 11 }
-  }
-  division_development = {
-    id             = { type = 10848 id = 547 }
-    name           = "Imperatritsa Mariya"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = june day = 10 }
-  }
-  division_development = {
-    id             = { type = 10848 id = 548 }
-    name           = "Imp. Ekaterina Velikaya"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = october day = 18 }
-  }
-  division_development = {
-    id             = { type = 10848 id = 549 }
-    name           = "Imperator Alexander III"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1903 month = july day = 17 }
-  }
 
     landunit = {
     id       = { type = 10100 id = 12190 }

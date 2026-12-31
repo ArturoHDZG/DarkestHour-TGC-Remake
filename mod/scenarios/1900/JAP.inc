@@ -12,6 +12,7 @@ country = {
   ai_settings        = { }
   belligerence       = 10
   capital            = 1552 # Tokyo
+  research_mod           = 0.70
   manpower           = 62
   # Resource Reserves
   energy         = 5520
@@ -751,20 +752,4 @@ country = {
   }
 
   
-  division_development = {
-    id             = { type = 30111 id = 558 }
-    name           = "Fuso"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1901 month = november day = 18 }
-  }
-  division_development = {
-    id             = { type = 30111 id = 559 }
-    name           = "Yamashiro"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1903 month = march day = 29 }
-  }
 }

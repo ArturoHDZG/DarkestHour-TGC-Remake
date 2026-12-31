@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/NIC_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 2080 # Managua
+  research_mod           = 0.54
   manpower           = 0
   # Resource Reserves
   energy         = 240

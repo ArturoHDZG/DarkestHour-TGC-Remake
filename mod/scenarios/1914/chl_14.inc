@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/CHL_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 2023 # Santiago de Chile
+  research_mod           = 0.62
   manpower           = 10
   # Resource Reserves
   energy         = 720

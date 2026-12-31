@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/U52_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes } }
   capital            = 1044 # Hayel
+  research_mod           = 0.45
   manpower           = 5
   # Resource Reserves
   energy         = 180

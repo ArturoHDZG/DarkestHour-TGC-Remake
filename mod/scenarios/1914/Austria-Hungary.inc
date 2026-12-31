@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/U09_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes } }
   capital            = 195 # Vienna
+  research_mod           = 0.70
   dissent            = 10
   manpower           = 200
   # Resource Reserves
@@ -1158,46 +1159,6 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 10100 id = 9139 }
-    name           = "SMS Szent Istvan"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1915 month = december day = 13 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 9142 }
-    name           = "SMS Novara"
-    type           = light_cruiser
-    model          = 2
-    cost           = 0.2
-    date           = { year = 1915 month = january day = 10 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 9115 }
-    name           = "SMS Helgoland"
-    type           = light_cruiser
-    model          = 2
-    cost           = 0.2
-    date           = { year = 1914 month = august day = 29 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 9094 }
-    name           = "SMS Prinz Eugen"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1914 month = july day = 8 }
-  }
-  division_development = {
-    id             = { type = 10100 id = 9120 }
-    name           = "SMS Saida"
-    type           = light_cruiser
-    model          = 2
-    cost           = 0.2
-    date           = { year = 1914 month = august day = 1 }
-  }
 
   landdivision = { dormant = yes id = { type = 14000 id = 1001 } name = "Festung Brixen"  type = garrison model = 1 extra = artillery brigade_model = 1 locked = yes } 
   landdivision = { dormant = yes id = { type = 14000 id = 1002 } name = "Festung Maleit"  type = garrison model = 1 extra = artillery brigade_model = 1 locked = yes } 

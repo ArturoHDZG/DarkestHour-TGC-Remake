@@ -79,7 +79,9 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450559` – `450562`: *Pax Germanica* Post-1923 Extensions (`db/events/GLOBAL/Pax_Germanica_AltHistory.txt`)
 - `450563` – `450566`: 1923 *Pax Germanica* Scenario Hour-0 Bootstrap (`scenarios/1923_pg/init_1923_pg_events.txt`)
 - `450567` – `450568`: Mexico 1934 & 1968 Historical National Flag Transitions (`db/events/Minors/MEX.txt`)
-- **`450569` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450569` – `450646`: Full `revolt.txt` Releasable AI Coverage (`1900-01-01`, 78 remaining tags) (`db/events/AI/Releasable_AI_Init.txt`)
+- `450647` – `450660`: Soft 3-Year Pioneer Era Tech Pacing Gate (`1930–2010`, 13 five-year blocks, 660 techs) (`db/events/GLOBAL/Era_Tech_Pacing_Gate.txt`)
+- **`450661` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 > **MANDATORY EVENT ID INDEX RULE (ZERO COLLISIONS):** Before creating ANY new event (in `db/events/` OR `scenarios/`), you MUST ALWAYS query the live index (`tools/cache/events_index.json`, covering both `mod/db/events/**/*.txt` and `mod/scenarios/**/*events*.txt`) via:
 > ```bash
@@ -117,6 +119,10 @@ Never reuse IDs already assigned. Always check before creating new events:
   - **Column 1 (`English`)** = English text ONLY.
   - **Column 4 (`Spanish`)** = Spanish text ONLY.
   - **Supported languages**: Only **English** and **Spanish** are officially maintained. Leave columns `2, 3, 5, 6, 7, 8, 9, 10` blank unless intentionally translated by a native speaker.
+- **STRICT BILINGUAL SEPARATION & ZERO SENSELESS ABBREVIATIONS (Enforced by `tools/syntax_check.py`):**
+  - **Never mix languages across columns:** Every entry MUST provide clean, idiomatic **English** in Column `1` and clean, idiomatic **Spanish** in Column `4` — never copy Spanish unit/ship names into English or vice versa.
+  - **Correct naval class order by language:** English MUST use `<Name> Class <Year>` (e.g., `Victoria Class 1870`, `Minotaur Class 1873`); Spanish MUST use `Clase <Name> <Year>` (e.g., `Clase Victoria 1870`).
+  - **No ugly/senseless truncated abbreviations:** Never write cryptic cut-offs such as `Brig. Cab.`, `Inf. Mot.`, `Cab. Bli.`, `Ing. Blind.`, `Zap. Asalto`, `Cavalry Brig`, `Bas. Modern`, `Queen Eliz.`, or `King Geo. V`. Write full, clear unit/class names in both English and Spanish (standard military acronyms like `HQ`, `SP`, `AA`, `AT`, `SS`, `Mk.` are fine).
 - **FORBIDDEN SEMICOLON RULE**: NEVER use `;` inside ANY English or Spanish sentence, title, description, or button text! Even when grammatically valid in prose, `;` acts as the Paradox CSV delimiter and shifts columns, breaking the game UI. Replace `;` with `,`, `.`, `:`, `-`, or rephrase the sentence.
 
 ### C. Geographic Intelligence, Historical Research & Territorial Treaties Protocol (`Map_1`)
@@ -126,14 +132,46 @@ When designing, auditing, or modifying peace treaties, partitions, border transf
 3. **Inline Code Traceability:** On every new or edited `secedeprovince`, `addcore`, `removecore`, `control`, `owned`, or `capital` command, append an inline `# <RealProvinceName>` comment (e.g., `command = { type = secedeprovince which = POL value = 224 } # Danzig`).
 4. **Topological Audit & Visual Preview:** Always run `python tools/validate_treaties.py <modified_file> --strict-comments` to validate province IDs, area/region names, comments, and BFS border continuity (flagging accidental enclaves). For complex treaties or new scenario borders, generate a visual PNG preview with `python tools/render_treaty_preview.py --event <ID>` (or `--json`/`--revolt-tags`, saved to gitignored `tools/cache/` or artifacts) for visual inspection.
 
+### D. Scenario Technology & Doctrine Tier Law (MANDATORY FOR ALL NEW & EXISTING SCENARIOS)
+Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` techs into `1923`). Every scenario MUST assign verified `techapps` (checked against `tools/cache/techs_index.json`) following 4 development tiers and each nation's historical war philosophy:
+1. **Tier 1 — Great Powers (Major Powers of the scenario's branch):** Must start with **all unlockable non-doctrine techs up to the scenario year (or immediately prior year `Y` / `Y-1`)**, e.g., in `1923`: `1921` Infantry (`1070`), `1922` Naval Infantry (`1560`), `1923` Industry/Decrypt/Pharmacology, plus era-appropriate Naval/Air/Armor techs (allowing justified historical exceptions such as `SOV` naval lag post-RCW).
+2. **Tier 2 — Medium / Regional Powers & Major Dominions:** Start one step behind Great Powers (`Y-2` to `Y-4` in land/industry, `Y-4` to `Y-5` in armor/air/navy).
+3. **Tier 3 — Minor / Developing Nations:** Start two steps behind (`Y-5` to `Y-8` in land/industry, earlier armor/air/navy).
+4. **Tier 4 — Lagging / Peripheral Nations:** Basic historical infantry/industry baseline and early land doctrine (`1907`/era-appropriate), without modern air forces or heavy fleets.
+5. **Doctrines by Year & War Philosophy (Zero Mutually Exclusive Mixing):**
+   - Land, Naval, and Air doctrines MUST match both the scenario year (by tier) AND each nation's historical military school — **NEVER** mix mutually exclusive `deactivate` branches in the same `.inc` (e.g., `6580` vs `6590`, `6630` vs `6690`, `6640` vs `6700`, `6660` vs `6710`, `6540` vs `6550`, `8900` vs `81300`, `8200` vs `8600`):
+     - **Land Mobility / Mission-Command (*Auftragstaktik / Schwerpunkt* → `6550`):** `U08`/`GER`, `U09`, `AUS`, `HUN`, `BUL`, `SWE`, `FIN`, `POL`, `U37`, `UKR`, `BLR`, `LIT`, `OTT`/`TUR`, `JAP`, `ARG`, `CHL`.
+     - **Land Grand Battle Plan / Centralized Firepower (`6540`):** `ENG`, `FRA`, `USA`, `ITA`, `SOV`, `CAN`, `AST`, `NZL`, `SAF`, `BEL`, `HOL`, `CZE`, `ROM`, `YUG`, `SER`, `GRE`, `POR`, `SPA`, `BRA`, `MEX`, `UCH`, `CHI`.
+     - **Naval:** `Fleet-in-Being + ASW` (`8900` + `8200`: `ENG`, `USA`, `FRA`, `ITA`, `JAP`, `CAN`, `AST`, `NZL`, `HOL`, `SPA`, `BRA`) vs `Indirect Approach + Submarine Interdiction` (`81300` + `8600`: `U08`/`GER`, `SOV`, `OTT`/`TUR`, `SWE`, `NOR`, `DEN`, `FIN`, `GRE`, `POR`) vs `Fleet-in-Being + Submarine` (`U09`, `ARG`, `CHL`).
+6. **Global 3-Year Soft Era Tech Gate & Tiered `research_mod` (All Future Scenarios):**
+   - `db/events/GLOBAL/Era_Tech_Pacing_Gate.txt` (`450647–450660`, registered in `db/TGC-events.txt`) is **scenario-agnostic** (`all = yes`, `persistent = yes`, Day-1 init `1900–1986`). Any future scenario added for a Master Director (`1936`, `1939`, `1945`, `1962`, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*, etc.) **automatically activates** the 3-year soft pioneer gate simply by including `db\TGC-events.txt`.
+   - Every new scenario `.inc` MUST also set tiered `research_mod` (`0.70` Tier 1, `0.62` Tier 2, `0.54` Tier 3, `0.45` Tier 4) to match `misc.txt` (`5` slots max, `35 IC`/slot, `Pre-Historical = -0.0032`).
+7. **Zero Pre-Queued Production (`division_development`) in All Scenarios (Enforced by `tools/syntax_check.py`):**
+   - No country `.inc` in any scenario (`1900`, `1914`, `1923`, `1923_pg`, or any future scenario) may contain pre-queued `division_development = { ... }` unit construction blocks. Every country MUST start with an empty production queue so players and AI build era-appropriate units cleanly.
+8. **Historical Province Names per Director Start (`docs/HISTORICAL_PROVINCE_NAMES_INDEX.md`):**
+   - Because Europa Engine reads province renames (`name = PROV_*` in `bases.inc`, localized EN/ES via `config/darkest_hour.csv`) only at scenario load and cannot rename provinces mid-game via events, every current and future scenario MUST apply the exact `name = PROV_*` overrides matching its start date and timeline branch from [docs/HISTORICAL_PROVINCE_NAMES_INDEX.md](docs/HISTORICAL_PROVINCE_NAMES_INDEX.md).
+
+### E. Canonical 8-Alliance & Ledger Graphics Law (MANDATORY FOR ALL SCENARIOS & BRANCHES)
+Every current and future scenario (`.eug`) and every `alliance_name` transition across all branches (*Historical*, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*) MUST use **only** the **8 canonical alliances** (no legacy aliases such as `com1914`, `WESTERNBLOC_1945`, `whites`, `bolsheviks`, `comun`, or `alied`):
+1. **`central`** — Central Powers / Potencias Centrales (*Historical, Pax Germanica*) — `U08 · U09 · OTT` + Iron Cross.
+2. **`axis`** — Axis / Eje (*Historical, Pax Fascista*) — historical `GER` (never censored/fake flag) · `ITA · JAP` + Balkenkreuz.
+3. **`entente`** — Triple Entente (*Historical*) — `RUS (1914) · FRA · ENG` + Tricolor Roundel.
+4. **`allies`** — Allies / Aliados (*Historical, Pax Germanica*) — `ENG · USA · FRA` + flat Allied Star roundel.
+5. **`WESTERNBLOC_1949`** — NATO / OTAN (*Historical, Pax Soviética, Pax Fascista*) — `ENG · USA · FRA` + flat NATO compass rose.
+6. **`commies`** — Comintern / Komintern (*Historical, Pax Germanica*) — solitary **`SOV`** + official Wikimedia `Comintern_Logo.svg`.
+7. **`EASTERNBLOC_1945`** — Cominform / Kominform (*Historical, Pax Soviética*) — `SOV · POL · CZE` + flat meridian globe/star.
+8. **`EASTERNBLOC_1955`** — Warsaw Pact / Pacto de Varsovia (*Historical, Pax Soviética*) — `SOV · DDR · POL` + official Wikimedia `Warsaw_Pact_Logo.svg`.
+- **Mandatory BMP Specification (`mod/gfx/interface/<key>_ledg.bmp`):** `180×90` 24-bit uncompressed RGB (`48,654` bytes), pure chroma green `(0,255,0)` background, `1px` gray `(192,192,192)` frame/dividers (`x=[1,130,178]`, `y=[1,52,88]`), `1px` black outer/inner shadow, flat `2D` emblem mathematically centered in the right cell (`cx=154.0, cy=44.5`, error `≤ 0.5 px`), and uniform `25×17` horizontal wavy flags (`y=62..78`). Every canonical key must have a matching `gfx/interface/frontend/endgame_<key>.bmp`.
+
 ---
 
 ## 4. Mandatory Verification Commands & Token-Saving JSON Cache (Run After Every Edit)
-Run all four checks compactly from the repository root (`verify_all.py --reindex` also refreshes the gitignored JSON lookup cache in `tools/cache/`):
+Run all five checks compactly from the repository root (`verify_all.py --reindex` also refreshes the gitignored JSON lookup cache in `tools/cache/`):
 ```bash
 python tools/verify_all.py --reindex
 ```
-(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`, plus `tools/validate_treaties.py <file>` for territorial events).
+(Or individually: `tools/audit_button_lengths.py`, `tools/security_check.py`, `tools/master_mod_audit.py`, `tools/syntax_check.py`, **`tools/audit_directors.py`**, plus `tools/validate_treaties.py <file>` for territorial events).
+- **`tools/audit_directors.py` (Mandatory Closed-Era Gate — Enforced in CI):** Automatically fails (`exit 1`) on: (1) unguarded geopolitical commands (`war`/`alliance`/`peace`/`make_puppet`/`country`/`independence`) outside official Director files in closed eras (`1900–1914`, `1914–1923`; extensible for Era 3/4/5), (2) geopolitical `decision` events not isolated from deterministic Directors, (3) multi-option events in closed eras violating strict staggered `ai_chance` (`67/33`, `55/30/15`, `50/25/15/10`), and (4) any `db/revolt.txt` tag lacking `1900-01-01` coverage with an existing specialized `.ai` in `Releasable_AI_Init.txt` or any `type = country` event missing explicit specialized `type = ai` (forbidden generic `default.ai`).
 All scripts MUST report **100% PASSED / 0 defects** before committing or pushing.
 
 - **Fast Lookups (Never write ad-hoc full-repo Python scanners when the cache answers it):**
@@ -172,9 +210,6 @@ Every release tag MUST follow semantic versioning enforced automatically by [too
      2. **`Name*`:** Strictly follow `TGC Remake vX.Y.Z (<Release Nature>)` where `<Release Nature>` is `Full Release`, `Patch`, or `Hotfix` (e.g., `TGC Remake v2 (Full Release)`, `TGC Remake v2.0.1 (Hotfix)`).
      3. **`Summary*`:** Strict **plain text only** — **NO HTML, NO links, NO `/` AND NO `\`** (ModDB blocks summaries containing slashes thinking they are URLs!). Keep length strictly between **50 and 1000 characters**.
    - **Mandatory Main Thread Downloads Update Blocks (Bilingual — Separate EN & ES, STRICT BBCODE):** Also output **two separate** copyable **Downloads** blocks in **strict XenForo / Paradox Plaza BBCode** (never Markdown!) — one for the official **English** thread and one for the official **Spanish** thread — using only the allowed BBCode tags above. Each block must list the active **Major Full Release (`vX.0.0`)** first and then the latest cumulative **Patch / Hotfix (`vX.Y.Z`)**, so new players know to download Full first and the hotfix/patch second. **Leave ModDB mirror URLs for the new release blank** (e.g., `[URL='']...[/URL]`) so the user can fill in the exact ModDB link after uploading the archive.
-   - **ONE-TIME P.S. FOR THE VERY NEXT RELEASE ONLY (remove this bullet after publishing!):** Append this subtle bilingual easter-egg wink pointing to `HOW_DO_YOU_TURN_THIS_ON.txt` (`event 1`) at the bottom of the next release's community post (whichever version ships next — hotfix or patch — and keep it strictly plain/BBCode-safe without italics tags):
-     - EN: `P.S.: If the game starts kicking you around, some old-school generals still ask "how do you turn this on?" — starting at #1.`
-     - ES: `P.D.: Si la partida te empieza a patear el trasero, ciertos generales de la vieja escuela siguen preguntando "how do you turn this on?" — empezando por el #1.`
 6. **`README.md` & `CHANGELOG.md` Maintenance (Mandatory on Every Release):**
    - Keep [README.md](README.md) clean: display **only the latest version** badges, installation instructions, audit counts, and highlights, with a direct link to [CHANGELOG.md](CHANGELOG.md).
    - Move superseded version summaries into [CHANGELOG.md](CHANGELOG.md) under **Deprecated / Absorbed Releases** on every new major, minor patch, or hotfix release.
@@ -214,6 +249,7 @@ Every new chat receives this file automatically. **Do NOT load all docs up front
 | :--- | :--- |
 | Events, Master Directors, eras, scenarios, alt-history branches, or mirror arcs | [docs/MASTER_STORY_ORCHESTRATOR.md](docs/MASTER_STORY_ORCHESTRATOR.md) |
 | Historical flag/shield/name transitions (`flag_ext`, `world_names.csv`, scenario `.inc` checks, era `OK` events) | [docs/HISTORICAL_FLAGS_NAMES_INDEX.md](docs/HISTORICAL_FLAGS_NAMES_INDEX.md) |
+| Historical province names by scenario start date (`name = PROV_*` in `bases.inc`, `config/darkest_hour.csv`) | [docs/HISTORICAL_PROVINCE_NAMES_INDEX.md](docs/HISTORICAL_PROVINCE_NAMES_INDEX.md) |
 | Planning/updating future expansions or modules (incl. `ALI` Zombie mode, `U74`, `UES`, `ARA`, `CSA`, etc.) | [docs/FUTURE_MODULES_TODO.md](docs/FUTURE_MODULES_TODO.md) |
 | Units, brigades, doctrines, combat modifiers, or new division slots (`d_11+`, incl. `hoi_counter_strip.bmp` rule) | [docs/UNIT_REBALANCE_4_ERAS.md](docs/UNIT_REBALANCE_4_ERAS.md) |
 | Main menu, scenario selectors, or endgame/victory/defeat/credits artwork | `docs/templates/bg_start_header_template.jpg`, `docs/templates/scenario_selector_sepia_template.png`, `tools/assets/clean_map_base.jpg` |

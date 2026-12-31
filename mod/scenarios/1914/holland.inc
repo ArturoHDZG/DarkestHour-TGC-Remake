@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/HOL_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 122 # Amsterdam
+  research_mod           = 0.62
   manpower           = 22
   # Resource Reserves
   energy         = 1740

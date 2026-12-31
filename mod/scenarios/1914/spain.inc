@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/SPA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes MOB5 = yes } }
   capital            = 460 # Madrid
+  research_mod           = 0.62
   dissent            = 30
   manpower           = 84
   # Resource Reserves
@@ -388,20 +389,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 28111 id = 512 }
-    name           = "Alfonso XIII"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1915 month = august day = 16 }
-  }
-  division_development = {
-    id             = { type = 28111 id = 513 }
-    name           = "Jaime I"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1922 month = may day = 12 }
-  }
 }

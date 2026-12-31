@@ -207,19 +207,19 @@ event = {
 	offset = 7
 	action = {
 		name = "EVT_SHARED_00994_A"
-		ai_chance = 99
+		ai_chance = 55
 		command = { type = setflag which = POLSOV_good_peace }
 		command = { type = trigger which = 223427 }
 	}
 	action = {
 		name = "ACTION_NAME_SIGN"
-		ai_chance = 1
+		ai_chance = 30
 		command = { type = setflag which = POLSOV_harsh_peace }
 		command = { type = trigger which = 223427 }
 	}
 	action = {
 		name = "ACTION_NAME_REFUSE"
-		ai_chance = 0
+		ai_chance = 15
 		command = { type = dissent value = 5 }
 	}
 }
@@ -302,6 +302,8 @@ event = {
 	id = 231114
 	country = POL
 	trigger = {
+		NOT = { flag = force_historical_ww1 }
+		NOT = { flag = force_cp_victory }
 	war = { country = SOV }
 	exists = UKR
 	}
@@ -420,6 +422,7 @@ event = {
 		command = { type = set_domestic which = political_left value = 8 }
 		command = { type = dissent value = -5 }
 		command = { type = country which = U32 }
+		command = { type = ai which = "Minors/U32_1945.ai" }
 		command = { type = set_relation which = DDR value = 200 }
 		command = { type = set_relation which = SOV value = 200 }
 		command = { type = alliance which = SOV when = 1 }
@@ -681,6 +684,7 @@ event = {
       ai_chance = 100
       trigger = { NOT = { exists = U32 } }
       command = { type = country which = U32 }
+      command = { type = ai which = "Minors/U32_1945.ai" }
    }
    action = {
       name = EVT_SHARED_00918_B

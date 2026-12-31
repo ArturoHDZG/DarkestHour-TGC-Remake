@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/COL_1914.ai"
   ai_settings        = { }
   capital            = 1991 # Santa Fe de Bogota
+  research_mod           = 0.54
   dissent            = 15 # Thousand Days' War (1899-1902)
   manpower           = 4
   # Resource Reserves

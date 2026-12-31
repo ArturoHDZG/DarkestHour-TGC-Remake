@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/CUB_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 1776 # Havana
+  research_mod           = 0.54
   manpower           = 3
   # Resource Reserves
   energy         = 480

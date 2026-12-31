@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/ARG_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 2050 # Buenos Aires
+  research_mod           = 0.62
   manpower           = 15
   # Resource Reserves
   energy         = 1620
@@ -210,20 +211,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 12000 id = 513 }
-    name           = "Rivadavia"
-    type           = battleship
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1914 month = december day = 15 }
-  }
-  division_development = {
-    id             = { type = 12000 id = 514 }
-    name           = "Moreno"
-    type           = battleship
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1915 month = march day = 15 }
-  }
 }

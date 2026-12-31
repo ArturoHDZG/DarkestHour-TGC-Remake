@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/BHU_1914.ai"
   ai_settings        = { flags = { MOB1 = yes } }
   capital            = 1456 # Punakha
+  research_mod           = 0.45
   manpower           = 0
   # Resource Reserves
   energy         = 180

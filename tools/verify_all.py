@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Compact 1-command runner for all 4 mandatory TGC Remake audits (+ optional cache refresh).
+Compact 1-command runner for all 5 mandatory TGC Remake audits (+ optional cache refresh).
 Outputs 1 line per check when PASSED; dumps full output only on failure to save tokens.
 """
 
@@ -15,11 +15,12 @@ CHECKS = [
     ("Security", "tools/security_check.py"),
     ("MasterAudit", "tools/master_mod_audit.py"),
     ("Syntax/CSV", "tools/syntax_check.py"),
+    ("Directors", "tools/audit_directors.py"),
 ]
 
 
 def main():
-    p = argparse.ArgumentParser(description="Run all 4 mandatory verification audits compactly.")
+    p = argparse.ArgumentParser(description="Run all 5 mandatory verification audits compactly.")
     p.add_argument("--reindex", action="store_true", help="Also rebuild JSON lookup cache in tools/cache/")
     p.add_argument("--check-traits", action="store_true", help="Also run tools/balance_traits.py --check")
     p.add_argument("--check-units", action="store_true", help="Also run tools/audit_units.py")

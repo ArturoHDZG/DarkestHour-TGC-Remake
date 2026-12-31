@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/TIB_1914.ai"
   ai_settings        = { }
   capital            = 1289 # Lhasa
+  research_mod           = 0.45
   manpower           = 1
   # Resource Reserves
   energy         = 100

@@ -12,17 +12,15 @@ country = {
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1809 # Washington
   manpower           = 75
-  research_mod           = 0.65
-  peacetime_ic_mod       = 0.2
-  wartime_ic_mod         = 0.5
-  industrial_modifier    = 0.5
+  research_mod           = 0.70
+  peacetime_ic_mod       = 0.85
   # Resource Reserves
   energy         = 30780
   metal          = 15390
   rare_materials = 7695
   oil            = 500
-  supplies       = 500
-  money          = 100
+  supplies       = 3000
+  money          = 1000
   transports     = 260
   escorts        = 53
 
@@ -801,84 +799,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 10054 id = 549 }
-    name           = "USS Nevada"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1902 month = march day = 11 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 550 }
-    name           = "USS Oklahoma"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1902 month = may day = 2 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 551 }
-    name           = "USS Pennsylvania"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1902 month = june day = 12 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 552 }
-    name           = "USS Arizona"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1902 month = october day = 17 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 553 }
-    name           = "USS New Mexico"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1903 month = may day = 20 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 554 }
-    name           = "USS Mississippi"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1903 month = december day = 18 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 555 }
-    name           = "USS Idaho"
-    type           = battleship
-    model          = 1
-    cost           = 0.4
-    date           = { year = 1903 month = march day = 21 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 603 }
-    name           = "USS O'Brien"
-    type           = destroyer
-    model          = 0
-    cost           = 0.3
-    date           = { year = 1900 month = july day = 20 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 604 }
-    name           = "USS Tucker"
-    type           = destroyer
-    model          = 0
-    cost           = 0.3
-    date           = { year = 1901 month = may day = 4 }
-  }
-  division_development = {
-    id             = { type = 10054 id = 613 }
-    name           = "USS K-6"
-    type           = submarine
-    model          = 0
-    cost           = 0.4
-    date           = { year = 1900 month = september day = 9 }
-  }
 }

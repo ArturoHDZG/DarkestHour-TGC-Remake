@@ -13,6 +13,7 @@ country = {
   flag_ext           = _senussi
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes revolter_set = yes } }
   capital            = 770 # Al Jaghbub
+  research_mod           = 0.45
   dissent            = 20
   manpower           = 5
   # Resource Reserves

@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/OMN_1914.ai"
   ai_settings        = { }
   capital            = 1052 # Masqat
+  research_mod           = 0.45
   dissent            = 10
   manpower           = 8
   # Resource Reserves

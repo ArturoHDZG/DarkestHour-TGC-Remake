@@ -10,6 +10,7 @@ country = {
   ai                 = "Minors/SAF_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 873 # Pretoria
+  research_mod           = 0.62
   manpower           = 25
   # Resource Reserves
   energy         = 800

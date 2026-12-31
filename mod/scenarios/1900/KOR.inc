@@ -9,6 +9,7 @@ country = {
   ai                 = "Minors/KOR.ai"
   ai_settings        = { }
   capital            = 1228 # Seoul
+  research_mod           = 0.45
   manpower           = 25
   # Resource Reserves
   energy         = 800

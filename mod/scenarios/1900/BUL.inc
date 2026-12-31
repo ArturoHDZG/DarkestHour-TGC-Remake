@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/BUL_1914.ai"
   ai_settings        = { }
   capital            = 321 # Sofia
+  research_mod           = 0.62
   manpower           = 24
   # Resource Reserves
   energy         = 1500

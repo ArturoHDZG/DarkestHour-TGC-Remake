@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/SAL_1914.ai"
   ai_settings        = { }
   capital            = 2079 # San Salvador
+  research_mod           = 0.54
   manpower           = 2
   # Resource Reserves
   energy         = 240

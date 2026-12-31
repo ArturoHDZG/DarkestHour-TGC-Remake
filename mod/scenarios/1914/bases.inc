@@ -638,6 +638,7 @@ province = {
   ic = -4
   landfort = 2
   coastalfort = 2
+  name = PROV_REVAL
 }
 
 province = {
@@ -975,6 +976,7 @@ province = {
   landfort = 2
   coastalfort = 1
   air_base = { size = 1 current_size = 1 }
+  name = PROV_CONSTANTINOPLE
 }
 
 province = {
@@ -1071,6 +1073,7 @@ province = {
 province = {
   id = 483 # Oslo
   coastalfort = 3
+  name = PROV_KRISTIANIA
 }
 
 province = {
@@ -1102,6 +1105,7 @@ province = {
 province = {
   id = 504 # Alma-Ata
   ic = -1
+  name = PROV_VERNY
 }
 
 province = {
@@ -1264,6 +1268,7 @@ province = {
 province = {
   id = 634 # Voroshilovgrad
   ic = -1
+  name = PROV_LUGANSK
 }
 
 province = {
@@ -1300,6 +1305,7 @@ province = {
 province = {
   id = 668 # Kuybyshev
   ic = -2
+  name = PROV_SAMARA
 }
 
 province = {
@@ -1315,6 +1321,7 @@ province = {
 province = {
   id = 680 # Gorky
   ic = -1
+  name = PROV_NIZHNY_NOVGOROD
 }
 
 province = {
@@ -1808,6 +1815,7 @@ province = {
 province = {
   id = 1075 # Ankara
   anti_air = 4
+  name = PROV_ANGORA
 }
 
 province = {
@@ -1951,6 +1959,7 @@ province = {
 province = {
   id = 1151 # Sverdlovsk
   ic = -2
+  name = PROV_YEKATERINBURG
 }
 
 province = {
@@ -2269,6 +2278,11 @@ province = {
 }
 
 province = {
+  id = 1565 # Manila
+  naval_base = { size = 6 current_size = 6 }
+}
+
+province = {
   id = 1586 # Nouvelle-Caledonie
   naval_base = { size = 3 current_size = 3 }
 }
@@ -2355,7 +2369,6 @@ province = {
 
 province = {
   id = 1683 # Guam
-  ic = -1
   naval_base = { size = 4 current_size = 4 }
 }
 
@@ -2423,6 +2436,7 @@ province = {
 province = {
   id = 1780 # Ciudad Trujillo
   naval_base = { size = 2 current_size = 2 }
+  name = PROV_SANTO_DOMINGO
 }
 
 province = {
@@ -2862,3 +2876,37 @@ province = {
   landfort = 2
 }
 
+
+# Historical Province Names (1914)
+province = {
+  id = 208 # Pressburg
+  name = PROV_PRESSBURG
+}
+province = {
+  id = 628 # Yelisavetgrad
+  name = PROV_YELISAVETGRAD
+}
+province = {
+  id = 632 # Yekaterinoslav
+  name = PROV_YEKATERINOSLAV
+}
+province = {
+  id = 656 # Simbirsk
+  name = PROV_SIMBIRSK
+}
+province = {
+  id = 691 # Yekaterinodar
+  name = PROV_YEKATERINODAR
+}
+province = {
+  id = 979 # Bathurst
+  name = PROV_BATHURST
+}
+province = {
+  id = 1107 # Pishpek
+  name = PROV_PISHPEK
+}
+province = {
+  id = 1124 # Urga
+  name = PROV_URGA
+}

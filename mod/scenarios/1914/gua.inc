@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/GUA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 2088 # Ciudad de Guatemala
+  research_mod           = 0.54
   manpower           = 3
   # Resource Reserves
   energy         = 600

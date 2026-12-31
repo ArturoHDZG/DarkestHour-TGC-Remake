@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/BEL_1914.ai"
   ai_settings        = { }
   capital            = 116 # Brussels
+  research_mod           = 0.62
   manpower           = 3
   # Resource Reserves
   energy         = 1980

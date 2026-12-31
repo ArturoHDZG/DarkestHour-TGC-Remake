@@ -189,6 +189,8 @@ def check_scenario_nesting():
                 nesting_errs.append((f, ln, "UNBALANCED_QUOTE", cl.strip()))
             m_key = re.match(r"^\s*([A-Za-z0-9_]+)\s*=\s*\{", cl)
             lhs = m_key.group(1).lower() if m_key else None
+            if lhs == "division_development":
+                nesting_errs.append((f, ln, "FORBIDDEN_DIVISION_DEVELOPMENT", "Scenario .inc must not have pre-queued construction"))
             if lhs in minister_slots:
                 parent = stack[-1].lower() if stack else "ROOT"
                 if parent != "country":
@@ -213,6 +215,46 @@ def check_scenario_nesting():
             nesting_errs.append((f, 0, "UNCLOSED_BLOCK", "/".join(stack)))
     return nesting_errs
 
+def check_bilingual_purity():
+    """Enforce strict EN (col 1) vs ES (col 4) separation and forbid ugly truncated abbreviations
+    in config/models.csv and config/unit_names.csv."""
+    en_leak_re = re.compile(
+        r"\b(Clase|Lanceros|Caballería|Caballeria|Cosacos|Exploración|Exploracion|"
+        r"Infantería|Infanteria|Artillería|Artilleria|Fragata|Submarino|Corbeta|"
+        r"Lancha|Destructor|Crucero|Acorazado|Portaaviones|Transporte|Dragones|"
+        r"Coraceros|Húsares|Husares|Buzos|Telémetro|Telemetro|Ciudadela|Policía|"
+        r"Policia|Obús|Obus|Ing\.|Zap\.|Transp\.|Tro\.|Blind\.|Táct\.|Pes\.|Ref\.|"
+        r"Queen Eliz\.|King Geo\. V)\b",
+        re.I,
+    )
+    es_trunc_re = re.compile(
+        r"\b(Inf\.|Cab\.|Mon\.|Mec\.|Mot\.|Mar\.|Mil\.|Parac\.|Gua\.|Bli\.|"
+        r"As\. Aér\.|Brig\.|Ing\.|Zap\.|Blind\.|Táct\.|Pes\.|Ref\.|Transp\.|"
+        r"Art\. Autoprop\.|Art\. Plan\.|Art\. Superpes\.|Queen Eliz\.|King Geo\. V)"
+    )
+    en_trunc_re = re.compile(
+        r"\b(Cavalry Brig\b|Bas\. Modern|Imp\. Modern|Adv\. Modern|Imp\. Adv\.|Air Assault Brig\.|Royal Eng\.|Assault Eng\.)"
+    )
+    leaks = []
+    for path in ("config/models.csv", "config/unit_names.csv"):
+        if not os.path.exists(path):
+            continue
+        with open(path, "r", encoding="latin-1", errors="replace") as fh:
+            for ln, line in enumerate(fh, 1):
+                if not line.strip() or line.startswith("#"):
+                    continue
+                parts = line.rstrip("\r\n").split(";")
+                if len(parts) < 5:
+                    continue
+                key, en, es = parts[0], parts[1], parts[4]
+                if en_leak_re.search(en):
+                    leaks.append((path, ln, key, f"ES-in-EN: {en}"))
+                elif en_trunc_re.search(en):
+                    leaks.append((path, ln, key, f"Trunc-EN: {en}"))
+                if es_trunc_re.search(es):
+                    leaks.append((path, ln, key, f"Trunc-ES: {es}"))
+    return leaks
+
 if __name__ == "__main__":
     if os.path.isdir("mod"):
         os.chdir("mod")
@@ -222,6 +264,7 @@ if __name__ == "__main__":
     eng = check_engine_rules()
     rev_depth, rev_ov, rev_tok = check_revolt()
     scen_nest = check_scenario_nesting()
+    bi_leaks = check_bilingual_purity()
 
     print("=" * 72)
     print("  TGC REMAKE - EUROPA ENGINE SYNTAX & BILINGUAL CSV VERIFICATION")
@@ -234,18 +277,20 @@ if __name__ == "__main__":
     print(f"  UTF-8/BOM CSV defects : {len(bad_enc)}")
     print(f"  Engine-rule defects   : {len(eng)}")
     print(f"  Scenario nesting errs : {len(scen_nest)}")
+    print(f"  Bilingual/trunc leaks : {len(bi_leaks)}")
     print(f"  revolt.txt brace depth: {rev_depth}")
     print(f"  revolt.txt overlaps   : {len(rev_ov)}")
     print(f"  revolt.txt bad tokens : {len(rev_tok)}")
 
-    ok = not (br or syn or d31 or bad_c or miss_es or bad_enc or eng or scen_nest or rev_depth != 0 or rev_ov or rev_tok)
+    ok = not (br or syn or d31 or bad_c or miss_es or bad_enc or eng or scen_nest or bi_leaks or rev_depth != 0 or rev_ov or rev_tok)
     print("  Status:", "PASSED [OK]" if ok else "ISSUES DETECTED [WARN]")
     print("=" * 72)
 
     for grp_name, grp in [
         ("Brace", br), ("Syntax", syn), ("Day31", d31), ("CSVCols", bad_c),
         ("MissingES", miss_es), ("CSVEncoding", bad_enc), ("Engine", eng),
-        ("ScenarioNest", scen_nest), ("RevoltOverlap", rev_ov), ("RevoltToken", rev_tok)
+        ("ScenarioNest", scen_nest), ("BilingualLeak", bi_leaks),
+        ("RevoltOverlap", rev_ov), ("RevoltToken", rev_tok)
     ]:
         for item in grp[:10]:
             print(f"  [{grp_name}] {item}")

@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/PRU_1914.ai"
   ai_settings        = { }
   capital            = 2016 # Lima
+  research_mod           = 0.54
   manpower           = 4
   # Resource Reserves
   energy         = 600

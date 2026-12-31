@@ -12,6 +12,7 @@ country = {
   ai                 = "Minors/ETH_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes } }
   capital            = 825 # Addis Adeba
+  research_mod           = 0.45
   manpower           = 10
   # Resource Reserves
   energy         = 360

@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/UCH_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 1247 # Beijing
+  research_mod           = 0.54
   dissent            = 10
   manpower           = 200
   # Resource Reserves

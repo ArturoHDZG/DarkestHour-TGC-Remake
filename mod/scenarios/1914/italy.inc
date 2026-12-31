@@ -12,6 +12,7 @@ country = {
   ai                 = "Majors/ITA/ITA_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 419 # Rome
+  research_mod           = 0.70
   dissent            = 3
   manpower           = 13
   # Resource Reserves
@@ -1027,36 +1028,4 @@ country = {
     }
   }
 
-  division_development = {
-    id             = { type = 23500 id = 580 }
-    name           = "RN Conte di Cavour"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1915 month = april day = 6 }
-  }
-  division_development = {
-    id             = { type = 23500 id = 581 }
-    name           = "RN Caio Duilio"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1915 month = may day = 10 }
-  }
-  division_development = {
-    id             = { type = 23500 id = 582 }
-    name           = "RN Andrea Doria"
-    type           = battleship
-    model          = 2
-    cost           = 0.4
-    date           = { year = 1915 month = october day = 13 }
-  }
-  division_development = {
-    id             = { type = 23500 id = 583 }
-    name           = "RN Marsala"
-    type           = light_cruiser
-    model          = 1
-    cost           = 0.2
-    date           = { year = 1914 month = august day = 4 }
-  }
 }

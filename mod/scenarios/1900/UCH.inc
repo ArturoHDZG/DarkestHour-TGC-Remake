@@ -13,6 +13,7 @@ country = {
   ai                 = "Minors/UCH_1914.ai"
   ai_settings        = { }
   capital            = 1247 # Beijing
+  research_mod           = 0.54
   dissent            = 10
   manpower           = 200
   # Resource Reserves

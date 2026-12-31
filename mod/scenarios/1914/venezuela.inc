@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/VEN_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1993 # Caracas
+  research_mod           = 0.54
   manpower           = 2
   # Resource Reserves
   energy         = 480

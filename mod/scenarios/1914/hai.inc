@@ -11,6 +11,7 @@ country = {
   ai                 = "Minors/HAI_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 1781 # Port-au-Prince
+  research_mod           = 0.54
   dissent            = 10
   manpower           = 2
   # Resource Reserves
