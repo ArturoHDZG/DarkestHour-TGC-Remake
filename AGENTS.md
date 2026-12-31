@@ -148,6 +148,8 @@ Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` 
    - Every new scenario `.inc` MUST also set tiered `research_mod` (`0.70` Tier 1, `0.62` Tier 2, `0.54` Tier 3, `0.45` Tier 4) to match `misc.txt` (`5` slots max, `35 IC`/slot, `Pre-Historical = -0.0032`).
 7. **Zero Pre-Queued Production (`division_development`) in All Scenarios (Enforced by `tools/syntax_check.py`):**
    - No country `.inc` in any scenario (`1900`, `1914`, `1923`, `1923_pg`, or any future scenario) may contain pre-queued `division_development = { ... }` unit construction blocks. Every country MUST start with an empty production queue so players and AI build era-appropriate units cleanly.
+8. **Historical Province Names per Director Start (`docs/HISTORICAL_PROVINCE_NAMES_INDEX.md`):**
+   - Because Europa Engine reads province renames (`name = PROV_*` in `bases.inc`, localized EN/ES via `config/darkest_hour.csv`) only at scenario load and cannot rename provinces mid-game via events, every current and future scenario MUST apply the exact `name = PROV_*` overrides matching its start date and timeline branch from [docs/HISTORICAL_PROVINCE_NAMES_INDEX.md](docs/HISTORICAL_PROVINCE_NAMES_INDEX.md).
 
 ---
 
@@ -238,6 +240,7 @@ Every new chat receives this file automatically. **Do NOT load all docs up front
 | :--- | :--- |
 | Events, Master Directors, eras, scenarios, alt-history branches, or mirror arcs | [docs/MASTER_STORY_ORCHESTRATOR.md](docs/MASTER_STORY_ORCHESTRATOR.md) |
 | Historical flag/shield/name transitions (`flag_ext`, `world_names.csv`, scenario `.inc` checks, era `OK` events) | [docs/HISTORICAL_FLAGS_NAMES_INDEX.md](docs/HISTORICAL_FLAGS_NAMES_INDEX.md) |
+| Historical province names by scenario start date (`name = PROV_*` in `bases.inc`, `config/darkest_hour.csv`) | [docs/HISTORICAL_PROVINCE_NAMES_INDEX.md](docs/HISTORICAL_PROVINCE_NAMES_INDEX.md) |
 | Planning/updating future expansions or modules (incl. `ALI` Zombie mode, `U74`, `UES`, `ARA`, `CSA`, etc.) | [docs/FUTURE_MODULES_TODO.md](docs/FUTURE_MODULES_TODO.md) |
 | Units, brigades, doctrines, combat modifiers, or new division slots (`d_11+`, incl. `hoi_counter_strip.bmp` rule) | [docs/UNIT_REBALANCE_4_ERAS.md](docs/UNIT_REBALANCE_4_ERAS.md) |
 | Main menu, scenario selectors, or endgame/victory/defeat/credits artwork | `docs/templates/bg_start_header_template.jpg`, `docs/templates/scenario_selector_sepia_template.png`, `tools/assets/clean_map_base.jpg` |
