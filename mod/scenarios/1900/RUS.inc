@@ -9,7 +9,7 @@
 country = {
   tag                = RUS
   name               = RUS_EMP
-  ai                 = "Minors/RUS_1914.ai"
+  ai                 = "Minors/RUS_1900.ai"
   ai_settings        = { }
   capital            = 553 # Petrograd
   research_mod           = 0.70

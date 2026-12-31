@@ -40,7 +40,7 @@ country = {
   ownedprovinces         = { 2084 2085 }
   controlledprovinces    = { 2084 2085 }
 
-  techapps               = { 1010 1020 1160 1830 2800 5700 6500 6510 }
+  techapps               = { 1010 1020 1160 1830 2800 5700 6500 6510 1910 }
 
   policy = {
     date              = { year = 0 month = january day = 0 }
