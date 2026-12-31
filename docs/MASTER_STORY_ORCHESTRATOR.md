@@ -96,6 +96,7 @@ Leyenda: `✅ Cerrado` · `🟡 Base existente / Por pulir` · `🔴 Pendiente d
   - [ ] Revisar mapa/eventos de entreguerras hasta la transición al Director de SGM (`1936` / `1939`).
   - [x] *(Resuelto en `v2.0.2`)* Ajustar el **ritmo de investigación tecnológica** (`misc.txt`: máx. `5` slots, `35 IC`/slot, `Pre-Historical = -0.0032`, coste `0.15`; `industry_tech.txt` `+38%` → `+18%`; `research_mod` por tier en `1900`/`1914`; candado suave de `3` años máximos `450647–450660` en `Era_Tech_Pacing_Gate.txt`).
   - [ ] Evaluar el resultado Bóxer para `JAP` (1900) y mods sugeridos (*Peace without Victory*, *1897*).
+  - [ ] **Marruecos independiente en `1900.eug` → Protectorado en `1912` (reporte comunitario):** crear `scenarios/1900/MOR.inc` (*Sultanato Alauita*, `capital = 717:Rabat`, reutilizando `ministers_mor.csv`, `leaders/morocco.csv`, `teams_mor.csv` y `MOR_1945.ai`), retirar de `FRA` (`717–726`) y `SPA` (`715–716, 987–989`) la propiedad directa en `1900` (sin *cores* franceses), y cablear el **Tratado de Fez (`147426`, 1912)** (+ crisis `1905`/`1906`/`1911` y `Pre_WWI_Historical_Director.txt`) para establecer el protectorado francés (`make_puppet` o administración indirecta) y la zona española en el norte/Sáhara.
 
 ---
 
