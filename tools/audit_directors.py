@@ -31,6 +31,9 @@ Enforces 7 mandatory laws across closed eras & scenarios (extensible for future 
        with zero banned boilerplate ("Treaties of Versailles and Lausanne").
      - Top-10 header major powers must use an explicit scenario key (no _DESC fallback)
        sized 500-760 chars (EN & ES); secondary countries must be sized 240-460 chars (EN & ES).
+  8. Country Name UI Width Gate (world_names.csv & darkest_hour.csv country variants):
+     - Every EN & ES country/variant name must fit within "República Dominicana"
+       (<= 20 chars, and <= proportional pixel width when DejaVuSans is available).
 
 Exits 1 on any defect; exits 0 with "Status: PASSED [OK]" when 100% clean.
 """
@@ -373,6 +376,61 @@ def audit_scenario_descriptions_and_pictures():
     return errs
 
 
+COUNTRY_NAME_BENCHMARK = "República Dominicana"
+COUNTRY_NAME_MAX_CHARS = len(COUNTRY_NAME_BENCHMARK)
+
+
+def audit_country_name_ui_widths():
+    """Rule 8: Enforce country/variant names fit within 'República Dominicana' (<= 20 chars / ~134 px)."""
+    errs = []
+    font = None
+    limit_px = None
+    try:
+        from PIL import ImageFont
+        for fp in (
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ):
+            if os.path.exists(fp):
+                font = ImageFont.truetype(fp, 12)
+                limit_px = font.getlength(COUNTRY_NAME_BENCHMARK)
+                break
+    except Exception:
+        pass
+
+    for fn in ("world_names.csv", "darkest_hour.csv"):
+        path = os.path.join("mod/config", fn)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="cp1252", errors="replace") as f:
+            for line in f:
+                s = line.rstrip("\r\n")
+                if not s or s.startswith("#"):
+                    continue
+                p = s.split(";")
+                k = p[0].strip()
+                if k in ("STRING_NAME", "COUNTRY", "EOF", "ESE_OFFENSIVE"):
+                    continue
+                if fn == "world_names.csv" and not re.match(r"^[A-Z0-9_]{2,15}$", k):
+                    continue
+                if fn == "darkest_hour.csv" and not re.match(
+                    r"^(LBY14|SAU14|PER14|[A-Z]{3}_[A-Z0-9]+|[A-Z]{3}\d{2})$", k
+                ):
+                    continue
+                en = p[1].strip() if len(p) > 1 else ""
+                es = p[4].strip() if len(p) > 4 else ""
+                for lang, val in (("EN", en), ("ES", es)):
+                    if not val:
+                        continue
+                    if len(val) > COUNTRY_NAME_MAX_CHARS:
+                        errs.append(f"{fn} [{k}] {lang}: '{val}' ({len(val)} chars > {COUNTRY_NAME_MAX_CHARS})")
+                    elif font is not None and font.getlength(val) > limit_px:
+                        errs.append(
+                            f"{fn} [{k}] {lang}: '{val}' ({font.getlength(val):.1f}px > {limit_px:.1f}px)"
+                        )
+    return errs
+
+
 def main():
     # Collect all real .ai files under mod/ai
     ai_files = {
@@ -557,6 +615,9 @@ def main():
     # Rule 7: Scenario descriptions, length tiers, boilerplate & header pictures (ALL scenarios)
     err_scen_desc = audit_scenario_descriptions_and_pictures()
 
+    # Rule 8: Country/variant name diplomacy-list UI width limit (<= 20 chars / ~134 px)
+    err_country_ui = audit_country_name_ui_widths()
+
     total_errors = (
         len(err_geo)
         + len(err_dec)
@@ -566,6 +627,7 @@ def main():
         + len(err_blocks_trig)
         + len(err_tech_prereq)
         + len(err_scen_desc)
+        + len(err_country_ui)
     )
 
     print("=== TGC Remake Master Director, AI Chance, Revolt AI, Tech & Scenario Audit ===")
@@ -579,6 +641,7 @@ def main():
     print(f"5. Empty Blocks   : {len(err_blocks_trig)}")
     print(f"6. Tech Prereqs   : {len(err_tech_prereq)}")
     print(f"7. Scenario Desc  : {len(err_scen_desc)}")
+    print(f"8. Country UI Len : {len(err_country_ui)}")
 
     for label, errs in [
         ("Rule 1 - Unguarded Geopolitical Events", err_geo),
@@ -589,6 +652,7 @@ def main():
         ("Rule 5 - Triggerless Blocks/ Events (Closed Eras)", err_blocks_trig),
         ("Rule 6 - Scenario Tech Prerequisites / Exclusions", err_tech_prereq),
         ("Rule 7 - Scenario Descriptions, Length Tiers & Pictures", err_scen_desc),
+        ("Rule 8 - Country Name UI Width Limit (<= 20 chars)", err_country_ui),
     ]:
         if errs:
             print(f"\n[FAIL] {label} ({len(errs)}):")
