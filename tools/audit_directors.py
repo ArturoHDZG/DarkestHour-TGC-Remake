@@ -3,7 +3,7 @@
 """
 Master Directors, Decision Isolation, Staggered AI Chance & Revolt AI Coverage Audit.
 
-Enforces 4 mandatory laws across closed eras (extensible for future eras 3/4/5):
+Enforces 7 mandatory laws across closed eras & scenarios (extensible for future eras 3/4/5):
   1. Geopolitical Guard Check (Closed Eras):
      Any event outside official Director files with type = war|alliance|peace|
      make_puppet|country|independence must carry a Director/mode guard flag or
@@ -21,6 +21,16 @@ Enforces 4 mandatory laws across closed eras (extensible for future eras 3/4/5):
        real .ai file (never default.ai / minor_default.ai).
      - Every event with type = independence must release a tag covered by
        Releasable_AI_Init.txt from 1900-01-01.
+  5. Triggerless Blocks/ Events (Closed Eras):
+     No narrative event in db/events/Blocks/ may lack a trigger block.
+  6. Scenario Tech Prerequisites & Mutual Exclusions (All Scenarios):
+     Every scenario .inc techapps must satisfy required prerequisites and zero deactivate_tech conflicts.
+  7. Scenario Descriptions, Length Tiers & Header Pictures (All Current & Future Scenarios):
+     - Every header picture = "..." must exist on disk (case-insensitive under mod/).
+     - Every selectable country must have non-empty EN & ES text in config/scenario_text.csv
+       with zero banned boilerplate ("Treaties of Versailles and Lausanne").
+     - Top-10 header major powers must use an explicit scenario key (no _DESC fallback)
+       sized 500-760 chars (EN & ES); secondary countries must be sized 240-460 chars (EN & ES).
 
 Exits 1 on any defect; exits 0 with "Status: PASSED [OK]" when 100% clean.
 """
@@ -267,6 +277,102 @@ def audit_scenario_tech_prerequisites():
     return errs
 
 
+TOP10_DESC_RANGE = (500, 760)
+SECONDARY_DESC_RANGE = (240, 460)
+BANNED_DESC_BOILERPLATE = ("treaties of versailles and lausanne",)
+
+
+def audit_scenario_descriptions_and_pictures():
+    """Rule 7: Enforce EN/ES scenario description coverage, zero boilerplate, length tiers & valid header pictures."""
+    errs = []
+    # Map lowercase relative path under mod/scenarios/data/
+    data_files = {
+        os.path.relpath(p, "mod").replace("\\", "/").lower()
+        for p in glob.glob("mod/scenarios/data/*")
+    }
+
+    st_map = {}
+    with open("mod/config/scenario_text.csv", encoding="cp1252", errors="replace") as f:
+        for line in f:
+            s = line.rstrip("\r\n")
+            if not s or s.startswith("#"):
+                continue
+            parts = s.split(";")
+            k = parts[0].strip().upper()
+            if k:
+                en = parts[1].strip() if len(parts) > 1 else ""
+                es = parts[4].strip() if len(parts) > 4 else ""
+                st_map[k] = (en, es)
+
+    eug_files = sorted(glob.glob("mod/scenarios/*.eug"))
+    for eug in eug_files:
+        rel = os.path.relpath(eug, "mod").replace("\\", "/")
+        with open(eug, encoding="cp1252", errors="replace") as f:
+            txt = f.read()
+        ym = re.search(r"startdate\s*=\s*\{[^}]*year\s*=\s*(\d+)", txt, re.S)
+        sm = re.search(r"selectable\s*=\s*\{([^}]*)\}", txt, re.S)
+        if not ym or not sm:
+            errs.append(f"{rel}: missing startdate.year or selectable block in header")
+            continue
+        yr = ym.group(1)
+        selectable = [x.upper() for x in re.findall(r"\b[A-Z0-9]{3}\b", sm.group(1))]
+        sel_set = set(selectable)
+
+        # Parse Top-10 header TAG = { ... } blocks
+        hdr_block = extract_block(txt, "header")
+        hdr_tags = {}
+        for m in re.finditer(r"(?m)^\s*([A-Z0-9]{3})\s*=\s*\{([^}]*)\}", hdr_block):
+            t = m.group(1).upper()
+            body = m.group(2)
+            if t not in sel_set:
+                continue
+            dm = re.search(r'desc\s*=\s*"([^"]+)"', body)
+            pm = re.search(r'picture\s*=\s*"([^"]+)"', body)
+            hdr_tags[t] = (dm.group(1).upper() if dm else None, pm.group(1) if pm else None)
+
+        # Validate header pictures
+        for t, (_, pic) in hdr_tags.items():
+            if pic:
+                norm_pic = pic.replace("\\", "/").lower()
+                if norm_pic not in data_files:
+                    errs.append(f"{rel} [{t}]: missing header picture '{pic}'")
+
+        # Validate descriptions for every selectable nation
+        for t in selectable:
+            is_top = t in hdr_tags
+            explicit_key = hdr_tags[t][0] if is_top else None
+            scen_key = explicit_key if explicit_key else f"{t}_{yr}_DESC"
+            base_key = f"{t}_DESC"
+
+            if scen_key in st_map:
+                used_key = scen_key
+                en, es = st_map[scen_key]
+            elif not is_top and base_key in st_map:
+                used_key = base_key
+                en, es = st_map[base_key]
+            else:
+                errs.append(f"{rel} [{t}]: missing {'Top-10 ' if is_top else ''}description key '{scen_key}'")
+                continue
+
+            if not en or not es:
+                errs.append(f"{rel} [{t}] ({used_key}): empty EN or ES text (EN={len(en)}, ES={len(es)})")
+                continue
+
+            en_l = en.lower()
+            for bp in BANNED_DESC_BOILERPLATE:
+                if bp in en_l:
+                    errs.append(f"{rel} [{t}] ({used_key}): contains banned boilerplate '{bp}'")
+
+            lo, hi = TOP10_DESC_RANGE if is_top else SECONDARY_DESC_RANGE
+            tier = "Top-10" if is_top else "secondary"
+            if not (lo <= len(en) <= hi):
+                errs.append(f"{rel} [{t}] ({used_key}, {tier}): EN length {len(en)} outside [{lo},{hi}]")
+            if not (lo <= len(es) <= hi):
+                errs.append(f"{rel} [{t}] ({used_key}, {tier}): ES length {len(es)} outside [{lo},{hi}]")
+
+    return errs
+
+
 def main():
     # Collect all real .ai files under mod/ai
     ai_files = {
@@ -448,6 +554,9 @@ def main():
     # Rule 6: Scenario techapps prerequisite & mutual-exclusion check (ALL scenarios)
     err_tech_prereq = audit_scenario_tech_prerequisites()
 
+    # Rule 7: Scenario descriptions, length tiers, boilerplate & header pictures (ALL scenarios)
+    err_scen_desc = audit_scenario_descriptions_and_pictures()
+
     total_errors = (
         len(err_geo)
         + len(err_dec)
@@ -456,9 +565,10 @@ def main():
         + len(err_tagswitch_ai)
         + len(err_blocks_trig)
         + len(err_tech_prereq)
+        + len(err_scen_desc)
     )
 
-    print("=== TGC Remake Master Director, AI Chance, Revolt AI & Tech Prereq Audit ===")
+    print("=== TGC Remake Master Director, AI Chance, Revolt AI, Tech & Scenario Audit ===")
     print(f"Closed Eras       : {', '.join(e[0] for e in CLOSED_ERAS)}")
     print(f"Scanned Events    : {total_events_scanned} total ({closed_era_events} in closed eras)")
     print(f"Revolt.txt Tags   : {len(revolt_tags)} (Releasable_AI_Init: {len(rai_map)})")
@@ -468,6 +578,7 @@ def main():
     print(f"4. Revolt/Tag AI  : {len(err_revolt_ai) + len(err_tagswitch_ai)}")
     print(f"5. Empty Blocks   : {len(err_blocks_trig)}")
     print(f"6. Tech Prereqs   : {len(err_tech_prereq)}")
+    print(f"7. Scenario Desc  : {len(err_scen_desc)}")
 
     for label, errs in [
         ("Rule 1 - Unguarded Geopolitical Events", err_geo),
@@ -477,6 +588,7 @@ def main():
         ("Rule 4b - Tag-Switch / Independence AI", err_tagswitch_ai),
         ("Rule 5 - Triggerless Blocks/ Events (Closed Eras)", err_blocks_trig),
         ("Rule 6 - Scenario Tech Prerequisites / Exclusions", err_tech_prereq),
+        ("Rule 7 - Scenario Descriptions, Length Tiers & Pictures", err_scen_desc),
     ]:
         if errs:
             print(f"\n[FAIL] {label} ({len(errs)}):")
