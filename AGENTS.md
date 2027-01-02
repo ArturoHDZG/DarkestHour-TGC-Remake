@@ -80,9 +80,9 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450563` – `450566`: 1923 *Pax Germanica* Scenario Hour-0 Bootstrap (`scenarios/1923_pg/init_1923_pg_events.txt`)
 - `450567` – `450568`: Mexico 1934 & 1968 Historical National Flag Transitions (`db/events/Minors/MEX.txt`)
 - `450569` – `450646`: Full `revolt.txt` Releasable AI Coverage (`1900-01-01`, 78 remaining tags) (`db/events/AI/Releasable_AI_Init.txt`)
-- `450647` – `450738`: Strict 3-Year Pioneer Era Tech Pacing Gate (`1900–2000`, year-by-year across 91 tech years, 1,054 non-secret techs incl. rival-guarded doctrines) (`db/events/GLOBAL/Era_Tech_Pacing_Gate.txt`)
+- `450647` – `450738`, `450743` – `450767`: Strict 3-Year Pioneer Era Tech Pacing Gate (`1900–2000`, DAG-frontier 4-part init + rolling child locks, max `35` cmds/event for DH tooltip CTD safety; `1,054` non-secret techs incl. 44 rival-guarded doctrines) (`db/events/GLOBAL/Era_Tech_Pacing_Gate.txt`)
 - `450739` – `450742`: Sandbox Reactive Pillar 5 — 1900 Sandbox `FRA`/`ENG` Guarantees on `LUX`, Rapid Expansion Belligerence Escalation & Great Power Containment Coalitions (`db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
-- **`450743` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- **`450768` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 > **MANDATORY EVENT ID INDEX RULE (ZERO COLLISIONS):** Before creating ANY new event (in `db/events/` OR `scenarios/`), you MUST ALWAYS query the live index (`tools/cache/events_index.json`, covering both `mod/db/events/**/*.txt` and `mod/scenarios/**/*events*.txt`) via:
 > ```bash
@@ -148,7 +148,7 @@ Never copy raw `techapps` blocks from an earlier scenario (e.g., copying `1914` 
      - **Land Grand Battle Plan / Centralized Firepower (`6540`):** `ENG`, `FRA`, `USA`, `ITA`, `SOV`, `CAN`, `AST`, `NZL`, `SAF`, `BEL`, `HOL`, `CZE`, `ROM`, `YUG`, `SER`, `GRE`, `POR`, `SPA`, `BRA`, `MEX`, `UCH`, `CHI`.
      - **Naval:** `Fleet-in-Being + ASW` (`8900` + `8200`: `ENG`, `USA`, `FRA`, `ITA`, `JAP`, `CAN`, `AST`, `NZL`, `HOL`, `SPA`, `BRA`) vs `Indirect Approach + Submarine Interdiction` (`81300` + `8600`: `U08`/`GER`, `SOV`, `OTT`/`TUR`, `SWE`, `NOR`, `DEN`, `FIN`, `GRE`, `POR`) vs `Fleet-in-Being + Submarine` (`U09`, `ARG`, `CHL`).
 6. **Global 3-Year Soft Era Tech Gate & Tiered `research_mod` (All Future Scenarios):**
-   - `db/events/GLOBAL/Era_Tech_Pacing_Gate.txt` (`450647–450660`, registered in `db/TGC-events.txt`) is **scenario-agnostic** (`all = yes`, `persistent = yes`, Day-1 init `1900–1986`). Any future scenario added for a Master Director (`1936`, `1939`, `1945`, `1962`, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*, etc.) **automatically activates** the 3-year soft pioneer gate simply by including `db\TGC-events.txt`.
+   - `db/events/GLOBAL/Era_Tech_Pacing_Gate.txt` (`450647–450738`, `450743–450767`, registered in `db/TGC-events.txt`) is **scenario-agnostic** (`all = yes`, `persistent = yes`, Day-1 DAG-frontier 4-part init + rolling child locks `1900–2005`, max `35` cmds/event to prevent DH `1.05.2` C++ tooltip buffer CTD). Any future scenario added for a Master Director (`1936`, `1939`, `1945`, `1962`, *Pax Germanica*, *Pax Fascista*, *Pax Soviética*, etc.) **automatically activates** the 3-year soft pioneer gate simply by including `db\TGC-events.txt`.
    - Every new scenario `.inc` MUST also set tiered `research_mod` (`0.70` Tier 1, `0.62` Tier 2, `0.54` Tier 3, `0.45` Tier 4) to match `misc.txt` (`5` slots max, `35 IC`/slot, `Pre-Historical = -0.0032`).
 7. **Zero Pre-Queued Production (`division_development`) in All Scenarios (Enforced by `tools/syntax_check.py`):**
    - No country `.inc` in any scenario (`1900`, `1914`, `1923`, `1923_pg`, or any future scenario) may contain pre-queued `division_development = { ... }` unit construction blocks. Every country MUST start with an empty production queue so players and AI build era-appropriate units cleanly.

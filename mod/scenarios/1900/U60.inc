@@ -62,16 +62,16 @@ country = {
     defense_lobby     = 2
     interventionism   = 6
   }
-  headofstate            = { type = 6121 id = 1511317 }
-  headofgovernment       = { type = 6121 id = 1511318 }
-  foreignminister        = { type = 6121 id = 1511320 }
-  armamentminister       = { type = 6121 id = 1511321 }
-  ministerofsecurity     = { type = 6121 id = 1511322 }
-  ministerofintelligence = { type = 6121 id = 1115006 }
-  chiefofstaff           = { type = 6121 id = 1115007 }
-  chiefofarmy            = { type = 6121 id = 1115008 }
-  chiefofnavy            = { type = 6121 id = 1115009 }
-  chiefofair             = { type = 6121 id = 1115010 }
+  headofstate            = { type = 9 id = 1115001 }
+  headofgovernment       = { type = 9 id = 1115002 }
+  foreignminister        = { type = 9 id = 1115003 }
+  armamentminister       = { type = 9 id = 1115004 }
+  ministerofsecurity     = { type = 9 id = 1115005 }
+  ministerofintelligence = { type = 9 id = 1115006 }
+  chiefofstaff           = { type = 9 id = 1115007 }
+  chiefofarmy            = { type = 9 id = 1115008 }
+  chiefofnavy            = { type = 9 id = 1115009 }
+  chiefofair             = { type = 9 id = 1115010 }
 
   navalunit = {
     id       = { type = 6121 id = 3 }
