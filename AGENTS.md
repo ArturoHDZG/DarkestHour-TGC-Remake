@@ -80,8 +80,9 @@ Never reuse IDs already assigned. Always check before creating new events:
 - `450563` – `450566`: 1923 *Pax Germanica* Scenario Hour-0 Bootstrap (`scenarios/1923_pg/init_1923_pg_events.txt`)
 - `450567` – `450568`: Mexico 1934 & 1968 Historical National Flag Transitions (`db/events/Minors/MEX.txt`)
 - `450569` – `450646`: Full `revolt.txt` Releasable AI Coverage (`1900-01-01`, 78 remaining tags) (`db/events/AI/Releasable_AI_Init.txt`)
-- `450647` – `450660`: Soft 3-Year Pioneer Era Tech Pacing Gate (`1930–2010`, 13 five-year blocks, 660 techs) (`db/events/GLOBAL/Era_Tech_Pacing_Gate.txt`)
-- **`450661` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
+- `450647` – `450738`: Strict 3-Year Pioneer Era Tech Pacing Gate (`1900–2000`, year-by-year across 91 tech years, 1,054 non-secret techs incl. rival-guarded doctrines) (`db/events/GLOBAL/Era_Tech_Pacing_Gate.txt`)
+- `450739` – `450742`: Sandbox Reactive Pillar 5 — 1900 Sandbox `FRA`/`ENG` Guarantees on `LUX`, Rapid Expansion Belligerence Escalation & Great Power Containment Coalitions (`db/events/GLOBAL/Sandbox_Dynamic_Engine.txt`)
+- **`450743` – `509999`**: **FREE FOR NEW DEVELOPMENT / BUGFIXES / EXPANSIONS**
 
 > **MANDATORY EVENT ID INDEX RULE (ZERO COLLISIONS):** Before creating ANY new event (in `db/events/` OR `scenarios/`), you MUST ALWAYS query the live index (`tools/cache/events_index.json`, covering both `mod/db/events/**/*.txt` and `mod/scenarios/**/*events*.txt`) via:
 > ```bash

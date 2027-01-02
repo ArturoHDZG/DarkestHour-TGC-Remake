@@ -778,3 +778,224 @@ event = {
 		command = { type = local_setflag which = sbx_era2_ai }
 	}
 }
+
+# ============================================================================
+# PILLAR 5: SANDBOX REACTIVE GUARANTEES & HEGEMONIC CONTAINMENT (450739-450742)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# [450739] FRA | 1900 Sandbox: French Guarantee of Luxembourg Neutrality
+# ----------------------------------------------------------------------------
+event = {
+	id = 450739
+	random = no
+	country = FRA
+	trigger = {
+		flag = mode_sandbox
+		exists = LUX
+		NOT = { year = 1914 }
+		NOT = { war = { country = FRA country = LUX } }
+	}
+	name = "EVT_450739_NAME"
+	desc = "EVT_450739_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 3 month = january year = 1900 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1913 }
+
+	action_a = {
+		name = "EVT_450739_A"
+		ai_chance = 100
+		command = { type = guarantee which = FRA where = LUX }
+		command = { type = relation which = LUX value = 35 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450740] ENG | 1900 Sandbox: British Guarantee of Luxembourg Neutrality
+# ----------------------------------------------------------------------------
+event = {
+	id = 450740
+	random = no
+	country = ENG
+	trigger = {
+		flag = mode_sandbox
+		exists = LUX
+		NOT = { year = 1914 }
+		NOT = { war = { country = ENG country = LUX } }
+	}
+	name = "EVT_450740_NAME"
+	desc = "EVT_450740_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 3 month = january year = 1900 }
+	offset = 2
+	deathdate = { day = 29 month = december year = 1913 }
+
+	action_a = {
+		name = "EVT_450740_A"
+		ai_chance = 100
+		command = { type = guarantee which = ENG where = LUX }
+		command = { type = relation which = LUX value = 35 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450741] ALL | Sandbox Reactive Escalation: Rapid Expansion Belligerence
+# ----------------------------------------------------------------------------
+event = {
+	id = 450741
+	random = no
+	all = yes
+	persistent = yes
+	save_date = yes
+	trigger = {
+		flag = mode_sandbox
+		belligerence = { value = 25 }
+		OR = {
+			atwar = yes
+			IC = 150
+		}
+		OR = {
+			NOT = { event = 450741 }
+			event = { id = 450741 days = 365 }
+		}
+		random = 35
+	}
+	name = "EVT_450741_NAME"
+	desc = "EVT_450741_DESC"
+	style = 2
+	picture = "GLOBAL/news_paper"
+	date = { day = 1 month = january year = 1902 }
+	offset = 60
+	deathdate = { day = 29 month = december year = 1999 }
+
+	action_a = {
+		name = "EVT_450741_A"
+		ai_chance = 67
+		command = { type = belligerence value = 10 }
+		command = { type = setflag which = sandbox_hegemon_alarm }
+		command = { trigger = { exists = ENG NOT = { country = ENG } NOT = { alliance = { country = -1 country = ENG } } } type = relation which = ENG value = -25 }
+		command = { trigger = { exists = FRA NOT = { country = FRA } NOT = { alliance = { country = -1 country = FRA } } } type = relation which = FRA value = -25 }
+		command = { trigger = { exists = U08 NOT = { country = U08 } NOT = { alliance = { country = -1 country = U08 } } } type = relation which = U08 value = -25 }
+		command = { trigger = { exists = GER NOT = { country = GER } NOT = { alliance = { country = -1 country = GER } } } type = relation which = GER value = -25 }
+		command = { trigger = { exists = RUS NOT = { country = RUS } NOT = { alliance = { country = -1 country = RUS } } } type = relation which = RUS value = -25 }
+		command = { trigger = { exists = SOV NOT = { country = SOV } NOT = { alliance = { country = -1 country = SOV } } } type = relation which = SOV value = -25 }
+		command = { trigger = { exists = USA NOT = { country = USA } NOT = { alliance = { country = -1 country = USA } } } type = relation which = USA value = -25 }
+		command = { trigger = { exists = U09 NOT = { country = U09 } NOT = { alliance = { country = -1 country = U09 } } } type = relation which = U09 value = -25 }
+		command = { trigger = { exists = JAP NOT = { country = JAP } NOT = { alliance = { country = -1 country = JAP } } } type = relation which = JAP value = -25 }
+		command = { trigger = { exists = ITA NOT = { country = ITA } NOT = { alliance = { country = -1 country = ITA } } } type = relation which = ITA value = -25 }
+	}
+	action_b = {
+		name = "EVT_450741_B"
+		ai_chance = 33
+		command = { type = belligerence value = -6 }
+		command = { type = money value = -250 }
+		command = { type = dissent value = 2 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# [450742] ALL | Sandbox Defensive Coalition: Great Power Containment Response
+# ----------------------------------------------------------------------------
+event = {
+	id = 450742
+	random = no
+	all = yes
+	persistent = yes
+	save_date = yes
+	trigger = {
+		flag = mode_sandbox
+		flag = sandbox_hegemon_alarm
+		IC = 80
+		atwar = no
+		NOT = { belligerence = { value = 30 } }
+		OR = {
+			belligerence = { country = ENG value = 45 }
+			belligerence = { country = FRA value = 45 }
+			belligerence = { country = U08 value = 45 }
+			belligerence = { country = GER value = 45 }
+			belligerence = { country = RUS value = 45 }
+			belligerence = { country = SOV value = 45 }
+			belligerence = { country = USA value = 45 }
+			belligerence = { country = U09 value = 45 }
+			belligerence = { country = JAP value = 45 }
+			belligerence = { country = ITA value = 45 }
+		}
+		OR = {
+			NOT = { event = 450742 }
+			event = { id = 450742 days = 540 }
+		}
+		random = 40
+	}
+	name = "EVT_450742_NAME"
+	desc = "EVT_450742_DESC"
+	style = 2
+	picture = "GLOBAL/diplomatic_campaign"
+	date = { day = 1 month = january year = 1902 }
+	offset = 90
+	deathdate = { day = 29 month = december year = 1999 }
+
+	action_a = {
+		name = "EVT_450742_A"
+		ai_chance = 67
+		command = { type = domestic which = interventionism value = 1 }
+		command = { type = domestic which = defense_lobby value = 1 }
+		command = { trigger = { exists = ENG NOT = { country = ENG } NOT = { belligerence = { country = ENG value = 35 } } } type = relation which = ENG value = 35 }
+		command = { trigger = { exists = ENG NOT = { country = ENG } belligerence = { country = ENG value = 45 } NOT = { alliance = { country = -1 country = ENG } } } type = relation which = ENG value = -50 }
+		command = { trigger = { exists = FRA NOT = { country = FRA } NOT = { belligerence = { country = FRA value = 35 } } } type = relation which = FRA value = 35 }
+		command = { trigger = { exists = FRA NOT = { country = FRA } belligerence = { country = FRA value = 45 } NOT = { alliance = { country = -1 country = FRA } } } type = relation which = FRA value = -50 }
+		command = { trigger = { exists = U08 NOT = { country = U08 } NOT = { belligerence = { country = U08 value = 35 } } } type = relation which = U08 value = 35 }
+		command = { trigger = { exists = U08 NOT = { country = U08 } belligerence = { country = U08 value = 45 } NOT = { alliance = { country = -1 country = U08 } } } type = relation which = U08 value = -50 }
+		command = { trigger = { exists = GER NOT = { country = GER } NOT = { belligerence = { country = GER value = 35 } } } type = relation which = GER value = 35 }
+		command = { trigger = { exists = GER NOT = { country = GER } belligerence = { country = GER value = 45 } NOT = { alliance = { country = -1 country = GER } } } type = relation which = GER value = -50 }
+		command = { trigger = { exists = RUS NOT = { country = RUS } NOT = { belligerence = { country = RUS value = 35 } } } type = relation which = RUS value = 35 }
+		command = { trigger = { exists = RUS NOT = { country = RUS } belligerence = { country = RUS value = 45 } NOT = { alliance = { country = -1 country = RUS } } } type = relation which = RUS value = -50 }
+		command = { trigger = { exists = SOV NOT = { country = SOV } NOT = { belligerence = { country = SOV value = 35 } } } type = relation which = SOV value = 35 }
+		command = { trigger = { exists = SOV NOT = { country = SOV } belligerence = { country = SOV value = 45 } NOT = { alliance = { country = -1 country = SOV } } } type = relation which = SOV value = -50 }
+		command = { trigger = { exists = USA NOT = { country = USA } NOT = { belligerence = { country = USA value = 35 } } } type = relation which = USA value = 35 }
+		command = { trigger = { exists = USA NOT = { country = USA } belligerence = { country = USA value = 45 } NOT = { alliance = { country = -1 country = USA } } } type = relation which = USA value = -50 }
+		command = { trigger = { exists = U09 NOT = { country = U09 } NOT = { belligerence = { country = U09 value = 35 } } } type = relation which = U09 value = 35 }
+		command = { trigger = { exists = U09 NOT = { country = U09 } belligerence = { country = U09 value = 45 } NOT = { alliance = { country = -1 country = U09 } } } type = relation which = U09 value = -50 }
+		command = { trigger = { exists = JAP NOT = { country = JAP } NOT = { belligerence = { country = JAP value = 35 } } } type = relation which = JAP value = 35 }
+		command = { trigger = { exists = JAP NOT = { country = JAP } belligerence = { country = JAP value = 45 } NOT = { alliance = { country = -1 country = JAP } } } type = relation which = JAP value = -50 }
+		command = { trigger = { exists = ITA NOT = { country = ITA } NOT = { belligerence = { country = ITA value = 35 } } } type = relation which = ITA value = 35 }
+		command = { trigger = { exists = ITA NOT = { country = ITA } belligerence = { country = ITA value = 45 } NOT = { alliance = { country = -1 country = ITA } } } type = relation which = ITA value = -50 }
+		command = { trigger = { country = ENG exists = BEL NOT = { war = { country = ENG country = BEL } } NOT = { belligerence = { country = BEL value = 25 } } } type = guarantee which = ENG where = BEL }
+		command = { trigger = { country = ENG exists = HOL NOT = { war = { country = ENG country = HOL } } NOT = { belligerence = { country = HOL value = 25 } } } type = guarantee which = ENG where = HOL }
+		command = { trigger = { country = ENG exists = LUX NOT = { war = { country = ENG country = LUX } } NOT = { belligerence = { country = LUX value = 25 } } } type = guarantee which = ENG where = LUX }
+		command = { trigger = { country = ENG exists = U09 NOT = { war = { country = ENG country = U09 } } NOT = { belligerence = { country = U09 value = 25 } } } type = guarantee which = ENG where = U09 }
+		command = { trigger = { country = ENG exists = POL NOT = { war = { country = ENG country = POL } } NOT = { belligerence = { country = POL value = 25 } } } type = guarantee which = ENG where = POL }
+		command = { trigger = { country = ENG exists = SWE NOT = { war = { country = ENG country = SWE } } NOT = { belligerence = { country = SWE value = 25 } } } type = guarantee which = ENG where = SWE }
+		command = { trigger = { country = ENG exists = OTT NOT = { war = { country = ENG country = OTT } } NOT = { belligerence = { country = OTT value = 25 } } } type = guarantee which = ENG where = OTT }
+		command = { trigger = { country = ENG exists = TUR NOT = { war = { country = ENG country = TUR } } NOT = { belligerence = { country = TUR value = 25 } } } type = guarantee which = ENG where = TUR }
+		command = { trigger = { country = FRA exists = BEL NOT = { war = { country = FRA country = BEL } } NOT = { belligerence = { country = BEL value = 25 } } } type = guarantee which = FRA where = BEL }
+		command = { trigger = { country = FRA exists = LUX NOT = { war = { country = FRA country = LUX } } NOT = { belligerence = { country = LUX value = 25 } } } type = guarantee which = FRA where = LUX }
+		command = { trigger = { country = FRA exists = U09 NOT = { war = { country = FRA country = U09 } } NOT = { belligerence = { country = U09 value = 25 } } } type = guarantee which = FRA where = U09 }
+		command = { trigger = { country = FRA exists = POL NOT = { war = { country = FRA country = POL } } NOT = { belligerence = { country = POL value = 25 } } } type = guarantee which = FRA where = POL }
+		command = { trigger = { country = FRA exists = SER NOT = { war = { country = FRA country = SER } } NOT = { belligerence = { country = SER value = 25 } } } type = guarantee which = FRA where = SER }
+		command = { trigger = { country = FRA exists = ROM NOT = { war = { country = FRA country = ROM } } NOT = { belligerence = { country = ROM value = 25 } } } type = guarantee which = FRA where = ROM }
+		command = { trigger = { country = U08 exists = U09 NOT = { war = { country = U08 country = U09 } } NOT = { belligerence = { country = U09 value = 25 } } } type = guarantee which = U08 where = U09 }
+		command = { trigger = { country = U08 exists = SWE NOT = { war = { country = U08 country = SWE } } NOT = { belligerence = { country = SWE value = 25 } } } type = guarantee which = U08 where = SWE }
+		command = { trigger = { country = U08 exists = OTT NOT = { war = { country = U08 country = OTT } } NOT = { belligerence = { country = OTT value = 25 } } } type = guarantee which = U08 where = OTT }
+		command = { trigger = { country = U08 exists = POL NOT = { war = { country = U08 country = POL } } NOT = { belligerence = { country = POL value = 25 } } } type = guarantee which = U08 where = POL }
+		command = { trigger = { country = U08 exists = ROM NOT = { war = { country = U08 country = ROM } } NOT = { belligerence = { country = ROM value = 25 } } } type = guarantee which = U08 where = ROM }
+		command = { trigger = { country = GER exists = SWE NOT = { war = { country = GER country = SWE } } NOT = { belligerence = { country = SWE value = 25 } } } type = guarantee which = GER where = SWE }
+		command = { trigger = { country = GER exists = TUR NOT = { war = { country = GER country = TUR } } NOT = { belligerence = { country = TUR value = 25 } } } type = guarantee which = GER where = TUR }
+		command = { trigger = { country = GER exists = POL NOT = { war = { country = GER country = POL } } NOT = { belligerence = { country = POL value = 25 } } } type = guarantee which = GER where = POL }
+		command = { trigger = { country = GER exists = ROM NOT = { war = { country = GER country = ROM } } NOT = { belligerence = { country = ROM value = 25 } } } type = guarantee which = GER where = ROM }
+		command = { trigger = { country = USA exists = ENG NOT = { war = { country = USA country = ENG } } NOT = { belligerence = { country = ENG value = 25 } } } type = guarantee which = USA where = ENG }
+		command = { trigger = { country = USA exists = FRA NOT = { war = { country = USA country = FRA } } NOT = { belligerence = { country = FRA value = 25 } } } type = guarantee which = USA where = FRA }
+		command = { trigger = { country = USA exists = MEX NOT = { war = { country = USA country = MEX } } NOT = { belligerence = { country = MEX value = 25 } } } type = guarantee which = USA where = MEX }
+		command = { trigger = { country = USA exists = BRA NOT = { war = { country = USA country = BRA } } NOT = { belligerence = { country = BRA value = 25 } } } type = guarantee which = USA where = BRA }
+		command = { trigger = { country = USA exists = UCH NOT = { war = { country = USA country = UCH } } NOT = { belligerence = { country = UCH value = 25 } } } type = guarantee which = USA where = UCH }
+	}
+	action_b = {
+		name = "EVT_450742_B"
+		ai_chance = 33
+		command = { type = domestic which = interventionism value = -1 }
+		command = { type = dissent value = -1 }
+	}
+}
+
