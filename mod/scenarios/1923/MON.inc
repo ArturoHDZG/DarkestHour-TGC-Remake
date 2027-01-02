@@ -4,6 +4,7 @@
 
 country = {
   tag                = MON
+  flag_ext           = _14
   ai                 = "Minors/MON_1914.ai"
   puppet             = SOV
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }

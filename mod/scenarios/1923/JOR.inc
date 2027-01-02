@@ -4,6 +4,7 @@
 
 country = {
   tag                = JOR
+  name               = JOR21
   ai                 = "Minors/JOR_1945.ai"
   puppet             = ENG
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }

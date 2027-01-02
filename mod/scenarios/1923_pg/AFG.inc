@@ -4,6 +4,7 @@
 
 country = {
   tag                = AFG
+  flag_ext           = _14
   ai                 = "Minors/AFG_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 2171 # Kabul# Kabul

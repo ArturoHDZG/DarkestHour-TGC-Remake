@@ -4,6 +4,7 @@
 
 country = {
   tag                = MON
+  flag_ext           = _14
   puppet             = SOV
   control            = SOV
   ai                 = "Minors/MON_1914.ai"

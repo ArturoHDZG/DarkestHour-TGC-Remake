@@ -4,6 +4,7 @@
 
 country = {
   tag                = IRE
+  name               = IRE37
   ai                 = "Minors/IRE_1936.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 34 # Dublin
