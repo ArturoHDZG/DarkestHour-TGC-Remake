@@ -50,7 +50,7 @@ country = {
   ownedprovinces         = { 2136 2137 2138 }
   controlledprovinces    = { 2136 2137 2138 }
 
-  techapps               = { 1010 1020 1030 13060 13070 14000 1830 2290 5600 3010 3020 3110 5700 3810 6500 6510 6530 8010 8020 8040 8050 8060 8070 8080 8100 8110 8120 8150 8500 8900 }
+  techapps               = { 1010 1020 1030 13060 13070 14000 1830 2290 5600 3010 3020 3110 5700 3810 6500 6510 6530 8010 8020 8040 8050 8060 8070 8080 8100 8110 8120 8150 8500 8900 1910 }
 
   policy = {
     date              = { year = 0 month = january day = 0 }
@@ -62,16 +62,16 @@ country = {
     defense_lobby     = 2
     interventionism   = 6
   }
-  headofstate            = { type = 6121 id = 99101 }
-  headofgovernment       = { type = 6121 id = 99102 }
-  foreignminister        = { type = 6121 id = 99103 }
-  armamentminister       = { type = 6121 id = 99104 }
-  ministerofsecurity     = { type = 6121 id = 99105 }
-  ministerofintelligence = { type = 6121 id = 99106 }
-  chiefofstaff           = { type = 6121 id = 99107 }
-  chiefofarmy            = { type = 6121 id = 99108 }
-  chiefofnavy            = { type = 6121 id = 99109 }
-  chiefofair             = { type = 6121 id = 99110 }
+  headofstate            = { type = 9 id = 1115001 }
+  headofgovernment       = { type = 9 id = 1115002 }
+  foreignminister        = { type = 9 id = 1115003 }
+  armamentminister       = { type = 9 id = 1115004 }
+  ministerofsecurity     = { type = 9 id = 1115005 }
+  ministerofintelligence = { type = 9 id = 1115006 }
+  chiefofstaff           = { type = 9 id = 1115007 }
+  chiefofarmy            = { type = 9 id = 1115008 }
+  chiefofnavy            = { type = 9 id = 1115009 }
+  chiefofair             = { type = 9 id = 1115010 }
 
   navalunit = {
     id       = { type = 6121 id = 3 }

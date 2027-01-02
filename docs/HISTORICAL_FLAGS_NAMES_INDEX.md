@@ -8,14 +8,27 @@
 
 ---
 
-## 0. Bugs e Inconsistencias Ya Detectadas en el Repo (Auditoría Base)
-- [ ] **`CMB_1975` (activo incompleto):** existe `mod/gfx/map/flags/flag_CMB_1975.bmp` **sin** `mod/gfx/map/shields/shield_CMB_1975.bmp`.
-- [ ] **`DFR` en `world_names.csv`:** en español aún dice `RFA (RFA)` (duplicado); corregir a `Alemania Occidental` o `Rep. Fed. de Alemania`.
-- [ ] **`U08` (1918):** `db/events/Minors/U08_14-14.txt:2291` cambia `flag_ext = _weimar` **sin** cambiar `name` a `U08_WEIMAR` (en partida continua desde 1900/1914 queda llamado *Imperio Alemán* con bandera de Weimar).
-- [ ] **`DFR90` (1990):** existe en `world_names.csv` (`Germany` / `Alemania`), pero ningún evento de reunificación cambia `name` a `DFR90`.
-- [ ] **Escenarios `1923` y `1923_pg` vs `1900`/`1914`:** `CAN`, `AFG`, `ALB`, `FRA` y `MON` tenían `flag_ext = _14` en 1900/1914 y lo perdieron en 1923/1923_pg (`CAN` no adoptó la Hoja de Arce hasta 1965).
-- [ ] **`RUS` (1914):** `1900/RUS.inc` tiene `name = RUS_EMP`, pero `1914` arranca sin `RUS_EMP` (*Rusia*).
-- [ ] **13 variantes `flag_ext` ya dibujadas en disco pero sin cablear:** `USA_14`, `GRE_1970`, `IRQ_1958`, `PER_1980`, `SUD_1970`, `CRO_1991`, `CMB_1975`, `CGX_PNE`, `CSX_PNE`, `CYN_PNE`, `U07_democratic`, `UPE_33`, `ETH_14`.
+## 0. Bugs e Inconsistencias Ya Detectadas en el Repo (Auditoría Base + `v2.0.3`)
+- [x] **(`v2.0.3`) `DFR` en `world_names.csv`:** corregido `RFA (RFA)` → `Alemania Occidental` (`West Germany`).
+- [x] **(`v2.0.3`) `U08` (1918):** añadido `command = { type = name where = U08 which = U08_WEIMAR }` en `db/events/Minors/U08_14-14.txt#243106` junto a `flag_ext = _weimar`.
+- [x] **(`v2.0.3`) `SPA` base neutra:** `SPA` neutralizado a `Spain` / `España` y base gráfica reemplazada por `*_SPA_14.bmp` (monárquica) para el selector.
+- [x] **(`v2.0.3`) `6` claves `type = name` rotas reparadas (`world_names.csv`, `cp1252`, `Rule 8`):** `AST40`, `IND40`, `NZL40`, `ROM38`, `Kingdom_of_Nejd_and_Hejaz`, y `U31_SSR` (reemplaza literal `"Slovak Soviet Republic"` en `HUN_14-38.txt#159073`).
+- [x] **(`v2.0.3`) `CHC1949` unificado:** `CHC_Decisions.txt#329033` apunta ahora a `CHC49` (`People's China` / `China Popular`).
+- [x] **(`v2.0.3`) Regresiones `.inc` corregidas (`1914`, `1923`, `1923_pg`):** `RUS_EMP` en `1914/RUS - Russia.inc`; `CHI49` en `1914/china republic.inc`, `1923/UCH.inc` y `1923_pg/UCH.inc`; `flag_ext = _14` restaurado en `CAN`, `AFG`, `ALB` y `MON` (`1923` y `1923_pg`); `IRE37` en `1923/IRE.inc` y `1923_pg/IRE.inc`; `JOR21` (*Transjordan* / *Transjordania*) en `1923/JOR.inc`.
+- [x] **(`v2.0.3`) Huérfanos purgados:** eliminados `flag/icon/shield_U07_democratic.bmp` (`U07` es ahora `Free Tag`). *(Nota: `U03_14` no es bandera sino prefijo de modelos en `mod/config/models.csv`.)*
+
+### Checklist Auditado para **`v2.1.0`** (`50` países afectados en `1900–1999`)
+- [ ] **2 sets gráficos incompletos en disco (prioridad alta):**
+  - `CMB_1975` → crear `mod/gfx/map/shields/shield_CMB_1975.bmp` (Kampuchea Democrática).
+  - `GRE_1970` → crear `mod/gfx/map/flags/icon_GRE_1970.bmp` (Junta de los Coroneles).
+  - *(Además decidir purgar o completar el counter huérfano `mod/gfx/palette/counter_CON_1965.bmp`.)*
+- [ ] **10 sets gráficos ya en disco sin cablear:** `USA_14` (45–46 estrellas, falta `counter`), `IRQ_1958`, `GRE_1970`, `SUD_1970`, `PER_1980`, `CRO_1991`, `CMB_1975`, `ETH_14` *(si aplica)*, `CGX_PNE`/`CSX_PNE`/`CYN_PNE` *(Expedición del Norte)*, y `UPE_33` *(Basmachí 1933)*.
+- [ ] **13 nuevos sets gráficos por dibujar (`flag` + `icon` + `shield` + `counter`):**
+  - **Prioritarios (`8`):** `SPA_1939` (Águila de San Juan franquista + clave `SPA_FRANCO`), `SAF_1994` (bandera multicolor post-*apartheid*), `RHO_1980` (Zimbabue), `U81_1984` (Burkina Faso), `EGY_1984` (Águila de Saladino actual), `IRQ_1991` (*Allahu Akbar*), `CON_1997` (retorno RD Congo), `USA_1960` (50 estrellas).
+  - **Opcionales (`5`):** `MEX_1900` (águila porfirista de frente), `ETH_1996` (estrella azul), `SYR_1972` / `SYR_1980`, `AFG_1992` / `AFG_1996`, `BLR_1995`.
+- [ ] **15 variantes / eventos solo-nombre pendientes (`world_names.csv` + eventos `OK`):**
+  - **Crear clave + cablear:** `GER_REICH` (*Tercer Reich*, 1933/35), `SPA_FRANCO` (*Estado Español*, 1939–75), `GRE_MON` (*Reino de Grecia*), `RUS_PROV` (*República Rusa*, 1917), `JAP_EMP` (*Imperio del Japón*, opc.), `BUR89` (*Myanmar*, 1989), `U5371` (*Emiratos Árabes*, 1971), `BEN60` (*Dahomey*, 1960–75), `CMB70` (*República Jemer*, 1970–75), `SAF10` (*Unión Sudafricana*, opc.), `U8276` (*Imp. Centroafricano*, opc.).
+  - **Clave ya existe, falta evento `type = name`:** `DFR90` (Reunificación alemana, 3 oct 1990), `PER` (Reza Shah *Persia → Irán*, 21 mar 1935), `SIA` (evento `OK` *Trairanga* sep 1917), `SAF` (evento `OK` tricolor may 1928), `U8372` (*Sri Lanka*, 1972), `U8564` (*Rep. of Congo*), `U8184` (*Burkina Faso*, 1984), `RHO65`/`RHO80`, `POL_1918`/`LIT_1918`/`BLR_1918` (cablear también en `1923_pg`), `CON` retorno `1997` → `CON64`.
 
 ---
 

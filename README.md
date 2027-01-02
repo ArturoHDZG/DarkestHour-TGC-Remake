@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/Download-Hotfix%20v2.0.2%20Latest-2ea44f?style=for-the-badge&logo=github" alt="Download v2.0.2 Hotfix Release"></a>
+  <a href="https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.3"><img src="https://img.shields.io/badge/Download-Hotfix%20v2.0.3%20Latest-2ea44f?style=for-the-badge&logo=github" alt="Download v2.0.3 Hotfix Release"></a>
   <a href="https://www.moddb.com/mods/tgc-remake"><img src="https://img.shields.io/badge/ModDB-Official%20Page-c92c2c?style=for-the-badge" alt="TGC Remake on ModDB"></a>
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/"><img src="https://img.shields.io/badge/Paradox%20Plaza-English%20Thread-1d4ed8?style=for-the-badge" alt="TGC Remake on Paradox Plaza (EN)"></a>
   <a href="https://forum.paradoxplaza.com/forum/threads/lanzamiento-the-grand-campaign-tgc-remake.1953300/"><img src="https://img.shields.io/badge/Paradox%20Plaza-Hilo%20Espa%C3%B1ol-b91c1c?style=for-the-badge" alt="TGC Remake on Paradox Plaza (ES)"></a>
@@ -21,7 +21,7 @@
 <p align="center">
   <a href="#-english--welcome-to-the-century">English</a> •
   <a href="#-español--un-siglo-para-reescribir-la-historia">Español</a> •
-  <a href="#-latest-release--última-versión-v202">Latest / Última (v2.0.2)</a> •
+  <a href="#-latest-release--última-versión-v203">Latest / Última (v2.0.3)</a> •
   <a href="CHANGELOG.md">Changelog</a> •
   <a href="https://www.moddb.com/mods/tgc-remake">ModDB</a> •
   <a href="https://forum.paradoxplaza.com/forum/threads/release-the-grand-campaign-tgc-remake-v1-0-0.1953290/">Paradox (EN)</a> •
@@ -38,8 +38,8 @@
 > **If you enjoyed this work and spent hours rewriting history, you can buy me a coffee!** ☕  
 > *Si te gustó mi trabajo y disfrutaste reescribiendo un siglo de historia, puedes invitarme un café.*
 >
-> Developing, researching, writing, and balancing **15,141 historical and alternate-history events**, **40,874 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,192 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!  
-> *Desarrollar, investigar, redactar y equilibrar **15,141 eventos históricos y ucrónicos**, **40,874 ministros**, **170,874 líderes**, **22,514 equipos tecnológicos** y **1,192 perfiles de IA** a lo largo de todo un siglo tomó cientos de horas de trabajo en solitario. ¡Cualquier apoyo mantiene vivas las actualizaciones, correcciones y futuras expansiones!*
+> Developing, researching, writing, and balancing **15,244 historical and alternate-history events**, **40,874 ministers**, **170,874 leaders**, **22,514 tech teams**, and **1,192 AI profiles** across an entire century took hundreds of hours of solo passion. Any tip keeps updates, fixes, and future expansions alive!  
+> *Desarrollar, investigar, redactar y equilibrar **15,244 eventos históricos y ucrónicos**, **40,874 ministros**, **170,874 líderes**, **22,514 equipos tecnológicos** y **1,192 perfiles de IA** a lo largo de todo un siglo tomó cientos de horas de trabajo en solitario. ¡Cualquier apoyo mantiene vivas las actualizaciones, correcciones y futuras expansiones!*
 >
 > <!-- Official donation link -->
 > [![Buy Me a Coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20Me%20a%20Coffee%20☕-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/arturohdzg)
@@ -65,7 +65,7 @@ Forget abrupt endgame walls after 1945 or empty minor nations waiting on the sid
   * **No Empty Tags Left Behind**: Previously empty formables and microstates (Trieste, Bangladesh, Quebec, United Baltic Duchy, Crimea, California, Texas, Euskadi, Central Asia, and more) now have full cabinets, leaders, tech teams, native rosters, and **industrial & economic uplift events** (`450001`–`450100`).
 * **🏙️ Four Campaign Starts & Overhauled Visuals**: Start in **1900**, **1914**, **1923 (Historical)**, or **1923 (*Pax Germanica*)**, with sober banner-inspired menus, unified country skins, `174` waving-flag topbars, authentic historical portraits, and **183 modernized urban provinces**.
 
-### 🚀 Quick Installation (`v2.0.0` Base + `v2.0.2` Hotfix)
+### 🚀 Quick Installation (`v2.0.0` Base + `v2.0.3` Hotfix)
 > **⚠️ Upgrading from `v1.x` (`Mods\TCG Remake\`)?**  
 > Starting with **`v2.0.0`**, the mod folder is now **`TGC Remake\`** (fixing the legacy `TCG Remake\` typo). Before deleting your old folder, **back up `scenarios\save games\`**, extract `v2.0.0` below, move your saved games into `Mods\TGC Remake\scenarios\save games\`, and then **delete the old `Mods\TCG Remake\` folder**.
 
@@ -75,8 +75,8 @@ Forget abrupt endgame walls after 1945 or empty minor nations waiting on the sid
    <Your Darkest Hour Folder>\Mods\TGC Remake\
    ```
    *(Double-check that `db\`, `config\`, `gfx\`, `map\`, and `scenarios\` sit directly inside `Mods\TGC Remake\` without an extra nested folder).*
-3. Download **`TGC_Remake_v2.0.2_Hotfix.zip`** from the [**v2.0.2 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.2) and extract it into `<Your Darkest Hour Folder>\Mods\`, **overwriting** existing files inside `TGC Remake\`.
-4. Open **Darkest Hour Launcher**, choose **`TGC Remake`** (verify **`v2.0.2`** on the main menu), select **English** or **Spanish**, and play!
+3. Download **`TGC_Remake_v2.0.3_Hotfix.zip`** from the [**v2.0.3 Release**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.3) and extract it into `<Your Darkest Hour Folder>\Mods\`, **overwriting** existing files inside `TGC Remake\`.
+4. Open **Darkest Hour Launcher**, choose **`TGC Remake`** (verify **`v2.0.3`** on the main menu), select **English** or **Spanish**, and play!
 
 ### ⚠️ Language Support Notice (English & Spanish Only)
 > **This mod is officially localized ONLY in English and Spanish.**  
@@ -103,7 +103,7 @@ Olvídate de campañas que se quedan sin contenido tras 1945 o países menores v
   * **Rescate de naciones vacías y bonificaciones industriales**: Microestados y países formables que antes tenían 0 eventos ahora cuentan con eventos propios, gabinetes, líderes, equipos tecnológicos y bonificaciones jugables de CI y recursos.
 * **🏙️ Cuatro Escenarios y Estética Renovada**: Juega desde **1900**, **1914**, **1923 (Histórico)** o **1923 (*Pax Germanica*)**, con menús sobrios inspirados en el banner oficial, skins unificados, `174` topbars con bandera ondulante, retratos históricos auténticos y **183 provincias urbanas modernizadas**.
 
-### 🚀 Instalación Rápida (Base `v2.0.0` + Hotfix `v2.0.2`)
+### 🚀 Instalación Rápida (Base `v2.0.0` + Hotfix `v2.0.3`)
 > **⚠️ ¿Actualizas desde `v1.x` (`Mods\TCG Remake\`)?**  
 > A partir de **`v2.0.0`**, la carpeta oficial pasa a llamarse **`TGC Remake\`** (corrigiendo el antiguo nombre `TCG Remake\`). Antes de borrar tu carpeta antigua, **respalda `scenarios\save games\`**, extrae `v2.0.0`, mueve tus partidas guardadas a `Mods\TGC Remake\scenarios\save games\` y después **elimina la carpeta antigua `Mods\TCG Remake\`**.
 
@@ -112,8 +112,8 @@ Olvídate de campañas que se quedan sin contenido tras 1945 o países menores v
    ```text
    <Carpeta de Darkest Hour>\Mods\TGC Remake\
    ```
-3. Descarga el hotfix acumulativo **`TGC_Remake_v2.0.2_Hotfix.zip`** desde el [**Release v2.0.2**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.2) y descomprímelo dentro de `<Carpeta de Darkest Hour>\Mods\`, **sobrescribiendo** los archivos existentes dentro de `TGC Remake\`.
-4. Abre el **Launcher de Darkest Hour**, selecciona **`TGC Remake`** (verifica **`v2.0.2`** en el menú principal), elige idioma **Español** o **English**, ¡y a jugar!
+3. Descarga el hotfix acumulativo **`TGC_Remake_v2.0.3_Hotfix.zip`** desde el [**Release v2.0.3**](https://github.com/ArturoHDZG/DarkestHour-TGC-Remake/releases/tag/v2.0.3) y descomprímelo dentro de `<Carpeta de Darkest Hour>\Mods\`, **sobrescribiendo** los archivos existentes dentro de `TGC Remake\`.
+4. Abre el **Launcher de Darkest Hour**, selecciona **`TGC Remake`** (verifica **`v2.0.3`** en el menú principal), elige idioma **Español** o **English**, ¡y a jugar!
 
 ### ⚠️ Aviso Importante de Idiomas (Solo Español e Inglés)
 > **El mod solo está localizado oficialmente al Español y al Inglés.**  
@@ -127,32 +127,32 @@ Every module in the repository passes the automated **Zero-Defect Suite** ([`too
 
 | Domain / Dominio | Verified Inventory / Inventario Verificado | Audit Status / Estado |
 | :--- | :--- | :---: |
-| **Events & Registry / Eventos y Registro** (`db/events/`, `scenarios/`, `db/TGC-events.txt`) | **577 files / archivos** • **15,141 indexed events / eventos indexados** (`0` collisions / colisiones, `0` broken refs / refs rotas) | **PASSED [OK]** |
+| **Events & Registry / Eventos y Registro** (`db/events/`, `scenarios/`, `db/TGC-events.txt`) | **575 files / archivos** • **15,244 indexed events / eventos indexados** (`0` collisions / colisiones, `0` broken refs / refs rotas) | **PASSED [OK]** |
 | **Ministers / Ministros** (`db/ministers/`, `db/ministers.txt`) | **266 files / archivos** • **40,874 ministers / ministros** (`0` malformed / malformados, `0` missing BMPs) | **PASSED [OK]** |
 | **Leaders / Líderes** (`db/leaders/`, `db/leaders.txt`) | **277 files / archivos** • **170,874 leaders / líderes** (`>=200` per branch / por rama en `276` tags, `0` mojibake) | **PASSED [OK]** |
 | **Tech Teams / Equipos Tecnológicos** (`db/tech/teams/`, `db/teams.txt`) | **276 files / archivos** • **22,514 teams / equipos** (`0` missing pics / retratos faltantes) | **PASSED [OK]** |
 | **Techs & Units / Tecnologías y Unidades** (`db/tech/`, `db/units/`) | **1,214 technologies / tecnologías** • **110 unit files / archivos de unidad** (`0` broken reqs / reqs rotos) | **PASSED [OK]** |
 | **AI Profiles / Perfiles de IA** (`ai/`, `db/events/AI/`) | **1,192 `.ai` files / archivos** (`255/255` revolters covered from `1900`, `default.ai` safety net, `0` defects) | **PASSED [OK]** |
-| **Localization & UI / Localización e Interfaz** (`config/*.csv`) | **245,716+ lines / líneas** (strict EN/ES purity, `0` duplicates, `0` shifted rows, `0` overflowing buttons, `Windows-1252`) | **PASSED [OK]** |
-| **Map, Graphics & Revolters / Mapa, Gráficos y Rebeldes** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces / provincias**, **183 urban / urbanas**, **8 canonical flat alliance ledgers**, matte USSR map color, `40` historical `PROV_*` keys, `0` errors | **PASSED [OK]** |
-| **Security & Integrity / Seguridad e Integridad** (`tools/security_check.py`, `tools/audit_directors.py`) | Anti-injection, SHA-256 allowlist & closed-era Director/AI gate (`0` violations) | **PASSED [OK]** |
+| **Localization & UI / Localización e Interfaz** (`config/*.csv`) | **245,716+ lines / líneas** (strict EN/ES purity, `0` duplicates, `0` shifted rows, `0` overflowing buttons, `≤ 20`-char country names, `Windows-1252`) | **PASSED [OK]** |
+| **Map, Graphics & Revolters / Mapa, Gráficos y Rebeldes** (`map/`, `gfx/`, `db/revolt.txt`) | **2,772 provinces / provincias**, **183 urban / urbanas**, **8 canonical flat alliance ledgers**, **13 painterly cultural postcards**, matte USSR map color, `40` historical `PROV_*` keys, `0` errors | **PASSED [OK]** |
+| **Security & Integrity / Seguridad e Integridad** (`tools/security_check.py`, `tools/audit_directors.py`) | Anti-injection, SHA-256 allowlist & **8-rule** closed-era Director/AI/tech/description/UI gate (`0` violations) | **PASSED [OK]** |
 
 ---
 
-## 🆕 Latest Release / Última Versión: `v2.0.2` *(Cumulative Hotfix over `v2.0.0`)*
+## 🆕 Latest Release / Última Versión: `v2.0.3` *(Cumulative Hotfix over `v2.0.0`)*
 
-> **Full release history (`v2.0.0` baseline, absorbed `v2.0.1` & `v1.x` versions):** See [**CHANGELOG.md**](CHANGELOG.md).  
-> *Historial completo (base `v2.0.0`, `v2.0.1` y versiones `v1.x` absorbidas): Ver [**CHANGELOG.md**](CHANGELOG.md).*
+> **Full release history (`v2.0.0` baseline, absorbed `v2.0.1`, `v2.0.2` & `v1.x` versions):** See [**CHANGELOG.md**](CHANGELOG.md).  
+> *Historial completo (base `v2.0.0`, `v2.0.1`, `v2.0.2` y versiones `v1.x` absorbidas): Ver [**CHANGELOG.md**](CHANGELOG.md).*
 
 ### 🇬🇧 English
-* **1900–1923 Lockdown & Crash Fix:** Added the automated Director/AI gate (`tools/audit_directors.py`), shielded `92` unguarded geopolitical events/decisions, normalized `548` multi-option AI odds, and eliminated the `default.ai` crash (`255/255` revolter AI coverage from `1900`).
-* **Gameplay, Economy & Research Balance:** Fixed USA 1900/1914 peacetime IC penalties, added Manila's port (`6/6`), boosted transport range (`3000`), fixed Ebert's death event, enabled the 1929 Great Depression in `1923.eug`, aligned all `1923`/`1923_pg` tech tiers & war-philosophy doctrines, added a global 3-year soft era tech gate, and emptied all `198` pre-queued scenario build lists.
-* **Bilingual Polish, Historical Names & Visuals:** Cleaned `74,000+` EN/ES ship/unit names & abbreviations (`X Class`, `Lancers`), applied `40` historical city names (`1900–1999`), toned down the neon USSR map red (`Map_1/colorscales.csv`), and standardized all **8 canonical flat alliance ledgers** (with real historical `GER` flag and official Wikimedia Comintern & Warsaw Pact emblems).
+* **CTD-Proof Era Tech Pacing (`1900–2000`) & Sandbox Balance:** Rebuilt the global 3-year pioneer tech gate (`1,054` techs incl. 44 rival-guarded doctrines) with a 4-part DAG-frontier init and rolling child locks (**max `35` commands/event**, fully localized EN/ES, eliminating the hover CTD); added Sandbox `FRA`/`ENG` Luxembourg guarantees (`1900–1913`), expansion alarm & containment coalitions; rebalanced `1900` base IC (`U08 198` vs. `RUS 128`).
+* **WWI, Sandbox & `savedebug.txt` Fixes:** Fixed Mudros vs. *Souchon*, Norway 1905 & `22` triggerless `Blocks/` events, Russian 1914 Vladivostok AI, duplicate Bosnian Crisis `232170`, Jan 1914 Sandbox Versailles leak, Mexican Revolution `360015` Huerta guard, **`103`** scenario `.inc` tech prerequisites, **`10`** invalid Newfoundland `U60` ministers, `JAP_1904_RJW.ai` Port Arthur beach, and **`84`** broken `archive/...` event pictures.
+* **Painterly Postcards, `255` Descriptions & Standardized Names:** Added `13` archival oil-painting cultural postcards, standardized `255` bilingual scenario descriptions (`Rule 7`), neutralized mutable base tags (`SPA` monarchist base flag, `DFR → Alemania Occidental`, `12` `Free Tag`s, `ALI → Zombie Horde`), enforced the `≤ 20`-char UI limit (`Rule 8`), repaired `6` broken `type = name` keys, fixed `U08_WEIMAR` (`243106`), and restored `15` `.inc` name/flag regressions (`RUS_EMP`, `CHI49`, `IRE37`, `JOR21`, `_14`).
 
 ### 🇪🇸 Español
-* **Blindaje `1900–1923` y Cierre del Crash `default.ai`:** Nuevo candado automático de Directores/IA (`tools/audit_directors.py`), `92` eventos/decisiones blindados, `548` probabilidades IA normalizadas y cobertura de IA para los `255/255` países rebeldes desde `1900`.
-* **Jugabilidad, Economía y Ritmo Tecnológico:** Corregida la economía en paz de EE. UU. (`1900`/`1914`), puerto de Manila (`6/6`), mayor alcance de transportes (`3000`), muerte de Ebert reparada, Gran Depresión activa en `1923.eug`, tecnologías y doctrinas de `1923`/`1923_pg` niveladas por tier, candado suave global de 3 años y eliminadas las `198` colas de producción pre-cargadas.
-* **Bilingüe, Nombres Históricos y Gráficos:** Limpiadas `74,000+` entradas EN/ES de buques/unidades y abreviaciones, aplicados `40` nombres históricos de ciudades (`1900–1999`), ajustado el rojo de la URSS en `Map_1/colorscales.csv` y estandarizados los **8 ledgers planos canónicos** (con bandera histórica `GER` y emblemas oficiales de Wikipedia para Komintern y Pacto de Varsovia).
+* **Ritmo Tecnológico `1900–2000` Anti-Crash y Balance Sandbox:** Reconstruido el candado global de 3 años (`1,054` techs incl. 44 guards rivales) con frontera DAG inicial en 4 partes y bloqueo rodante por hijos directos (**máx. `35` comandos por evento**, localizado EN/ES, eliminando el CTD al pasar el cursor); añadidas garantías `FRA`/`ENG` a `LUX` (`1900–1913`) y contención en Sandbox; reequilibrado el IC base `1900` (`U08 198` vs. `RUS 128`).
+* **Correcciones de PGM, Sandbox y `savedebug.txt`:** Arreglado Mudros vs. *Souchon*, Noruega 1905 y `22` eventos `Blocks/` sin trigger, IA rusa en Vladivostok (`1914`), duplicado bosnio `232170`, fuga de Versalles en Sandbox enero 1914, guard de la Constitución de 1917 (`360015`) ante Huerta, **`103`** prerrequisitos tech en `.inc`, **`10`** ministros inválidos de Terranova `U60`, playa inválida en `JAP_1904_RJW.ai` y **`84`** imágenes `archive/...` rotas.
+* **Postales Culturales, `255` Descripciones y Nombres Estandarizados:** Añadidas `13` postales culturales al óleo, estandarizadas `255` descripciones bilingües (`Regla 7`), neutralizados los tags base (`SPA` bandera monárquica base, `DFR → Alemania Occidental`, `12` `Tag Libre`, `ALI → Horda Zombi`), aplicado tope UI `≤ 20` chars (`Regla 8`), reparadas `6` claves `type = name` rotas, añadido `U08_WEIMAR` (`243106`) y restauradas `15` regresiones `.inc` (`RUS_EMP`, `CHI49`, `IRE37`, `JOR21`, `_14`).
 
 ---
 

@@ -8,6 +8,7 @@
 
 country = {
   tag                = UCH
+  name               = CHI49
   ai                 = "Minors/UCH_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes MOB3 = yes MOB4 = yes } }
   capital            = 1247 # Beijing

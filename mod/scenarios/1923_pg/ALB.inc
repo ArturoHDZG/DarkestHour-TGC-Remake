@@ -4,6 +4,7 @@
 
 country = {
   tag                = ALB
+  flag_ext           = _14
   ai                 = "Minors/ALB_1914.ai"
   ai_settings        = { flags = { MOB1 = yes MOB2 = yes } }
   capital            = 361 # Shkoder# Tirana
